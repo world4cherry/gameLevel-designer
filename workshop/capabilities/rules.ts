@@ -1,0 +1,177 @@
+import type {Comparison, Condition, Level, RuleObject, XYZ} from '../engine/types'
+import {outside} from '../engine/bounds'
+
+export type Detail = {
+  type: Condition['type'] | 'invalid' | 'release'
+  ok: boolean
+  actual: unknown
+  expected: unknown
+  reason?: string
+  children?: Detail[]
+  target?: string
+  tag?: string
+}
+
+const axis = {x:0, y:1, z:2}
+const magnitude = (v:XYZ) => Math.hypot(...v)
+const ticksFor = (seconds:number) => Math.ceil(seconds * 60)
+
+export function matches(actual:number | boolean, rule:Comparison): boolean {
+  const {value, op} = rule
+  if (op === '==') return actual === value
+  if (op === '!=') return actual !== value
+  if (typeof actual !== 'number') return false
+  if (op === 'between') return Array.isArray(value) && actual >= value[0] && actual <= value[1]
+  if (typeof value !== 'number') return false
+  switch (op) {
+    case '<': return actual < value
+    case '<=': return actual <= value
+    case '>': return actual > value
+    case '>=': return actual >= value
+    case 'approx': return rule.tolerance !== undefined && Math.abs(actual - value) <= rule.tolerance
+  }
+}
+
+/** One instance per play. Step only after physics and recovery, never on a render or pause. */
+export class RuleEngine {
+  readonly ticks: number
+  events = 0
+  elapsed = 0
+  detail: Detail | null = null
+  private readonly timers = new Map<string, number>()
+  private readonly ids = new Set<string>()
+  private readonly groups = new Map<string, Set<string>>()
+  private readonly root: Condition
+
+  constructor(level:Level) {
+    this.root = level.winCondition
+    this.ticks = this.root.type === 'hold' ? ticksFor(this.root.seconds) : 1
+    for (const spec of level.objects) {
+      this.ids.add(spec.id)
+      for (const tag of spec.tags ?? []) {
+        if (!this.groups.has(tag)) this.groups.set(tag, new Set())
+        this.groups.get(tag)!.add(spec.id)
+      }
+    }
+  }
+
+  /** A press and release can occur between consecutive fixed-step snapshots. */
+  interrupt() {
+    if (this.events) return
+    this.timers.clear()
+    this.elapsed = 0
+    this.detail = null
+  }
+
+  private block(id:string, reason:string): 0 {
+    this.interrupt()
+    this.detail = {type:'invalid', ok:false, actual:id, expected:'有效且在世界内', reason}
+    return 0
+  }
+
+  step(objects:RuleObject[]): 0 | 1 {
+    return this.evaluate(objects,true)
+  }
+
+  /** A discrete input can break an active timer, but never advances time or emits success. */
+  recheck(objects:RuleObject[]) {
+    if (this.timers.size) this.evaluate(objects,false)
+  }
+
+  private evaluate(objects:RuleObject[], advance:boolean): 0 | 1 {
+    if (this.events) return 0
+    const byId = new Map<string, RuleObject>()
+    for (const o of objects) {
+      if (byId.has(o.id)) return this.block(o.id, '重复对象')
+      byId.set(o.id, o)
+      if (![o.position,o.rotation,o.velocity,o.angularVelocity].every(v => v.length === 3 && v.every(Number.isFinite)))
+        return this.block(o.id, '物理状态异常')
+      // Eliminated objects stay in the snapshot with alive=false. Merely disabling a body never counts.
+      if (o.resetting || (o.alive && !o.enabled)) return this.block(o.id, '目标禁用或复位中')
+    }
+    for (const id of this.ids) if (!byId.has(id)) return this.block(id, '缺少初始对象')
+
+    const held = objects.filter(o => o.dragging)
+    const inspect = (node:Condition, path:string): Detail => {
+      const result = (ok:boolean, actual:unknown, expected:unknown, reason:string, children?:Detail[]):Detail => ({
+        type:node.type, ok, actual, expected,
+        ...('target' in node ? {target:node.target} : {}),
+        ...('tag' in node ? {tag:node.tag} : {}),
+        ...(ok ? {} : {reason}), ...(children ? {children} : {})
+      })
+      const compare = (value:number|boolean, rule:Comparison) =>
+        result(matches(value,rule), value, {op:rule.op,value:rule.value,tolerance:rule.tolerance}, '实测值不满足比较条件')
+      switch (node.type) {
+        case 'all':
+        case 'any': {
+          // Every sibling advances on the same snapshot, even if an earlier branch is false.
+          const children = node.children.map((c,i) => inspect(c, path+'/'+i))
+          const actual = children.filter(c => c.ok).length
+          const required = node.type === 'all' ? children.length : 1
+          return result(actual >= required, actual, required, '满足的条件数不足', children)
+        }
+        case 'not': {
+          const child = inspect(node.child,path+'/0')
+          return result(!child.ok,child.ok,false,'排除条件仍成立',[child])
+        }
+        case 'hold': {
+          const child = inspect(node.child,path+'/0')
+          const ticks = ticksFor(node.seconds)
+          const elapsed = child.ok && held.length === 0 ? Math.min(ticks, (this.timers.get(path) ?? 0) + Number(advance)) : 0
+          this.timers.set(path,elapsed)
+          return result(elapsed >= ticks, elapsed, ticks, child.ok ? '连续物理步数不足' : '条件中断，计时清零',[child])
+        }
+        case 'at': {
+          const o = byId.get(node.target)!
+          const distance = Math.hypot(...o.position.map((v,i) => v-node.position[i]))
+          return result(o.alive && distance <= node.tolerance, distance, node.tolerance, '目标未到达锚点')
+        }
+        case 'angle': {
+          const o = byId.get(node.target)!
+          const delta = Math.abs(o.rotation[axis[node.axis]] - node.value) % 360
+          const error = Math.min(delta,360-delta)
+          return result(o.alive && error <= node.tolerance, error, node.tolerance, '最短角差超过容差')
+        }
+        case 'compare': {
+          const o = byId.get(node.target)!
+          const p = node.property
+          const actual = p === 'speed' ? magnitude(o.velocity) : p === 'angularSpeed' ? magnitude(o.angularVelocity)
+            : (p === 'x' || p === 'y' || p === 'z') ? o.position[axis[p]] : o[p]
+          return {...compare(actual,node), expected:{property:p,op:node.op,value:node.value,tolerance:node.tolerance}}
+        }
+        default: {
+          const targets = Array.from(this.groups.get(node.tag)!, id => byId.get(id)!)
+          switch (node.type) {
+            case 'targetsValid': {
+              const invalid = targets.filter(o => !o.alive || !o.enabled || outside(o.position)).map(o => o.id)
+              return result(targets.length > 0 && !invalid.length, invalid, [], '存在无效目标')
+            }
+            case 'allReleased': {
+              const held = targets.filter(o => o.dragging).map(o => o.id)
+              return result(!held.length,held,[],'仍有目标被拖动')
+            }
+            case 'still': {
+              const linear = node.linear ?? 0.05, angular = node.angular ?? 0.1
+              const speeds = targets.map(o => ({id:o.id,linear:magnitude(o.velocity),angular:magnitude(o.angularVelocity)}))
+              return result(speeds.every((s,i) => targets[i].alive && s.linear <= linear && s.angular <= angular),
+                speeds,{linear,angular},'目标无效或速度超过静止阈值')
+            }
+            case 'countInZone':
+              return compare(targets.filter(o => o.alive && o.zones.includes(node.zone)).length, node)
+            case 'eliminated':
+              return compare(targets.filter(o => !o.alive).length, node)
+          }
+        }
+      }
+    }
+    this.detail = inspect(this.root,'')
+    this.elapsed = this.timers.get('') ?? Number(this.detail.ok)
+    if (held.length) {
+      this.detail = {type:'release',ok:false,actual:held.map(o=>o.id),expected:[],reason:'请松手',children:[this.detail]}
+      return 0
+    }
+    if (!advance || !this.detail.ok) return 0
+    this.events = 1
+    return 1
+  }
+}
