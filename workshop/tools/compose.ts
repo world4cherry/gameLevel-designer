@@ -1,17 +1,21 @@
 import {readFileSync,writeFileSync,existsSync,mkdirSync} from 'node:fs'
-import {join} from 'node:path'
+import {join,resolve} from 'node:path'
 import {createHash} from 'node:crypto'
 import {validate} from '../contracts/validate'
 import {validateArt} from '../contracts/art'
 const json=(p:string)=>JSON.parse(readFileSync(p,'utf8').replace(/^\uFEFF/,''))
-const root='../art-review/catalog',index=json(root+'/assets.json').assets
-const [dir,mode]=process.argv.slice(2)
-if(!dir)throw Error('tsx tools/compose.ts <level directory> [--check]')
+const [dir,mode,...extra]=process.argv.slice(2)
+if(!dir||mode && mode!=='--check'||extra.length)throw Error('tsx tools/compose.ts <level directory> [--check]')
+const root=process.env.CATALOG || '../art-review/catalog',index=json(root+'/assets.json').assets
 const level=json(join(dir,'level.json')),layout=json(join(dir,'layout.json'))
 validate('Level',level)
 if(level.scene.art!=='art@1')throw Error('Level /scene/art E_REF')
 for(const file of ['Solution','Acceptance'])validate(file,json(join(dir,file.toLowerCase()+'.json')),level)
-const ids=new Set(layout.placements.map((p:any)=>p.asset)),assets=[]
+if(!Array.isArray(layout?.placements))throw Error('Art /placements E_SCHEMA')
+const ids=new Set(layout.placements.map((p:any,i:number)=>{
+ if(typeof p?.asset!=='string')throw Error('Art /placements/'+i+'/asset E_SCHEMA')
+ return p.asset
+})),assets=[]
 const files=new Map<string,Buffer>()
 for(const id of ids){
  const entry=index.find((x:any)=>x.id===id)
@@ -23,7 +27,9 @@ for(const id of ids){
  assets.push({id,sha256,bytes,license});files.set(sha256,data)
 }
 const art={...layout,assets};validateArt(art,level)
-const out=join(dir,'art.json'),storage='../production/models'
+// Mirror the preview server layout. Never silently publish an external draft into production.
+const out=join(dir,'art.json'),storage=resolve(dir,'../../../models')
+if(resolve(dir)!==resolve(dir,'../..',level.id,String(level.revision)))throw Error('Level /id or /revision E_PATH')
 function save(file:string,bytes:Buffer){
  if(existsSync(file)){if(!readFileSync(file).equals(bytes))throw Error('E_IMMUTABLE: add new revision '+file)}
  else if(mode==='--check')throw Error('E_MISSING '+file)

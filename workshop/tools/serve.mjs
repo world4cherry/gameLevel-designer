@@ -3,6 +3,8 @@ import {gzipSync} from 'node:zlib'
 import {readFile} from 'node:fs/promises'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
+import {once} from 'node:events'
+import assert from 'node:assert/strict'
 const levels=resolve(process.env.LEVELS || '../production/levels')
 const base=Number(process.env.PORT??4183)
 export function preview(build,port=0) {
@@ -25,6 +27,31 @@ export function preview(build,port=0) {
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
  for(const [port,build] of [[base,'dist'],[base+1,'dist-test']]){
-  preview(build,port).on('listening',()=>console.log(`${build}: http://127.0.0.1:${port}/`))
+  if(process.argv[2]!=='--check'){
+   preview(build,port).on('listening',()=>console.log(`${build}: http://127.0.0.1:${port}/`))
+   continue
+  }
+  const server=preview(build)
+  try{
+   await once(server,'listening')
+   const get=async(path,status=200)=>{
+    const response=await fetch('http://127.0.0.1:'+server.address().port+path)
+    assert.equal(response.status,status,path)
+    return response
+   }
+   const html=await (await get('/')).text()
+   const files=[...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map(m=>m[1])
+   assert(files.some(f=>f.endsWith('.js')))
+   for(const file of files) await (await get(file)).arrayBuffer()
+   const prefix='/levels/'+process.argv[3]+'/'
+   const level=await (await get(prefix+'level.json')).json()
+   assert.equal(level.id+'/'+level.revision,process.argv[3])
+   if(level.scene.art){
+    const art=await (await get(prefix+'art.json')).json()
+    for(const asset of art.assets) assert.equal((await (await get('/models/'+asset.sha256+'.glb')).arrayBuffer()).byteLength,asset.bytes)
+   }
+   for(const file of ['solution.json','acceptance.json','layout.json']) await get(prefix+file,404)
+   console.log(build,'OK')
+  }finally{server.close()}
  }
 }
