@@ -1,6 +1,6 @@
 # gameLevel-designer · AI 互动游戏工坊
 
-**当前研发安排** · [工作任务计划](05-后续工作任务计划.md) · [团队职能与交接](06-游戏开发团队.md) · [R01–R06 首轮开发报告](reports/m1-basics.md)。暂缓 M0 收尾，先做 M1 的 R01–R06 及配套测试，六项完成并复核后再制作 L01–L03。下述 M0 记录保留原验收状态。
+**当前研发安排** · [制关前检查报告](reports/m1-preflight.md) · [工作任务计划](05-后续工作任务计划.md) · [团队职能与交接](06-游戏开发团队.md) · [首轮开发报告](reports/m1-basics.md)。R01–R06 已完成制关前复核，停在制关前。M0 收尾仍暂缓，L01–L03 尚未制作。
 
 M0 技术候选。目标是复用同一 3D H5 播放器、能力和数据工具生产互动关卡，不是为每个场景单独写游戏。美术对照 `gallery` 的 6 个修订不抵扣正式 L01–L06 或 P05。C03、真机及人工验收以负责人记录为准，未签收。
 
@@ -21,7 +21,7 @@ $env:SHOWCASE='1'
 npm run preview
 ```
 
-访问 http://127.0.0.1:4183/?id=gallery&v=1 ，底部切换六个修订；物理原型 http://127.0.0.1:4183/?id=lab&v=1 。4184 是仅供本机测试的观测包。旧版 M0 手册中的 4173/4174 对应旧端口；如运行旧版 lab 回放，另以 `$env:PORT='4173'` 启动且不要设置 SHOWCASE。美术试关测试命令 `node tools/gallery-smoke.mjs 1 2 3 4 5 6` 需要系统 Edge。
+访问 http://127.0.0.1:4183/?id=gallery&v=1 ，底部切换六个修订。物理原型地址为 http://127.0.0.1:4183/?id=lab&v=1 。4184 是仅供本机测试的观测包。美术试关测试命令 `node tools/gallery-smoke.mjs 1 2 3 4 5 6` 需要系统 Edge。[通用回放器](workshop/tools/REPLAY.md)自行启动随机端口，执行 `npm run replay` 即可复跑 lab 两版。外置工作区参见[基座手册](workshop/README.md)。
 
 ## 资产与数据
 

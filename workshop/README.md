@@ -13,7 +13,20 @@ npm run test:browser
 
 最后一条命令使用系统 Edge、独立临时浏览器配置和两条随机本机端口。开发证据写入 `evidence/basics-<时间戳>`。运行前必须从同一源码构建两套包。只读观测由测试包提供，在暂停对话框中可点「单步」。轨迹在初始帧之外保留最近至少 3600 个物理步，长局需按 tick 分段采样。测试范围和限制见[首轮报告](../reports/m1-basics.md)。
 
-手动预览默认使用 4183/4184。当前播放器在同一文档重置与切换，采用复合条件树和独立反馈时钟。以下为旧版 M0 的历史操作说明，包含旧端口、旧提交号和当时的实现限制。需要重跑旧 lab 脚本时显式指定 `$env:PORT='4173'`，不要启用 SHOWCASE，使用本次构建独立生成的清单。
+手动预览默认使用 4183/4184。[通用回放器](tools/REPLAY.md)自动启动临时服务。完整浏览器回归时不要设置 `BROWSER_CASE`，它只用于按名称复测单项。最新结果见[制关前检查](../reports/m1-preflight.md)。
+
+## 公开交付与回放
+
+```powershell
+node --import tsx tools/replay.ts
+node --import tsx tools/replay.ts --all --mode touch
+node --import tsx tools/replay-smoke.ts
+node tools/handoff.mjs
+```
+
+集成者在双构建完成后执行最后一条。它在仓库的 `.cache/m1-handoff-随机串` 下创建全新副本，输出目录、受保护清单和 `receipt.json`。仅将其中的 `author` 目录复制到新会话独享的工作区，保留只读属性，核对 `public.tsv`。使用 Node 24 和锁文件中 Vite 使用的 esbuild 打包公开命令。每次运行会验证查询、对象编辑、选材、派生清单、预览、受限写入和前后哈希。演练材料只放在 selfcheck，data/levels 与 data/models 初始为空。[交付模板](tools/DELIVERY.md)列出版本、封面、资源、自检、初次失败、退回和回滚记录。每次交付用独立目录，回放的 `--levels` 指向该副本的 data/levels。
+
+权限边界包含只读文件和受 Node 权限约束的命令。手动启动的其他进程仍受操作系统账号权限约束。制关会话不开放集成仓或 QA 写区。独立 QA 从自己的只读封存副本复核，只接收对应修订和原始观测。以下旧版 M0 记录保留当时的端口及限制。
 
 ## 历史记录 · M0 生产手册
 
