@@ -1,0 +1,39 @@
+# gameLevel-designer · AI 互动游戏工坊
+
+M0 技术候选。目标是复用同一 3D H5 播放器、能力和数据工具生产互动关卡，不是为每个场景单独写游戏。美术对照 `gallery` 的 6 个修订不抵扣正式 L01–L06 或 P05。C03、真机及人工验收以负责人记录为准，未签收。
+
+## 快速运行
+
+在仓库根目录使用 Node.js 24、npm 11。以下为 PowerShell 示例。本仓库是集成快照，不需要拉取 Git 子模块。
+
+```powershell
+cd workshop
+npm ci
+npm run check
+npm test
+npm run build
+$env:SHOWCASE='1'
+npm run preview
+```
+
+访问 http://127.0.0.1:4183/?id=gallery&v=1 ，底部切换六个修订；物理原型 http://127.0.0.1:4183/?id=lab&v=1 。4184 是仅供本机测试的观测包。旧版 M0 手册中的 4173/4174 对应旧端口；如运行旧版 lab 回放，另以 `$env:PORT='4173'` 启动且不要设置 SHOWCASE。美术试关测试命令 `node tools/gallery-smoke.mjs 1 2 3 4 5 6` 需要系统 Edge。
+
+## 资产与数据
+
+```powershell
+# 从仓库根目录另开终端
+cd art-review/catalog
+npm ci
+npm run check
+npm test
+node library.mjs search "书桌" "*" 50000 5
+node choose.mjs plan.json
+cd ../../workshop
+1..6 | ForEach-Object { node --import tsx tools/compose.ts ../production/levels/gallery/$_ --check }
+```
+
+- [产品需求](01-产品需求.md) · [验收标准](02-验收标准.md) · [协作规范](03-AI团队协作规范.md) · [评审](04-独立评审报告.md)
+- [数据协议](workshop/contracts/README.md) · [资产库手册](art-review/catalog/README.md) · [六关实拍](art-review/Gallery.png) · [集成记录](reports/README.md)
+- `art-review/catalog` 包含 739 件经登记的 CC0 模型及来源，`production/models` 是 48 件部署子集。原始厂商下载包、制作缓存不入库；使用现有目录、校验、选材及组合无需原包。从原件重建需另备素材。模型许可不代表项目源代码授权。
+- 发布白名单仅为 `workshop/dist` 内容、所需 `level.json`、`art.json` 及引用模型，HTTPS 部署；不得整仓上线。解法、制关自检、受保护的独立测试库和私有证据不得打入播放器。
+- 本仓库用于集成和查阅，不替代基座、制关、独立 QA 的隔离工作树。不要向生产或盲测会话授予整仓写权限。原文中 `evidence`、`independent`、`qa`、ZIP 及历史目录链接指向本地归档，非本快照文件；完整证据由负责人另存。
