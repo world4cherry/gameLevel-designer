@@ -1,0 +1,142 @@
+import {afterEach,expect,it,vi} from 'vitest'
+import {BoxGeometry,Group,Mesh,MeshStandardMaterial,OrthographicCamera,Ray,Scene,Texture,Vector3} from 'three'
+import {PlayClock} from './clock'
+import {bindView,disposeTrees,lerpPosition} from './stage'
+import {controls} from './input'
+
+afterEach(()=>vi.unstubAllGlobals())
+
+it('pausing freezes simulation and does not accumulate a catch-up burst',()=>{
+  const c=new PlayClock(0,1/60,.35),step=vi.fn(()=>false)
+  c.advance(17,step)
+  c.pause()
+  c.advance(2017,step)
+  expect(step).toHaveBeenCalledTimes(1)
+  c.single(step)
+  expect(step).toHaveBeenCalledTimes(2)
+  c.resume(2017)
+  c.advance(2034,step)
+  expect(step).toHaveBeenCalledTimes(3)
+})
+
+it('stops immediately on a winning simulation step and measures presentation independently',()=>{
+  const c=new PlayClock(0,1/60,5),step=vi.fn(()=>true)
+  expect(c.advance(110,step)).toBe(false)
+  expect(c.presenting).toBe(true)
+  expect(c.elapsed).toBe(0)
+  expect(c.advance(2110,step)).toBe(false)
+  expect(c.elapsed).toBe(2)
+  c.pause()
+  c.single(step)
+  c.advance(5010,step)
+  expect(c.elapsed).toBe(2)
+  c.resume(6010)
+  expect(c.advance(9009,step)).toBe(false)
+  expect(c.advance(9011,step)).toBe(true)
+  expect(c.elapsed).toBe(5)
+  expect(step).toHaveBeenCalledTimes(1)
+})
+
+it('projects an animated endpoint without modifying the source physical pose',()=>{
+  const position=new Vector3(-1,1,3)
+  const motion={target:'moving',to:[3,1,1] as [number,number,number],seconds:2}
+  expect(lerpPosition(position,motion,0).toArray()).toEqual([-1,1,3])
+  expect(lerpPosition(position,motion,1).toArray()).toEqual([1,1,2])
+  expect(lerpPosition(position,motion,2.001).toArray()).toEqual([3,1,1])
+  expect(position.toArray()).toEqual([-1,1,3])
+})
+
+it('releases shared mesh geometry, material and texture once on disposal',()=>{
+  const map=new Texture(), box=new BoxGeometry(), paint=new MeshStandardMaterial({map})
+  const item=new Mesh(box,paint)
+  const body=new Group().add(item.clone(),item.clone())
+  const disposals=[vi.spyOn(box,'dispose'),vi.spyOn(paint,'dispose'),vi.spyOn(map,'dispose')]
+  disposeTrees([body,item])
+  for(const spy of disposals) expect(spy).toHaveBeenCalledTimes(1)
+})
+
+it('respects occluding decorations and ignores a hidden parent while ray picking',()=>{
+  vi.stubGlobal('innerWidth',400)
+  vi.stubGlobal('innerHeight',800)
+  const camera=new OrthographicCamera(-2,2,4,-4,.1,30)
+  camera.position.set(0,0,8)
+  camera.updateMatrixWorld()
+  const scene=new Scene()
+  const body=new Mesh(new BoxGeometry(),new MeshStandardMaterial())
+  const prop=new Group().add(body.clone())
+  prop.position.z=2
+  scene.add(body,prop)
+  scene.updateMatrixWorld(true)
+  const item={s:{id:'selected'}}
+  const stage={camera,scene} as Parameters<typeof bindView>[0]
+  const sim={items:[item]} as Parameters<typeof bindView>[1]
+  const ui=bindView(stage,sim,[body],[body,prop])
+  const center={clientX:200,clientY:400}
+  expect(ui.pick(center)).toBeUndefined()
+  prop.visible=false
+  expect(ui.pick(center)).toBe(item)
+  body.visible=false
+  expect(ui.pick(center)).toBeUndefined()
+  disposeTrees([scene])
+})
+
+// Unit-level event wiring only. Real browser input is exercised by integration tests.
+function fixture(drag:boolean){
+  vi.stubGlobal('window',new EventTarget())
+  const canvas=Object.assign(new EventTarget(),{
+    hasPointerCapture:()=>true,setPointerCapture:vi.fn(),releasePointerCapture:vi.fn()
+  }) as unknown as HTMLCanvasElement
+  const controller=new AbortController()
+  const item={s:{id:'object'},drag,click:!drag,body:{translation:()=>new Vector3()}}
+  const sim={tick:0,grab:vi.fn(()=>true),move:vi.fn(),click:vi.fn(()=>true),release:vi.fn()}
+  const ui={pick:()=>item,aim:(e:PointerEvent)=>new Ray(new Vector3(e.clientX,1,0),new Vector3(0,-1,0))}
+  const effects={play:vi.fn(),burst:vi.fn()}
+  type Args=Parameters<typeof controls>
+  const input=controls(canvas,controller.signal,sim as unknown as Args[2],ui as unknown as Args[3],
+    effects as unknown as Args[4],()=>false)
+  function pointer(type:string,x=1,pointerId=1){
+    canvas.dispatchEvent(Object.assign(new Event(type),{clientX:x,clientY:0,isPrimary:true,button:0,pointerId}))
+  }
+  return {item,sim,input,pointer,controller}
+}
+
+it('releases a drag once on cancellation and disconnects old level input on abort',()=>{
+  const {sim,item,input,pointer,controller}=fixture(true)
+  pointer('pointerdown')
+  pointer('pointermove',2)
+  expect(sim.move).toHaveBeenCalledWith(item,[1,0,0])
+  pointer('pointerup',2,2)
+  expect(input.pressed).toBe(item)
+  pointer('pointercancel')
+  pointer('lostpointercapture')
+  expect(sim.release).toHaveBeenCalledExactlyOnceWith(item,true)
+  expect(input.pressed).toBeUndefined()
+  controller.abort()
+  pointer('pointerdown')
+  expect(sim.grab).toHaveBeenCalledTimes(1)
+})
+
+it('uses final release coordinates even when the last move event is coalesced',()=>{
+  const {sim,item,pointer,controller}=fixture(true)
+  pointer('pointerdown')
+  pointer('pointerup',3)
+  expect(sim.move).toHaveBeenCalledExactlyOnceWith(item,[2,0,0])
+  expect(sim.release).toHaveBeenCalledExactlyOnceWith(item)
+  controller.abort()
+})
+
+it('rejects a swipe returning to its starting point, cancellation and double release',()=>{
+  const {sim,item,pointer,controller}=fixture(false)
+  pointer('pointerdown')
+  pointer('pointermove',15)
+  pointer('pointerup')
+  pointer('pointerdown')
+  pointer('pointercancel')
+  pointer('pointerup')
+  expect(sim.click).not.toHaveBeenCalled()
+  pointer('pointerdown')
+  pointer('pointerup')
+  pointer('pointerup')
+  expect(sim.click).toHaveBeenCalledExactlyOnceWith(item)
+  controller.abort()
+})
