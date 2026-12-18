@@ -1,5 +1,5 @@
 import R from '@dimforge/rapier3d-compat'
-import {Euler, MathUtils, Quaternion} from 'three'
+import {Euler, MathUtils, Quaternion, Vector3} from 'three'
 import {RuleEngine} from '../capabilities/rules'
 import registry from '../contracts/registry.json'
 import {outside} from './bounds'
@@ -11,6 +11,7 @@ const xyz = ({x,y,z}:R.Vector):XYZ => [x,y,z]
 const vector = ([x,y,z]:XYZ) => ({x,y,z})
 const zero = {x:0,y:0,z:0}
 const origin:XYZ = [0,0,0]
+const snapContactTolerance = .00001 // metres, independent of the sweep length
 const prefabs = new Map(registry.filter(c=>c.geometry).map(c=>[c.id+'@'+c.version,c.geometry!]))
 
 function quaternion([x,y,z]:XYZ = origin) {
@@ -18,7 +19,10 @@ function quaternion([x,y,z]:XYZ = origin) {
   return new Quaternion().setFromEuler(new Euler(d(x),d(y),d(z),'XYZ'))
 }
 
-function degrees(q:R.Rotation, reference:XYZ):XYZ {
+function degrees(q:R.Rotation, reference:XYZ, initial:R.Rotation):XYZ {
+  // At XYZ gimbal lock infinitely many Euler triples describe the same pose. Preserve the
+  // authored triple while the actual quaternion is unchanged up to float32 normalization.
+  if(Math.hypot(q.x-initial.x,q.y-initial.y,q.z-initial.z,q.w-initial.w) <= 2**-23) return [...reference]
   // Rapier returns float32 quaternions. Renormalize before extracting Euler angles, especially at ±90°.
   const angles = new Euler().setFromQuaternion(new Quaternion(q.x,q.y,q.z,q.w).normalize(),'XYZ')
   const d = MathUtils.radToDeg
@@ -59,7 +63,7 @@ function spawn(world:R.World, s:Spec) {
     dragging:false, resetting:false, escaped:null as XYZ|null, escapePosition:null as XYZ|null,
     locked:false, alive:true, on:click?.initial??false,
     original:body.bodyType(), start:s.position, destination:s.position,
-    reference:s.rotation??origin, waypoint:null as XYZ|null
+    reference:s.rotation??origin, referenceQ:body.rotation(), waypoint:null as XYZ|null
   }
 }
 type Item = ReturnType<typeof spawn>
@@ -110,7 +114,7 @@ function readObject(o:Item, sensors:{zone:Level['zones'][number],collider:R.Coll
   const zones = enabled ? sensors.filter(s=>o.colliders.some(c=>
     s.collider.intersectsShape(c.shape,c.translation(),c.rotation()))).map(s=>s.zone.id) : []
   return {
-    id:o.s.id, position, velocity, angularVelocity, rotation:degrees(q,o.reference), orientation,
+    id:o.s.id, position, velocity, angularVelocity, rotation:degrees(q,o.reference,o.referenceQ), orientation,
     present, enabled, dragging:o.dragging, resetting:o.resetting, alive:o.alive, locked:o.locked, on:o.on,
     mass:bodyPresent ? o.body.mass() : null, escapePosition:o.escapePosition,
     zones, size:o.size, radius:colliders[0].shape==='ball' ? colliders[0].size[0]/2 : 0,
@@ -118,7 +122,15 @@ function readObject(o:Item, sensors:{zone:Level['zones'][number],collider:R.Coll
   } satisfies RuleObject & Record<string,unknown>
 }
 
-type Contact = {from:string,to:string,fromPart:number,toPart:number,normal:XYZ,point:XYZ,gap:number}
+type Contact = {
+  from:string,to:string,fromPart:number,toPart:number,normal:XYZ,point:XYZ,
+  gap:number,pairGap:number,solverGap:number
+}
+
+function worldPoint(c:R.Collider) {
+  const p = c.translation(), q = c.rotation()
+  return (local:R.Vector) => new Vector3().copy(local).applyQuaternion(q).add(p)
+}
 
 function contactReader(world:R.World, items:Item[]) {
   const parts = items.flatMap(item=>item.colliders.map((collider,index)=>({item,collider,index})))
@@ -133,13 +145,33 @@ function contactReader(world:R.World, items:Item[]) {
         if(b && c.handle>a.collider.handle && !b.item.resetting) others.push(b)
       })
       for(const b of others) if(valid(b.item)) {
+        const current = a.collider.contactCollider(b.collider,Infinity)
+        if(!current) continue
+        const onA = worldPoint(a.collider), onB = worldPoint(b.collider)
         world.contactPair(a.collider,b.collider,(m,flipped)=>{
-          const normal = xyz(m.normal())
-          if(flipped) for(let j=0;j<3;j++) normal[j]*=-1
+          const direction = new Vector3().copy(m.normal()).normalize()
+          if(flipped) direction.negate()
+          const normal = xyz(direction)
+          // Rapier retains pre-solve gaps and may reorder the solver contacts. Transform
+          // the manifold witnesses to the current pose and match by midpoint, not index.
+          const points = []
+          for(let j=0;j<m.numContacts();j++) {
+            const first = m.localContactPoint1(j), second = m.localContactPoint2(j)
+            if(!first || !second) continue
+            const from = onA(flipped ? second : first), to = onB(flipped ? first : second)
+            const gap = to.clone().sub(from).dot(direction)
+            points.push({mid:from.lerp(to,.5),gap})
+          }
           for(let k=0;k<m.numSolverContacts();k++) {
             const point = m.solverContactPoint(k)
-            if(point) contacts.push({from:a.item.s.id,to:b.item.s.id,fromPart:a.index,toPart:b.index,
-              normal,point:xyz(point),gap:m.solverContactDist(k)})
+            if(!point || !points.length) continue
+            let closest = 0
+            for(let i=1;i<points.length;i++) {
+              if(points[i].mid.distanceToSquared(point)<points[closest].mid.distanceToSquared(point)) closest = i
+            }
+            const [{gap}] = points.splice(closest,1)
+            contacts.push({from:a.item.s.id,to:b.item.s.id,fromPart:a.index,toPart:b.index,
+              normal,point:xyz(point),gap,pairGap:current.distance,solverGap:m.solverContactDist(k)})
           }
         })
       }
@@ -185,6 +217,70 @@ function session(world:R.World,level:Level) {
   const canInteract = (o:Item) => !disposed && !hold.events && !held && items.includes(o) && o.alive &&
     !o.locked && !o.resetting && !o.escaped && valid(o) && !outside(xyz(o.body.translation()))
 
+  // Kinematic bodies bypass collision response. Sweep every physical part against actual
+  // solids, including before the first step when the world broad phase isn't populated yet.
+  function sweep(o:Item,to:XYZ):XYZ {
+    const from = xyz(o.body.translation())
+    const delta = to.map((v,i)=>v-from[i]) as XYZ
+    const length = Math.hypot(...delta)
+    if(!length || outside(to)) return to
+    world.propagateModifiedBodyPositionsToColliders()
+    const velocity = vector(delta)
+    let fraction = 1
+    for(const other of items) if(other!==o && other.alive && valid(other)) {
+      for(const a of o.colliders) for(const b of other.colliders) {
+        const hit = a.castCollider(velocity,b,zero,0,fraction,false)
+        if(hit && hit.time_of_impact < fraction) {
+          // A resting body can be a few micrometers inside its support. Permit sliding
+          // along that contact or separating from it, but never motion into it.
+          const normal = a.contactCollider(b,.001)?.normal1
+          if(normal && new Vector3().copy(normal).dot(velocity)<=length*1e-6) continue
+          fraction = Math.max(0,hit.time_of_impact-.0001/length)
+        }
+      }
+    }
+    return fraction===1 ? to : from.map((v,i)=>v+delta[i]*fraction) as XYZ
+  }
+  function canSnap(o:Item,at:XYZ,snap:NonNullable<Item['snap']>) {
+    const target = snap.position
+    if(outside(at) || outside(target)) return false
+    const roundoff = Number.EPSILON*Math.max(1,...target.map(Math.abs),...at.map(Math.abs))
+    if(Math.hypot(...at.map((v,i)=>v-target[i]))>snap.radius+roundoff) return false
+    if(target.some((v,i)=>o.s.physics.translations?.[i]===false && Math.fround(v)!==o.start[i])) return false
+    // Snap rotates at the last input position, then translates in the new orientation.
+    // That position may differ from the body pose if release arrived before world.step().
+    world.propagateModifiedBodyPositionsToColliders()
+    const previous = o.body.rotation()
+    const q = snap.rotation ? quaternion(snap.rotation) : previous
+    const delta = new Vector3().fromArray(target).sub(vector(at))
+    const length = delta.length()
+    for(const a of o.colliders) {
+      const offset = new Vector3().copy(a.translationWrtParent()!).applyQuaternion(q)
+      const start = offset.clone().add(vector(at))
+      const end = offset.add(vector(target))
+      for(const other of items) if(other!==o && other.alive && valid(other)) {
+        for(const b of other.colliders) {
+          const final = b.contactShape(a.shape,end,q,0)
+          if(final && final.distance < -snapContactTolerance) return false
+          if(!length) continue
+          const initial = b.contactShape(a.shape,start,q,0)
+          if(snap.rotation && initial && initial.distance < -snapContactTolerance) {
+            // A settled body may already penetrate its support slightly. Rotation must
+            // not deepen that penetration, and the snap must move out of the support.
+            const before = new Vector3().copy(a.translationWrtParent()!).applyQuaternion(previous).add(vector(at))
+            const prior = b.contactShape(a.shape,before,previous,0)
+            if(!prior || initial.distance < prior.distance-snapContactTolerance || delta.dot(initial.normal2)>=0) return false
+          }
+          // Convex parts already resting on a surface can slide along it or lift away.
+          if(initial && delta.dot(initial.normal2)<=length*1e-6) continue
+          const hit = b.castShape(zero,a.shape,start,q,delta,0,1,false)
+          // Rapier can place a flush terminal contact a fraction of a micrometre early.
+          if(hit && (1-hit.time_of_impact)*length>snapContactTolerance) return false
+        }
+      }
+    }
+    return true
+  }
   function grab(o:Item) {
     if(!canInteract(o) || !o.drag) return false
     hold.interrupt()
@@ -200,23 +296,26 @@ function session(world:R.World,level:Level) {
     if(disposed || hold.events || held!==o || !valid(o) || !pos.every(Number.isFinite)) return
     const axes = o.s.physics.translations
     const [x,y,z] = o.start
-    o.destination = [axes?.[0]===false ? x : pos[0], y+(axes?.[1]===false ? 0 : o.drag?.lift??0), axes?.[2]===false ? z : pos[2]]
-    o.body.setNextKinematicTranslation(vector(o.destination))
+    o.destination = sweep(o,[axes?.[0]===false ? x : pos[0], y+(axes?.[1]===false ? 0 : o.drag?.lift??0), axes?.[2]===false ? z : pos[2]])
+    // Keep extreme pointer coordinates out of the solver while retaining the escape for recovery.
+    o.body.setNextKinematicTranslation(outside(o.destination) ? o.body.translation() : vector(o.destination))
   }
   function release(o:Item,cancel=false) {
     if(disposed || held!==o) return
     held = undefined
     o.dragging = false
+    if(!valid(o)) cancel = true
     record(cancel?'cancel':'release',o)
-    if(!valid(o)) return
+    if(!o.body.isValid()) return
     // A release can arrive before the next animation frame. Use the last input even then.
     let at = cancel ? o.start : o.destination
     const snap = o.snap
-    if(!cancel && snap && !outside(at) && !outside(snap.position) && Math.hypot(...at.map((v,i)=>v-snap.position[i]))<=snap.radius) {
+    if(!cancel && snap && canSnap(o,at,snap)) {
       at = snap.position
       if(snap.rotation) {
         o.reference = snap.rotation
         o.body.setRotation(quaternion(snap.rotation),true)
+        o.referenceQ = o.body.rotation()
       }
       o.locked = snap.lock??false
       record('snap',o)
@@ -241,7 +340,7 @@ function session(world:R.World,level:Level) {
     o.resetting = false
     o.escapePosition = null
     if(!o.alive || !valid(o) || o.original===R.RigidBodyType.Fixed) return
-    const position = o.escaped ?? xyz(o.body.translation())
+    const position = o.escaped ?? (held===o ? o.destination : xyz(o.body.translation()))
     if(!outside(position)) return
     o.escapePosition = position
     if(held===o) release(o,true)
@@ -253,14 +352,23 @@ function session(world:R.World,level:Level) {
     o.body.setBodyType(o.original,true)
     o.body.setTranslation(vector(o.s.position),true)
     o.body.setRotation(quaternion(o.reference),true)
+    o.referenceQ = o.body.rotation()
     stop(o)
     record('reset',o)
   }
 
   const sample = () => {
-    // A reset can move a body after world.step(). Synchronize all child transforms before testing sensors.
-    world.propagateModifiedBodyPositionsToColliders()
-    return items.map(o=>readObject(o,sensors))
+    try {
+      // A reset can move a body after world.step(). Synchronize children before testing sensors.
+      world.propagateModifiedBodyPositionsToColliders()
+      for(const {zone,collider} of sensors) {
+        if(!collider.isValid() || !collider.isEnabled() || !collider.isSensor()) throw Error('检测区失效 '+zone.id)
+      }
+      return items.map(o=>readObject(o,sensors))
+    } catch(error) {
+      hold.interrupt()
+      throw error
+    }
   }
   const count = (objects:RuleObject[]) => query ?
     objects.filter(o=>targetIds.has(o.id)&&o.zones.includes(query.zone)).length : 0
@@ -271,6 +379,7 @@ function session(world:R.World,level:Level) {
   const frames = observe ? [snapshot()] : []
   function step() {
     if(disposed || hold.events) return
+    if(held && !valid(held)) release(held,true)
     for(const o of items) wanderStep(o,random)
     world.step()
     tick++

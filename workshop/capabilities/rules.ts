@@ -14,7 +14,11 @@ export type Detail = {
 
 const axis = {x:0, y:1, z:2}
 const magnitude = (v:XYZ) => Math.hypot(...v)
-const ticksFor = (seconds:number) => Math.ceil(seconds * 60)
+const ticksFor = (seconds:number) => {
+  // e.g. 4.15 * 60 rounds to 249.00000000000003. Test the integer step in seconds.
+  const floor = Math.floor(seconds * 60)
+  return floor / 60 >= seconds ? floor : floor + 1
+}
 
 export function matches(actual:number | boolean, rule:Comparison): boolean {
   const {value, op} = rule
@@ -40,6 +44,7 @@ export class RuleEngine {
   detail: Detail | null = null
   private readonly timers = new Map<string, number>()
   private readonly ids = new Set<string>()
+  private readonly targets = new Set<string>()
   private readonly groups = new Map<string, Set<string>>()
   private readonly root: Condition
 
@@ -53,6 +58,24 @@ export class RuleEngine {
         this.groups.get(tag)!.add(spec.id)
       }
     }
+    // Resolve every branch once. Missing targets must never turn into a success under NOT.
+    const bind = (node:Condition) => {
+      if ('target' in node) {
+        if (!this.ids.has(node.target)) throw Error('缺少目标 '+node.target)
+        this.targets.add(node.target)
+      }
+      if ('tag' in node) {
+        const ids = this.groups.get(node.tag)
+        if (!ids?.size) throw Error('缺少目标标签 '+node.tag)
+        for (const id of ids) this.targets.add(id)
+      }
+      if ('children' in node) {
+        if (!node.children.length) throw Error('条件组不能为空')
+        node.children.forEach(bind)
+      }
+      if ('child' in node) bind(node.child)
+    }
+    bind(this.root)
   }
 
   /** A press and release can occur between consecutive fixed-step snapshots. */
@@ -84,8 +107,10 @@ export class RuleEngine {
     for (const o of objects) {
       if (byId.has(o.id)) return this.block(o.id, '重复对象')
       byId.set(o.id, o)
-      if (![o.position,o.rotation,o.velocity,o.angularVelocity].every(v => v.length === 3 && v.every(Number.isFinite)))
+      if (![o.position,o.rotation,o.velocity,o.angularVelocity].every(v => Array.isArray(v) && v.length === 3 &&
+        Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2])))
         return this.block(o.id, '物理状态异常')
+      if (this.targets.has(o.id) && outside(o.position)) return this.block(o.id, '目标越界')
       // Eliminated objects stay in the snapshot with alive=false. Merely disabling a body never counts.
       if (o.resetting || (o.alive && !o.enabled)) return this.block(o.id, '目标禁用或复位中')
     }
@@ -123,7 +148,9 @@ export class RuleEngine {
         }
         case 'at': {
           const o = byId.get(node.target)!
-          const distance = Math.hypot(...o.position.map((v,i) => v-node.position[i]))
+          // An exact assignment of a decimal anchor comes back from Rapier as float32.
+          // Collapse only that exact representation, keeping the configured tolerance elsewhere.
+          const distance = Math.hypot(...o.position.map((v,i) => v===Math.fround(node.position[i]) ? 0 : v-node.position[i]))
           return result(o.alive && distance <= node.tolerance, distance, node.tolerance, '目标未到达锚点')
         }
         case 'angle': {

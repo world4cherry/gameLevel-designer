@@ -96,3 +96,55 @@ describe('A06 fixed-step clocks',()=>{
     expect(e.detail?.children?.map(c=>c.actual)).toEqual([30,1])
   })
 })
+
+describe('nested predicates and invalid states',()=>{
+  it('rejects an empty group or missing target before any branch can win',()=>{
+    expect(()=>engine({type:'all',children:[]})).toThrow(/条件组/)
+    expect(()=>engine({type:'not',child:{type:'still',tag:'absent'}})).toThrow(/absent/)
+    expect(()=>engine({type:'any',children:[still,{type:'angle',axis:'x',target:'lost',value:0,tolerance:1}]})).toThrow(/lost/)
+  })
+
+  it.each<[string,RuleObject[]]>([
+    ['outside',[object({position:[4.01,0,0]})]],
+    ['invalid vector',[object({velocity:[NaN,0,0]})]],
+    ['duplicate',[object(),object()]],
+    ['reset',[object({resetting:true})]],
+    ['disabled',[object({enabled:false})]]
+  ])('blocks NOT and ANY on %s even if a sibling is true',(_,bad)=>{
+    const e=engine({type:'hold',seconds:.05,child:{type:'any',children:[{type:'not',child:switched},still]}})
+    e.step([object()])
+    e.step([object()])
+    expect(e.step(bad)).toBe(0)
+    expect(e.detail?.type).toBe('invalid')
+    expect(e.elapsed).toBe(0)
+    for(let i=1;i<=3;i++) expect(e.step([object()])).toBe(Number(i===3))
+  })
+
+  it('resets a nested hold after the inner predicate breaks and emits once after 5 valid steps',()=>{
+    const e=engine({type:'hold',seconds:.05,child:{type:'all',children:[
+      {type:'not',child:{type:'not',child:switched}},{type:'hold',seconds:.05,child:still}
+    ]}})
+    const good=[object({on:true})]
+    for(let i=0;i<4;i++) expect(e.step(good)).toBe(0)
+    expect(e.elapsed).toBe(2)
+    e.step([object({on:true,velocity:[0,.1,0]})])
+    expect(e.elapsed).toBe(0)
+    for(let i=1;i<=5;i++) expect(e.step(good)).toBe(Number(i===5))
+    e.recheck([object({on:false})])
+    e.interrupt()
+    expect(e.step(good)).toBe(0)
+    expect(e.events).toBe(1)
+    expect(e.elapsed).toBe(3)
+  })
+
+  it('uses simulation time, including 4.15 s exactly and its fractional successor',()=>{
+    for(const [seconds,ticks] of [[4.15,249],[4.150001,250]]) {
+      const e=engine({type:'hold',seconds,child:still})
+      for(let i=0;i<ticks-1;i++) expect(e.step([object()])).toBe(0)
+      for(let i=0;i<120;i++) e.recheck([object()])
+      expect(e.elapsed).toBe(ticks-1)
+      expect(e.events).toBe(0)
+      expect(e.step([object()])).toBe(1)
+    }
+  })
+})
