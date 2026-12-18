@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "id": "lab",
+  "revision": 2,
+  "seed": 42,
+  "scene": {
+    "template": "studio@1",
+    "gravity": [
+      0,
+      -9.81,
+      0
+    ]
+  },
+  "objects": [
+    {
+      "id": "floor",
+      "prefab": "box@1",
+      "tags": [],
+      "position": [
+        0,
+        -0.25,
+        0
+      ],
+      "size": [
+        8,
+        0.5,
+        7
+      ],
+      "physics": {
+        "type": "fixed"
+      },
+      "behaviors": []
+    },
+    {
+      "id": "orb",
+      "prefab": "ball@1",
+      "tags": [
+        "cargo"
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "position": [
+        0,
+        3,
+        0
+      ],
+      "color": "#ff784e",
+      "physics": {
+        "type": "dynamic",
+        "mass": 2,
+        "friction": 0.6,
+        "restitution": 0.4,
+        "damping": 1,
+        "lockRotation": true
+      },
+      "behaviors": [
+        {
+          "type": "drag",
+          "plane": "XZ",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "orb2",
+      "prefab": "ball@1",
+      "tags": [
+        "cargo"
+      ],
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -1.35,
+        3.5,
+        0
+      ],
+      "color": "#4bbacf",
+      "physics": {
+        "type": "dynamic",
+        "mass": 1,
+        "friction": 0.6,
+        "restitution": 0.24,
+        "damping": 1,
+        "lockRotation": true
+      },
+      "behaviors": [
+        {
+          "type": "drag",
+          "plane": "XZ",
+          "version": 1
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "pad",
+      "shape": "box",
+      "center": [
+        0,
+        1,
+        0
+      ],
+      "size": [
+        2.4,
+        3,
+        5
+      ]
+    }
+  ],
+  "winCondition": {
+    "type": "hold",
+    "seconds": 0.5,
+    "child": {
+      "type": "all",
+      "children": [
+        {
+          "type": "targetsValid",
+          "tag": "cargo",
+          "requirePresent": true
+        },
+        {
+          "type": "allReleased",
+          "tag": "cargo"
+        },
+        {
+          "type": "countInZone",
+          "tag": "cargo",
+          "zone": "pad",
+          "op": "==",
+          "value": 0
+        }
+      ]
+    }
+  },
+  "onWin": [
+    {
+      "type": "showSuccess"
+    }
+  ]
+}

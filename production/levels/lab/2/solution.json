@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "levelId": "lab",
+  "revision": 2,
+  "seed": 42,
+  "timeoutMs": 15000,
+  "steps": [
+    {
+      "type": "wait",
+      "durationMs": 2000,
+      "timeoutMs": 3000
+    },
+    {
+      "type": "down",
+      "target": "orb",
+      "durationMs": 0,
+      "timeoutMs": 2000
+    },
+    {
+      "type": "move",
+      "x": 300,
+      "y": 422,
+      "durationMs": 400,
+      "timeoutMs": 3000
+    },
+    {
+      "type": "up",
+      "x": 300,
+      "y": 422,
+      "durationMs": 0,
+      "timeoutMs": 2000
+    },
+    {
+      "type": "down",
+      "target": "orb2",
+      "durationMs": 0,
+      "timeoutMs": 2000
+    },
+    {
+      "type": "move",
+      "x": 90,
+      "y": 422,
+      "durationMs": 400,
+      "timeoutMs": 3000
+    },
+    {
+      "type": "up",
+      "x": 90,
+      "y": 422,
+      "durationMs": 0,
+      "timeoutMs": 2000
+    },
+    {
+      "type": "wait",
+      "durationMs": 1500,
+      "timeoutMs": 3000
+    }
+  ]
+}

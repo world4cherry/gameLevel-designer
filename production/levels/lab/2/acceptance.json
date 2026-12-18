@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "levelId": "lab",
+  "revision": 2,
+  "seed": 42,
+  "cases": [
+    {
+      "id": "idle",
+      "source": "author",
+      "initial": "reset",
+      "steps": [],
+      "observeMs": 1000,
+      "expected": {
+        "raw": {
+          "inZone": 2
+        },
+        "tolerance": 0,
+        "settlements": 0
+      }
+    },
+    {
+      "id": "edge",
+      "source": "author",
+      "initial": "reset",
+      "steps": [
+        {
+          "type": "wait",
+          "durationMs": 2000,
+          "timeoutMs": 3000
+        },
+        {
+          "type": "down",
+          "target": "orb",
+          "durationMs": 0,
+          "timeoutMs": 2000
+        },
+        {
+          "type": "move",
+          "x": 255,
+          "y": 422,
+          "durationMs": 400,
+          "timeoutMs": 3000
+        },
+        {
+          "type": "up",
+          "x": 255,
+          "y": 422,
+          "durationMs": 0,
+          "timeoutMs": 2000
+        }
+      ],
+      "observeMs": 1000,
+      "expected": {
+        "raw": {
+          "inZone": 2
+        },
+        "tolerance": 0,
+        "settlements": 0
+      }
+    },
+    {
+      "id": "held",
+      "source": "author",
+      "initial": "reset",
+      "steps": [
+        {
+          "type": "wait",
+          "durationMs": 2000,
+          "timeoutMs": 3000
+        },
+        {
+          "type": "down",
+          "target": "orb",
+          "durationMs": 0,
+          "timeoutMs": 2000
+        },
+        {
+          "type": "move",
+          "x": 300,
+          "y": 422,
+          "durationMs": 400,
+          "timeoutMs": 3000
+        },
+        {
+          "type": "up",
+          "x": 300,
+          "y": 422,
+          "durationMs": 0,
+          "timeoutMs": 2000
+        },
+        {
+          "type": "down",
+          "target": "orb2",
+          "durationMs": 0,
+          "timeoutMs": 2000
+        },
+        {
+          "type": "move",
+          "x": 90,
+          "y": 422,
+          "durationMs": 400,
+          "timeoutMs": 3000
+        }
+      ],
+      "observeMs": 1000,
+      "expected": {
+        "raw": {
+          "inZone": 0
+        },
+        "tolerance": 0,
+        "settlements": 0
+      }
+    },
+    {
+      "id": "partial",
+      "source": "author",
+      "initial": "reset",
+      "steps": [
+        {
+          "type": "wait",
+          "durationMs": 2000,
+          "timeoutMs": 3000
+        },
+        {
+          "type": "down",
+          "target": "orb",
+          "durationMs": 0,
+          "timeoutMs": 2000
+        },
+        {
+          "type": "move",
+          "x": 300,
+          "y": 422,
+          "durationMs": 400,
+          "timeoutMs": 3000
+        },
+        {
+          "type": "up",
+          "x": 300,
+          "y": 422,
+          "durationMs": 0,
+          "timeoutMs": 2000
+        }
+      ],
+      "observeMs": 1000,
+      "expected": {
+        "raw": {
+          "inZone": 1
+        },
+        "tolerance": 0,
+        "settlements": 0
+      }
+    }
+  ]
+}
