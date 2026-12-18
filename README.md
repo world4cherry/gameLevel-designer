@@ -1,5 +1,7 @@
 # gameLevel-designer · AI 互动游戏工坊
 
+**当前研发安排** · [工作任务计划](05-后续工作任务计划.md) · [团队职能与交接](06-游戏开发团队.md) · [R01–R06 首轮开发报告](reports/m1-basics.md)。暂缓 M0 收尾，先做 M1 的 R01–R06 及配套测试，六项完成并复核后再制作 L01–L03。下述 M0 记录保留原验收状态。
+
 M0 技术候选。目标是复用同一 3D H5 播放器、能力和数据工具生产互动关卡，不是为每个场景单独写游戏。美术对照 `gallery` 的 6 个修订不抵扣正式 L01–L06 或 P05。C03、真机及人工验收以负责人记录为准，未签收。
 
 ## 快速运行
@@ -11,7 +13,10 @@ cd workshop
 npm ci
 npm run check
 npm test
+npm test -- --mode observe
 npm run build
+# 系统 Edge，临时本机服务，不需要提前运行 preview
+npm run test:browser
 $env:SHOWCASE='1'
 npm run preview
 ```
