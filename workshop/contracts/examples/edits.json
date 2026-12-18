@@ -1,0 +1,28 @@
+[
+  {
+    "op": "add",
+    "object": {
+      "id": "sampleBook",
+      "prefab": "book@1",
+      "position": [2, 0.1, 0],
+      "physics": {"type":"dynamic"},
+      "behaviors": [{"type":"drag","plane":"XZ"}]
+    }
+  },
+  {
+    "op": "clone",
+    "id": "sampleBook",
+    "newId": "copy",
+    "fields": {"position":[-2,0.2,0]}
+  },
+  {
+    "op": "update",
+    "id": "copy",
+    "fields": {
+      "tags": ["demo"],
+      "size": [1.4,0.4,1.8],
+      "color": "#13856c",
+      "physics": {"mass":3}
+    }
+  }
+]

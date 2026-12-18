@@ -8,7 +8,7 @@ export const schema=record({schemaVersion:{const:1},title:text,task:text,credit:
  assets:array(record({id:key,sha256:{type:'string',pattern:'^[a-f0-9]{64}$'},bytes:{type:'integer',minimum:1,maximum:12000000},license:{const:'CC0-1.0'}})),
  placements:array(record({asset:key,position:vec,bind:text,extent:{type:'number',minimum:.01,maximum:20},yaw:{type:'number',minimum:-360,maximum:360},pivot:{enum:['base','top','center']},stretch:{...vec,items:{type:'number',minimum:.01,maximum:20}}},['asset','position','extent','yaw','pivot']))})
 const check=new Ajv().compile(schema)
-export function validateArt(data:any,level:{objects:{id:string,behaviors?:unknown[]}[]}){
+export function validateArt(data:any,level:{objects:{id:string,behaviors?:unknown[]}[],onWin?:{motion?:{target:string}}[]}){
  if(!check(data))throw Error('Art '+check.errors?.[0].instancePath+' E_SCHEMA '+check.errors?.[0].message)
  const a:any=data, assets=new Set(a.assets.map((r:any)=>r.id)),used=new Set(),bound=new Set()
  if(assets.size!==a.assets.length)throw Error('Art /assets E_DUPLICATE')
@@ -17,4 +17,6 @@ export function validateArt(data:any,level:{objects:{id:string,behaviors?:unknow
   if(p.bind)bound.add(p.bind);used.add(p.asset)
  })
  if(assets.size!==used.size||level.objects.some(o=>o.behaviors?.length&&!bound.has(o.id)))throw Error('Art /placements E_MISSING')
+ const target=level.onWin?.[0]?.motion?.target
+ if(target&&!bound.has(target))throw Error('Art /placements E_MISSING onWin motion target '+target)
 }
