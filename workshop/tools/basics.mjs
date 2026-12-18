@@ -5,6 +5,7 @@ import {once} from 'node:events'
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {preview} from './serve.mjs'
+import {preflight} from './preflight.mjs'
 
 const dir = 'evidence/basics-'+Date.now()
 mkdirSync(dir,{recursive:true})
@@ -41,6 +42,7 @@ async function load(p,level) {
   await ready(p)
 }
 async function check(name,touch,run) {
+  if(process.env.BROWSER_CASE && name!==process.env.BROWSER_CASE) return
   const p = await browser.newPage({viewport:touch?{width:390,height:844}:{width:1280,height:720},
     isMobile:touch,hasTouch:touch,serviceWorkers:'block'})
   p.setDefaultTimeout(8000)
@@ -172,7 +174,9 @@ try {
       assert.deepEqual(restarted.input,[])
     })
     await check('toggle-motion',touch,async p=>{
-      const data=fixture([obj('target',0,[toggle])],on,{motion:{target:'target',to:[2,.5,0],seconds:1.5}})
+      const direction=touch?-1:1
+      const data=fixture([obj('target',0,[toggle])],on,{motion:{target:'target',to:[2*direction,.5,0],seconds:1.5,
+        finish:{axis:'x',direction,line:direction}}})
       data.scene.camera='perspective'
       await load(p,data)
       const io=await pointer(p,touch)
@@ -192,7 +196,16 @@ try {
       await success(p)
       const done=await read(p)
       assert.equal(done.tick,paused.tick)
-      assert.deepEqual(done.visuals.target.position,[2,.5,0])
+      assert.deepEqual(done.visuals.target.position,[2*direction,.5,0])
+      const history=done.presentation.history
+      const tail=f=>direction*(direction===1?f.bounds.min:f.bounds.max)[0]
+      assert.equal(history[0].elapsed,0)
+      assert(tail(history[0])<1 && tail(history.at(-2))>1)
+      assert.equal(history.at(-1).elapsed,1.5)
+      assert.deepEqual(history.filter(f=>f.pageShown),[history.at(-1)])
+      assert(history.every((f,i)=>f.tick===done.tick && (!i || f.time>=history[i-1].time)))
+      assert.deepEqual(done.pauses.map(p=>p.paused),[true,false])
+      assert(done.input.every(i=>Number.isInteger(i.pointerId)&&i.pointerType===(touch?'touch':'mouse')))
       assert.equal(done.frames.filter(f=>f.events).length,1)
     })
     await check('occlusion',touch,async p=>{
@@ -320,7 +333,9 @@ try {
     await io.up()
     await success(p)
   })
+  await preflight({check,test,ready,read,load,obj,fixture,on,toggle,dir,pointer,success})
 } finally {
   for(const server of servers) server.close()
   await browser.close()
 }
+assert(results.cases.length,'No matching browser case')

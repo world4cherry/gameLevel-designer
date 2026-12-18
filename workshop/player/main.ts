@@ -57,6 +57,8 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
   let raf=0
   let rendered=0
   let ready=false
+  const history:{tick:number,time:number,elapsed:number,pageShown:boolean}[]=[]
+  const pauses:{tick:number,time:number,paused:boolean}[]=[]
   const stepButton=import.meta.env.MODE==='observe'?document.createElement('button'):null
 
   function simulateStep(){
@@ -68,7 +70,10 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
     return true
   }
   function render(){
-    ui.render(clock.presenting?win.motion:undefined,clock.elapsed,input.pressed)
+    const pose=ui.render(clock.presenting?win.motion:undefined,clock.elapsed,input.pressed)
+    if(import.meta.env.MODE==='observe' && clock.presenting){
+      history.push({tick:sim.tick,time:performance.now(),elapsed:clock.elapsed,pageShown:false,...pose})
+    }
     rendered++
     const eliminated=total?sim.items.filter(o=>o.click?.action==='eliminate'&&!o.alive).length:0
     const progress=clock.presenting?1:total?eliminated/total:sim.hold.elapsed/Math.max(1,sim.hold.ticks)
@@ -86,6 +91,7 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
         if(finished && ready){
           pause.disabled=true
           message('挑战成功！',win.message??(clearance?'条纹区已清空':'已完成目标'),'再玩一次')
+          if(import.meta.env.MODE==='observe') history.push({...history.at(-1)!,time:performance.now(),pageShown:true})
           return
         }
       }
@@ -101,10 +107,12 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
     if(clock.paused||pause.disabled) return
     input.cancel()
     clock.pause()
+    if(import.meta.env.MODE==='observe') pauses.push({tick:sim.tick,time:performance.now(),paused:true})
     effects.pause()
     if(stepButton) stepButton.hidden=clock.presenting
     message('已暂停','场景和计时已冻结','继续',()=>{
       clock.resume(performance.now())
+      if(import.meta.env.MODE==='observe') pauses.push({tick:sim.tick,time:performance.now(),paused:false})
       effects.resume()
       if(stepButton) stepButton.hidden=true
     })
@@ -134,7 +142,8 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
     action.before(stepButton)
     Object.assign(window,{observe:()=>structuredClone({...ui.observe!(),input:input.samples,
       tick:sim.tick,paused:clock.paused,detail:sim.hold.detail,
-      presentation:{active:clock.presenting,elapsed:clock.elapsed},rendered})})
+      seed:level.seed,dt,ready,pauses,
+      presentation:{active:clock.presenting,started:history[0]?.time,history,elapsed:clock.elapsed},rendered})})
   }
   render()
   raf=requestAnimationFrame(draw)

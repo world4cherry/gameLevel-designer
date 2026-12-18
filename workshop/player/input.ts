@@ -10,11 +10,13 @@ type Feedback=ReturnType<typeof buildEffects>
 export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
                          ui:ReturnType<typeof bindView>, effects:Feedback, blocked:()=>boolean){
   let press:Press|undefined
-  const samples:{type:string,tick:number,time:number,x:number,y:number,hitId:string|null,capturedId:string|null}[]=[]
+  const samples:{type:string,tick:number,time:number,x:number,y:number,hitId:string|null,capturedId:string|null,
+    pointerId:number,pointerType:string}[]=[]
   function record(e:PointerEvent,item?:Item){
     if(import.meta.env.MODE==='observe'){
       const hit=e.type==='pointerdown'?item:ui.pick(e)
       samples.push({type:e.type,tick:sim.tick,time:e.timeStamp,x:e.clientX,y:e.clientY,
+        pointerId:e.pointerId,pointerType:e.pointerType,
         hitId:hit?.s.id??null,capturedId:e.type==='pointerdown'?null:item?.s.id??null})
       if(samples.length>6000) samples.splice(0,1000)
     }
@@ -73,7 +75,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
       sim.release(item)
       effects.play('drop')
       if(item.locked) effects.burst(e.clientX,e.clientY)
-    }else if(Math.hypot(x-e.clientX,y-e.clientY)<=10 && sim.click(item)){
+    }else if(Math.hypot(x-e.clientX,y-e.clientY)<=10 && ui.pick(e)===item && sim.click(item)){
       effects.play('hit')
       effects.burst(e.clientX,e.clientY)
     }

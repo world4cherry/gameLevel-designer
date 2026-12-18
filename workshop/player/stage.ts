@@ -1,5 +1,6 @@
 import * as T from 'three'
 import type {Level, Sim} from '../engine/world'
+import type {Motion} from '../engine/types'
 
 /** A single level owns its GPU allocations, including bitmaps decoded by GLTFLoader. */
 export function disposeTrees(roots:T.Object3D[]) {
@@ -59,7 +60,8 @@ export function setup(canvas:HTMLCanvasElement,level:Level,signal:AbortSignal,re
     }
     camera.updateProjectionMatrix()
     gl.setPixelRatio(Math.min(devicePixelRatio,2))
-    gl.setSize(innerWidth,innerHeight)
+    // A stale inline pixel width can keep the mobile layout wider than a newly narrowed viewport.
+    gl.setSize(innerWidth,innerHeight,false)
   }
   resize()
   window.addEventListener('resize',resize,{signal})
@@ -68,7 +70,12 @@ export function setup(canvas:HTMLCanvasElement,level:Level,signal:AbortSignal,re
 
 type Stage=ReturnType<typeof setup>
 type Item=Sim['items'][number]
-export type Motion={target:string,to:[number,number,number],seconds:number}
+export function checkPassage(bounds:T.Box3,finish:NonNullable<Motion['finish']>,atStart:boolean){
+  const {axis,direction,line}=finish
+  const tail=(direction===1?bounds.min:bounds.max)[axis]
+  if(bounds.isEmpty() || !Number.isFinite(tail) || (direction*(tail-line)>0)===atStart)
+    throw Error('/onWin/0/motion/finish '+(atStart?'演出起点无效':'模型尾端未越过终点'))
+}
 
 export function lerpPosition(origin:T.Vector3Like,motion:Motion,elapsed:number){
   const t=Math.max(0,Math.min(1,elapsed/motion.seconds))
@@ -106,6 +113,9 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
       if(!node) return selected
     }
   }
+  // The physical pose is frozen during a translation-only presentation.
+  // Measure all mesh vertices once, including offsets and local scales in the GLB.
+  let offsets:T.Box3|undefined
   function render(motion?:Motion,elapsed=0,pressed?:Item){
     sim.items.forEach((o,i)=>{
       const body=bodies[i],p=o.body.translation()
@@ -125,6 +135,15 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
       }
     })
     gl.render(scene,camera)
+    if(motion && (motion.finish || import.meta.env.MODE==='observe')){
+      const body=bodies[sim.items.findIndex(o=>o.s.id===motion.target)]
+      if(!body.visible && motion.finish) throw Error('/onWin/0/motion/target 演出对象不可见')
+      offsets??=new T.Box3().setFromObject(body,true).translate(body.position.clone().negate())
+      const box=offsets.clone().translate(body.position)
+      if(motion.finish && (elapsed===0 || elapsed>=motion.seconds)) checkPassage(box,motion.finish,elapsed===0)
+      if(import.meta.env.MODE==='observe') return {position:body.position.toArray(),
+        bounds:{min:box.min.toArray(),max:box.max.toArray()}}
+    }
   }
   function project(body:T.Object3D){
     const p=body.position.clone().project(camera)
@@ -142,7 +161,8 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
       rendered[id]={position:body.position.toArray(),emissive:materials.map(m=>m.emissive.getHex()),
         colors:materials.map(m=>m.color.getHex())}
     })
-    return {frames:sim.frames,width:stage.scale(),screen,visible,visuals:rendered}
+    return {frames:sim.frames,width:stage.scale(),screen,visible,visuals:rendered,
+      resources:{...gl.info.memory,bodies:sim.world.bodies.len(),colliders:sim.world.colliders.len()}}
   }
   return {aim,pick,render,...(import.meta.env.MODE==='observe'?{observe}:{})}
 }

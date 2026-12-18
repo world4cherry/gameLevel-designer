@@ -1,7 +1,7 @@
 import {afterEach,expect,it,vi} from 'vitest'
-import {BoxGeometry,Group,Mesh,MeshStandardMaterial,OrthographicCamera,Ray,Scene,Texture,Vector3} from 'three'
+import {Box3,BoxGeometry,Group,Mesh,MeshStandardMaterial,OrthographicCamera,Ray,Scene,Texture,Vector3} from 'three'
 import {PlayClock} from './clock'
-import {bindView,disposeTrees,lerpPosition} from './stage'
+import {bindView,checkPassage,disposeTrees,lerpPosition} from './stage'
 import {controls} from './input'
 
 afterEach(()=>vi.unstubAllGlobals())
@@ -44,6 +44,19 @@ it('projects an animated endpoint without modifying the source physical pose',()
   expect(lerpPosition(position,motion,1).toArray()).toEqual([1,1,2])
   expect(lerpPosition(position,motion,2.001).toArray()).toEqual([3,1,1])
   expect(position.toArray()).toEqual([-1,1,3])
+})
+
+it('requires the trailing edge to move strictly beyond the declared plane in either direction',()=>{
+  const box=new Box3(new Vector3(-1,-1,-1),new Vector3(1,1,1))
+  for(const direction of [1,-1] as const){
+    const finish={axis:'z' as const,direction,line:0}
+    checkPassage(box,finish,true)
+    const touching=box.clone().translate(new Vector3(0,0,direction))
+    expect(()=>checkPassage(touching,finish,false)).toThrow('未越过')
+    const passed=touching.translate(new Vector3(0,0,direction*.01))
+    checkPassage(passed,finish,false)
+    expect(()=>checkPassage(passed,finish,true)).toThrow('起点')
+  }
 })
 
 it('releases shared mesh geometry, material and texture once on disposal',()=>{
@@ -97,8 +110,17 @@ function fixture(drag:boolean){
   function pointer(type:string,x=1,pointerId=1){
     canvas.dispatchEvent(Object.assign(new Event(type),{clientX:x,clientY:0,isPrimary:true,button:0,pointerId}))
   }
-  return {item,sim,input,pointer,controller}
+  return {item,sim,input,pointer,controller,ui}
 }
+
+it('rejects releases when the pressed object moved away or became occluded',()=>{
+  const {sim,pointer,controller,ui,item}=fixture(false)
+  pointer('pointerdown')
+  ui.pick=()=>({...item,s:{id:'foreground'}})
+  pointer('pointerup')
+  expect(sim.click).not.toHaveBeenCalled()
+  controller.abort()
+})
 
 it('releases a drag once on cancellation and disconnects old level input on abort',()=>{
   const {sim,item,input,pointer,controller}=fixture(true)
