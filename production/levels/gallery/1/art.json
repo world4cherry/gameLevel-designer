@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "title": "小熊的书桌",
+  "task": "将小熊拖出条纹区",
+  "credit": "Kenney   /   Furniture",
+  "palette": {
+    "sky": "#e9deca",
+    "base": "#b39472",
+    "accent": "#f68431"
+  },
+  "navigation": [
+    {
+      "label": "书房",
+      "revision": 1
+    },
+    {
+      "label": "餐点",
+      "revision": 2
+    },
+    {
+      "label": "车站",
+      "revision": 3
+    },
+    {
+      "label": "弹珠",
+      "revision": 4
+    },
+    {
+      "label": "花房",
+      "revision": 5
+    },
+    {
+      "label": "静物",
+      "revision": 6
+    }
+  ],
+  "placements": [
+    {
+      "asset": "kenney-furniture/table@1",
+      "position": [
+        0,
+        0.25,
+        0
+      ],
+      "extent": 8,
+      "yaw": 0,
+      "pivot": "top",
+      "stretch": [
+        1,
+        0.52,
+        1.65
+      ],
+      "bind": "floor"
+    },
+    {
+      "asset": "kenney-furniture/bear@1",
+      "position": [
+        0,
+        -0.575,
+        0
+      ],
+      "extent": 1.39,
+      "yaw": -12,
+      "pivot": "base",
+      "bind": "payload"
+    },
+    {
+      "asset": "kenney-furniture/lamp-round-table@1",
+      "position": [
+        -3,
+        0,
+        -2.4
+      ],
+      "extent": 1.93,
+      "yaw": 0,
+      "pivot": "base"
+    },
+    {
+      "asset": "kenney-furniture/books@1",
+      "position": [
+        -1.82,
+        0,
+        -2.36
+      ],
+      "extent": 1.12,
+      "yaw": 12,
+      "pivot": "base"
+    },
+    {
+      "asset": "kenney-furniture/plant-small1@1",
+      "position": [
+        2.86,
+        0,
+        -2.42
+      ],
+      "extent": 1.53,
+      "yaw": 0,
+      "pivot": "base"
+    },
+    {
+      "asset": "kenney-furniture/laptop@1",
+      "position": [
+        1.54,
+        0,
+        -2.37
+      ],
+      "extent": 1.34,
+      "yaw": -12,
+      "pivot": "base"
+    },
+    {
+      "asset": "kenney-furniture/radio@1",
+      "position": [
+        -2.91,
+        0,
+        2.42
+      ],
+      "extent": 1.26,
+      "yaw": 18,
+      "pivot": "base"
+    },
+    {
+      "asset": "kenney-furniture/books@1",
+      "position": [
+        2.68,
+        0,
+        2.58
+      ],
+      "extent": 1.13,
+      "yaw": -16,
+      "pivot": "base"
+    }
+  ],
+  "assets": [
+    {
+      "id": "kenney-furniture/table@1",
+      "sha256": "ff1a94498d023957f4bc3ff6f55a7a82977d336dbf01a573b3364f03afe5ff61",
+      "bytes": 8196,
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "kenney-furniture/bear@1",
+      "sha256": "fd87c08f81dcd652b1f7f61afae9d1f040fa1322ac4ddda6f543ed423b954aed",
+      "bytes": 11884,
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "kenney-furniture/lamp-round-table@1",
+      "sha256": "75bb644caaa3da003b4fcad7a931722dd61cd2858aab70cf660021d5061fa1b2",
+      "bytes": 6604,
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "kenney-furniture/books@1",
+      "sha256": "b8dc56e5d29f6fc1f4727fccb1b9642627fee9942c48060a00034e98df02701c",
+      "bytes": 6864,
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "kenney-furniture/plant-small1@1",
+      "sha256": "2b9c022feb47be857b2c4fdc29f36522766ba9b70c578c31d7c05d71b4377d15",
+      "bytes": 8224,
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "kenney-furniture/laptop@1",
+      "sha256": "5fa8a1f4a71ab8d82ef64da77a6973ffd350c6d4557516069a4ffd4bb8d808af",
+      "bytes": 5540,
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "kenney-furniture/radio@1",
+      "sha256": "1ba93d6ba6f049750853b4652b92f286f2898e527695a0705b75cc7615897fed",
+      "bytes": 25020,
+      "license": "CC0-1.0"
+    }
+  ]
+}

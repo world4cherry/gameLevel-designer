@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "title": "午间小食铺",
+  "task": "将汉堡拖出条纹区",
+  "credit": "Kenney   /   Food",
+  "palette": {
+    "sky": "#f4d4bc",
+    "base": "#ffdca6",
+    "accent": "#db5423"
+  },
+  "navigation": [
+    {
+      "label": "书房",
+      "revision": 1
+    },
+    {
+      "label": "餐点",
+      "revision": 2
+    },
+    {
+      "label": "车站",
+      "revision": 3
+    },
+    {
+      "label": "弹珠",
+      "revision": 4
+    },
+    {
+      "label": "花房",
+      "revision": 5
+    },
+    {
+      "label": "静物",
+      "revision": 6
+    }
+  ],
+  "placements": [
+    {
+      "asset": "kenney-food/burger-cheese-double@1",
+      "position": [
+        0,
+        -0.575,
+        0
+      ],
+      "extent": 1.43,
+      "yaw": -14,
+      "pivot": "base",
+      "bind": "payload"
+    },
+    {
+      "asset": "kenney-food/fries@1",
+      "position": [
+        -2.77,
+        0,
+        -2.36
+      ],
+      "extent": 1.62,
+      "yaw": 10,
+      "pivot": "base"
+    },
+    {
+      "asset": "kenney-food/soda@1",
+      "position": [
+        2.86,
+        0,
+        -2.38
+      ],
+      "extent": 1.91,
+      "yaw": -12,
+      "pivot": "base"
+    },
+    {
+      "asset": "kenney-food/bottle-ketchup@1",
+      "position": [
+        -1.55,
+        0,
+        -2.72
+      ],
+      "extent": 1.12,
+      "yaw": 0,
+      "pivot": "base"
+    },
+    {
+      "asset": "kenney-food/bottle-musterd@1",
+      "position": [
+        -1.01,
+        0,
+        -2.76
+      ],
+      "extent": 1.06,
+      "yaw": 0,
+      "pivot": "base"
+    },
+    {
+      "asset": "kenney-food/donut-sprinkles@1",
+      "position": [
+        -2.98,
+        0,
+        2.39
+      ],
+      "extent": 1.24,
+      "yaw": 0,
+      "pivot": "base"
+    },
+    {
+      "asset": "kenney-food/donut-chocolate@1",
+      "position": [
+        -1.8,
+        0,
+        2.72
+      ],
+      "extent": 0.89,
+      "yaw": 0,
+      "pivot": "base"
+    },
+    {
+      "asset": "kenney-food/waffle@1",
+      "position": [
+        2.39,
+        0,
+        2.56
+      ],
+      "extent": 1.26,
+      "yaw": 15,
+      "pivot": "base"
+    },
+    {
+      "asset": "kenney-food/strawberry@1",
+      "position": [
+        3.19,
+        0,
+        2
+      ],
+      "extent": 0.64,
+      "yaw": -12,
+      "pivot": "base"
+    },
+    {
+      "asset": "kenney-food/strawberry@1",
+      "position": [
+        1.53,
+        0,
+        2.67
+      ],
+      "extent": 0.52,
+      "yaw": 14,
+      "pivot": "base"
+    }
+  ]
+}

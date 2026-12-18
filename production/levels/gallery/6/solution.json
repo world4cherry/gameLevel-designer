@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "levelId": "gallery",
+  "revision": 6,
+  "seed": 42,
+  "timeoutMs": 15000,
+  "steps": [
+    {
+      "type": "wait",
+      "durationMs": 1600,
+      "timeoutMs": 4000
+    },
+    {
+      "type": "down",
+      "target": "payload",
+      "durationMs": 0,
+      "timeoutMs": 2000
+    },
+    {
+      "type": "move",
+      "x": 296,
+      "y": 418,
+      "durationMs": 520,
+      "timeoutMs": 4000
+    },
+    {
+      "type": "up",
+      "x": 296,
+      "y": 418,
+      "durationMs": 0,
+      "timeoutMs": 2000
+    },
+    {
+      "type": "wait",
+      "durationMs": 1600,
+      "timeoutMs": 4000
+    }
+  ]
+}

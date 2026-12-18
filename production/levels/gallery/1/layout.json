@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "title": "小熊的书桌",
+  "task": "将小熊拖出条纹区",
+  "credit": "Kenney   /   Furniture",
+  "palette": {
+    "sky": "#e9deca",
+    "base": "#b39472",
+    "accent": "#f68431"
+  },
+  "navigation": [
+    {
+      "label": "书房",
+      "revision": 1
+    },
+    {
+      "label": "餐点",
+      "revision": 2
+    },
+    {
+      "label": "车站",
+      "revision": 3
+    },
+    {
+      "label": "弹珠",
+      "revision": 4
+    },
+    {
+      "label": "花房",
+      "revision": 5
+    },
+    {
+      "label": "静物",
+      "revision": 6
+    }
+  ],
+  "placements": [
+    {
+      "asset": "kenney-furniture/table@1",
+      "position": [
+        0,
+        0.25,
+        0
+      ],
+      "extent": 8,
+      "yaw": 0,
+      "pivot": "top",
+      "stretch": [
+        1,
+        0.52,
+        1.65
+      ],
+      "bind": "floor"
+    },
+    {
+      "asset": "kenney-furniture/bear@1",
+      "position": [
+        0,
+        -0.575,
+        0
+      ],
+      "extent": 1.39,
+      "yaw": -12,
+      "pivot": "base",
+      "bind": "payload"
+    },
+    {
+      "asset": "kenney-furniture/lamp-round-table@1",
+      "position": [
+        -3,
+        0,
+        -2.4
+      ],
+      "extent": 1.93,
+      "yaw": 0,
+      "pivot": "base"
+    },
+    {
+      "asset": "kenney-furniture/books@1",
+      "position": [
+        -1.82,
+        0,
+        -2.36
+      ],
+      "extent": 1.12,
+      "yaw": 12,
+      "pivot": "base"
+    },
+    {
+      "asset": "kenney-furniture/plant-small1@1",
+      "position": [
+        2.86,
+        0,
+        -2.42
+      ],
+      "extent": 1.53,
+      "yaw": 0,
+      "pivot": "base"
+    },
+    {
+      "asset": "kenney-furniture/laptop@1",
+      "position": [
+        1.54,
+        0,
+        -2.37
+      ],
+      "extent": 1.34,
+      "yaw": -12,
+      "pivot": "base"
+    },
+    {
+      "asset": "kenney-furniture/radio@1",
+      "position": [
+        -2.91,
+        0,
+        2.42
+      ],
+      "extent": 1.26,
+      "yaw": 18,
+      "pivot": "base"
+    },
+    {
+      "asset": "kenney-furniture/books@1",
+      "position": [
+        2.68,
+        0,
+        2.58
+      ],
+      "extent": 1.13,
+      "yaw": -16,
+      "pivot": "base"
+    }
+  ]
+}

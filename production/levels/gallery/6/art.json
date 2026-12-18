@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "title": "木桌上的果实",
+  "task": "将苹果拖出条纹区",
+  "credit": "Poly Haven   /   Still Life",
+  "palette": {
+    "sky": "#ded8c9",
+    "base": "#b59979",
+    "accent": "#d7a253"
+  },
+  "navigation": [
+    {
+      "label": "书房",
+      "revision": 1
+    },
+    {
+      "label": "餐点",
+      "revision": 2
+    },
+    {
+      "label": "车站",
+      "revision": 3
+    },
+    {
+      "label": "弹珠",
+      "revision": 4
+    },
+    {
+      "label": "花房",
+      "revision": 5
+    },
+    {
+      "label": "静物",
+      "revision": 6
+    }
+  ],
+  "placements": [
+    {
+      "asset": "polyhaven/wooden-table-02@1",
+      "position": [
+        0,
+        0.25,
+        0
+      ],
+      "extent": 8,
+      "yaw": 0,
+      "pivot": "top",
+      "stretch": [
+        1,
+        0.52,
+        1.4
+      ],
+      "bind": "floor"
+    },
+    {
+      "asset": "polyhaven/food-apple-01@1",
+      "position": [
+        0,
+        -0.575,
+        0
+      ],
+      "extent": 1.27,
+      "yaw": 0,
+      "pivot": "base",
+      "bind": "payload"
+    },
+    {
+      "asset": "polyhaven/potted-plant-04@1",
+      "position": [
+        -2.78,
+        0,
+        -2.27
+      ],
+      "extent": 2.12,
+      "yaw": 0,
+      "pivot": "base"
+    },
+    {
+      "asset": "polyhaven/tea-pot@1",
+      "position": [
+        2.43,
+        0,
+        -2.45
+      ],
+      "extent": 1.93,
+      "yaw": -60,
+      "pivot": "base"
+    },
+    {
+      "asset": "polyhaven/tea-saucer@1",
+      "position": [
+        2.47,
+        0,
+        2.18
+      ],
+      "extent": 1.54,
+      "yaw": 0,
+      "pivot": "base"
+    },
+    {
+      "asset": "polyhaven/tea-cup@1",
+      "position": [
+        2.47,
+        0.095,
+        2.18
+      ],
+      "extent": 1.13,
+      "yaw": 60,
+      "pivot": "base"
+    },
+    {
+      "asset": "polyhaven/pen-holder@1",
+      "position": [
+        -3.18,
+        0,
+        2.06
+      ],
+      "extent": 1.04,
+      "yaw": 0,
+      "pivot": "base"
+    },
+    {
+      "asset": "polyhaven/pen@1",
+      "position": [
+        -1.75,
+        0,
+        2.42
+      ],
+      "extent": 1.67,
+      "yaw": 42,
+      "pivot": "base"
+    }
+  ],
+  "assets": [
+    {
+      "id": "polyhaven/wooden-table-02@1",
+      "sha256": "5f572d3a9c6c8b7c8a38080ed257b590ac7b3b3b62a9c92b014525853752cf62",
+      "bytes": 173616,
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "polyhaven/food-apple-01@1",
+      "sha256": "33c31220753fd20f6e544e3af952156dca70ca8f54b3dbe99e2f59d051af26ce",
+      "bytes": 263448,
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "polyhaven/potted-plant-04@1",
+      "sha256": "419a2e7276926c33978ea47ad1df27df903890abb8aa1e42acee2b6d9836eb06",
+      "bytes": 369788,
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "polyhaven/tea-pot@1",
+      "sha256": "b8073335d139f48f215802fb1ad88ba1725d826ec6c7d71ac07f707c32d23c4f",
+      "bytes": 374368,
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "polyhaven/tea-saucer@1",
+      "sha256": "281eff9f1a5fe90ed35db119715e369baf74856a665309fc9970de5e77ac5658",
+      "bytes": 152524,
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "polyhaven/tea-cup@1",
+      "sha256": "4e85baa84ea274cd45e91f835845c5d24dca88830a17208e43c701abbceccedf",
+      "bytes": 186992,
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "polyhaven/pen-holder@1",
+      "sha256": "4695ffeddff8f7713c27b7ed715b1f1c0b4dff76a9c0c36200851805a4e6cae7",
+      "bytes": 125536,
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "polyhaven/pen@1",
+      "sha256": "5997b5248dc95da8fb91309cbf0a098963f646541bc8106ed98df37735296057",
+      "bytes": 144296,
+      "license": "CC0-1.0"
+    }
+  ]
+}

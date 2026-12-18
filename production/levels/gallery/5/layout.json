@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "title": "窗边花房",
+  "task": "将盆栽拖出条纹区",
+  "credit": "Quaternius   /   House Interior",
+  "palette": {
+    "sky": "#d6e5d0",
+    "base": "#ccb894",
+    "accent": "#ff9045"
+  },
+  "navigation": [
+    {
+      "label": "书房",
+      "revision": 1
+    },
+    {
+      "label": "餐点",
+      "revision": 2
+    },
+    {
+      "label": "车站",
+      "revision": 3
+    },
+    {
+      "label": "弹珠",
+      "revision": 4
+    },
+    {
+      "label": "花房",
+      "revision": 5
+    },
+    {
+      "label": "静物",
+      "revision": 6
+    }
+  ],
+  "placements": [
+    {
+      "asset": "quaternius/table-round-large@1",
+      "position": [
+        0,
+        0.25,
+        0
+      ],
+      "extent": 8,
+      "yaw": 0,
+      "pivot": "top",
+      "stretch": [
+        1,
+        0.52,
+        1.65
+      ],
+      "bind": "floor"
+    },
+    {
+      "asset": "quaternius/houseplant-1@1",
+      "position": [
+        0,
+        -0.575,
+        0
+      ],
+      "extent": 1.47,
+      "yaw": 14,
+      "pivot": "base",
+      "bind": "payload"
+    },
+    {
+      "asset": "quaternius/houseplant-4@1",
+      "position": [
+        -3.02,
+        0,
+        -2.35
+      ],
+      "extent": 2.13,
+      "yaw": 0,
+      "pivot": "base"
+    },
+    {
+      "asset": "quaternius/houseplant-3@1",
+      "position": [
+        -1.78,
+        0,
+        -2.14
+      ],
+      "extent": 1.31,
+      "yaw": 0,
+      "pivot": "base"
+    },
+    {
+      "asset": "quaternius/houseplant-5@1",
+      "position": [
+        2.54,
+        0,
+        -2.28
+      ],
+      "extent": 2.34,
+      "yaw": 0,
+      "pivot": "base"
+    },
+    {
+      "asset": "quaternius/light-desk@1",
+      "position": [
+        -2.9,
+        0,
+        2.34
+      ],
+      "extent": 1.38,
+      "yaw": 24,
+      "pivot": "base"
+    },
+    {
+      "asset": "quaternius/plate-1@1",
+      "position": [
+        2.38,
+        0,
+        2.36
+      ],
+      "extent": 1.38,
+      "yaw": 0,
+      "pivot": "base"
+    },
+    {
+      "asset": "quaternius/fork@1",
+      "position": [
+        1.42,
+        0,
+        2.38
+      ],
+      "extent": 1.15,
+      "yaw": 6,
+      "pivot": "base"
+    },
+    {
+      "asset": "quaternius/spoon@1",
+      "position": [
+        3.31,
+        0,
+        2.35
+      ],
+      "extent": 1.22,
+      "yaw": -7,
+      "pivot": "base"
+    }
+  ]
+}
