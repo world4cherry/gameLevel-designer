@@ -1,7 +1,7 @@
 import {chromium} from 'playwright'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const browser=await chromium.launch({channel:'msedge'}),dir='evidence/art-'+Date.now();mkdirSync(dir);console.log(dir)
+const browser=await chromium.launch({channel:'msedge'}),dir='evidence/art-'+Date.now();mkdirSync(dir,{recursive:true});console.log(dir)
 const results=[]
 try{for(const v of process.argv.slice(2)){
  const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true})

@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "vitest run",
+    "test:browser": "node tools/basics.mjs",
     "build": "vite build && vite build --mode observe --outDir dist-test",
     "check": "tsc --noEmit",
     "preview": "node tools/serve.mjs",
