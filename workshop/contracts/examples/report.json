@@ -1,0 +1,9 @@
+{
+  "schemaVersion":1,"levelId":"rail-demo","revision":1,"seed":42,
+  "runtimeVersion":"fixture-only","commit":"fixture-only",
+  "buildHash":"0000000000000000000000000000000000000000000000000000000000000000",
+  "device":"fixture-only","caseId":"idle","input":[],
+  "expected":{"raw":{"inZone":1},"tolerance":0,"settlements":0},
+  "actual":{"note":"Schema example only; no run"},"result":"未测","errorCode":"E_NOT_RUN",
+  "evidence":[],"elapsedMs":0,"manual":[],"failures":[]
+}

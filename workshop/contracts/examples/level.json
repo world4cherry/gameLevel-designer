@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1, "id": "rail-demo", "revision": 1, "seed": 42,
+  "scene": {"template": "railway@1", "gravity": [0,-9.81,0]},
+  "objects": [
+    {"id":"rock1", "prefab":"rock@1", "tags":["obstacle"],
+     "position":[0,0.5,0], "physics":{"type":"dynamic","mass":2},
+     "behaviors":[{"type":"drag","plane":"XZ"}]}
+  ],
+  "zones":[{"id":"track","shape":"box","center":[0,1,0],"size":[3,2,12]}],
+  "winCondition":{"type":"hold","seconds":0.5,"child":{"type":"all","children":[
+    {"type":"targetsValid","tag":"obstacle","requirePresent":true},
+    {"type":"allReleased","tag":"obstacle"},
+    {"type":"countInZone","tag":"obstacle","zone":"track","op":"==","value":0}
+  ]}},
+  "onWin":[{"type":"showSuccess"}]
+}

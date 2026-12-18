@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://workshop.invalid/v1/Solution.schema.json",
+  "title": "Solution",
+  "type": "object", "additionalProperties": false,
+  "required": ["schemaVersion", "levelId", "revision", "seed", "timeoutMs", "steps"],
+  "properties": {
+    "schemaVersion": {"const": 1, "default": 1},
+    "levelId": {"$ref": "#/definitions/id"},
+    "revision": {"type":"integer", "minimum":1, "maximum":2147483647},
+    "seed": {"type":"integer", "minimum":0, "maximum":4294967295},
+    "timeoutMs": {"$ref":"#/definitions/timeout"},
+    "steps": {"type":"array", "minItems":1, "maxItems":4096, "items":{"$ref":"#/definitions/step"}}
+  },
+  "definitions": {
+    "id": {"type":"string", "pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}$"},
+    "timeout": {"type":"integer", "minimum":1, "maximum":3600000},
+    "step": {
+      "type":"object", "additionalProperties":false,
+      "required":["type", "durationMs", "timeoutMs"],
+      "properties": {
+        "type":{"enum":["click", "down", "move", "up", "wait"]},
+        "target":{"$ref":"#/definitions/id"},
+        "x":{"type":"number", "minimum":0, "maximum":65535},
+        "y":{"type":"number", "minimum":0, "maximum":65535},
+        "durationMs":{"type":"integer", "minimum":0, "maximum":3600000, "default":0},
+        "timeoutMs":{"$ref":"#/definitions/timeout"}
+      },
+      "if":{"properties":{"type":{"const":"wait"}}},
+      "then":{"maxProperties":3},
+      "else":{"oneOf":[
+        {"required":["target"], "maxProperties":4},
+        {"required":["x","y"], "maxProperties":5}
+      ]}
+    }
+  }
+}

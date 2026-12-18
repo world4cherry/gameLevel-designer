@@ -1,0 +1,497 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "studio",
+    "version": 1,
+    "category": "scene",
+    "description": "Fixed view, Y up, XZ floor",
+    "requires": [],
+    "conflicts": [],
+    "parameters": {
+      "gravity": {
+        "type": "vec3",
+        "unit": "m/s^2",
+        "default": null,
+        "range": "required, components [-10000,10000]"
+      }
+    },
+    "states": [
+      "gravity"
+    ],
+    "events": [],
+    "source": "workshop:procedural",
+    "license": "LicenseRef-Workshop-Internal"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "railway",
+    "version": 1,
+    "category": "scene",
+    "description": "M0 theme alias: studio",
+    "requires": [
+      "studio@1"
+    ],
+    "conflicts": [],
+    "parameters": {
+      "gravity": {
+        "type": "vec3",
+        "unit": "m/s^2",
+        "default": null,
+        "range": "required, components [-10000,10000]"
+      }
+    },
+    "states": [
+      "gravity"
+    ],
+    "events": [],
+    "source": "workshop:procedural",
+    "license": "LicenseRef-Workshop-Internal"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "solid",
+    "version": 1,
+    "category": "material",
+    "description": "Solid procedural tint",
+    "requires": [],
+    "conflicts": [],
+    "parameters": {
+      "color": {
+        "type": "string",
+        "unit": "",
+        "default": "#ff784e",
+        "range": "#rrggbb"
+      }
+    },
+    "states": [],
+    "events": [],
+    "source": "workshop:procedural",
+    "license": "LicenseRef-Workshop-Internal"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ball",
+    "version": 1,
+    "category": "object",
+    "description": "Procedural ball",
+    "requires": [
+      "solid@1"
+    ],
+    "conflicts": [],
+    "parameters": {
+      "size": {
+        "type": "vec3",
+        "unit": "m",
+        "default": [
+          1,
+          1,
+          1
+        ],
+        "range": "[0.001,10000] full extents; ball requires equal axes"
+      },
+      "position": {
+        "type": "vec3",
+        "unit": "m",
+        "default": null,
+        "range": "required, [-10000,10000]"
+      },
+      "mass": {
+        "type": "number",
+        "unit": "kg",
+        "default": 1,
+        "range": "[0.0001,1000000]"
+      },
+      "friction": {
+        "type": "number",
+        "unit": "",
+        "default": 0.6,
+        "range": "[0,100]"
+      },
+      "restitution": {
+        "type": "number",
+        "unit": "",
+        "default": 0.2,
+        "range": "[0,1]"
+      },
+      "damping": {
+        "type": "number",
+        "unit": "1/s",
+        "default": 1,
+        "range": "[0,1000]"
+      },
+      "lockRotation": {
+        "type": "boolean",
+        "unit": "",
+        "default": true,
+        "range": "true|false"
+      }
+    },
+    "states": [
+      "position",
+      "velocity"
+    ],
+    "events": [],
+    "source": "workshop:procedural",
+    "license": "LicenseRef-Workshop-Internal",
+    "geometry": {
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "origin": "center",
+      "collider": "ball"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "box",
+    "version": 1,
+    "category": "object",
+    "description": "Procedural box",
+    "requires": [
+      "solid@1"
+    ],
+    "conflicts": [],
+    "parameters": {
+      "size": {
+        "type": "vec3",
+        "unit": "m",
+        "default": [
+          1,
+          1,
+          1
+        ],
+        "range": "[0.001,10000] full extents; ball requires equal axes"
+      },
+      "position": {
+        "type": "vec3",
+        "unit": "m",
+        "default": null,
+        "range": "required, [-10000,10000]"
+      },
+      "mass": {
+        "type": "number",
+        "unit": "kg",
+        "default": 1,
+        "range": "[0.0001,1000000]"
+      },
+      "friction": {
+        "type": "number",
+        "unit": "",
+        "default": 0.6,
+        "range": "[0,100]"
+      },
+      "restitution": {
+        "type": "number",
+        "unit": "",
+        "default": 0.2,
+        "range": "[0,1]"
+      },
+      "damping": {
+        "type": "number",
+        "unit": "1/s",
+        "default": 1,
+        "range": "[0,1000]"
+      },
+      "lockRotation": {
+        "type": "boolean",
+        "unit": "",
+        "default": true,
+        "range": "true|false"
+      }
+    },
+    "states": [
+      "position",
+      "velocity"
+    ],
+    "events": [],
+    "source": "workshop:procedural",
+    "license": "LicenseRef-Workshop-Internal",
+    "geometry": {
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "origin": "center",
+      "collider": "box"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "rock",
+    "version": 1,
+    "category": "object",
+    "description": "M0 sphere alias: ball",
+    "requires": [
+      "ball@1"
+    ],
+    "conflicts": [],
+    "parameters": {
+      "size": {
+        "type": "vec3",
+        "unit": "m",
+        "default": [
+          1,
+          1,
+          1
+        ],
+        "range": "[0.001,10000] full extents; ball requires equal axes"
+      },
+      "position": {
+        "type": "vec3",
+        "unit": "m",
+        "default": null,
+        "range": "required, [-10000,10000]"
+      },
+      "mass": {
+        "type": "number",
+        "unit": "kg",
+        "default": 1,
+        "range": "[0.0001,1000000]"
+      },
+      "friction": {
+        "type": "number",
+        "unit": "",
+        "default": 0.6,
+        "range": "[0,100]"
+      },
+      "restitution": {
+        "type": "number",
+        "unit": "",
+        "default": 0.2,
+        "range": "[0,1]"
+      },
+      "damping": {
+        "type": "number",
+        "unit": "1/s",
+        "default": 1,
+        "range": "[0,1000]"
+      },
+      "lockRotation": {
+        "type": "boolean",
+        "unit": "",
+        "default": true,
+        "range": "true|false"
+      }
+    },
+    "states": [
+      "position",
+      "velocity"
+    ],
+    "events": [],
+    "source": "workshop:procedural",
+    "license": "LicenseRef-Workshop-Internal",
+    "geometry": {
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "origin": "center",
+      "collider": "ball"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "pointer",
+    "version": 1,
+    "category": "interaction",
+    "description": "Single primary pointer",
+    "requires": [],
+    "conflicts": [],
+    "parameters": {},
+    "states": [
+      "pressed"
+    ],
+    "events": [
+      "down",
+      "move",
+      "up",
+      "cancel"
+    ],
+    "source": "workshop:procedural",
+    "license": "LicenseRef-Workshop-Internal"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "drag",
+    "version": 1,
+    "category": "behavior",
+    "description": "Controlled drag, restore on release",
+    "requires": [
+      "pointer@1"
+    ],
+    "conflicts": [],
+    "parameters": {
+      "plane": {
+        "type": "string",
+        "unit": "",
+        "default": null,
+        "range": "required XZ"
+      }
+    },
+    "states": [
+      "dragging"
+    ],
+    "events": [],
+    "source": "workshop:procedural",
+    "license": "LicenseRef-Workshop-Internal"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "hold",
+    "version": 1,
+    "category": "rule",
+    "description": "Continuous simulation interval",
+    "requires": [],
+    "conflicts": [],
+    "parameters": {
+      "seconds": {
+        "type": "number",
+        "unit": "s",
+        "default": null,
+        "range": "required [0.001,3600]"
+      },
+      "child": {
+        "type": "condition",
+        "unit": "",
+        "default": null,
+        "range": "required all"
+      }
+    },
+    "states": [
+      "elapsed"
+    ],
+    "events": [],
+    "source": "workshop:procedural",
+    "license": "LicenseRef-Workshop-Internal"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "all",
+    "version": 1,
+    "category": "rule",
+    "description": "Conjunction",
+    "requires": [],
+    "conflicts": [],
+    "parameters": {
+      "children": {
+        "type": "conditions",
+        "unit": "",
+        "default": null,
+        "range": "required targetsValid, allReleased, countInZone"
+      }
+    },
+    "states": [],
+    "events": [],
+    "source": "workshop:procedural",
+    "license": "LicenseRef-Workshop-Internal"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "targetsValid",
+    "version": 1,
+    "category": "rule",
+    "description": "All original IDs present, valid and in bounds",
+    "requires": [],
+    "conflicts": [],
+    "parameters": {
+      "tag": {
+        "type": "tag",
+        "unit": "",
+        "default": null,
+        "range": "required, existing object tag"
+      },
+      "requirePresent": {
+        "type": "boolean",
+        "unit": "",
+        "default": null,
+        "range": "required true"
+      }
+    },
+    "states": [],
+    "events": [],
+    "source": "workshop:procedural",
+    "license": "LicenseRef-Workshop-Internal"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "allReleased",
+    "version": 1,
+    "category": "rule",
+    "description": "No selected target held",
+    "requires": [],
+    "conflicts": [],
+    "parameters": {
+      "tag": {
+        "type": "tag",
+        "unit": "",
+        "default": null,
+        "range": "required, existing object tag"
+      }
+    },
+    "states": [],
+    "events": [],
+    "source": "workshop:procedural",
+    "license": "LicenseRef-Workshop-Internal"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "countInZone",
+    "version": 1,
+    "category": "rule",
+    "description": "Distinct overlapping targets",
+    "requires": [],
+    "conflicts": [],
+    "parameters": {
+      "tag": {
+        "type": "tag",
+        "unit": "",
+        "default": null,
+        "range": "required, existing object tag"
+      },
+      "zone": {
+        "type": "id",
+        "unit": "",
+        "default": null,
+        "range": "required zone ID"
+      },
+      "op": {
+        "type": "string",
+        "unit": "",
+        "default": null,
+        "range": "required =="
+      },
+      "value": {
+        "type": "number",
+        "unit": "objects",
+        "default": null,
+        "range": "required 0"
+      }
+    },
+    "states": [
+      "count"
+    ],
+    "events": [],
+    "source": "workshop:procedural",
+    "license": "LicenseRef-Workshop-Internal"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "showSuccess",
+    "version": 1,
+    "category": "feedback",
+    "description": "Visible one-shot success",
+    "requires": [],
+    "conflicts": [],
+    "parameters": {},
+    "states": [],
+    "events": [
+      "success"
+    ],
+    "source": "workshop:procedural",
+    "license": "LicenseRef-Workshop-Internal"
+  }
+]
