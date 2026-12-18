@@ -27,6 +27,8 @@ npm ci
 npm run check
 npm test
 node library.mjs search "书桌" "*" 50000 5
+# 本地资源不足时只查来源，不下载、不入库；来源不是可部署模型
+node sources.mjs --query "书桌" --gallery 1
 node choose.mjs plan.json
 cd ../../workshop
 1..6 | ForEach-Object { node --import tsx tools/compose.ts ../production/levels/gallery/$_ --check }

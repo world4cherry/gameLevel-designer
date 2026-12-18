@@ -17,6 +17,31 @@ npm test
 
 search 参数是关键词（空格表示同时满足）、包名或 *、单件最大字节、最多返回数。输出 JSON，空数组代表无匹配。`choose` 读取风格/可选包、总字节上限和槽位，逐槽精确词优先，再按字节和面数选取，复用按哈希去重。不自动跨风格兜底；未匹配、资源预算不足、对象缺失或哈希错误退出非零。不是全局最优求解，摆放与物理边界仍须验证。plan.json 实例从中文选择木桌、苹果、茶杯和绿植；selected.json 是真实输出。只把 placements 写入新布局，不把整个输出拷进布局。
 
+## 候选来源检索（只读，不是模型入库）
+
+AI 先在本地 `assets.json` 检索可用模型。若素材不合适，再查 [候选来源目录](sources.json)，只输出选型建议、授权风险和缺口。当前不新增下载；M1 完成后再结合实际关卡比较。不要把来源 ID、单件页面、样件哈希直接写到布局中，也不要将本目录当作许可白名单。
+
+```powershell
+node sources.mjs --query "书桌" --gallery 1
+node sources.mjs --query "汉堡" --gallery 2
+node sources.mjs --query "玩具 弹珠" --gallery 4
+node sources.mjs --query "植物" --gallery 5
+node sources.mjs --tier material
+node sources.mjs --audit --tier excluded
+```
+
+在本目录执行，Node.js 24，无需联网。`--query` 对名称、标签、类型和样件名按空格分词并取交集，`--gallery` 是美术试关号，不是 L01–L06；样件按试关限定，来源命中后展示该关相关样件。查询返回 `research-only`、记录日期、数量及结果；无匹配返回空列表，非法参数非零退出。`--audit` 仅用于审查排除原因，不代表可选用。
+
+| 分组 | 来源 | 使用边界 |
+|---|---|---|
+| priority | Grab3D、Poly Haven、Innerscene、ambientCG | 优先核对成套场景、写实道具、家具与环境；区分原作和转载。 |
+| material | CGBookcase、TextureCan、3DTextures.me | 材质线索，不把纹理当可操作模型。 |
+| per-item | Sketchfab 的 plaggy、floraZia，BlenderKit | 核实单件及贴图的最终 CC0 授权。 |
+| discovery | Open Source 3D Assets、three.ws、Mint | 只作索引，回溯原作者、检查品牌、拓扑并去重。 |
+| excluded | ShareTextures、Fab Standard、指定的 Sketchfab 螺旋弹珠机 | 分发限制或非 CC0，默认检索不可见。最后一条仅指该作品。 |
+
+目录保留此前 8 件 Grab3D 样件的来源页、字节数、三角形数、网格数和 SHA-256，不含文件本体。单网格餐盘与弹珠塔不能视作可直接操作的分件；完整房间优先作布景。后续获准引入时，重新核验来源、许可、访问条款和交互拆分，按下方流程追加。不得绕过站点访问限制。原有 Poly Haven 11 件仍按既有批准记录使用。
+
 ## 组合、校验与预览
 
 参考 `../../production/levels/gallery/6/`。创建新目录 `<id>/<revision>`，同步 level、solution、acceptance 的 ID/修订/种子，Level 的 scene.art 引用 `art@1`。在 layout.json 中填写标题、任务、来源标识、色板、同组修订导航、placements。每个摆件包含 asset、position（米，若 bind 则相对刚体中心，否则世界坐标）、extent（等比缩放最长边）、yaw（度）、pivot（top/base/center）、可选 stretch 三轴缩放。带 drag 的物体必须唯一绑定，非绑定件为不可碰撞装饰。默认静态地面顶面 y=0。布局不能含脚本或远程 URL。
