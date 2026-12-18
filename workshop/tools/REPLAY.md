@@ -1,0 +1,61 @@
+# 通用回放器 · 开发自检
+
+在 `workshop` 目录使用 Node 24、锁定依赖、系统 Edge 和同一份源码生成的观测构建 `dist-test`。首次检出执行 `npm ci`，播放器变更后由集成者执行 `npm run build`。回放命令只读已有构建，自动启动仅监听 127.0.0.1 随机端口的临时服务，退出时关闭。无需启动预览或预先登记清单。
+
+## 运行
+
+```powershell
+# 旧 lab 手机解法和作者反例
+node --import tsx tools/replay.ts --id lab --revision 1 --mode touch
+# 从指定外置目录读取，切换本轮种子，只跑解法
+node --import tsx tools/replay.ts --levels ../production/levels --id lab --revision 2 --seed 43 --mode touch --case solution
+# 遍历所选外置目录的所有 ID 和修订
+node --import tsx tools/replay.ts --levels ../production/levels --all --mode touch
+# 故意压缩预算，预期 E_TIMEOUT 和退出码 1
+node --import tsx tools/replay.ts --id lab --revision 1 --case solution --timeout-ms 50
+# 本地通用夹具，实测双输入、首目标偏移、外置副本、错误返回及首次失败保留
+node --import tsx tools/replay-smoke.ts
+node node_modules/vitest/vitest.mjs run tools/replay.test.ts
+```
+
+- `--levels` 指向关卡根目录，缺省读取环境变量 `LEVELS` 或 `../production/levels`。目录结构为 `<根>/<id>/<revision>/level.json`，同目录放 `solution.json`、`acceptance.json`。启用美术时再提供 `art.json` 和 `<根>/../models/<sha256>.glb`。只传入公开作者数据目录。`--all` 逐一运行各 ID 下的所有修订，遇到失败继续保留后续结果。
+- `--case all`（默认）先跑所有 `source: "author"` 用例再跑标准解法，每局新建页面。可选 `author` 或 `solution` 只读取对应文档。混合来源或非作者预期会被拒绝。不连接独立测试库。
+- `--seed` 接受 0 到 4294967295。先核验原始文档的 ID、修订、种子一致，再把种子写入本轮证据目录内的运行副本，保留原始文件。省略时按数据运行。回放不会为不同种子自动改写预期。
+- `--mode touch`（默认）为 390×844、CDP 触摸，`mouse` 为 1280×720、Playwright 鼠标，`both` 顺序执行两者。以当前屏幕投影定位 `target`，`x,y` 按原 CSS 像素输入。旧 lab、gallery 的固定坐标为手机视口设计，桌面测试宜用目标 ID 或专为桌面准备的外置脚本。`--offset-x 4` 对标准解法首次按下加 4 CSS px 水平偏移，要求该步有可见的目标中心。用于额外偏移试跑。
+- `npm run replay` 继续运行 lab 的 1、2 两版，`npm run replay -- 1` 仅第一版。仅旧式无选项调用会为第一版额外执行 50 ms 超时探针。单局报告必须标记失败且错误码为 `E_TIMEOUT`，汇总中标记 `expectedTimeout`，不算作通关。这一探针按预期失败且其余用例全部通过才退出 0。显式命令中的任何失败均退出非零。
+
+## 断言与时间
+
+读取 JSON 时兼容 UTF-8 BOM。作者用例至少观察 `observeMs`，即使只有 1 ms 也等最后一次指针输入进入下一物理步，已经结算时可直接取样。使用末帧核对 `expected.raw`，在全轨迹累计结算次数。例如以下预期适用于自测夹具的未点击状态。
+
+```json
+{
+  "raw": {
+    "objects/button.1/on": false,
+    "objects/button.1/alive": true,
+    "objects/button.1/position/1": 0.51
+  },
+  "tolerance": 0.02,
+  "settlements": 0
+}
+```
+
+键以斜杠逐层读取帧上的标量。首段为 `objects` 时第二段按对象 ID 查找，点号属于 ID。其他数组按从 0 开始的索引访问。可读取 `objects/orb/velocity/0`、`objects/orb/colliders/0/enabled`、`contacts/0/gap` 和旧版的 `inZone` 等。缺量、非有限数、类型不符或超出绝对误差均失败，布尔值精确比较。错误路径使用 JSON Pointer 转义。
+
+点名 `down` 或 `click` 要求目标中心可见且当次真实按下命中所指 ID，否则报 `E_HIT`。要验证误触、遮挡或背景点击，请在作者反例用屏幕坐标。反例也可纯等待。标准解法要求全轨迹恰好一次结算，记录首次逻辑事件步。首次结算时必须已经出现与按下命中 ID 匹配的抓取、切换或消灭事件，防止开局已胜或空操作通过（`E_INTERACTION`）。
+
+新观测包还会等到呈现历史记录成功页出现，确保截图和动画轨迹完整。每步和全局都按真实经过时间检查，计时从页面就绪且输入设备准备好后开始，包含等待、输入和最后观察或呈现，结束后才截屏。作者用例默认全局预算为各步预算之和加观察期和 1000 ms 调度余量。`--timeout-ms` 只收紧全局预算。移动按 10 段插值，编写拖拽时请安排至少 250 ms 并核查浏览器实收事件。
+
+## 核查证据
+
+第一行输出唯一目录 `evidence/replay-<时间>-<随机串>`。路径均相对 `workshop`。
+
+| 文件 | 内容 |
+|---|---|
+| `summary.json` | 参数、源目录、运行时版本、Git HEAD 及工作树变更标志、构建哈希、逐局结果和首条失败。参数、文件、契约或浏览器启动错误在 `errors` 中 |
+| `build.tsv`、`content-N.tsv` | 本轮观测构建及每组运行副本清单。后者含所选解法、反例与引用的运行资产。只生成本轮清单，冻结验证需另与归档比对 |
+| `levels/`、`models/` | 本轮输入快照。临时服务只提供允许的关卡、模型和构建文件 |
+| `case-N.json` | 经契约复核的 Report。`input` 记录驱动发送的轨迹、时间及目标中心可见性，`actual.samples` 保存游戏收到的指针事件、命中与捕获，`actual.contentHash` 对应内容清单 |
+| `case-N.frames.json`、`case-N.png` | 原始观测、发送轨迹、请求状态、浏览器错误及本局截图。新版观测含 `input[].pointerId`、`pointerType` 和 `presentation.history`。每约 15 秒分段补采物理帧，tick 缺口标记 `E_TRACE`。游戏输入采样仍受播放器缓冲区上限约束 |
+
+回放器只读取观测快照并发送浏览器输入。物理复算、故障注入、T01/T02 独立验收、真机验证和人工签收仍由各责任人执行。保留每次失败目录，按相同版本、种子和参数重测。

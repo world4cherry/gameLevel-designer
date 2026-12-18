@@ -1,58 +1,187 @@
-import {chromium} from 'playwright'
-import {readFileSync,mkdirSync,writeFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
-import {validate} from '../contracts/validate'
-import {setTimeout as delay} from 'node:timers/promises'
-const json=(file:string)=>JSON.parse(readFileSync(file,'utf8'))
-const run='evidence/replay-'+Date.now();mkdirSync(run,{recursive:true});console.log(run)
-const buildHash=execFileSync(process.execPath,['tools/hash.mjs','dist-test','evidence/test.tsv'],{env:{...process.env,CHECK:'1'}}).toString().split(' ')[0]
-const commit=execFileSync('git',['rev-parse','HEAD']).toString().trim()
-const browser=await chromium.launch({channel:'msedge'})
-try{for(const rev of process.argv.length>2?process.argv.slice(2):['1','2']){
- const root=`../production/levels/lab/${rev}/`,level=json(root+'level.json'),solution=json(root+'solution.json'),acceptance=json(root+'acceptance.json')
- validate('Solution',solution,level);validate('Acceptance',acceptance,level)
- const common={schemaVersion:1,levelId:level.id,revision:level.revision,seed:level.seed,runtimeVersion:json('package.json').version,commit,buildHash,device:`Edge ${browser.version()} CDP 390x844 touch`}
- const cases=[...acceptance.cases,{id:'solve',...solution,expected:{raw:{inZone:0},tolerance:0,settlements:1}}]
- if(rev==='1')cases.unshift({id:'timeout',...solution,timeoutMs:50,expected:{raw:{inZone:0},tolerance:0,settlements:1}})
- for(const test of cases){
-  const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true})
-  const errors:string[]=[];page.on('pageerror',e=>errors.push(String(e)))
-  const cdp=await page.context().newCDPSession(page),prefix=`${run}/${rev}-${test.id}`
-  const read=()=>page.evaluate(()=> (window as any).observe())
-  await page.goto(`http://127.0.0.1:4174/?id=${level.id}&v=${rev}`);await page.waitForSelector('canvas[data-ready]',{timeout:10000})
-  const input:any[]=[];let x=0,y=0,code:string|null=null
-  const start=performance.now(),deadline=start+(test.timeoutMs??30000)
-  async function touch(type:'touchStart'|'touchMove'|'touchEnd',a:number,b:number){
-   x=a;y=b;input.push({type,x,y,ms:performance.now()-start})
-   await cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y,id:1}]})
+import {once} from 'node:events'
+import {copyFileSync,mkdirSync,mkdtempSync,readFileSync,realpathSync,writeFileSync} from 'node:fs'
+import type {Server} from 'node:http'
+import {resolve} from 'node:path'
+import {chromium,type Browser} from 'playwright'
+import {validate,validateCaseReport} from '../contracts/validate'
+import {validateArt} from '../contracts/art'
+import {assess,options,plan,requireInteraction,type Options,type Selection,type Trial} from './replay-core'
+import {drive,recorder} from './replay-browser'
+
+const parse=(bytes:Buffer)=>JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/,''))
+const save=(path:string,value:unknown)=>writeFileSync(path,JSON.stringify(value,null,2)+'\n')
+function manifest(root:string,out:string,...paths:string[]){
+  return execFileSync(process.execPath,['tools/hash.mjs',root,out,...paths],
+    {encoding:'utf8',env:{...process.env,CHECK:'0'}}).split(' ')[0]
+}
+function sourceFile(path:string){
+  if(realpathSync(path)!==path) throw Error('E_PATH '+path)
+  return path
+}
+
+mkdirSync('evidence',{recursive:true})
+const run=mkdtempSync('evidence/replay-'+Date.now()+'-')
+console.log(run)
+const summary={
+  scope:'开发自检',command:process.argv.slice(2),runtimeVersion:parse(readFileSync('package.json')).version,
+  commit:'',dirty:false,buildHash:'',levels:'',cases:[] as object[],errors:[] as string[]
+}
+const flush=()=>save(run+'/summary.json',summary)
+function failure(e:unknown){
+  summary.errors.push(String(e))
+  console.error(String(e))
+  process.exitCode=1
+  flush()
+}
+
+// Snapshot exactly the selected public data. The server whitelist exposes only
+// level/art/model files, never the authored actions, expected values or reports.
+function prepare(sel:Selection,opts:Options,index:number){
+  const sub=sel.id+'/'+sel.revision
+  const inputs:Record<string,Buffer>={}
+  function read(name:string){
+    const path=resolve(opts.levels,sub,name+'.json')
+    try{
+      inputs[name]=readFileSync(sourceFile(path))
+      return parse(inputs[name])
+    }catch(e){throw Error('E_FILE '+path+' '+String(e))}
   }
-  try{
-   for(const s of test.steps){
-    const end=Math.min(deadline,performance.now()+s.timeoutMs)
-    const check=()=>{if(performance.now()>=end)throw Error('E_TIMEOUT')}
-    const wait=async(ms:number)=>{await delay(Math.min(ms,Math.max(0,end-performance.now()+2)));check()}
-    check()
-    if(s.type==='wait'){await wait(s.durationMs);continue}
-    const [a,b]=s.target?(await read()).screen[s.target]:[s.x,s.y];check()
-    if(s.type==='move'){
-     const u=x,v=y;for(let i=1;i<=10;i++){await wait(s.durationMs/10);await touch('touchMove',u+(a-u)*i/10,v+(b-v)*i/10)}
-    }else{
-     if(s.type!=='up')await touch('touchStart',a,b)
-     if(s.durationMs)await wait(s.durationMs)
-     if(s.type!=='down')await touch('touchEnd',a,b)
+  const source=read('level')
+  const suite=plan(sel,opts,source,opts.kind==='author'?undefined:read('solution'),
+    opts.kind==='solution'?undefined:read('acceptance'))
+  const dir=run+'/levels/'+sub
+  mkdirSync(dir,{recursive:true})
+  const paths:string[]=[]
+  for(const [key,doc] of Object.entries(suite.documents)){
+    const name='levels/'+sub+'/'+key+'.json'
+    if(source.seed===suite.level.seed) writeFileSync(run+'/'+name,inputs[key])
+    else save(run+'/'+name,doc)
+    paths.push(name)
+  }
+  if(suite.level.scene.art){
+    const art=read('art')
+    validateArt(art,suite.level)
+    writeFileSync(dir+'/art.json',inputs.art)
+    paths.push('levels/'+sub+'/art.json')
+    mkdirSync(run+'/models',{recursive:true})
+    for(const asset of art.assets){
+      const name='models/'+asset.sha256+'.glb'
+      copyFileSync(sourceFile(resolve(opts.levels,'..',name)),run+'/'+name)
+      paths.push(name)
     }
-    check()
-   }
-   if(test.observeMs)await delay(test.observeMs)
-  }catch(e){code=e instanceof Error?e.message:'E_INPUT'}
-  const state=await read(),frames=state.frames,actual={raw:{inZone:frames.at(-1).inZone},settlements:frames.reduce((n:number,f:any)=>n+f.events,0)}
-  const expected=test.expected
-  if(errors.length)code='E_BROWSER'
-  if(!code&&(actual.settlements!==expected.settlements||Object.keys(expected.raw).some(k=>k!=='inZone'||Math.abs(actual.raw.inZone-expected.raw[k])>expected.tolerance)))code='E_ASSERT'
-  const report={...common,caseId:test.id,input,expected,actual,result:code?'失败':'通过',errorCode:code,evidence:[prefix+'.png',prefix+'.frames.json'],elapsedMs:performance.now()-start,manual:[],failures:code?[code,...errors]:[]}
-  await page.screenshot({path:prefix+'.png'});writeFileSync(prefix+'.frames.json',JSON.stringify(state));writeFileSync(prefix+'.json',JSON.stringify(report,null,2));validate('Report',report,level)
-  console.log(rev,test.id,actual,report.result,code,'Report validated')
-  if(test.id==='timeout'?code!=='E_TIMEOUT':!!code)process.exitCode=1
+  }
+  const list=run+'/content-'+index+'.tsv'
+  return {...suite,list,contentHash:manifest(run,list,...paths)}
+}
+
+async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepare>,test:Trial,mode:string,opts:Options){
+  const touch=mode==='touch',viewport=touch?{width:390,height:844}:{width:1280,height:720}
+  const page=await browser.newPage({viewport,hasTouch:touch,isMobile:touch,serviceWorkers:'block'})
+  page.setDefaultTimeout(12000)
+  const {level}=suite
+  const prefix=run+'/case-'+(summary.cases.length+1)
+  const log=recorder(page),errors:string[]=[],requests:object[]=[],failures:string[]=[]
+  const start=performance.now()
+  let code:string|null=null,ready=false
+  let measured:object={}
+  page.on('pageerror',e=>errors.push(String(e)))
+  page.on('response',r=>{
+    const path=new URL(r.url()).pathname
+    requests.push({path,status:r.status()})
+    if(!r.ok()) errors.push(r.status()+' '+path)
+  })
+  try{
+    await page.goto(base+'?id='+level.id+'&v='+level.revision)
+    await page.waitForSelector('canvas[data-ready],dialog[open]')
+    if(!await page.locator('canvas[data-ready]').count())
+      throw Error('E_LOAD '+await page.locator('dialog').innerText())
+    ready=true
+    const offset=test.kind==='solution'?opts.offset:0
+    await drive(page,touch,test,offset,log)
+  }catch(e){
+    code=String(e).match(/\bE_[A-Z_]+\b/)?.[0]??(ready?'E_INPUT':'E_LOAD')
+    failures.push(String(e))
+  }
+  const elapsedMs=performance.now()-start,actionMs=log.actionMs
+  try{
+    const state=await log.capture()
+    if(state.seed!==undefined&&state.seed!==level.seed) throw Error('E_TRACE /seed mismatch')
+    if(state.tick!==state.frames.at(-1)?.tick) throw Error('E_TRACE /tick mismatch')
+    if(!Array.isArray(state.input)) throw Error('E_TRACE /input missing')
+    const result=assess(state.frames,test.expected)
+    measured=result.actual
+    if(!code&&test.kind==='solution') requireInteraction(state.frames,state.input,result.actual.firstSettlementTick)
+    if(!code&&result.failures.length){
+      code='E_ASSERT'
+      failures.push(...result.failures)
+    }
+  }catch(e){
+    code??=String(e).includes('E_INTERACTION')?'E_INTERACTION':'E_TRACE'
+    failures.push(String(e))
+  }
+  const evidence=[prefix+'.frames.json',suite.list,run+'/build.tsv']
+  try{
+    await page.screenshot({path:prefix+'.png'})
+    evidence.push(prefix+'.png')
+  }catch(e){
+    code??='E_SCREENSHOT'
+    failures.push(String(e))
+  }
   await page.close()
- }
-}}finally{await browser.close()}
+  if(errors.length){
+    code??='E_BROWSER'
+    failures.push(...errors)
+  }
+  writeFileSync(evidence[0],JSON.stringify({...log.state,requests,errors,dispatch:log.input}))
+  const report={
+    schemaVersion:1,levelId:level.id,revision:level.revision,seed:level.seed,
+    runtimeVersion:summary.runtimeVersion,commit:summary.commit,buildHash:summary.buildHash,
+    device:'Edge '+browser.version()+' '+viewport.width+'x'+viewport.height+' '+mode,
+    caseId:test.id,input:log.input,expected:{...test.expected,timeoutMs:test.timeoutMs,observeMs:test.observeMs},
+    actual:{...measured,kind:test.kind,contentHash:suite.contentHash,actionMs,samples:log.state?.input,
+      observedSeed:log.state?.seed},
+    result:code?'失败':'通过',errorCode:code,evidence,elapsedMs,manual:[],failures
+  }
+  const path=prefix+'.json'
+  save(path,report)
+  const expectedTimeout=test.kind==='probe'&&code==='E_TIMEOUT'&&failures.length===1
+  summary.cases.push({path,id:level.id,revision:level.revision,seed:level.seed,mode,kind:test.kind,
+    caseId:test.id,result:report.result,code,expectedTimeout,firstFailure:failures[0]})
+  if(test.kind==='author') validateCaseReport(report,level,suite.documents.acceptance)
+  else validate('Report',report,level)
+  console.log(level.id,level.revision,level.seed,mode,test.kind,test.id,report.result,failures[0]??'',path)
+  if(test.kind==='probe'?!expectedTimeout:!!code) process.exitCode=1
+  flush()
+}
+
+async function main(){
+  const opts=options(summary.command)
+  summary.levels=opts.levels
+  summary.commit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()
+  summary.dirty=!!execFileSync('git',['status','--porcelain','--','.'],{encoding:'utf8'}).trim()
+  summary.buildHash=manifest('dist-test',run+'/build.tsv')
+  process.env.LEVELS=resolve(run,'levels')
+  const modulePath='./serve.mjs'
+  const {preview}=await import(modulePath)
+  const server:Server=preview('dist-test')
+  let browser:Browser|undefined
+  try{
+    await once(server,'listening')
+    const address=server.address()
+    if(!address||typeof address==='string') throw Error('E_SERVER /port')
+    const base='http://127.0.0.1:'+address.port+'/'
+    for(const [index,sel] of opts.selections.entries()){
+      try{
+        const suite=prepare(sel,opts,index)
+        browser??=await chromium.launch({channel:'msedge'})
+        for(const mode of opts.modes) for(const test of suite.trials)
+          await replay(browser,base,suite,test,mode,opts)
+      }catch(e){failure(sel.id+'/'+sel.revision+' '+String(e))}
+    }
+  }finally{
+    server.close()
+    await browser?.close()
+  }
+}
+await main().catch(failure).finally(flush)
