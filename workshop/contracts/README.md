@@ -42,7 +42,8 @@ node --import tsx contracts/cli.ts Level $third
 - `winCondition` 支持 `all`、`any` 的非空 `children` 及 `not`、`hold` 的 `child`，最多 32 层、1024 节点。按初始标签选择的集合不得为空。`still` 默认线速度上限 0.05 m/s、角速度上限 0.1 rad/s。`at`、`angle` 校验目标锚点距离和指定轴的最短角差。两个条件均需显式 `tolerance`。
 - `compare` 支持 `x/y/z/speed/angularSpeed` 数值属性和 `on/alive/locked/dragging` 布尔属性。布尔值仅允许 `==`、`!=`，坐标禁用这两个运算符。数值可用大小比较、`between` 闭区间或 `approx` 及显式容差。`eliminated`、`countInZone` 的比较值使用非负整数。空区可达成的清理条件必须在同一个 `hold → all` 下直接列出同标签的 `targetsValid`、`allReleased` 和对应区域 `countInZone == 0`，参见[协议示例](examples/level.json)。
 - 读取 `on` 的目标必须有 `click` 行为且 `action` 为 `toggle`。`eliminated` 的标签组中至少要有一个 `click` 目标的 `action` 为 `eliminate`。这两项在加载前检查，避免把无交互物体的默认值当作有效状态。
-- `onWin` 仅一次 `showSuccess`，可配置 `message` 及 `motion`。动画通过 `target` 指定现有物体，`to` 为世界坐标终点，`seconds` 最多 5 秒。使用 `art@1` 时，动画目标和有行为的物体必须各自绑定模型。更多正反例见 [M1 测试](m1.test.ts)。
+- `onWin` 仅一次 `showSuccess`，可配置 `message` 及 `motion`。动画通过 `target` 指定现有物体，`to` 为世界坐标终点，`seconds` 最多 5 秒。使用 `art@1` 时，动画目标和有行为的物体必须各自绑定模型。
+- 要验证整个模型越线时，在 `motion` 内声明 `"finish":{"axis":"x","direction":1,"line":1}`。轴为世界坐标 x/y/z，方向为 1 或 -1，终点线坐标在 ±100 米内。以模型实际渲染几何包围盒在该轴的最小值（负向取最大值）为尾端。起始尾端不可已越线，终点中心和尾端都须严格越线，否则报错并提供重试。演出只平移，保持获胜时的姿态。观测包 `presentation.history` 按渲染帧记录物理步、单调时间（毫秒）、呈现时间（秒）、世界位置及边界，末条 `pageShown` 表示成功页打开。暂停区间见 `pauses`。逻辑成功使用物理帧的 `events`，不依赖弹窗时间。
 
 ## 接口与边界
 

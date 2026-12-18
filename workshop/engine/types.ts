@@ -37,11 +37,15 @@ export type Condition = Versioned & (
   | ({type:'eliminated', tag:string} & Comparison)
   | ({type:'countInZone', tag:string, zone:string} & Comparison)
 )
+export type Motion = {
+  target:string, to:XYZ, seconds:number,
+  finish?:{axis:'x'|'y'|'z',direction:1|-1,line:number}
+}
 export type Level = {
   schemaVersion:number, id:string, revision:number, seed:number,
   scene:{template:string, gravity:XYZ, art?:string, title?:string, task?:string, camera?:'perspective'|'orthographic'},
   objects:Spec[], zones:Zone[], winCondition:Condition,
-  onWin:(Versioned & {type:'showSuccess', message?:string, motion?:{target:string, to:XYZ, seconds:number}})[]
+  onWin:(Versioned & {type:'showSuccess', message?:string, motion?:Motion})[]
 }
 export type RuleObject = {
   id:string, position:XYZ, rotation:XYZ, velocity:XYZ, angularVelocity:XYZ,

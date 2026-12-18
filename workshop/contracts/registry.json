@@ -708,7 +708,7 @@
         "type": "motion",
         "unit": "m,s",
         "default": null,
-        "range": "可选，目标 ID、世界终点 to、持续 seconds [0.001,5]"
+        "range": "可选，目标 ID、世界终点 to、持续 seconds [0.001,5]。可声明 finish 轴 x/y/z、方向 ±1、终点线 [-100,100]，按渲染模型尾端越线"
       }
     },
     "states": [],

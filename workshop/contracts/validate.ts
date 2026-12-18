@@ -195,6 +195,11 @@ function levelRefs(data: LevelData) {
   component(data.onWin[0], 'feedback', '/onWin/0')
   const motion = data.onWin[0].motion
   if (motion && !objects.has(motion.target)) fail('Level','/onWin/0/motion/target','E_REF',motion.target)
+  if (motion?.finish) {
+    const {axis,direction,line}=motion.finish
+    if (direction*(motion.to['xyz'.indexOf(axis)]-line)<=0)
+      fail('Level','/onWin/0/motion/finish/line','E_RANGE','destination must be beyond the finish plane')
+  }
 }
 
 /** Only case-based runs have an Acceptance document; solution and fault-injection runs use runner IDs. */

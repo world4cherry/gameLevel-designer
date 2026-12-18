@@ -10,5 +10,6 @@ it('requires a model binding even for a motion target without input behaviors',(
  expect(()=>validateArt(decorative,target)).toThrow('Art /placements E_MISSING onWin motion target item')
 })
 it.each<[string,(x:any)=>void]>([
+ ['markup in title',a=>a.title='<script>alert(1)</script>'],['control in label',a=>a.navigation[0].label='bad\nlabel'],
  ['missing permission',a=>a.assets[0].license='unknown'],['remote source',a=>a.assets[0].url='https://example.org'],['missing model',a=>a.placements[0].asset='demo/other@1'],['missing target',a=>a.placements[0].bind='x'],['invisible gameplay object',a=>delete a.placements[0].bind],['invalid size',a=>a.placements[0].extent=-3],['duplicate ID',a=>a.assets.push(a.assets[0])],['path traversal',a=>a.assets[0].id='../file'],['bad hash',a=>a.assets[0].sha256='bad'],['unknown version',a=>a.schemaVersion=2]
 ])('blocks %s',(_,fn)=>{const x=structuredClone(layout);fn(x);expect(()=>validateArt(x,level)).toThrow('Art')})

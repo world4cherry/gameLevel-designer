@@ -16,6 +16,17 @@ const base:Level = {
   onWin:[{type:'showSuccess',message:'完成',motion:{target:'item',to:[2,.1,0],seconds:5}}]
 }
 
+it('rejects invalid finish planes, directions and destinations before loading',()=>{
+  const motion=base.onWin[0].motion!
+  const check=(finish:unknown)=>validate('Level',{...base,onWin:[{type:'showSuccess',motion:{...motion,finish}}]})
+  const good={axis:'x',line:1,direction:1}
+  check(good)
+  check({...good,direction:-1,line:3})
+  for(const bad of [{axis:'w'},{direction:0},{line:2},{direction:-1},{line:101},{code:'alert()'}]){
+    expect(()=>check({...good,...bad})).toThrow('/onWin/0/motion/finish/')
+  }
+})
+
 describe('M1 authoring',()=>{
   it('matches the executable schema and all seven catalog categories',()=>{
     const all=findCapabilities()

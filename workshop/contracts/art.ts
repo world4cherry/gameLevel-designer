@@ -1,5 +1,5 @@
 import Ajv from 'ajv'
-const key={type:'string',pattern:'^[a-z0-9-]+/[a-z0-9-]+@[1-9][0-9]*$'},text={type:'string',minLength:1,maxLength:80},color={type:'string',pattern:'^#[a-fA-F0-9]{6}$'}
+const key={type:'string',pattern:'^[a-z0-9-]+/[a-z0-9-]+@[1-9][0-9]*$'},text={type:'string',minLength:1,maxLength:80,pattern:'^[^<>\\u0000-\\u001F]+$'},color={type:'string',pattern:'^#[a-fA-F0-9]{6}$'}
 const vec={type:'array',minItems:3,maxItems:3,items:{type:'number',minimum:-30,maximum:30}}
 const record=(properties:Record<string,unknown>,required=Object.keys(properties))=>({type:'object',additionalProperties:false,properties,required})
 const array=(items:object,maxItems=80)=>({type:'array',minItems:1,maxItems,items})

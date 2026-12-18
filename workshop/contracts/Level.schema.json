@@ -115,6 +115,14 @@
             "properties": {
               "target": {"$ref":"#/definitions/id"},
               "to": {"$ref":"#/definitions/vector"},
+              "finish": {
+                "type":"object","additionalProperties":false,"required":["axis","direction","line"],
+                "properties":{
+                  "axis":{"enum":["x","y","z"]},
+                  "direction":{"enum":[-1,1]},
+                  "line":{"type":"number","minimum":-100,"maximum":100}
+                }
+              },
               "seconds": {"type":"number","minimum":0.001,"maximum":5}
             }
           }
