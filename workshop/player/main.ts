@@ -224,14 +224,15 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
     action.before(stepButton)
     // Polling a target must not clone thousands of older snapshots per input.
     // No argument retains the full read-only export. -1 reads the last tick.
+    // -2 is the live inspector. Avoid cloning thousands of input and render samples on every poll.
     Object.assign(window,{observe:(since=0)=>structuredClone({...ui.observe!(),
-      frames:since===-1?sim.frames.slice(-1):since>0?sim.frames.filter(f=>f.tick>=since):sim.frames,
-      input:input.samples,audioEvents,
+      frames:since===-1||since===-2?sim.frames.slice(-1):since>0?sim.frames.filter(f=>f.tick>=since):sim.frames,
+      input:since===-2?input.samples.slice(-1):input.samples,audioEvents:since===-2?[]:audioEvents,
       diagnostics:metrics!.read(sim.hold.detail,sim.frames.at(-1)!.objects,readyAt),
       tick:sim.tick,paused:clock.paused,detail:sim.hold.detail,
       gesture:input.gesture,liftProgress:input.liftProgress,carryHeight:input.carryHeight,
-      seed:level.seed,dt,ready,readyAt,pauses,draws,
-      presentation:{active:clock.presenting,started:history[0]?.time,history,elapsed:clock.elapsed},rendered})})
+      seed:level.seed,dt,ready,readyAt,pauses:since===-2?[]:pauses,draws:since===-2?[]:draws,
+      presentation:{active:clock.presenting,started:history[0]?.time,history:since===-2?[]:history,elapsed:clock.elapsed},rendered})})
   }
   render()
   raf=requestAnimationFrame(draw)
