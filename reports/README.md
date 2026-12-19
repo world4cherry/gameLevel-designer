@@ -1,5 +1,7 @@
 # 开发记录与历史快照
 
+[当前试玩版本与第二阶段验收](interaction-phase2.md) · [第二阶段测量与版本摘要](interaction-phase2.json) · [第一阶段](interaction.md) · [三关首版](m1-levels.md)
+
 [M1 基座首轮开发报告](m1-basics.md) · [浏览器用例与失败历史](m1-basics.json)。以下历史快照的构建清单仅用于复现旧版。
 
 ## M0 集成快照说明 · 2026-12-18

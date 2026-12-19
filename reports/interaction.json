@@ -1,0 +1,404 @@
+{
+  "date": "2026-12-19",
+  "base": "5b79d02 + working tree",
+  "scope": "开发自验",
+  "browser": "159.0.4402.55",
+  "dist": "47c3949769de1f5cc4199ec0261b7cf550afeb6b2fe218a8b4e6d675213dd707",
+  "observe": "4d93ddbcc4edc5395db0ed0529dfb4be1f0542c81312e12ee30dac0c6cb921a6",
+  "tests": {
+    "normal": 287,
+    "observe": 288,
+    "browser": 26
+  },
+  "zip": "b45b2ebce0bb5ec61c1bfbc8ad3871a87777114b172db3f514f13a791047b1db",
+  "files": [
+    {
+      "name": "index.html",
+      "sha256": "92ca2f06151ad7893274a3bbc5413b2b0965ec18f0139fe315b7361cc2da8ab0",
+      "network": [],
+      "errors": []
+    },
+    {
+      "name": "interaction.html",
+      "sha256": "cd0c877299cb8416ec89400c86427392321f729298efddaf374138eb1b5c36c9",
+      "network": [],
+      "errors": []
+    }
+  ],
+  "paths": {
+    "lab": "evidence/interaction-1797612648907/",
+    "desk": "evidence/desk-drag-1797612518281/",
+    "restart": "evidence/restart-1797612551700/",
+    "screens": "evidence/screens-1797612444394/",
+    "offline": "evidence/offline-1797612567148/",
+    "basics": "evidence/basics-1797612575127/"
+  },
+  "data": {
+    "L01/2": {
+      "level": "2dfa5c0abaede95a99b04029b873bc0590bcd4ce58afdf8f0ec0d439990e2d91",
+      "art": "0514ade55f5679ad121bfeb6d1ffe1ecb0d2749a9e6f42d6a76cc32cc6e2e5ab",
+      "preview": "1eb581fcc0a21f886ee3627e35e221e1ddf1c6c7420352e441215b2076848bb1"
+    },
+    "L02/2": {
+      "level": "dd3ee0df03e110a5ad91c68f4c413b426090a0532d9e19f381493620474cf60a",
+      "art": "8eab0d53088d9f550c574e4888785b32894de2fe354817c34f1f3f83bd0e618d",
+      "preview": "214a9def28b219c16a7ef2715c2e819cd3b04d4a55e844aaa680ea345bb62535"
+    },
+    "L03/2": {
+      "level": "1cb1b727a0504d3375f49ed160db3ccb50fdca2d7aa79dc7056be266f5d03085",
+      "art": "3e77e6a066446501a4aec6d1ed986a84655a3372b8223e2ee1070035ce852738",
+      "preview": "d67bff688bb18da69dc463909a9fec26f7347a467195cdb136d31c98bff60a74"
+    },
+    "interaction/1": {
+      "level": "e75a4880a97de6645cb39dcd031862ab5ddf58101d42778290bba9d5467d4ca9",
+      "art": "ba9c535374f3341513037c4972bab6b160de9b0f2174cd2923eae58328e52102",
+      "preview": "91128cdf57c34099249d94691f13131a37d748094f1a1d3aabf4e744c61703b8"
+    }
+  },
+  "series": [
+    {
+      "id": "L01",
+      "revision": "2",
+      "group": "negative",
+      "path": "evidence/replay-1797612397255-kQ13zO",
+      "seed": 61501,
+      "count": 6,
+      "summary": "951ffa63d8fd95af2de8c0905f979110dbc334c5f9db84a625b93d6415f96b4e"
+    },
+    {
+      "id": "L01",
+      "revision": "2",
+      "group": "normal-1",
+      "path": "evidence/replay-1797612441233-tMB0y4",
+      "seed": 61501,
+      "count": 2,
+      "summary": "1ba597cbcbae9b018482cca4c86027c18f59c74df4c9909a12fb1176a63621a3"
+    },
+    {
+      "id": "L01",
+      "revision": "2",
+      "group": "normal-2",
+      "path": "evidence/replay-1797612462650-LtVa23",
+      "seed": 61501,
+      "count": 2,
+      "summary": "e5a71a7c23d7e4b4e95af393b9aa7babff93f03f6c01f207812507bd81d752e7"
+    },
+    {
+      "id": "L01",
+      "revision": "2",
+      "group": "normal-3",
+      "path": "evidence/replay-1797612483797-MEGcpM",
+      "seed": 61501,
+      "count": 2,
+      "summary": "37787acf4b69271160cba8a1878b7fcc374ae52b44e9e9ab19278a1d40db2b42"
+    },
+    {
+      "id": "L01",
+      "revision": "2",
+      "group": "offset",
+      "path": "evidence/replay-1797612505858-Af5ziL",
+      "seed": 61501,
+      "count": 1,
+      "summary": "86ffe7acd2a22ac2edb1446dc29bdf4e64155329e39046021a234afa53e5960a"
+    },
+    {
+      "id": "L02",
+      "revision": "2",
+      "group": "negative",
+      "path": "evidence/replay-1797612412252-3hSxAe",
+      "seed": 61502,
+      "count": 8,
+      "summary": "38327015d37004f8c67ce3f73671993035abed52c5531db41fdb7b395578b701"
+    },
+    {
+      "id": "L02",
+      "revision": "2",
+      "group": "normal-1",
+      "path": "evidence/replay-1797612456731-jtTR3y",
+      "seed": 61502,
+      "count": 2,
+      "summary": "5946c36bff4aa546677d771dc72dd3b73012063375c28e46c2468fba57d2824d"
+    },
+    {
+      "id": "L02",
+      "revision": "2",
+      "group": "normal-2",
+      "path": "evidence/replay-1797612475471-cy1Byx",
+      "seed": 61502,
+      "count": 2,
+      "summary": "fb93bdee28423285815eaebf5a18ed95a4722e37011937a11c5c5e4e07c1ed10"
+    },
+    {
+      "id": "L02",
+      "revision": "2",
+      "group": "normal-3",
+      "path": "evidence/replay-1797612494851-Jtkpd1",
+      "seed": 61502,
+      "count": 2,
+      "summary": "437e1a70f7eb9c5a2f64cb01ec62728791024f202d99917bcd822ef5d70da0c4"
+    },
+    {
+      "id": "L02",
+      "revision": "2",
+      "group": "offset",
+      "path": "evidence/replay-1797612514529-hiRSRG",
+      "seed": 61502,
+      "count": 1,
+      "summary": "674699a91794158e4ea31f47733b7a16e14b1551631897a65393da76bf55cd80"
+    },
+    {
+      "id": "L03",
+      "revision": "2",
+      "group": "negative",
+      "path": "evidence/replay-1797612525196-7ENFUd",
+      "seed": 42,
+      "count": 6,
+      "summary": "e4d0cca9a7e87f0f9e82a44a4b89932a7dad90d460bbfa81e2193bdec6ef5d86"
+    },
+    {
+      "id": "L03",
+      "revision": "2",
+      "group": "normal-1",
+      "path": "evidence/replay-1797612541985-FZLxTP",
+      "seed": 42,
+      "count": 2,
+      "summary": "632fb681e34f7764209f084f0db82c344f907adcc724d04d11f96c04dd039981"
+    },
+    {
+      "id": "L03",
+      "revision": "2",
+      "group": "normal-2",
+      "path": "evidence/replay-1797612549272-omaKRx",
+      "seed": 43,
+      "count": 2,
+      "summary": "3a24f1769090b996e67a7aed55b0641c89d60ddef2978853fef08f05f96651a5"
+    },
+    {
+      "id": "L03",
+      "revision": "2",
+      "group": "normal-3",
+      "path": "evidence/replay-1797612556622-PiU1gl",
+      "seed": 44,
+      "count": 2,
+      "summary": "64b9f20a56335eddeb58ad7dbe865438b3f31842fe94736631f7ce4f6accb32f"
+    },
+    {
+      "id": "L03",
+      "revision": "2",
+      "group": "offset",
+      "path": "evidence/replay-1797612563921-ex8I6u",
+      "seed": 42,
+      "count": 1,
+      "summary": "8badd8bbeebfa72988e3443648a94ce5b59282a8fa912addbf855a1afc2f7493"
+    }
+  ],
+  "measurements": {
+    "mouse": {
+      "stack": {
+        "tick": 336,
+        "events": [
+          336
+        ],
+        "elapsed": 60,
+        "orbit": {
+          "yaw": 0,
+          "pitch": 50.19442890773481,
+          "zoom": 1
+        },
+        "ok": true,
+        "links": [
+          {
+            "from": "mat",
+            "to": "cube-1",
+            "overlap": 1,
+            "gap": -0.0000502467155456543,
+            "up": 1
+          },
+          {
+            "from": "cube-1",
+            "to": "cube-0",
+            "overlap": 0.9999837444771256,
+            "gap": -0.00023353099822998047,
+            "up": 1
+          },
+          {
+            "from": "cube-0",
+            "to": "cube-2",
+            "overlap": 0.9998631116205747,
+            "gap": -0.00013363361358642578,
+            "up": 1
+          }
+        ],
+        "heightRatio": 2.999514637999513
+      },
+      "pushes": 6,
+      "audio": [
+        {
+          "tick": 66,
+          "from": "slider",
+          "to": "ball",
+          "played": true
+        },
+        {
+          "tick": 91,
+          "from": "slider",
+          "to": "ball",
+          "played": true
+        },
+        {
+          "tick": 93,
+          "from": "side",
+          "to": "ball",
+          "played": true
+        },
+        {
+          "tick": 95,
+          "from": "mat",
+          "to": "ball",
+          "played": true
+        }
+      ],
+      "book": [
+        1.1500006914138794,
+        0.3293333947658539,
+        0.80998694896698
+      ],
+      "low": {
+        "tick": 305,
+        "events": [
+          305
+        ],
+        "elapsed": 60,
+        "orbit": {
+          "yaw": 0,
+          "pitch": 30,
+          "zoom": 1
+        },
+        "ok": true,
+        "links": [
+          {
+            "from": "mat",
+            "to": "cube-1",
+            "overlap": 1,
+            "gap": -0.0000502467155456543,
+            "up": 1
+          },
+          {
+            "from": "cube-1",
+            "to": "cube-0",
+            "overlap": 0.9999669286973083,
+            "gap": -0.00023353099822998047,
+            "up": 1
+          },
+          {
+            "from": "cube-0",
+            "to": "cube-2",
+            "overlap": 0.9997169244233435,
+            "gap": -0.00013363361358642578,
+            "up": 1
+          }
+        ],
+        "heightRatio": 2.999514637999513
+      },
+      "pen-gold": {
+        "gapPx": 0.0000057005685221156455,
+        "slideMetres": 0.7237586975097665,
+        "maxStepMetres": 0.11504706070900356,
+        "maxStepPixels": 8.088156995299645,
+        "locked": true
+      },
+      "pen-plum": {
+        "gapPx": 4.0239308418676956e-7,
+        "slideMetres": 0.7757656574249248,
+        "maxStepMetres": 0.10000008713247704,
+        "maxStepPixels": 7.030309155980206,
+        "locked": true
+      }
+    },
+    "touch": {
+      "stack": {
+        "tick": 384,
+        "events": [
+          384
+        ],
+        "elapsed": 60,
+        "orbit": {
+          "yaw": 0,
+          "pitch": 50.19442890773481,
+          "zoom": 1
+        },
+        "ok": true,
+        "links": [
+          {
+            "from": "mat",
+            "to": "cube-1",
+            "overlap": 1,
+            "gap": -0.0000502467155456543,
+            "up": 1
+          },
+          {
+            "from": "cube-1",
+            "to": "cube-0",
+            "overlap": 0.9999853818024694,
+            "gap": -0.00023353099822998047,
+            "up": 1
+          },
+          {
+            "from": "cube-0",
+            "to": "cube-2",
+            "overlap": 0.9998630507582077,
+            "gap": -0.00013363361358642578,
+            "up": 1
+          }
+        ],
+        "heightRatio": 2.999514637999513
+      },
+      "pushes": 6,
+      "audio": [
+        {
+          "tick": 95,
+          "from": "slider",
+          "to": "ball",
+          "played": true
+        },
+        {
+          "tick": 122,
+          "from": "slider",
+          "to": "ball",
+          "played": true
+        },
+        {
+          "tick": 131,
+          "from": "slider",
+          "to": "ball",
+          "played": true
+        },
+        {
+          "tick": 131,
+          "from": "side",
+          "to": "ball",
+          "played": true
+        }
+      ],
+      "book": [
+        1.149999737739563,
+        0.3292819559574127,
+        0.8099867105484009
+      ],
+      "pen-gold": {
+        "gapPx": 0.0000033463929298704898,
+        "slideMetres": 0.7235717773437487,
+        "maxStepMetres": 0.11504675226094113,
+        "maxStepPixels": 4.747961204419793,
+        "locked": true
+      },
+      "pen-plum": {
+        "gapPx": 2.362158966207062e-7,
+        "slideMetres": 0.7759637832641598,
+        "maxStepMetres": 0.1000000413429209,
+        "maxStepPixels": 4.12698583319991,
+        "locked": true
+      }
+    }
+  }
+}

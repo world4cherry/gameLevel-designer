@@ -1,0 +1,666 @@
+{
+  "date": "2026-12-19",
+  "base": "5b79d02549b6cefa89cd0788828b6a7d9bbf9563",
+  "uncommitted": true,
+  "runtime": "0.2.0",
+  "browser": "Edge 159.0.4402.55",
+  "sha256": {
+    "source": "965d27dc876e48ca9a98cde0db9eeef342f140707cdacc781043227b21613459",
+    "release": "b0df0518ab0ff6154ee0802d4a79853fd519a5302d4ab669e33834b83563346a",
+    "observe": "f03781a50bca994cacac3b99194ae6367342c1e549c16dde652cb98b70f28af1",
+    "levels": "c3f06efc42f413a860e63ca50e9ac7c16d2ff28d16f67694a24643903754d0eb",
+    "portable": "31fe7a729bf504bd92d3c844996e1177442c340465e6b3f3b180816e20f267a2",
+    "archive": "9d98e9b897257049a6bebbee6b14588ef789859b7b1ab82112d61d3dde83b113"
+  },
+  "tests": {
+    "normal": 211,
+    "observe": 212,
+    "browser": 26,
+    "simulationBoundaries": 7,
+    "positive": 18,
+    "negative": 20,
+    "offset": 3,
+    "restart": 3
+  },
+  "evidence": {
+    "matrix": "evidence/series-yI3Dl9",
+    "browser": "evidence/basics-1797610201871",
+    "restart": "evidence/restart-1797610436023",
+    "screens": "evidence/screens-1797609998576",
+    "portable": "evidence/portable-1797610074632",
+    "simulation": "evidence/boundaries"
+  },
+  "cases": [
+    {
+      "id": "L01",
+      "revision": 1,
+      "seed": 61501,
+      "mode": "mouse",
+      "group": "negative",
+      "case": "missing-mug",
+      "report": "evidence/replay-1797609918769-K1TXF6/case-1.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": null
+    },
+    {
+      "id": "L01",
+      "revision": 1,
+      "seed": 61501,
+      "mode": "mouse",
+      "group": "negative",
+      "case": "wrong-outline",
+      "report": "evidence/replay-1797609918769-K1TXF6/case-2.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": null
+    },
+    {
+      "id": "L01",
+      "revision": 1,
+      "seed": 61501,
+      "mode": "mouse",
+      "group": "negative",
+      "case": "held-mug",
+      "report": "evidence/replay-1797609918769-K1TXF6/case-3.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": null
+    },
+    {
+      "id": "L01",
+      "revision": 1,
+      "seed": 61501,
+      "mode": "touch",
+      "group": "negative",
+      "case": "missing-mug",
+      "report": "evidence/replay-1797609918769-K1TXF6/case-4.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": null
+    },
+    {
+      "id": "L01",
+      "revision": 1,
+      "seed": 61501,
+      "mode": "touch",
+      "group": "negative",
+      "case": "wrong-outline",
+      "report": "evidence/replay-1797609918769-K1TXF6/case-5.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": null
+    },
+    {
+      "id": "L01",
+      "revision": 1,
+      "seed": 61501,
+      "mode": "touch",
+      "group": "negative",
+      "case": "held-mug",
+      "report": "evidence/replay-1797609918769-K1TXF6/case-6.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": null
+    },
+    {
+      "id": "L01",
+      "revision": 1,
+      "seed": 61501,
+      "mode": "mouse",
+      "group": "normal-1",
+      "case": "solve",
+      "report": "evidence/replay-1797609960162-1AFvCg/case-1.json",
+      "firstEvent": 439,
+      "events": 1,
+      "code": null
+    },
+    {
+      "id": "L01",
+      "revision": 1,
+      "seed": 61501,
+      "mode": "touch",
+      "group": "normal-1",
+      "case": "solve",
+      "report": "evidence/replay-1797609960162-1AFvCg/case-2.json",
+      "firstEvent": 499,
+      "events": 1,
+      "code": null
+    },
+    {
+      "id": "L01",
+      "revision": 1,
+      "seed": 61501,
+      "mode": "mouse",
+      "group": "normal-2",
+      "case": "solve",
+      "report": "evidence/replay-1797609979926-FrZ4E6/case-1.json",
+      "firstEvent": 439,
+      "events": 1,
+      "code": null
+    },
+    {
+      "id": "L01",
+      "revision": 1,
+      "seed": 61501,
+      "mode": "touch",
+      "group": "normal-2",
+      "case": "solve",
+      "report": "evidence/replay-1797609979926-FrZ4E6/case-2.json",
+      "firstEvent": 501,
+      "events": 1,
+      "code": null
+    },
+    {
+      "id": "L01",
+      "revision": 1,
+      "seed": 61501,
+      "mode": "mouse",
+      "group": "normal-3",
+      "case": "solve",
+      "report": "evidence/replay-1797609999847-GJZk0L/case-1.json",
+      "firstEvent": 438,
+      "events": 1,
+      "code": null
+    },
+    {
+      "id": "L01",
+      "revision": 1,
+      "seed": 61501,
+      "mode": "touch",
+      "group": "normal-3",
+      "case": "solve",
+      "report": "evidence/replay-1797609999847-GJZk0L/case-2.json",
+      "firstEvent": 503,
+      "events": 1,
+      "code": null
+    },
+    {
+      "id": "L01",
+      "revision": 1,
+      "seed": 61501,
+      "mode": "touch",
+      "group": "offset",
+      "case": "solve",
+      "report": "evidence/replay-1797610019853-Kg3aep/case-1.json",
+      "firstEvent": 506,
+      "events": 1,
+      "code": null,
+      "offset": [
+        4.000003633045026,
+        -0.000012000422543678724
+      ],
+      "exact": true
+    },
+    {
+      "id": "L02",
+      "revision": 1,
+      "seed": 61502,
+      "mode": "mouse",
+      "group": "negative",
+      "case": "edge-overlap",
+      "report": "evidence/replay-1797610031165-JLxNMx/case-1.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": null
+    },
+    {
+      "id": "L02",
+      "revision": 1,
+      "seed": 61502,
+      "mode": "mouse",
+      "group": "negative",
+      "case": "held-log",
+      "report": "evidence/replay-1797610031165-JLxNMx/case-2.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": null
+    },
+    {
+      "id": "L02",
+      "revision": 1,
+      "seed": 61502,
+      "mode": "mouse",
+      "group": "negative",
+      "case": "outside-reset",
+      "report": "evidence/replay-1797610031165-JLxNMx/case-3.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": null
+    },
+    {
+      "id": "L02",
+      "revision": 1,
+      "seed": 61502,
+      "mode": "mouse",
+      "group": "negative",
+      "case": "return-before-clear",
+      "report": "evidence/replay-1797610031165-JLxNMx/case-4.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": null
+    },
+    {
+      "id": "L02",
+      "revision": 1,
+      "seed": 61502,
+      "mode": "touch",
+      "group": "negative",
+      "case": "edge-overlap",
+      "report": "evidence/replay-1797610031165-JLxNMx/case-5.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": null
+    },
+    {
+      "id": "L02",
+      "revision": 1,
+      "seed": 61502,
+      "mode": "touch",
+      "group": "negative",
+      "case": "held-log",
+      "report": "evidence/replay-1797610031165-JLxNMx/case-6.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": null
+    },
+    {
+      "id": "L02",
+      "revision": 1,
+      "seed": 61502,
+      "mode": "touch",
+      "group": "negative",
+      "case": "outside-reset",
+      "report": "evidence/replay-1797610031165-JLxNMx/case-7.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": null
+    },
+    {
+      "id": "L02",
+      "revision": 1,
+      "seed": 61502,
+      "mode": "touch",
+      "group": "negative",
+      "case": "return-before-clear",
+      "report": "evidence/replay-1797610031165-JLxNMx/case-8.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": null
+    },
+    {
+      "id": "L02",
+      "revision": 1,
+      "seed": 61502,
+      "mode": "mouse",
+      "group": "normal-1",
+      "case": "solve",
+      "report": "evidence/replay-1797610074133-GCZPOk/case-1.json",
+      "firstEvent": 202,
+      "events": 1,
+      "code": null
+    },
+    {
+      "id": "L02",
+      "revision": 1,
+      "seed": 61502,
+      "mode": "touch",
+      "group": "normal-1",
+      "case": "solve",
+      "report": "evidence/replay-1797610074133-GCZPOk/case-2.json",
+      "firstEvent": 229,
+      "events": 1,
+      "code": null
+    },
+    {
+      "id": "L02",
+      "revision": 1,
+      "seed": 61502,
+      "mode": "mouse",
+      "group": "normal-2",
+      "case": "solve",
+      "report": "evidence/replay-1797610093272-Ebzhww/case-1.json",
+      "firstEvent": 197,
+      "events": 1,
+      "code": null
+    },
+    {
+      "id": "L02",
+      "revision": 1,
+      "seed": 61502,
+      "mode": "touch",
+      "group": "normal-2",
+      "case": "solve",
+      "report": "evidence/replay-1797610093272-Ebzhww/case-2.json",
+      "firstEvent": 226,
+      "events": 1,
+      "code": null
+    },
+    {
+      "id": "L02",
+      "revision": 1,
+      "seed": 61502,
+      "mode": "mouse",
+      "group": "normal-3",
+      "case": "solve",
+      "report": "evidence/replay-1797610112097-3N8sEM/case-1.json",
+      "firstEvent": 198,
+      "events": 1,
+      "code": null
+    },
+    {
+      "id": "L02",
+      "revision": 1,
+      "seed": 61502,
+      "mode": "touch",
+      "group": "normal-3",
+      "case": "solve",
+      "report": "evidence/replay-1797610112097-3N8sEM/case-2.json",
+      "firstEvent": 224,
+      "events": 1,
+      "code": null
+    },
+    {
+      "id": "L02",
+      "revision": 1,
+      "seed": 61502,
+      "mode": "touch",
+      "group": "offset",
+      "case": "solve",
+      "report": "evidence/replay-1797610130708-7I7E1d/case-1.json",
+      "firstEvent": 227,
+      "events": 1,
+      "code": null,
+      "offset": [
+        4.00000292157371,
+        0.000012367731358153833
+      ],
+      "exact": true
+    },
+    {
+      "id": "L03",
+      "revision": 1,
+      "seed": 42,
+      "mode": "mouse",
+      "group": "negative",
+      "case": "background",
+      "report": "evidence/replay-1797610140745-jkMhA3/case-1.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": null
+    },
+    {
+      "id": "L03",
+      "revision": 1,
+      "seed": 42,
+      "mode": "mouse",
+      "group": "negative",
+      "case": "one-only",
+      "report": "evidence/replay-1797610140745-jkMhA3/case-2.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": null
+    },
+    {
+      "id": "L03",
+      "revision": 1,
+      "seed": 42,
+      "mode": "mouse",
+      "group": "negative",
+      "case": "same-spot",
+      "report": "evidence/replay-1797610140745-jkMhA3/case-3.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": null
+    },
+    {
+      "id": "L03",
+      "revision": 1,
+      "seed": 42,
+      "mode": "touch",
+      "group": "negative",
+      "case": "background",
+      "report": "evidence/replay-1797610140745-jkMhA3/case-4.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": null
+    },
+    {
+      "id": "L03",
+      "revision": 1,
+      "seed": 42,
+      "mode": "touch",
+      "group": "negative",
+      "case": "one-only",
+      "report": "evidence/replay-1797610140745-jkMhA3/case-5.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": null
+    },
+    {
+      "id": "L03",
+      "revision": 1,
+      "seed": 42,
+      "mode": "touch",
+      "group": "negative",
+      "case": "same-spot",
+      "report": "evidence/replay-1797610140745-jkMhA3/case-6.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": null
+    },
+    {
+      "id": "L03",
+      "revision": 1,
+      "seed": 42,
+      "mode": "mouse",
+      "group": "normal-1",
+      "case": "solve",
+      "report": "evidence/replay-1797610156614-cS4i6V/case-1.json",
+      "firstEvent": 101,
+      "events": 1,
+      "code": null
+    },
+    {
+      "id": "L03",
+      "revision": 1,
+      "seed": 42,
+      "mode": "touch",
+      "group": "normal-1",
+      "case": "solve",
+      "report": "evidence/replay-1797610156614-cS4i6V/case-2.json",
+      "firstEvent": 104,
+      "events": 1,
+      "code": null
+    },
+    {
+      "id": "L03",
+      "revision": 1,
+      "seed": 43,
+      "mode": "mouse",
+      "group": "normal-2",
+      "case": "solve",
+      "report": "evidence/replay-1797610163673-kGXogJ/case-1.json",
+      "firstEvent": 102,
+      "events": 1,
+      "code": null
+    },
+    {
+      "id": "L03",
+      "revision": 1,
+      "seed": 43,
+      "mode": "touch",
+      "group": "normal-2",
+      "case": "solve",
+      "report": "evidence/replay-1797610163673-kGXogJ/case-2.json",
+      "firstEvent": 106,
+      "events": 1,
+      "code": null
+    },
+    {
+      "id": "L03",
+      "revision": 1,
+      "seed": 44,
+      "mode": "mouse",
+      "group": "normal-3",
+      "case": "solve",
+      "report": "evidence/replay-1797610170574-KsKEkR/case-1.json",
+      "firstEvent": 101,
+      "events": 1,
+      "code": null
+    },
+    {
+      "id": "L03",
+      "revision": 1,
+      "seed": 44,
+      "mode": "touch",
+      "group": "normal-3",
+      "case": "solve",
+      "report": "evidence/replay-1797610170574-KsKEkR/case-2.json",
+      "firstEvent": 104,
+      "events": 1,
+      "code": null
+    },
+    {
+      "id": "L03",
+      "revision": 1,
+      "seed": 42,
+      "mode": "touch",
+      "group": "offset",
+      "case": "solve",
+      "report": "evidence/replay-1797610320502-WawOeU/case-1.json",
+      "firstEvent": 109,
+      "events": 1,
+      "code": null,
+      "offset": [
+        4.000000968812017,
+        0.000011777628458276013
+      ],
+      "exact": true
+    }
+  ],
+  "excluded": [
+    {
+      "id": "L03",
+      "revision": 1,
+      "seed": 42,
+      "mode": "touch",
+      "group": "offset",
+      "case": "solve",
+      "report": "evidence/replay-1797610177474-DfFecZ/case-1.json",
+      "firstEvent": 106,
+      "events": 1,
+      "code": null,
+      "offset": [
+        4.388580201164146,
+        -0.8977492629796302
+      ],
+      "exact": false
+    },
+    {
+      "id": "L03",
+      "revision": 1,
+      "seed": 42,
+      "mode": "touch",
+      "group": "offset-aligned",
+      "case": "solve",
+      "report": "evidence/replay-1797610290902-57njf1/case-1.json",
+      "firstEvent": null,
+      "events": 0,
+      "code": "E_OFFSET",
+      "offset": [
+        4.388580746120894,
+        -0.89773732791366
+      ],
+      "exact": false
+    },
+    {
+      "id": "L01",
+      "revision": 1,
+      "seed": 61501,
+      "mode": "touch",
+      "group": "offset-tool-regression",
+      "case": "solve",
+      "report": "evidence/replay-1797610515575-LqvAeL/case-1.json",
+      "firstEvent": 501,
+      "events": 1,
+      "code": null,
+      "offset": [
+        4.000003633045026,
+        -0.000012000422543678724
+      ],
+      "exact": true
+    },
+    {
+      "id": "L02",
+      "revision": 1,
+      "seed": 61502,
+      "mode": "touch",
+      "group": "offset-tool-regression",
+      "case": "solve",
+      "report": "evidence/replay-1797610533639-Mi0dBz/case-1.json",
+      "firstEvent": 291,
+      "events": 1,
+      "code": null,
+      "offset": [
+        4.00000292157371,
+        0.000012367731358153833
+      ],
+      "exact": true
+    },
+    {
+      "id": "L03",
+      "revision": 1,
+      "seed": 42,
+      "mode": "touch",
+      "group": "offset-tool-regression",
+      "case": "solve",
+      "report": "evidence/replay-1797610553448-5H8jDd/case-1.json",
+      "firstEvent": 107,
+      "events": 1,
+      "code": null,
+      "offset": [
+        4.000000423855269,
+        -0.0000017322105350103811
+      ],
+      "exact": true
+    }
+  ],
+  "faults": {
+    "sha256": "7d13e1958bf40fc6ded59f1878c2e5aeb995f05c5298caf909111b5fb9295e03",
+    "records": [
+      {
+        "id": "L01",
+        "diff": "bd58df550101dec3b6620cb3ac545a550e50e19a723bd3af8954b27a6f7758e8",
+        "prefix": "067f4d9c701a14a2834c1683259d77dd271fa0015a084930f19b97fdeddb5c6e",
+        "original": "f03781a50bca994cacac3b99194ae6367342c1e549c16dde652cb98b70f28af1",
+        "mutant": "f03781a50bca994cacac3b99194ae6367342c1e549c16dde652cb98b70f28af1",
+        "recovered": "f03781a50bca994cacac3b99194ae6367342c1e549c16dde652cb98b70f28af1",
+        "firstEvent": 110
+      },
+      {
+        "id": "L02",
+        "diff": "84f3cde8df601cecc0b2c51c000ccfb0d4c7bf68860791a844ea2c165982d811",
+        "prefix": "8f6ea27b8e9c085cd13bab6572e03f1c4029cd78c372aca588f8796b29086d9e",
+        "original": "f03781a50bca994cacac3b99194ae6367342c1e549c16dde652cb98b70f28af1",
+        "mutant": "5f04b6cf8b976ce917e16233ce41fcf8972f2790296d328276a76e47df3dfe0a",
+        "recovered": "f03781a50bca994cacac3b99194ae6367342c1e549c16dde652cb98b70f28af1",
+        "firstEvent": 148
+      },
+      {
+        "id": "L03",
+        "diff": "7b7929388adc2d726394d5a31273b7a8a47d2d6ac8b0daac8d2c956ad2c80dbc",
+        "prefix": "7a8d08c8a60a041b939e735021792e4315bb04f3b1bc3457f9aefdafbf6f3f05",
+        "original": "f03781a50bca994cacac3b99194ae6367342c1e549c16dde652cb98b70f28af1",
+        "mutant": "f03781a50bca994cacac3b99194ae6367342c1e549c16dde652cb98b70f28af1",
+        "recovered": "f03781a50bca994cacac3b99194ae6367342c1e549c16dde652cb98b70f28af1",
+        "firstEvent": 57
+      }
+    ]
+  },
+  "qa": {
+    "records": "4a0afbea50cb8d09c9aac5187f05feace7ec95b619a6184d501d9ffc570f4878",
+    "additional": "b74d104d640d6885838d7c7498fafea3e6591c1e22ff287c8d74397a46d71a02",
+    "receipt": "0cb73bc6ebb5e285ba9c7fc379b74abad0473fb0f73e9317bd54ff139043d617"
+  }
+}
