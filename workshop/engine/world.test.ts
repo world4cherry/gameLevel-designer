@@ -1,4 +1,5 @@
 import R from '@dimforge/rapier3d-compat'
+import {Vector3} from 'three'
 import {afterEach,beforeAll,expect,it} from 'vitest'
 import {simulate,type Sim,type Level,type Spec,type XYZ} from './world'
 import lab from '../../production/levels/lab/1/level.json'
@@ -126,6 +127,37 @@ it('restores the pre-grab pose on cancellation and snaps the last input before t
   expect(sim.snapshot().objects[0].position).toEqual([2,2,0])
   expect(sim.snapshot().objects[0].rotation[1]).toBeCloseTo(0)
   expect(sim.grab(o)).toBe(false)
+})
+
+it('returns kinematic drags to the original plane on every missed drop',()=>{
+  const sim=start(fixture({physics:{type:'kinematic'},behaviors:[{type:'drag',plane:'XZ',lift:.5}]}))
+  const item=sim.items[0]
+  for(const x of [1,0,2,-1,3]){
+    sim.grab(item)
+    sim.step()
+    sim.move(item,[x,2,0])
+    sim.step()
+    sim.release(item)
+    sim.step()
+    expect(sim.snapshot().objects[0].position).toEqual([x,1,0])
+  }
+})
+
+it.each([0,3.3])('lifts along the view ray and restores the same grabbed point at z=%s',z=>{
+  const s=start(fixture({position:[0,1,z],physics:{type:'kinematic'},behaviors:[{type:'drag',plane:'XZ',lift:1}]}))
+  const o=s.items[0]
+  s.grab(o)
+  const reached=s.move(o,[0,1,z],new Vector3(0,1,.8))
+  s.step()
+  const p=o.body.translation()
+  expect(p.y).toBeCloseTo(z===0?2:1.25)
+  expect(p.z-(p.y-1)*.8).toBeCloseTo(z)
+  expect(reached?.z).toBeCloseTo(z)
+  expect(o.resetting).toBe(false)
+  s.release(o)
+  s.step()
+  expect(o.body.translation().z).toBeCloseTo(z)
+  expect(o.body.translation().y).toBeCloseTo(1)
 })
 
 it('drops a lifted body under gravity if outside snap radius',()=>{
@@ -304,6 +336,22 @@ it('reads a physically changed orientation instead of assuming the authored angl
 })
 
 const drag:Spec['behaviors']=[{type:'drag',plane:'XZ'}]
+it.each([false,true])('slides past a face and rechecks the tangent against a second wall, corner=%s',corner=>{
+  const level=fixture({position:[-2,1,0],size:[1,1,1],behaviors:drag})
+  level.objects.push({id:'wall',prefab:'box@1',physics:{type:'fixed'},position:[0,1,0],size:[.1,2,7]})
+  if(corner)level.objects.push({id:'end',prefab:'box@1',physics:{type:'fixed'},position:[-1,1,2],size:[5,2,.1]})
+  const s=start(level),o=s.items[0]
+  s.grab(o)
+  s.move(o,[2,1,0])
+  s.step()
+  s.move(o,[2,1,3])
+  s.step()
+  expect(o.body.translation().x).toBeCloseTo(-.55,2)
+  expect(o.body.translation().z).toBeCloseTo(corner?1.45:3,2)
+  s.move(o,[-1,1,1])
+  s.release(o)
+  expect(o.body.translation().x).toBeCloseTo(-1)
+})
 it.each([[1.1,true],[1.1001,false]] as const)('checks the inclusive snap radius at %s', (x,locked)=>{
   const s=start(fixture({behaviors:[{type:'drag',plane:'XZ'},
     {type:'snap',position:[1,1,0],radius:.1,lock:true}]})),o=s.items[0]

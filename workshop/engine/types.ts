@@ -4,7 +4,8 @@ export type Axis = 'x' | 'y' | 'z'
 type Axes = [boolean, boolean, boolean]
 type Versioned = {version?: number}
 export type Behavior = Versioned & (
-  | {type:'drag', plane:'XZ', lift?:number}
+  | {type:'drag', plane:'XZ', lift?:number, canPush?:boolean, maxPushForce?:number, liftMode?:'fixed'|'adaptive',
+     gesture?:'pushLift', carryHeight?:number, releaseSpeed?:number}
   | {type:'snap', position:XYZ, radius:number, rotation?:XYZ, lock?:boolean}
   | {type:'click', action:'toggle'|'eliminate', initial?:boolean}
   | {type:'wander', min:XYZ, max:XYZ, speed:number}
@@ -14,9 +15,10 @@ export type Spec = {
   tags?:string[], behaviors?:Behavior[],
   physics:{
     type:'dynamic'|'kinematic'|'fixed', mass?:number, friction?:number,
-    restitution?:number, damping?:number, lockRotation?:boolean,
-    translations?:Axes, rotations?:Axes, collider?:{shape:'ball'|'box', size:XYZ}
-    parts?:{shape:'ball'|'box',size:XYZ,offset:XYZ}[]
+    pushable?:boolean, stackSurface?:boolean, material?:'wood'|'paper'|'ceramic'|'metal'|'plastic'|'stone'|'rubber',
+    restitution?:number, damping?:number, angularDamping?:number, lockRotation?:boolean,
+    translations?:Axes, rotations?:Axes, collider?:{shape:'ball'|'box'|'cylinder', size:XYZ}
+    parts?:{shape:'ball'|'box'|'cylinder',size:XYZ,offset:XYZ}[]
   }
 }
 export type Zone = {id:string, shape:'box', center:XYZ, size:XYZ}
@@ -30,6 +32,7 @@ export type Condition = Versioned & (
   | {type:'not', child:Condition}
   | {type:'targetsValid', tag:string, requirePresent:true}
   | {type:'allReleased', tag:string}
+  | {type:'stack', tag:string, floor:string}
   | {type:'still', tag:string, linear?:number, angular?:number}
   | {type:'at', target:string, position:XYZ, tolerance:number}
   | {type:'angle', target:string, axis:Axis, value:number, tolerance:number}
@@ -43,7 +46,8 @@ export type Motion = {
 }
 export type Level = {
   schemaVersion:number, id:string, revision:number, seed:number,
-  scene:{template:string, gravity:XYZ, art?:string, title?:string, task?:string, camera?:'perspective'|'orthographic'},
+  scene:{template:string, gravity:XYZ, art?:string, title?:string, task?:string, camera?:'perspective'|'orthographic',
+    orbit?:{center?:XYZ,minPitch?:number,maxPitch?:number,minZoom?:number,maxZoom?:number,yawLimit?:number}},
   objects:Spec[], zones:Zone[], winCondition:Condition,
   onWin:(Versioned & {type:'showSuccess', message?:string, motion?:Motion})[]
 }
@@ -51,4 +55,7 @@ export type RuleObject = {
   id:string, position:XYZ, rotation:XYZ, velocity:XYZ, angularVelocity:XYZ,
   enabled:boolean, dragging:boolean, resetting:boolean, alive:boolean,
   on:boolean, locked:boolean, zones:string[]
+  mass?:number|null,worldCom?:XYZ|null
+  colliders?:{shape:string,size:XYZ,position:XYZ|null,orientation:number[]|null,enabled:boolean,present:boolean}[]
 }
+export type SupportContact = {from:string,to:string,fromPart:number,toPart:number,normal:XYZ,gap:number}

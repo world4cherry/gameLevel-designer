@@ -37,7 +37,7 @@ node --import tsx contracts/cli.ts Level $third
 
 - 场景可指定 `title`、`task`、`camera`（默认 `orthographic`，也可用 `perspective`）。没有检测区时传 `zones: []`。保留旧关卡对 `art@1` 的可选引用。
 - `rotation` 为 XYZ 角度。非固定刚体的初始位置、吸附位置与随机移动范围受 X ±4、Y [−3,10]、Z ±3.5 约束。轴开关 `physics.translations`、`physics.rotations` 按 XYZ 顺序给出三个布尔值，true 表示允许。后者优先于 `lockRotation`。
-- 默认使用模板碰撞形状及物体尺寸。可通过 `physics.collider` 指定单独的 `shape` 和全尺寸 `size`，或用 `physics.parts` 声明 1–16 个局部碰撞体，两项互斥。每个部件需要 `shape`、`size`、相对于刚体的 `offset`（米），形状为 `ball` 或 `box`，球体各轴相等。多部件相交按对象 ID 去重。
+- 默认使用模板碰撞形状及物体尺寸。可通过 `physics.collider` 指定单独的 `shape` 和全尺寸 `size`，或用 `physics.parts` 声明 1–16 个局部碰撞体，两项互斥。每个部件需要 `shape`、`size`、相对于刚体的 `offset`（米）。碰撞形状可选 `box`、`ball` 或 `cylinder`。球体三轴等径，圆柱沿局部 Y 轴，尺寸为 [直径, 高度, 直径]。多部件相交按对象 ID 去重。
 - 同一对象的每种行为最多一次。非固定物体可用 `drag`，`plane` 为 XZ，`lift` 为提起高度。`snap` 依赖拖拽，释放点与 `position` 的三维距离不超过 `radius` 时归位，可选 `rotation` 和 `lock`。`click` 的 `action` 可为 `toggle` 或 `eliminate`，仅前者可声明初始开关 `initial`。`wander` 只支持运动学刚体，使用 `min`、`max` 和 `speed`。点击和随机移动可以共存，二者和同一物体的拖拽互斥。
 - `winCondition` 支持 `all`、`any` 的非空 `children` 及 `not`、`hold` 的 `child`，最多 32 层、1024 节点。按初始标签选择的集合不得为空。`still` 默认线速度上限 0.05 m/s、角速度上限 0.1 rad/s。`at`、`angle` 校验目标锚点距离和指定轴的最短角差。两个条件均需显式 `tolerance`。
 - `compare` 支持 `x/y/z/speed/angularSpeed` 数值属性和 `on/alive/locked/dragging` 布尔属性。布尔值仅允许 `==`、`!=`，坐标禁用这两个运算符。数值可用大小比较、`between` 闭区间或 `approx` 及显式容差。`eliminated`、`countInZone` 的比较值使用非负整数。空区可达成的清理条件必须在同一个 `hold → all` 下直接列出同标签的 `targetsValid`、`allReleased` 和对应区域 `countInZone == 0`，参见[协议示例](examples/level.json)。
@@ -45,12 +45,32 @@ node --import tsx contracts/cli.ts Level $third
 - `onWin` 仅一次 `showSuccess`，可配置 `message` 及 `motion`。动画通过 `target` 指定现有物体，`to` 为世界坐标终点，`seconds` 最多 5 秒。使用 `art@1` 时，动画目标和有行为的物体必须各自绑定模型。
 - 要验证整个模型越线时，在 `motion` 内声明 `"finish":{"axis":"x","direction":1,"line":1}`。轴为世界坐标 x/y/z，方向为 1 或 -1，终点线坐标在 ±100 米内。以模型实际渲染几何包围盒在该轴的最小值（负向取最大值）为尾端。起始尾端不可已越线，终点中心和尾端都须严格越线，否则报错并提供重试。演出只平移，保持获胜时的姿态。观测包 `presentation.history` 按渲染帧记录物理步、单调时间（毫秒）、呈现时间（秒）、世界位置及边界，末条 `pageShown` 表示成功页打开。暂停区间见 `pauses`。逻辑成功使用物理帧的 `events`，不依赖弹窗时间。
 
+### R04/R05 三维交互
+
+- `scene.orbit` 是可选对象，省略时固定镜头，空对象启用默认环绕。`center` 可指定世界内三维坐标。`yawLimit` 为单侧水平角上限，0–180°，默认 180° 连续转动。仰角 `minPitch/maxPitch` 各 5–89°，默认 25–85°。缩放 `minZoom/maxZoom` 各 0.1–5，默认 0.75–1.8。下限不能高于上限。
+- `physics.material` 可选 wood、paper、ceramic、metal、plastic、stone 或 rubber。`physics.pushable` 默认 false，仅动态刚体可开启。主动推动由拖拽物的 `drag.canPush` 控制，默认 false。开启后可指定 `maxPushForce`，大于 0 且不超过 500 N，默认 15 N。锁定和固定优先于推动。
+- `physics.stackSurface` 默认 false，供自适应提升寻找可放置面。`drag.liftMode` 默认 fixed，指定 adaptive 时要求允许竖向平移。两者仅影响移动辅助，实际落地由刚体与支撑面决定。
+- `{"type":"stack","tag":"blocks","floor":"mat"}` 必须与同标签的 `targetsValid`、`allReleased`、`still` 同置于 `hold → all` 中。指定水平固定单箱体地板和至少两个等尺寸、直立、无高度锁定和吸附锁定的动态单箱体。允许绕 Y 轴转动。物理后按中心高度排序，逐层核对地板到顶层的真实接触，上向法线分量 ≥0.9，接触间隙绝对值 ≤0.02h，水平投影重叠面积 ≥25%，堆顶距地板 ≥(层数−0.2)h，h 为单层高度。观测详情 `actual.links` 记录从地面起连续成立的支撑关系，`heightRatio` 为堆顶相对高度。三层连续一秒的完整配置见[实验场](../../production/levels/interaction/1/level.json)。
+
+### 移动推动与长按拿起
+
+- `{"type":"drag","plane":"XZ","gesture":"pushLift","canPush":true,"carryHeight":2.8}` 启用新版手势。长按 500 ms 拿起，超过位移阈值先进入推动时保持推动。省略 `gesture` 保留旧控制。新版要求动态刚体、允许竖向平移、三轴可转、`canPush:true` 且禁用 `adaptive`。新版默认开放旋转，显式配置时须用 `lockRotation:false`，轴开关须全部允许。
+- `carryHeight` 是新版必填的搬运目标高度，取世界坐标中刚体中心的 Y 值，范围 0.05–6 m。`releaseSpeed` 是搬运释放时的速度上限，范围 0–5 m/s，默认 0。省略新手势时不可提供这两项。推动结束保留物理惯性。
+- 可选 `physics.angularDamping` 范围 0–1000 s⁻¹，默认沿用线性阻尼 `damping`。新版组合碰撞体按体积分配总质量，旧版保留各部件均分。
+- 若 `stack` 标签中含有 `pushLift` 物体，同组方块须全部可自由旋转。翻转后允许等高的面着地，面法线与竖直方向偏差上限 1°。每一步使用各层碰撞体上下接触面的实际水平投影计算重叠多边形。在每处承重接触上，将直接承托的方块及其上所有层的 `worldCom` 按 `mass` 加权，投影须落在重叠多边形内或边界上。缺失质量或重心时不累计时间。通过的支撑关系在 `actual.links[].loadXZ` 记录组合重心投影。越界时 `actual.unsupported` 记录该层物体、投影和支撑多边形。面积、法线、间隙、高度、静止和连续时长仍须满足原约束。
+
+### 程序化美术与关卡导航
+
+`art@1` 支持在 layout.json 使用 `models`。每组可用 `bind` 绑定一个物体，未绑定组采用世界坐标。一个物体最多绑定一组程序几何或一个 GLB。所有组共不超过 600 个部件。纯程序几何场景的 placements 和派生 assets 为空数组，自行提供底板和危险区标识。物理以 Level 为准。导航条目支持跨关卡 `id`、`revision` 与 `label`，省略 id 保持原修订切换行为。
+
+每个部件以米为单位给出 `at` 中心、`size` 全尺寸、`color` 六位十六进制色和 `shape`。形状包括 box、ball、cylinder、cone、torus、ring、capsule。可选参数有 XYZ 角度 `rotation`、圆角 `radius`、环管半径 `tube` 和按物理步绕 Z 轴摆动的角度 `flutter`。程序几何与外部 GLB 来源分开记录，示例见 [L01 美术布局](../../production/levels/L01/1/layout.json)。
+
 ## 接口与边界
 
 `validate(name: string, data: any, level?: any): void` 成功不改输入，失败抛 `ContractError`（`protocol`、JSON Pointer `path`、`code`）。`name` 大小写敏感。主版本均必填 `schemaVersion: 1`。`default` 为作者和引擎提供约定，不会填补缺失的必填字段或静默迁移。未知主版本 `E_VERSION`：保留原文，建立新修订，按已批准映射显式迁移再复测，禁止单改版本号跳过迁移。结构错误码为 `E_` 加 Schema 关键字大写，如 `E_REQUIRED / E_TYPE / E_ENUM / E_MINIMUM / E_ADDITIONALPROPERTIES`；引用、重复、依赖与冲突分别为 `E_REF / E_DUPLICATE / E_DEPENDENCY / E_CONFLICT`；文件错误 `E_FILE`。
 
 - **Capability** 支持单条和目录解析，数组作为封闭目录检查重复、未知引用、依赖环和冲突。描述符不能注册可执行代码。`parameters` 记录类型、单位、默认值及范围，`default:null` 表示无固定默认值。必填项以 Level Schema 为准。七类内置能力及程序化几何来源见 `registry.json`，内部使用标识不授予第三方发布权。`railway@1` 和 `rock@1` 是产品示例的 `studio@1` 和 `ball@1` 兼容别名，不含专关行为。
-- **Level** 使用米、千克、秒，Y 向上、XZ 拖动，全尺寸三元组、球等径。初始内置能力省略 `version` 表示 1。默认尺寸见模板 `geometry.size`，书本为 `[1,0.2,1.4]`，其余为 `[1,1,1]`。默认颜色 `#ff784e`、质量 1、摩擦 0.6、弹性 0.2、阻尼 1、锁旋转。对象与区域共用 ID 空间。固定 1/60 秒，物理后先标记失效和复位，再采样、判条件、连续计时、单次结算和反馈。暂停冻结，中断清零。检测按碰撞体相交、按对象去重，不以中心点代替。运行行为还需要实测。
+- **Level** 使用米、千克、秒，Y 向上、XZ 拖动，全尺寸三元组、球等径。初始内置能力省略 `version` 表示 1。默认尺寸见模板 `geometry.size`，书本为 `[1,0.2,1.4]`，其余为 `[1,1,1]`。默认颜色 `#ff784e`、质量 1、摩擦 0.6、弹性 0.2、阻尼 1。默认锁旋转，`pushLift` 默认开放旋转。对象与区域共用 ID 空间。固定 1/60 秒，物理后先标记失效和复位，再采样、判条件、连续计时、单次结算和反馈。暂停冻结，中断清零。检测按碰撞体相交、按对象去重，不以中心点代替。运行行为还需要实测。
 - **Solution**：与后两种文档一样，必须提供第三参 Level（`E_CONTEXT`），核对 `levelId/revision/seed`。按顺序 `click/down/move/up/wait`，等待不带位置，其他动作只能给对象 `target` 或屏幕 CSS px 的 `x,y`。按下后方可移动、抬起；标准解不留悬空按压。`durationMs`、单步和全局 `timeoutMs` 都显式填写。预算不足是可执行的超时负例，不能判 Schema 错；执行器必须按真实时钟判超时失败。连续移动由输入端插值，T02 的实际轨迹、时长和命中另行留证。
 - **Acceptance**：单文件只有一种 `source`（`author` 或 `independent`），`initial:reset`，可空步骤或保持按下，`observeMs` 观察；`expected.raw` 为原始数值/布尔量，数值按绝对容差、布尔量精确匹配，另验 `settlements`。缺量不可通过。该标记不能代替独立仓库权限隔离。
 - **Report**：一局一条。`caseId` 可为执行器的解法/故障实验编号；反例报告用 `validateCaseReport(report,level,acceptance)` 或 CLI 第四个参数额外校验用例归属。`input` 是实际输入记录，可带对象 `target/hitId` 或空命中 null。允许保留运行器扩展观测量；不执行其中内容。通过要求非空证据路径及空错误码，其余结果给错误码。`manual` 和 `failures` 是字符串历史，不得因重试删除。校验器不访问证据文件、不重算构建清单、不复判结果、不代签；集成和独立测试需核实路径、哈希、真实输入与原始量后再作阶段结论。

@@ -1,4 +1,5 @@
-import type {Comparison, Condition, Level, RuleObject, XYZ} from '../engine/types'
+import type {Comparison, Condition, Level, RuleObject, SupportContact, XYZ} from '../engine/types'
+import {inspectStack} from './stack'
 import {outside} from '../engine/bounds'
 
 export type Detail = {
@@ -46,7 +47,9 @@ export class RuleEngine {
   private readonly ids = new Set<string>()
   private readonly targets = new Set<string>()
   private readonly groups = new Map<string, Set<string>>()
+  private readonly freeGroups = new Set<string>()
   private readonly root: Condition
+  readonly needsContacts:boolean
 
   constructor(level:Level) {
     this.root = level.winCondition
@@ -56,10 +59,16 @@ export class RuleEngine {
       for (const tag of spec.tags ?? []) {
         if (!this.groups.has(tag)) this.groups.set(tag, new Set())
         this.groups.get(tag)!.add(spec.id)
+        if(spec.behaviors?.some(b=>b.type==='drag' && b.gesture==='pushLift')) this.freeGroups.add(tag)
       }
     }
     // Resolve every branch once. Missing targets must never turn into a success under NOT.
+    let needsContacts=false
     const bind = (node:Condition) => {
+      if (node.type==='stack') {
+        if (!this.ids.has(node.floor)) throw Error('缺少支撑面 '+node.floor)
+        needsContacts=true
+      }
       if ('target' in node) {
         if (!this.ids.has(node.target)) throw Error('缺少目标 '+node.target)
         this.targets.add(node.target)
@@ -76,6 +85,7 @@ export class RuleEngine {
       if ('child' in node) bind(node.child)
     }
     bind(this.root)
+    this.needsContacts=needsContacts
   }
 
   /** A press and release can occur between consecutive fixed-step snapshots. */
@@ -92,17 +102,18 @@ export class RuleEngine {
     return 0
   }
 
-  step(objects:RuleObject[]): 0 | 1 {
-    return this.evaluate(objects,true)
+  step(objects:RuleObject[], contacts?:readonly SupportContact[]): 0 | 1 {
+    return this.evaluate(objects,true,contacts)
   }
 
   /** A discrete input can break an active timer, but never advances time or emits success. */
-  recheck(objects:RuleObject[]) {
-    if (this.timers.size) this.evaluate(objects,false)
+  recheck(objects:RuleObject[], contacts?:readonly SupportContact[]) {
+    if (this.timers.size) this.evaluate(objects,false,contacts)
   }
 
-  private evaluate(objects:RuleObject[], advance:boolean): 0 | 1 {
+  private evaluate(objects:RuleObject[], advance:boolean,contacts?:readonly SupportContact[]): 0 | 1 {
     if (this.events) return 0
+    if (this.needsContacts && !contacts) return this.block('stack','缺少接触快照')
     const byId = new Map<string, RuleObject>()
     for (const o of objects) {
       if (byId.has(o.id)) return this.block(o.id, '重复对象')
@@ -169,6 +180,11 @@ export class RuleEngine {
         default: {
           const targets = Array.from(this.groups.get(node.tag)!, id => byId.get(id)!)
           switch (node.type) {
+            case 'stack': {
+              const stack=inspectStack(byId.get(node.floor)!,targets,contacts!,this.freeGroups.has(node.tag))
+              const reason=stack.unsupported ? '组合重心投影越出支撑面' : '实体支撑链不完整'
+              return result(stack.ok,stack,{links:targets.length,minHeightRatio:targets.length-.2},reason)
+            }
             case 'targetsValid': {
               const invalid = targets.filter(o => !o.alive || !o.enabled || outside(o.position)).map(o => o.id)
               return result(targets.length > 0 && !invalid.length, invalid, [], '存在无效目标')

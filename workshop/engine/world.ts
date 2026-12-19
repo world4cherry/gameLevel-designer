@@ -1,8 +1,9 @@
 import R from '@dimforge/rapier3d-compat'
-import {Euler, MathUtils, Quaternion, Vector3} from 'three'
+import {Box3, Euler, MathUtils, Matrix4, Quaternion, Vector3} from 'three'
+import {interactions} from './interaction'
 import {RuleEngine} from '../capabilities/rules'
 import registry from '../contracts/registry.json'
-import {outside} from './bounds'
+import {liftWithinBounds,outside,recoveryPoint} from './bounds'
 import type {Level, RuleObject, Spec, XYZ} from './types'
 export type {Level, Spec, XYZ, Zone} from './types'
 
@@ -39,19 +40,26 @@ function spawn(world:R.World, s:Spec) {
   if(!geometry) throw Error('未知物体模板 '+s.prefab)
   const size:XYZ = s.size ?? [...geometry.size] as XYZ
   const radius = geometry.collider==='ball' ? size[0]/2 : 0
+  const free=s.behaviors?.some(b=>b.type==='drag'&&b.gesture==='pushLift')
   const desc = p.type==='fixed' ? R.RigidBodyDesc.fixed()
     : p.type==='dynamic' ? R.RigidBodyDesc.dynamic() : R.RigidBodyDesc.kinematicPositionBased()
+  if(p.pushable) desc.setCcdEnabled(true)
   desc.setTranslation(...s.position).setRotation(quaternion(s.rotation))
-    .setLinearDamping(p.damping??1).setAngularDamping(p.damping??1)
+    .setLinearDamping(p.damping??1).setAngularDamping(p.angularDamping??p.damping??1)
   if(p.translations) desc.enabledTranslations(...p.translations)
   if(p.rotations) desc.enabledRotations(...p.rotations)
-  else if(p.lockRotation??true) desc.lockRotations()
+  else if(p.lockRotation??!free) desc.lockRotations()
   const body = world.createRigidBody(desc)
   const parts = p.parts ?? [{shape:p.collider?.shape ?? geometry.collider,size:p.collider?.size ?? size,offset:origin}]
-  // Mass is specified per object. Split it evenly between parts on the same rigid body.
-  const colliders = parts.map(({shape,size:[w,h,d],offset})=>{
-    const part = shape==='ball' ? R.ColliderDesc.ball(w/2) : R.ColliderDesc.cuboid(w/2,h/2,d/2)
-    return world.createCollider(part.setTranslation(...offset).setMass((p.mass??1)/parts.length)
+  // Preserve legacy equal shares. New compounds assume uniform density, so
+  // a tiny handle doesn't displace the centre of mass as much as the mug.
+  const weights=parts.map(({shape,size:[w,h,d]})=>!free?1:shape==='ball'?Math.PI*w**3/6:
+    shape==='cylinder'?Math.PI*w*w*h/4:w*h*d)
+  const total=weights.reduce((a,b)=>a+b,0)
+  const colliders = parts.map(({shape,size:[w,h,d],offset},i)=>{
+    const part = shape==='ball' ? R.ColliderDesc.ball(w/2) : shape==='cylinder'
+      ? R.ColliderDesc.cylinder(h/2,w/2) : R.ColliderDesc.cuboid(w/2,h/2,d/2)
+    return world.createCollider(part.setTranslation(...offset).setMass((p.mass??1)*weights[i]/total)
       .setFriction(p.friction??.6).setRestitution(p.restitution??.2),body)
   })
   const drag = s.behaviors?.find(b=>b.type==='drag')
@@ -62,7 +70,7 @@ function spawn(world:R.World, s:Spec) {
     s, body, collider:colliders[0], colliders, parts, radius, size, drag, snap, click, wander,
     dragging:false, resetting:false, escaped:null as XYZ|null, escapePosition:null as XYZ|null,
     locked:false, alive:true, on:click?.initial??false,
-    original:body.bodyType(), start:s.position, destination:s.position,
+    original:body.bodyType(), start:s.position, destination:s.position, liftAxis:new Vector3(0,1,0),
     reference:s.rotation??origin, referenceQ:body.rotation(), waypoint:null as XYZ|null
   }
 }
@@ -71,6 +79,44 @@ const valid = (o:Item) => o.body.isValid() && o.body.isEnabled() && o.colliders.
 const stop = (o:Item) => {
   o.body.setLinvel(zero,true)
   o.body.setAngvel(zero,true)
+}
+
+// Conservative world extents are used only to anticipate a permitted support.
+// Movement and settling still use the actual, possibly compound, colliders.
+function extents(o:Item) {
+  const box=new Box3()
+  for(const c of o.colliders) {
+    const half=c.shapeType()===R.ShapeType.Cylinder
+      ? new Vector3(c.radius(),c.halfHeight(),c.radius()) : c.halfExtents()
+    const center=new Vector3().copy(c.translation())
+    if(!half){
+      const r=c.radius()
+      box.expandByPoint(center.clone().addScalar(r)).expandByPoint(center.addScalar(-r))
+    }else{
+      const size=new Vector3().copy(half).multiplyScalar(2)
+      const pose=new Matrix4().makeRotationFromQuaternion(new Quaternion().copy(c.rotation())).setPosition(center)
+      box.union(new Box3().setFromCenterAndSize(new Vector3(),size).applyMatrix4(pose))
+    }
+  }
+  return box
+}
+
+function assistedLift(o:Item,base:XYZ,axis:Vector3,surfaces:Item[],clearance:number) {
+  const center=new Vector3().copy(o.body.translation())
+  const local=extents(o).translate(center.negate())
+  let lift=clearance
+  for(const other of surfaces) {
+    if(other===o || !other.alive || other.resetting || !valid(other)) continue
+    const box=extents(other)
+    const rise=box.max.y-base[1]-local.min.y+clearance
+    if(rise<=lift) continue
+    // Include the sight-line displacement between the input plane and shelf.
+    // Approach before contact so the next swept segment can clear the edge.
+    const range=local.clone().translate(new Vector3(...base))
+    range.union(range.clone().translate(axis.clone().multiplyScalar(rise))).expandByScalar(.18)
+    if(range.intersectsBox(box)) lift=rise
+  }
+  return lift
 }
 
 // One deterministic trajectory per object. Targets are drawn only at fixed-step boundaries.
@@ -105,9 +151,10 @@ function readObject(o:Item, sensors:{zone:Level['zones'][number],collider:R.Coll
     const rot = c.rotation()
     const h = c.halfExtents()
     const diameter = h ? 0 : 2*c.radius()
-    const size:XYZ = h ? [2*h.x,2*h.y,2*h.z] : [diameter,diameter,diameter]
+    const cylinder=c.shapeType()===R.ShapeType.Cylinder
+    const size:XYZ = h ? [2*h.x,2*h.y,2*h.z] : [diameter,cylinder?2*c.halfHeight():diameter,diameter]
     return {index,present:true,enabled:o.body.isEnabled() && c.isEnabled(),
-      shape:h?'box':'ball',size,offset:xyz(c.translationWrtParent()!),
+      shape:h?'box':cylinder?'cylinder':'ball',size,offset:xyz(c.translationWrtParent()!),
       position:xyz(c.translation()),orientation:[rot.x,rot.y,rot.z,rot.w]}
   })
   // Sensor membership is per body. Any one part suffices, but two parts still count as one.
@@ -116,7 +163,7 @@ function readObject(o:Item, sensors:{zone:Level['zones'][number],collider:R.Coll
   return {
     id:o.s.id, position, velocity, angularVelocity, rotation:degrees(q,o.reference,o.referenceQ), orientation,
     present, enabled, dragging:o.dragging, resetting:o.resetting, alive:o.alive, locked:o.locked, on:o.on,
-    mass:bodyPresent ? o.body.mass() : null, escapePosition:o.escapePosition,
+    mass:bodyPresent ? o.body.mass() : null, worldCom:bodyPresent?xyz(o.body.worldCom()):null, escapePosition:o.escapePosition,
     zones, size:o.size, radius:colliders[0].shape==='ball' ? colliders[0].size[0]/2 : 0,
     collider:colliders[0],colliders
   } satisfies RuleObject & Record<string,unknown>
@@ -199,6 +246,12 @@ function session(world:R.World,level:Level) {
     return {zone,collider:world.createCollider(shape.setActiveCollisionTypes(R.ActiveCollisionTypes.ALL))}
   })
   const contacts = contactReader(world,items)
+  const interaction=interactions(items,dt)
+  let pushing:ReturnType<typeof interaction.pointDriver>|undefined
+  const carryVelocity=new Vector3()
+  let lastMotion=-Infinity
+  let blockedLift:{requested:number,reachable:number}|undefined
+  const surfaces=items.filter(o=>o.s.physics.stackSurface)
   const rule = level.winCondition
   const query = rule.type==='hold' && rule.child.type==='all'
     ? rule.child.children.find(c=>c.type==='countInZone') : undefined
@@ -219,7 +272,7 @@ function session(world:R.World,level:Level) {
 
   // Kinematic bodies bypass collision response. Sweep every physical part against actual
   // solids, including before the first step when the world broad phase isn't populated yet.
-  function sweep(o:Item,to:XYZ):XYZ {
+  function sweep(o:Item,to:XYZ,slide=true):XYZ {
     const from = xyz(o.body.translation())
     const delta = to.map((v,i)=>v-from[i]) as XYZ
     const length = Math.hypot(...delta)
@@ -227,6 +280,8 @@ function session(world:R.World,level:Level) {
     world.propagateModifiedBodyPositionsToColliders()
     const velocity = vector(delta)
     let fraction = 1
+    let wall:Vector3|undefined
+    let blocker:Item|undefined
     for(const other of items) if(other!==o && other.alive && valid(other)) {
       for(const a of o.colliders) for(const b of other.colliders) {
         const hit = a.castCollider(velocity,b,zero,0,fraction,false)
@@ -235,11 +290,67 @@ function session(world:R.World,level:Level) {
           // along that contact or separating from it, but never motion into it.
           const normal = a.contactCollider(b,.001)?.normal1
           if(normal && new Vector3().copy(normal).dot(velocity)<=length*1e-6) continue
-          fraction = Math.max(0,hit.time_of_impact-.0001/length)
+          // Preserve the current clearance on a resting face. Spending even a
+          // tiny part of it can turn a long tangent into a second shallow hit.
+          fraction = normal ? 0 : Math.max(0,hit.time_of_impact-.0001/length)
+          wall = normal ? new Vector3().copy(normal) : new Vector3().copy(hit.normal2).applyQuaternion(b.rotation()).negate()
+          blocker=other
         }
       }
     }
-    return fraction===1 ? to : from.map((v,i)=>v+delta[i]*fraction) as XYZ
+    if(fraction===1) return to
+    const stop = from.map((v,i)=>v+delta[i]*fraction) as XYZ
+    if(!wall || !blocker) return stop
+    interaction.block({a:o,b:blocker,normal:wall.clone(),speed:Math.max(0,wall.dot(velocity)/dt)})
+    if(!slide) return stop
+    // Project the remaining planar motion along the barrier. Sweep the revised
+    // segment from the actual pose again so a second blocker still stops it.
+    wall.y=0
+    if(o.s.physics.translations?.[0]===false) wall.x=0
+    if(o.s.physics.translations?.[2]===false) wall.z=0
+    if(wall.lengthSq()<1e-8) {
+      // Lifting the lower item in a stack can hit the underside of its load.
+      // Keep the reachable height and subtract the *whole* rejected lift ray,
+      // including camera compensation. Sweep the remaining horizontal move.
+      const flat=new Vector3(...to).addScaledVector(o.liftAxis,stop[1]-to[1]).toArray()
+      return outside(flat) ? stop : sweep(o,flat,false)
+    }
+    const planar=new Vector3(delta[0],0,delta[2])
+    if(o.drag?.gesture==='pushLift'){
+      // A blocked rise is not sideways travel. Never feed the rejected
+      // camera offset back into the tangent or it will recoil in some views.
+      planar.addScaledVector(o.liftAxis,-delta[1]).setY(0)
+    }
+    const tangent=planar.projectOnPlane(wall.normalize())
+    if(tangent.lengthSq()<1e-12) return stop
+    const next=new Vector3(...stop).addScaledVector(tangent,1-fraction).toArray()
+    return outside(next) ? stop : sweep(o,next,false)
+  }
+  // A linear shape cast does not cover the arc traced by a pencil's tip.
+  // Bound the travel of every point during a turn by radius * angle. If the
+  // midpoint clearance covers both halves, the entire interval is safe.
+  function turnClear(o:Item,a:R.Collider,b:R.Collider,at:XYZ,goal:R.Rotation){
+    const local=new Vector3().copy(a.translationWrtParent()!)
+    const radius=local.length()+Math.hypot(...o.parts[o.colliders.indexOf(a)].size)/2
+    const start=new Quaternion().copy(o.body.rotation()).normalize()
+    const end=new Quaternion().copy(goal).normalize()
+    const arc=radius*start.angleTo(end)
+    if(arc<snapContactTolerance)return true
+    const turn=end.clone().multiply(start.clone().invert())
+    const axis=new Vector3(turn.x,turn.y,turn.z).normalize()
+    function clear(lo:number,hi:number,span:number):boolean{
+      const mid=(lo+hi)/2
+      const q=start.clone().slerp(end,mid)
+      const pos=local.clone().applyQuaternion(q).add(vector(at))
+      const contact=b.contactShape(a.shape,pos,q,span/2)
+      if(!contact)return true
+      // Turning about the normal of a resting face leaves its gap unchanged.
+      const tangent=axis.clone().cross(contact.normal1).length()
+      if(contact.distance>=tangent*span/2-snapContactTolerance)return true
+      if(contact.distance < -snapContactTolerance || span<snapContactTolerance)return false
+      return clear(lo,mid,span/2) && clear(mid,hi,span/2)
+    }
+    return clear(0,1,arc)
   }
   function canSnap(o:Item,at:XYZ,snap:NonNullable<Item['snap']>) {
     const target = snap.position
@@ -262,6 +373,7 @@ function session(world:R.World,level:Level) {
         for(const b of other.colliders) {
           const final = b.contactShape(a.shape,end,q,0)
           if(final && final.distance < -snapContactTolerance) return false
+          if(snap.rotation && o.drag?.gesture==='pushLift' && !turnClear(o,a,b,at,q))return false
           if(!length) continue
           const initial = b.contactShape(a.shape,start,q,0)
           if(snap.rotation && initial && initial.distance < -snapContactTolerance) {
@@ -288,27 +400,113 @@ function session(world:R.World,level:Level) {
     o.dragging = true
     o.start = xyz(o.body.translation())
     o.body.setBodyType(R.RigidBodyType.KinematicPositionBased,true)
-    move(o,o.start)
+    carryVelocity.set(0,0,0)
+    lastMotion=-Infinity
+    blockedLift=undefined
+    if(o.drag.gesture==='pushLift'){
+      stop(o)
+      o.destination=o.start
+      o.body.setNextKinematicRotation(o.body.rotation())
+      move(o,o.start,undefined,o.start[1])
+    }else move(o,o.start)
     record('grab',o)
     return true
   }
-  function move(o:Item,pos:XYZ) {
-    if(disposed || hold.events || held!==o || !valid(o) || !pos.every(Number.isFinite)) return
+  function beginPush(o:Item,point:Vector3){
+    if(!canInteract(o)||o.drag?.gesture!=='pushLift'||!o.drag.canPush||!o.body.isDynamic()||
+       !point.toArray().every(Number.isFinite))return false
+    hold.interrupt()
+    held=o
+    o.start=xyz(o.body.translation())
+    o.dragging=true
+    interaction.block()
+    pushing=interaction.pointDriver(o,point)
+    record('push',o)
+    return true
+  }
+  function push(o:Item,point:Vector3){
+    if(disposed||held!==o||!pushing||!point.toArray().every(Number.isFinite))return
+    pushing.target.copy(point)
+  }
+  function move(o:Item,pos:XYZ,liftAxis?:Vector3,height?:number) {
+    if(disposed || hold.events || held!==o || pushing || !valid(o) || !pos.every(Number.isFinite) ||
+       (height!==undefined&&!Number.isFinite(height)) || (liftAxis&&!liftAxis.toArray().every(Number.isFinite))) return
     const axes = o.s.physics.translations
     const [x,y,z] = o.start
-    o.destination = sweep(o,[axes?.[0]===false ? x : pos[0], y+(axes?.[1]===false ? 0 : o.drag?.lift??0), axes?.[2]===false ? z : pos[2]])
+    const base:XYZ=[axes?.[0]===false ? x : pos[0],y,axes?.[2]===false ? z : pos[2]]
+    const axis=o.liftAxis.set(axes?.[0]===false?0:liftAxis?.x??0,1,axes?.[2]===false?0:liftAxis?.z??0)
+    interaction.block()
+    const clearance=o.drag?.lift??0
+    const carry=o.drag?.gesture==='pushLift'
+    const requested=height??Math.max(y,o.drag?.carryHeight??y)
+    // Once a lift is physically blocked, extracting sideways must not retry
+    // the same failed lift. Changing the height explicitly unlocks it again.
+    if(requested!==blockedLift?.requested)blockedLift=undefined
+    const rise=carry ? (blockedLift?.reachable??requested)-y
+      : o.drag?.liftMode==='adaptive'&&!outside(base) ? assistedLift(o,base,axis,surfaces,clearance) : clearance
+    // A point over a tall stack may project beyond the table on the pickup
+    // plane. Judge the actual pose, still limiting the lift at a near edge.
+    let lift=axes?.[1]===false ? 0 : carry ? rise : liftWithinBounds(base,axis.toArray(),rise)
+    if(carry && axes?.[1]!==false){
+      // At the new pointer position, isolate the motion caused by changing
+      // height. Clip that segment in either direction, even if its projection
+      // on the original pickup plane lies off-table. Real escapes still reset.
+      const oldRise=o.destination[1]-y
+      const previous=new Vector3(...base).addScaledVector(axis,oldRise).toArray()
+      const start=outside(previous)?base:previous
+      if(!outside(start)){
+        const change=rise-(start[1]-y)
+        const sign=Math.sign(change)
+        const distance=liftWithinBounds(start,axis.clone().multiplyScalar(sign).toArray(),Math.abs(change))
+        lift=start[1]-y+sign*(distance<Math.abs(change)?Math.max(0,distance-1e-6):distance)
+      }
+    }
+    const target=new Vector3(...base).addScaledVector(axis,lift).toArray()
+    o.destination = sweep(o,target)
+    if(carry&&!outside(o.destination)){
+      if(Math.abs(target[1]-o.destination[1])>1e-5)blockedLift={requested,reachable:o.destination[1]}
+      const travel=new Vector3(...o.destination).sub(o.body.translation())
+      travel.addScaledVector(axis,-travel.y).setY(0)
+      if(travel.lengthSq()>1e-9){
+        carryVelocity.copy(travel).multiplyScalar(1/dt).clampLength(0,o.drag?.releaseSpeed??0)
+        lastMotion=tick
+      }
+    }
     // Keep extreme pointer coordinates out of the solver while retaining the escape for recovery.
     o.body.setNextKinematicTranslation(outside(o.destination) ? o.body.translation() : vector(o.destination))
+    // Report the reachable point on the input plane, including partial lifts.
+    return new Vector3(...o.destination).addScaledVector(axis,y-o.destination[1])
   }
   function release(o:Item,cancel=false) {
     if(disposed || held!==o) return
     held = undefined
     o.dragging = false
     if(!valid(o)) cancel = true
+    if(cancel) interaction.block()
     record(cancel?'cancel':'release',o)
+    if(pushing){
+      // A driven object never left dynamics. Keep the solver's actual linear
+      // and angular velocities, including on cancellation or loss of capture.
+      pushing=undefined
+      return
+    }
     if(!o.body.isValid()) return
     // A release can arrive before the next animation frame. Use the last input even then.
     let at = cancel ? o.start : o.destination
+    if(cancel && o.original===R.RigidBodyType.Dynamic && valid(o)){
+      // An upper layer may have fallen into the start pose while its support
+      // was being dragged. Don't teleport back through the newly settled body.
+      const here=xyz(o.body.translation())
+      const shift=new Vector3(...o.start).sub(vector(here))
+      if(shift.lengthSq()>.000001){
+        world.propagateModifiedBodyPositionsToColliders()
+        for(const a of o.colliders){
+          const start=new Vector3().copy(a.translation()).add(shift)
+          if(items.some(b=>b!==o && b.alive && valid(b) && b.colliders.some(c=>
+              (c.contactShape(a.shape,start,a.rotation(),0)?.distance??0)<-.002))) at=here
+        }
+      }
+    }
     const snap = o.snap
     if(!cancel && snap && canSnap(o,at,snap)) {
       at = snap.position
@@ -319,12 +517,20 @@ function session(world:R.World,level:Level) {
       }
       o.locked = snap.lock??false
       record('snap',o)
+    } else if(!cancel && o.drag?.lift && o.original===R.RigidBodyType.KinematicPositionBased && !outside(at)){
+      // Kinematic bodies cannot fall back under gravity. Never accumulate lift on repeated drops.
+      const landing=new Vector3(...at).addScaledVector(o.liftAxis,o.start[1]-at[1]).toArray()
+      at=canSnap(o,at,{type:'snap',position:landing,radius:o.drag.lift*o.liftAxis.length()+1e-5}) ? landing : o.start
     }
     o.body.setBodyType(o.locked ? R.RigidBodyType.Fixed : o.original,true)
     // Remember an escape even if gravity would pull the object back in on the next step.
     o.escaped = outside(at) ? at : null
-    o.body.setTranslation(vector(o.escaped ? o.s.position : at),true)
+    // Keep the last safe pose until resetOutside has checked the spawn. A
+    // single step at an occupied spawn could launch an unrelated object.
+    if(!o.escaped || o.drag?.gesture!=='pushLift')o.body.setTranslation(vector(o.escaped ? o.s.position : at),true)
     stop(o)
+    if(!cancel&&!o.locked&&!o.escaped&&o.drag?.gesture==='pushLift'&&tick-lastMotion<=4&&carryVelocity.lengthSq())
+      o.body.setLinvel(carryVelocity,true)
   }
   function click(o:Item) {
     if(!canInteract(o) || !o.click) return false
@@ -333,14 +539,14 @@ function session(world:R.World,level:Level) {
       o.body.setEnabled(false)
     } else o.on = !o.on
     record(o.click.action,o)
-    hold.recheck(sample())
+    hold.recheck(sample(),contacts())
     return true
   }
   function resetOutside(o:Item) {
     o.resetting = false
     o.escapePosition = null
     if(!o.alive || !valid(o) || o.original===R.RigidBodyType.Fixed) return
-    const position = o.escaped ?? (held===o ? o.destination : xyz(o.body.translation()))
+    const position = o.escaped ?? (held===o&&!pushing ? o.destination : xyz(o.body.translation()))
     if(!outside(position)) return
     o.escapePosition = position
     if(held===o) release(o,true)
@@ -350,8 +556,19 @@ function session(world:R.World,level:Level) {
     o.waypoint = null
     o.reference = o.s.rotation??origin
     o.body.setBodyType(o.original,true)
-    o.body.setTranslation(vector(o.s.position),true)
-    o.body.setRotation(quaternion(o.reference),true)
+    const rotation=quaternion(o.reference)
+    let home=o.s.position
+    if(o.drag?.gesture==='pushLift'){
+      world.propagateModifiedBodyPositionsToColliders()
+      const others=items.filter(b=>b!==o&&b.alive&&valid(b)).flatMap(b=>b.colliders)
+      const shapes=o.colliders.map(c=>({shape:c.shape,offset:new Vector3().copy(c.translationWrtParent()!).applyQuaternion(rotation)}))
+      home=recoveryPoint(home,p=>shapes.every(({shape,offset})=>{
+        const at=new Vector3(...p).add(offset)
+        return others.every(c=>(c.contactShape(shape,at,rotation,0)?.distance??0)>=-snapContactTolerance)
+      }))
+    }
+    o.body.setTranslation(vector(home),true)
+    o.body.setRotation(rotation,true)
     o.referenceQ = o.body.rotation()
     stop(o)
     record('reset',o)
@@ -372,8 +589,11 @@ function session(world:R.World,level:Level) {
   }
   const count = (objects:RuleObject[]) => query ?
     objects.filter(o=>targetIds.has(o.id)&&o.zones.includes(query.zone)).length : 0
-  function snapshot(events=0,objects=sample()) {
-    return {tick,events,inZone:count(objects),elapsed:hold.elapsed,objects,contacts:contacts(),inputs:inputs.slice()}
+  function snapshot(events=0,objects=sample(),pairs=contacts()) {
+    return {tick,events,time:performance.now(),inZone:count(objects),elapsed:hold.elapsed,objects,contacts:pairs,inputs:inputs.slice(),
+      impacts:interaction.impacts,pushes:interaction.pushes,
+      sensors:sensors.map(({zone,collider})=>({id:zone.id,center:xyz(collider.translation()),size:zone.size,
+        enabled:collider.isEnabled(),sensor:collider.isSensor()}))}
   }
   let inZone = count(sample())
   const frames = observe ? [snapshot()] : []
@@ -381,14 +601,17 @@ function session(world:R.World,level:Level) {
     if(disposed || hold.events) return
     if(held && !valid(held)) release(held,true)
     for(const o of items) wanderStep(o,random)
+    interaction.prepare(pushing)
     world.step()
     tick++
     for(const o of items) resetOutside(o)
     const objects = sample()
     inZone = count(objects)
-    const event = hold.step(objects)
+    const pairs=contacts()
+    interaction.finish(pairs)
+    const event = hold.step(objects,pairs)
     if(observe) {
-      frames.push(snapshot(event,objects))
+      frames.push(snapshot(event,objects,pairs))
       inputs.length = 0
       // Keep the initial geometry plus at least 60 seconds. Consumers use tick to detect gaps.
       if(frames.length>4201) frames.splice(1,600)
@@ -401,7 +624,8 @@ function session(world:R.World,level:Level) {
     inputs.length = frames.length = 0
     world.free()
   }
-  return {world,items,frames,step,grab,move,release,click,hold,targets,contacts,snapshot,dispose,
+  return {world,items,frames,step,grab,move,beginPush,push,release,click,hold,targets,contacts,snapshot,dispose,
+    get impacts(){return interaction.impacts},get pushes(){return interaction.pushes},
     get count(){return inZone},get tick(){return tick}}
 }
 export type Sim = ReturnType<typeof simulate>

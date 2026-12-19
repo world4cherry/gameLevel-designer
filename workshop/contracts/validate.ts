@@ -116,6 +116,14 @@ function levelRefs(data: LevelData) {
     use(`${c.type}@${c.version ?? 1}`, category, path + '/type', scope)
   }
   use(data.scene.template, 'scene', '/scene/template')
+  const orbit=data.scene.orbit
+  if (orbit) {
+    use('orbit@1','interaction','/scene/orbit')
+    if ((orbit.minPitch??25)>(orbit.maxPitch??85))
+      fail('Level','/scene/orbit/minPitch','E_RANGE','minPitch must not exceed maxPitch')
+    if ((orbit.minZoom??.75)>(orbit.maxZoom??1.8))
+      fail('Level','/scene/orbit/minZoom','E_RANGE','minZoom must not exceed maxZoom')
+  }
   const ids = new Set<string>()
   const toggleIds = new Set<string>()
   const eliminableTags = new Set<string>()
@@ -127,13 +135,17 @@ function levelRefs(data: LevelData) {
     const path = '/objects/' + i
     register(o.id,path)
     use(o.prefab, 'object', path + '/prefab')
-    function sphere(shape:string|undefined, size:number[]|undefined, at:string) {
+    function dimensions(shape:string|undefined, size:number[]|undefined, at:string) {
       if (shape==='ball' && size?.some(v=>v!==size[0])) fail('Level',at+'/size','E_SPHERE','equal diameters required')
+      if (shape==='cylinder' && size && size[0]!==size[2]) fail('Level',at+'/size','E_RANGE','cylinder needs matching X and Z diameters')
     }
-    sphere(builtin.get(o.prefab)?.geometry?.collider,o.size,path)
+    dimensions(builtin.get(o.prefab)?.geometry?.collider,o.size,path)
     const {collider,parts} = o.physics
-    if (collider) sphere(collider.shape,collider.size,path+'/physics/collider')
-    parts?.forEach((part,k)=>sphere(part.shape,part.size,path+'/physics/parts/'+k))
+    if (o.physics.material) use('impact@1','feedback',path+'/physics/material')
+    if (o.physics.pushable && o.physics.type!=='dynamic')
+      fail('Level',path+'/physics/pushable','E_DEPENDENCY','pushable requires dynamic')
+    if (collider) dimensions(collider.shape,collider.size,path+'/physics/collider')
+    parts?.forEach((part,k)=>dimensions(part.shape,part.size,path+'/physics/parts/'+k))
     const seen = new Set<string>()
     // Two distinct objects can have different gestures. Check incompatibilities per object.
     const behaviors = new Set<string>()
@@ -144,6 +156,24 @@ function levelRefs(data: LevelData) {
       if (seen.has(b.type)) fail('Level',at+'/type','E_DUPLICATE',b.type)
       seen.add(b.type)
       if (b.type === 'drag' && o.physics.type === 'fixed') fail('Level',path+'/physics/type','E_DEPENDENCY','fixed body cannot drag')
+      if (b.type==='drag') {
+        if(b.gesture==='pushLift'){
+          if(o.physics.type!=='dynamic') fail('Level',path+'/physics/type','E_DEPENDENCY','pushLift needs a dynamic body')
+          if(o.physics.lockRotation) fail('Level',path+'/physics/lockRotation','E_CONFLICT','pushLift requires free rotation')
+          if(o.physics.rotations?.includes(false)) fail('Level',path+'/physics/rotations','E_CONFLICT','pushLift requires free rotation')
+          if(o.physics.translations?.[1]===false) fail('Level',path+'/physics/translations','E_CONFLICT','pushLift requires vertical motion')
+          if(b.liftMode==='adaptive') fail('Level',at+'/liftMode','E_CONFLICT','pushLift cannot auto-lift')
+          if(!b.canPush) fail('Level',at+'/canPush','E_DEPENDENCY','pushLift needs canPush')
+          if(b.carryHeight===undefined) fail('Level',at+'/carryHeight','E_REQUIRED','pushLift needs carryHeight')
+        }else{
+          if(b.carryHeight!==undefined) fail('Level',at+'/carryHeight','E_DEPENDENCY','carryHeight requires pushLift')
+          if(b.releaseSpeed!==undefined) fail('Level',at+'/releaseSpeed','E_DEPENDENCY','releaseSpeed requires pushLift')
+        }
+      }
+      if (b.type==='drag' && b.maxPushForce!==undefined && !b.canPush)
+        fail('Level',at+'/maxPushForce','E_DEPENDENCY','maxPushForce requires canPush')
+      if (b.type==='drag' && b.liftMode==='adaptive' && o.physics.translations?.[1]===false)
+        fail('Level',at+'/liftMode','E_CONFLICT','adaptive lift requires vertical motion')
       if (b.type === 'snap' && !drag) fail('Level',at+'/type','E_DEPENDENCY','snap requires drag')
       if (b.type==='click' && b.action!=='toggle' && b.initial!==undefined) fail('Level',at+'/initial','E_DEPENDENCY','initial requires toggle')
       if (b.type==='click' && b.action==='toggle') toggleIds.add(o.id)
@@ -164,6 +194,41 @@ function levelRefs(data: LevelData) {
     if ('children' in c) c.children.forEach((child,i)=>rule(child,path+'/children/'+i,negated,c,parent))
     if ('target' in c && !objects.has(c.target)) fail('Level',path+'/target','E_REF',c.target)
     if ('tag' in c && !tags.has(c.tag)) fail('Level',path+'/tag','E_TARGET',c.tag)
+    if (c.type==='stack') {
+      const floor=objects.get(c.floor)
+      if (!floor) fail('Level',path+'/floor','E_REF',c.floor)
+      const blocks=data.objects.filter(o=>o.tags?.includes(c.tag))
+      if (blocks.length<2) fail('Level',path+'/tag','E_TARGET','stack needs at least two members')
+      if (data.scene.gravity[1]>=0) fail('Level','/scene/gravity/1','E_DEPENDENCY','stack requires downward gravity')
+      if (floor.physics.type!=='fixed') fail('Level',path+'/floor','E_DEPENDENCY','stack requires a fixed floor')
+      const freeBlocks=new Set(blocks.filter(o=>o.behaviors?.some(b=>b.type==='drag' && b.gesture==='pushLift')))
+      let dimensions:number[]|undefined
+      for (const o of [floor,...blocks]) {
+        const at='/objects/'+data.objects.indexOf(o)
+        const {parts,collider,type,translations}=o.physics
+        const geom=builtin.get(o.prefab)!.geometry!
+        const shape=parts?.[0]??collider??{shape:geom.collider,size:o.size??geom.size}
+        if ((parts && parts.length!==1) || shape.shape!=='box')
+          fail('Level',at+'/physics','E_DEPENDENCY','stack requires a single box collider')
+        if (o.rotation && (o.rotation[0]%360 || o.rotation[2]%360))
+          fail('Level',at+'/rotation','E_RANGE','stack requires upright boxes')
+        if (o===floor && !o.tags?.includes(c.tag)) continue
+        // A passive member in a mixed group still has the legacy rotation default.
+        if (freeBlocks.size && !freeBlocks.has(o) && !(o.physics.rotations?.every(Boolean) ?? o.physics.lockRotation===false))
+          fail('Level',at+'/physics','E_CONFLICT','free stack requires every block to rotate')
+        if (type!=='dynamic' || translations?.[1]===false || o.behaviors?.some(b=>b.type==='snap' && b.lock))
+          fail('Level',at+'/physics','E_CONFLICT','stack requires dynamic blocks with free vertical motion and no locking')
+        if (dimensions && shape.size.some((v,i)=>v!==dimensions![i]))
+          fail('Level',at+'/physics','E_CONFLICT','stack blocks must have equal collider dimensions')
+        dimensions=shape.size
+      }
+      if (negated || parent?.type!=='all' || grandparent?.type!=='hold')
+        fail('Level',path,'E_DEPENDENCY','stack requires hold(all(...))')
+      for (const kind of ['targetsValid','allReleased','still']) {
+        if (!parent.children.some(s=>s.type===kind && 'tag' in s && s.tag===c.tag))
+          fail('Level',path,'E_DEPENDENCY','missing '+kind+' for '+c.tag)
+      }
+    }
     if ('op' in c) {
       if (Array.isArray(c.value) && c.value[0] > c.value[1]) fail('Level',path+'/value','E_RANGE','min must not exceed max')
       if (c.type!=='compare' && [c.value].flat().some(n=>typeof n!=='number'||!Number.isSafeInteger(n)||n<0))
@@ -225,10 +290,13 @@ export function validate(name: string, data: any, level?: any): void {
   const objects = new Set(level.objects.map((o: any) => o.id))
   function steps(items: any[], base: string) {
     let pressed = false
+    let previousPoint=false
     items.forEach((step, i) => {
       const path = `${base}/${i}`
       if (step.target != null && !objects.has(step.target)) fail(name, path + '/target', 'E_REF', step.target)
       if (step.type === 'wait') return
+      if(step.repeat && !previousPoint) fail(name,path+'/repeat','E_SEQUENCE','missing earlier press')
+      if(step.type==='click'||step.type==='down')previousPoint=true
       if (pressed !== ['move', 'up'].includes(step.type)) fail(name, path + '/type', 'E_SEQUENCE', step.type)
       pressed = step.type === 'down' || step.type === 'move'
     })

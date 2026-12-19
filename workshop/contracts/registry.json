@@ -4,7 +4,7 @@
     "id": "studio",
     "version": 1,
     "category": "scene",
-    "description": "固定镜头场景，Y 向上，桌面 XZ",
+    "description": "Y 向上，桌面 XZ，默认固定镜头，可选环绕",
     "requires": [],
     "conflicts": [],
     "parameters": {
@@ -37,6 +37,12 @@
         "unit": "",
         "default": null,
         "range": "可选 art@1"
+      },
+      "orbit": {
+        "type": "orbit",
+        "unit": "",
+        "default": null,
+        "range": "可选 orbit@1，省略保留固定镜头"
       }
     },
     "states": [
@@ -86,6 +92,12 @@
         "unit": "",
         "default": null,
         "range": "可选 art@1"
+      },
+      "orbit": {
+        "type": "orbit",
+        "unit": "",
+        "default": null,
+        "range": "可选 orbit@1，省略保留固定镜头"
       }
     },
     "states": [
@@ -170,8 +182,8 @@
       "lockRotation": {
         "type": "boolean",
         "unit": "",
-        "default": true,
-        "range": "true|false"
+        "default": null,
+        "range": "true|false，pushLift 默认 false，旧版默认 true"
       },
       "rotation": {
         "type": "vec3",
@@ -203,13 +215,37 @@
         "type": "collider",
         "unit": "m",
         "default": null,
-        "range": "可选独立碰撞体，shape 为 ball 或 box，size 为全尺寸"
+        "range": "可选独立碰撞体，shape 为 ball、box 或 cylinder（本地 Y 轴，X 和 Z 为相等直径），size 为全尺寸"
       },
       "parts": {
         "type": "colliders",
         "unit": "m",
         "default": null,
-        "range": "1–16 个局部碰撞体，shape 为 ball 或 box，size 为全尺寸，offset 为局部偏移。与 collider 互斥"
+        "range": "1–16 个局部碰撞体，shape 为 ball、box 或 cylinder（本地 Y 轴，X 和 Z 为相等直径），size 为全尺寸，offset 为局部偏移。与 collider 互斥"
+      },
+      "material": {
+        "type": "string",
+        "unit": "",
+        "default": null,
+        "range": "wood|paper|ceramic|metal|plastic|stone|rubber"
+      },
+      "pushable": {
+        "type": "boolean",
+        "unit": "",
+        "default": false,
+        "range": "仅动态刚体允许接收推力"
+      },
+      "stackSurface": {
+        "type": "boolean",
+        "unit": "",
+        "default": false,
+        "range": "可作为自适应提起的支撑面"
+      },
+      "angularDamping": {
+        "type": "number",
+        "unit": "1/s",
+        "default": null,
+        "range": "[0,1000]，缺省沿用 damping"
       }
     },
     "states": [
@@ -293,8 +329,8 @@
       "lockRotation": {
         "type": "boolean",
         "unit": "",
-        "default": true,
-        "range": "true|false"
+        "default": null,
+        "range": "true|false，pushLift 默认 false，旧版默认 true"
       },
       "rotation": {
         "type": "vec3",
@@ -326,13 +362,37 @@
         "type": "collider",
         "unit": "m",
         "default": null,
-        "range": "可选独立碰撞体，shape 为 ball 或 box，size 为全尺寸"
+        "range": "可选独立碰撞体，shape 为 ball、box 或 cylinder（本地 Y 轴，X 和 Z 为相等直径），size 为全尺寸"
       },
       "parts": {
         "type": "colliders",
         "unit": "m",
         "default": null,
-        "range": "1–16 个局部碰撞体，shape 为 ball 或 box，size 为全尺寸，offset 为局部偏移。与 collider 互斥"
+        "range": "1–16 个局部碰撞体，shape 为 ball、box 或 cylinder（本地 Y 轴，X 和 Z 为相等直径），size 为全尺寸，offset 为局部偏移。与 collider 互斥"
+      },
+      "material": {
+        "type": "string",
+        "unit": "",
+        "default": null,
+        "range": "wood|paper|ceramic|metal|plastic|stone|rubber"
+      },
+      "pushable": {
+        "type": "boolean",
+        "unit": "",
+        "default": false,
+        "range": "仅动态刚体允许接收推力"
+      },
+      "stackSurface": {
+        "type": "boolean",
+        "unit": "",
+        "default": false,
+        "range": "可作为自适应提起的支撑面"
+      },
+      "angularDamping": {
+        "type": "number",
+        "unit": "1/s",
+        "default": null,
+        "range": "[0,1000]，缺省沿用 damping"
       }
     },
     "states": [
@@ -416,8 +476,8 @@
       "lockRotation": {
         "type": "boolean",
         "unit": "",
-        "default": true,
-        "range": "true|false"
+        "default": null,
+        "range": "true|false，pushLift 默认 false，旧版默认 true"
       },
       "rotation": {
         "type": "vec3",
@@ -449,13 +509,37 @@
         "type": "collider",
         "unit": "m",
         "default": null,
-        "range": "可选独立碰撞体，shape 为 ball 或 box，size 为全尺寸"
+        "range": "可选独立碰撞体，shape 为 ball、box 或 cylinder（本地 Y 轴，X 和 Z 为相等直径），size 为全尺寸"
       },
       "parts": {
         "type": "colliders",
         "unit": "m",
         "default": null,
-        "range": "1–16 个局部碰撞体，shape 为 ball 或 box，size 为全尺寸，offset 为局部偏移。与 collider 互斥"
+        "range": "1–16 个局部碰撞体，shape 为 ball、box 或 cylinder（本地 Y 轴，X 和 Z 为相等直径），size 为全尺寸，offset 为局部偏移。与 collider 互斥"
+      },
+      "material": {
+        "type": "string",
+        "unit": "",
+        "default": null,
+        "range": "wood|paper|ceramic|metal|plastic|stone|rubber"
+      },
+      "pushable": {
+        "type": "boolean",
+        "unit": "",
+        "default": false,
+        "range": "仅动态刚体允许接收推力"
+      },
+      "stackSurface": {
+        "type": "boolean",
+        "unit": "",
+        "default": false,
+        "range": "可作为自适应提起的支撑面"
+      },
+      "angularDamping": {
+        "type": "number",
+        "unit": "1/s",
+        "default": null,
+        "range": "[0,1000]，缺省沿用 damping"
       }
     },
     "states": [
@@ -511,7 +595,7 @@
     "id": "drag",
     "version": 1,
     "category": "behavior",
-    "description": "按住拖拽，松手恢复物理",
+    "description": "默认按住拖拽，可选移动推动、长按 500 ms 拿起，松手恢复物理",
     "requires": [
       "pointer@1"
     ],
@@ -531,12 +615,49 @@
         "unit": "m",
         "default": 0,
         "range": "[0,10000]"
+      },
+      "liftMode": {
+        "type": "string",
+        "unit": "",
+        "default": "fixed",
+        "range": "fixed|adaptive"
+      },
+      "canPush": {
+        "type": "boolean",
+        "unit": "",
+        "default": false,
+        "range": "是否主动推动"
+      },
+      "maxPushForce": {
+        "type": "number",
+        "unit": "N",
+        "default": 15,
+        "range": "canPush 开启时 (0,500]"
+      },
+      "gesture": {
+        "type": "string",
+        "unit": "",
+        "default": null,
+        "range": "pushLift，要求动态、开放旋转和竖向平移、canPush 为 true，禁用 adaptive"
+      },
+      "carryHeight": {
+        "type": "number",
+        "unit": "m",
+        "default": null,
+        "range": "[0.05,6]，仅 pushLift 必填，拿起后刚体中心世界 Y"
+      },
+      "releaseSpeed": {
+        "type": "number",
+        "unit": "m/s",
+        "default": 0,
+        "range": "[0,5]，仅 pushLift 可用，释放速度上限"
       }
     },
     "states": [
       "dragging"
     ],
     "events": [
+      "push",
       "grab",
       "release",
       "cancel"
@@ -772,8 +893,8 @@
       "lockRotation": {
         "type": "boolean",
         "unit": "",
-        "default": true,
-        "range": "true|false"
+        "default": null,
+        "range": "true|false，pushLift 默认 false，旧版默认 true"
       },
       "rotation": {
         "type": "vec3",
@@ -805,13 +926,37 @@
         "type": "collider",
         "unit": "m",
         "default": null,
-        "range": "可选独立碰撞体，shape 为 ball 或 box，size 为全尺寸"
+        "range": "可选独立碰撞体，shape 为 ball、box 或 cylinder（本地 Y 轴，X 和 Z 为相等直径），size 为全尺寸"
       },
       "parts": {
         "type": "colliders",
         "unit": "m",
         "default": null,
-        "range": "1–16 个局部碰撞体，shape 为 ball 或 box，size 为全尺寸，offset 为局部偏移。与 collider 互斥"
+        "range": "1–16 个局部碰撞体，shape 为 ball、box 或 cylinder（本地 Y 轴，X 和 Z 为相等直径），size 为全尺寸，offset 为局部偏移。与 collider 互斥"
+      },
+      "material": {
+        "type": "string",
+        "unit": "",
+        "default": null,
+        "range": "wood|paper|ceramic|metal|plastic|stone|rubber"
+      },
+      "pushable": {
+        "type": "boolean",
+        "unit": "",
+        "default": false,
+        "range": "仅动态刚体允许接收推力"
+      },
+      "stackSurface": {
+        "type": "boolean",
+        "unit": "",
+        "default": false,
+        "range": "可作为自适应提起的支撑面"
+      },
+      "angularDamping": {
+        "type": "number",
+        "unit": "1/s",
+        "default": null,
+        "range": "[0,1000]，缺省沿用 damping"
       }
     },
     "states": [
@@ -1190,6 +1335,123 @@
     },
     "states": [
       "count"
+    ],
+    "events": [],
+    "source": "workshop:procedural",
+    "license": "LicenseRef-Workshop-Internal"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "orbit",
+    "version": 1,
+    "category": "interaction",
+    "description": "空白拖动环绕与俯仰，滚轮或双指缩放，独立复位",
+    "requires": [
+      "pointer@1"
+    ],
+    "conflicts": [],
+    "parameters": {
+      "center": {
+        "type": "vec3",
+        "unit": "m",
+        "default": null,
+        "range": "默认场景中心，可选世界内坐标"
+      },
+      "minPitch": {
+        "type": "number",
+        "unit": "deg",
+        "default": 25,
+        "range": "[5,89]"
+      },
+      "maxPitch": {
+        "type": "number",
+        "unit": "deg",
+        "default": 85,
+        "range": "[5,89]"
+      },
+      "minZoom": {
+        "type": "number",
+        "unit": "",
+        "default": 0.75,
+        "range": "[0.1,5]"
+      },
+      "maxZoom": {
+        "type": "number",
+        "unit": "",
+        "default": 1.8,
+        "range": "[0.1,5]"
+      },
+      "yawLimit": {
+        "type": "number",
+        "unit": "deg",
+        "default": 180,
+        "range": "[0,180]，180 可连续转动"
+      }
+    },
+    "states": [
+      "yaw",
+      "pitch",
+      "zoom"
+    ],
+    "events": [],
+    "source": "workshop:procedural",
+    "license": "LicenseRef-Workshop-Internal"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "impact",
+    "version": 1,
+    "category": "feedback",
+    "description": "按材质、法向速度播放碰撞音，持续接触去重",
+    "requires": [],
+    "conflicts": [],
+    "parameters": {
+      "material": {
+        "type": "string",
+        "unit": "",
+        "default": null,
+        "range": "wood|paper|ceramic|metal|plastic|stone|rubber"
+      }
+    },
+    "states": [],
+    "events": [
+      "sweep",
+      "contact"
+    ],
+    "source": "workshop:procedural",
+    "license": "LicenseRef-Workshop-Internal"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "stack",
+    "version": 1,
+    "category": "rule",
+    "description": "实体支撑链与堆顶检测，使用 pushLift 时逐层核对上方组合重心",
+    "requires": [
+      "targetsValid@1",
+      "allReleased@1",
+      "still@1",
+      "hold@1",
+      "all@1"
+    ],
+    "conflicts": [],
+    "parameters": {
+      "floor": {
+        "type": "id",
+        "unit": "",
+        "default": null,
+        "range": "水平固定单箱体"
+      },
+      "tag": {
+        "type": "tag",
+        "unit": "",
+        "default": null,
+        "range": "至少两个等大小动态方块"
+      }
+    },
+    "states": [
+      "links",
+      "heightRatio"
     ],
     "events": [],
     "source": "workshop:procedural",

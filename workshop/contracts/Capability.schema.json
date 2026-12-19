@@ -14,7 +14,7 @@
     "parameters":{"type":"object","propertyNames":{"$ref":"Solution.schema.json#/definitions/id"},"additionalProperties":{
       "type":"object","additionalProperties":false,"required":["type","unit","default","range"],
       "properties":{
-        "type":{"enum":["number","boolean","string","vec3","id","tag","condition","conditions","axes","collider","colliders","motion","comparisonValue"]},
+        "type":{"enum":["number","boolean","string","vec3","id","tag","condition","conditions","axes","collider","colliders","motion","comparisonValue","orbit"]},
         "unit":{"type":"string"},"default":{},"range":{"$ref":"#/definitions/text"}
       }
     }},

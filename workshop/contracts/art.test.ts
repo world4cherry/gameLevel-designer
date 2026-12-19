@@ -3,6 +3,19 @@ import {validateArt} from './art'
 const level={objects:[{id:'item',behaviors:[{}]}]}
 const layout={schemaVersion:1,title:'展示',task:'移开',credit:'CC0',palette:{sky:'#ffffff',accent:'#ffffff',base:'#ffffff'},navigation:[{label:'物品',revision:1}],assets:[{id:'demo/hat@1',license:'CC0-1.0',sha256:'0'.repeat(64),bytes:128}],placements:[{asset:'demo/hat@1',bind:'item',extent:1,pivot:'base',position:[0,0,0],yaw:0}]}
 it('accepts a local anchored asset',()=>expect(()=>validateArt(layout,level)).not.toThrow())
+it('validates bounded procedural models with unique bindings and no external dependencies',()=>{
+ const part={shape:'box',at:[0,0,0],size:[1,.5,1],color:'#cde123'}
+ const model={bind:'item',parts:[part]}
+ const data={...layout,assets:[],placements:[],models:[model],navigation:[{id:'next',label:'测试',revision:1}]}
+ validateArt(data,level)
+ for(const overrides of [
+  {models:[model,model]},{placements:layout.placements,assets:layout.assets},
+  {models:[{...model,bind:'unknown'}]},{models:[{...model,parts:[{...part,script:'alert(1)'}]}]},
+  {models:[{...model,parts:[{...part,size:[0,0,0]}]}]},
+  {models:[model,{parts:Array(600).fill(part)}]},
+  {navigation:[{id:'../external',label:'bad',revision:1}]}
+ ])expect(()=>validateArt({...data,...overrides},level)).toThrow('Art')
+})
 it('requires a model binding even for a motion target without input behaviors',()=>{
  const target={objects:[{id:'item'}],onWin:[{motion:{target:'item'}}]}
  expect(()=>validateArt(layout,target)).not.toThrow()

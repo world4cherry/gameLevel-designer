@@ -16,6 +16,18 @@ const base:Level = {
   onWin:[{type:'showSuccess',message:'完成',motion:{target:'item',to:[2,.1,0],seconds:5}}]
 }
 
+it('supports projected world points and repeated clicks only after a press',()=>{
+  const solution={schemaVersion:1,levelId:base.id,revision:1,seed:42,timeoutMs:10000}
+  const press={type:'click',world:[1,0,-1],durationMs:40,timeoutMs:3000}
+  const replay={type:'click',repeat:true,durationMs:40,timeoutMs:3000}
+  const check=(...steps:object[])=>validate('Solution',{...solution,steps},base)
+  check(press,replay)
+  expect(()=>check(replay)).toThrow('E_SEQUENCE')
+  expect(()=>check({...press,target:'item'})).toThrow('/steps/0')
+  expect(()=>check({...press,world:[1,0]})).toThrow('/steps/0/world')
+  expect(()=>check(press,{...replay,type:'down'})).toThrow('/steps/1')
+})
+
 it('rejects invalid finish planes, directions and destinations before loading',()=>{
   const motion=base.onWin[0].motion!
   const check=(finish:unknown)=>validate('Level',{...base,onWin:[{type:'showSuccess',motion:{...motion,finish}}]})
