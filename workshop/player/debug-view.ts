@@ -22,7 +22,7 @@ export function debugView(sim:Sim,ui:ReturnType<typeof bindView>,signal:AbortSig
     if(layer.hidden)return
     const frame=sim.frames.at(-1)
     if(!frame)return
-    const {projection,grab,supports}=ui.observe!()
+    const {projection,grab,supports,guide}=ui.observe!()
     const mat=new Matrix4().fromArray(projection.matrix)
     if(layer.width!==innerWidth)layer.width=innerWidth
     if(layer.height!==innerHeight)layer.height=innerHeight
@@ -30,7 +30,7 @@ export function debugView(sim:Sim,ui:ReturnType<typeof bindView>,signal:AbortSig
     ctx.clearRect(0,0,layer.width,layer.height)
     const xy=(pos:Vector3):[number,number]=>{
       const p=pos.clone().applyMatrix4(mat)
-      return [(1+p.x)*innerWidth/2,(1-p.y)*innerHeight/2]
+      return [projection.left+(1+p.x)*projection.width/2,projection.top+(1-p.y)*projection.height/2]
     }
     function line(a:Vector3,b:Vector3,color:string,width=1){
       ctx.strokeStyle=color
@@ -81,6 +81,10 @@ export function debugView(sim:Sim,ui:ReturnType<typeof bindView>,signal:AbortSig
     for(const c of frame.contacts){
       const p=new Vector3(...c.point)
       line(p,new Vector3(...c.normal).multiplyScalar(.36).add(p),'#00da94',3)
+    }
+    if(guide?.landing){
+      ctx.beginPath();ctx.arc(...xy(new Vector3(...guide.landing.contact)),4,0,Math.PI*2)
+      ctx.fillStyle='#ff6c00';ctx.fill()
     }
     if(grab){
       ctx.beginPath();ctx.arc(grab.screen[0],grab.screen[1],6,0,Math.PI*2)

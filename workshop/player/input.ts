@@ -1,4 +1,4 @@
-import {Plane,Vector3} from 'three'
+import {MathUtils,Plane,Vector3,type Ray} from 'three'
 import {orbitInput} from './orbit'
 import './lift.css'
 import type {Sim} from '../engine/world'
@@ -15,8 +15,35 @@ type Press={item:Item,id:number,x:number,y:number,drag?:Drag,action?:Action}
 type Feedback=ReturnType<typeof buildEffects>
 const waitMs=500,riseMs=150
 const touch=(e:PointerEvent)=>e.pointerType==='touch'
+const tolerance=(e:PointerEvent)=>touch(e)?8:4
+const up=new Vector3(0,1,0)
+// Near the perspective horizon a pixel can produce metres of travel. Freeze
+// planar input above the horizon and below a 1:20 downward slope.
+const stableRay=(dy:number)=>dy<=-.05
 const eventTime=(e:PointerEvent)=>e.timeStamp>0?Math.min(performance.now(),e.timeStamp):performance.now()
 const planeAt=(v:Vector3)=>new Plane(new Vector3(0,1,0),-v.y)
+
+// A raised opening projects to a different point on the pickup plane. Ease
+// towards its actual height only near the visible opening and after travel.
+// Leave a central dead band for precise drags. Sweep and snap remain physical.
+function aimAtOpening(item:Item,ray:Ray,pos:Vector3){
+  const snap=item.snap
+  if(snap?.aimHeight===undefined)return
+  const aim=ray.intersectPlane(new Plane(up,-snap.aimHeight),new Vector3())
+  if(!aim)return
+  const [x,,z]=snap.position,r=snap.radius
+  const range=Math.hypot(aim.x-x,aim.z-z)
+  const travel=Math.hypot(pos.x-item.start[0],pos.z-item.start[2])
+  const delta=aim.sub(pos).setY(0)
+  const shift=Math.max(0,delta.length()-.55*r)
+  // At grazing angles a grip near the end of a long object can project
+  // outside the table before the pointer reaches the opening.
+  const reach=1.25*r+1.2*shift
+  if(shift>0&&range<reach){
+    const strength=(1-MathUtils.smoothstep(range,0,reach))*MathUtils.smoothstep(travel,0,r)
+    pos.addScaledVector(delta.normalize(),strength*shift)
+  }
+}
 function showProgress(e:PointerEvent){
   const ring=document.createElement('div')
   ring.id='lift-ring'
@@ -32,6 +59,17 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
                          ui:ReturnType<typeof bindView>, effects:Feedback, blocked:()=>boolean){
   let press:Press|undefined
   const camera=ui.orbit&&orbitInput(canvas,signal,ui.orbit,()=>blocked()||!!press)
+  const viewport=()=>canvas.getBoundingClientRect?.()??{
+    left:0,top:0,width:globalThis.innerWidth,height:globalThis.innerHeight
+  }
+  let basis:ReturnType<typeof viewport>
+  // Native input can precede the next resize callback. Also handle a canvas
+  // translated inside a page, which does not trigger a ResizeObserver at all.
+  function stale(){
+    if(!press&&!camera?.active)return false
+    const r=viewport()
+    return r.left!==basis.left||r.top!==basis.top||r.width!==basis.width||r.height!==basis.height
+  }
   const samples:{type:string,tick:number,time:number,x:number,y:number,hitId:string|null,capturedId:string|null,
     gesture:'camera'|'drag'|'click'|Action['mode']|null,orbit:{yaw:number,pitch:number,zoom:number}|null,
     pointerId:number,pointerType:string}[]=[]
@@ -85,12 +123,12 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
   function choose(p:Press,e?:PointerEvent){
     const a=p.action
     if(press!==p || a?.mode!=='pending')return
-    if(blocked()||signal.aborted||!canvas.hasPointerCapture(p.id)){cancel();return}
+    if(blocked()||signal.aborted||stale()||!canvas.hasPointerCapture(p.id)){cancel();return}
     // A move or release queued during a slow frame still belongs to its
     // original time, even when dispatched after the long-press deadline.
     const elapsed=(e?eventTime(e):performance.now())-a.since
     const carry=elapsed>=waitMs
-    if(!carry&&(!e||Math.hypot(p.x-e.clientX,p.y-e.clientY)<=(touch(a.down)?8:4))){
+    if(!carry&&(!e||Math.hypot(p.x-e.clientX,p.y-e.clientY)<=tolerance(a.down))){
       // A timer can wake a fraction of one millisecond early.
       if(e)a.at=e
       else a.timer=setTimeout(()=>choose(p),Math.ceil(waitMs-elapsed))
@@ -115,6 +153,8 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
   }
   function start(e:PointerEvent){
     if(blocked() || e.button!==0) return
+    if(stale())return cancel()
+    if(!press&&!camera?.active)basis=viewport()
     if(press){
       const a=press.action
       if(touch(e)&&!e.isPrimary){
@@ -154,9 +194,15 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
   }
   function dragTo(e:PointerEvent,item:Item,drag:Drag,height?:number){
     const ray=ui.aim(e)
-    const pos=ray.intersectPlane(drag.plane,new Vector3())
-    if(!pos || Math.abs(ray.direction.y)<1e-6) return
-    pos.add(drag.offset)
+    const vertical=item.drag?.liftMode==='vertical'
+    // A vertical carry uses the original surface plane for XZ and the world
+    // up axis for height. Neither the lift animation nor the helper finger
+    // should turn sub-threshold jitter into horizontal travel.
+    const hit=vertical&&(!drag.moved||!stableRay(ray.direction.y)) ? null
+      : ray.intersectPlane(drag.plane,new Vector3())
+    if(!vertical&&(!hit||Math.abs(ray.direction.y)<1e-6)) return
+    const pos=hit ? hit.add(drag.offset) : drag.last.clone()
+    if(vertical&&hit)aimAtOpening(item,ray,pos)
     // Discard blocked travel, then close the gap gradually as the pointer moves.
     // A stationary pointer (including pointerup) cannot spend old motion in one jump.
     const correction=.45*pos.distanceTo(drag.last)
@@ -164,7 +210,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     drag.lag.setLength(Math.max(0,drag.lag.length()-correction))
     const target=pos.sub(drag.lag).toArray()
     const actual=height!==undefined
-      ? sim.move(item,target,ray.direction.clone().divideScalar(ray.direction.y),height)
+      ? sim.move(item,target,vertical?up:ray.direction.clone().divideScalar(ray.direction.y),height)
       : item.drag?.lift||item.drag?.liftMode==='adaptive'
       ? sim.move(item,target,ray.direction.clone().divideScalar(ray.direction.y))
       : sim.move(item,target)
@@ -173,10 +219,13 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
   function follow(p:Press,e:PointerEvent){
     const a=p.action
     if(a?.mode==='push'){
-      const pos=ui.aim(e).intersectPlane(a.plane,new Vector3())
+      const ray=ui.aim(e)
+      if(p.item.drag?.liftMode==='vertical'&&!stableRay(ray.direction.y))return
+      const pos=ray.intersectPlane(a.plane,new Vector3())
       if(pos)sim.push(p.item,pos)
     }else if(a?.mode==='carry'&&p.drag){
       a.at=e
+      p.drag.moved ||= Math.hypot(p.x-e.clientX,p.y-e.clientY)>tolerance(e)
       const t=Math.min(1,(performance.now()-a.start)/riseMs)
       a.raising=t<1
       dragTo(e,p.item,p.drag,a.from+(a.height-a.from)*t*t*(3-2*t))
@@ -191,6 +240,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
   canvas.addEventListener('wheel',e=>{
     if(blocked()||press?.action?.mode!=='carry')return
     e.preventDefault()
+    if(stale())return cancel()
     adjust(press,-e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)*.002)
   },{passive:false,signal})
   // Keep the platform's touch callout from stealing the long press.
@@ -199,6 +249,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     if(a?.mode==='pending'&&touch(a.down)||a?.mode==='carry'&&touch(a.at))e.preventDefault()
   },{signal})
   function move(e:PointerEvent){
+    if(stale())return cancel()
     if(camera?.owns(e.pointerId)){
       camera.move(e)
       record(e)
@@ -225,6 +276,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     }
   }
   function finish(e:PointerEvent){
+    if(stale())return cancel()
     if(camera?.owns(e.pointerId)){
       camera.move(e)
       record(e)
@@ -269,9 +321,16 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
   canvas.addEventListener('pointercancel',cancel,{signal})
   canvas.addEventListener('lostpointercapture',cancel,{signal})
   window.addEventListener('blur',()=>cancel(),{signal})
+  // A pointerup from the old projection must never be interpreted with the
+  // new camera. This clears pending timers, both captures and camera pinches.
+  const resized=()=>cancel()
+  window.addEventListener('resize',resized,{signal})
+  window.addEventListener('orientationchange',resized,{signal})
+  window.screen?.orientation?.addEventListener('change',resized,{signal})
+  window.visualViewport?.addEventListener('resize',resized,{signal})
   signal.addEventListener('abort',()=>cancel(),{once:true})
   function sync(){
-    if(blocked()||sim.hold.events || (press && (press.drag||press.action?.mode==='push')&&!press.item.dragging))return cancel()
+    if(blocked()||sim.hold.events||stale() || (press && (press.drag||press.action?.mode==='push')&&!press.item.dragging))return cancel()
     if(!press)return
     const a=press.action
     if(a?.mode==='pending'){
@@ -284,6 +343,10 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
   }
   return {cancel,sync,samples,get pressed(){return press?.item},
     get gesture(){return press?.action?.mode??'idle'},
+    get carryPointer(){
+      const a=press?.action
+      if(a?.mode==='carry')return {clientX:a.at.clientX,clientY:a.at.clientY}
+    },
     get liftProgress(){return liftProgress()},
     get carryHeight(){return press?.action?.mode==='carry'?press.action.height:null}}
 }

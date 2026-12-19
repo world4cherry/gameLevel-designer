@@ -17,7 +17,7 @@ afterEach(()=>{
 
 // Use actual Three picking/projection and Rapier motion. DOM dispatch here
 // verifies the state machine separately from native browser gesture tests.
-function sceneInput(perspective=false,extra:Level['objects']=[],zones:Level['zones']=[]){
+function sceneInput(perspective=false,extra:Level['objects']=[],zones:Level['zones']=[],yawLimit=110){
   vi.stubGlobal('innerWidth',800)
   vi.stubGlobal('innerHeight',600)
   vi.stubGlobal('window',Object.assign(new EventTarget(),{performance}))
@@ -34,7 +34,7 @@ function sceneInput(perspective=false,extra:Level['objects']=[],zones:Level['zon
   const camera=perspective?new T.PerspectiveCamera(25,4/3,.1,100):new T.OrthographicCamera(-4,4,3,-3,.1,100)
   const center=new T.Vector3(0,.5,0)
   camera.position.set(0,12,10).add(center)
-  const orbit=orbitCamera(camera,center,{yawLimit:110})
+  const orbit=orbitCamera(camera,center,{yawLimit})
   const scene=new T.Scene()
   const sim=simulate({id:'drag',revision:1,schemaVersion:1,seed:1,scene:{gravity:[0,-9.81,0],template:'studio@1'},
     objects:[{id:'book',prefab:'book@1',size:[1,.3,1],position:[0,.15,0],physics:{type:'kinematic'},
@@ -64,14 +64,15 @@ function sceneInput(perspective=false,extra:Level['objects']=[],zones:Level['zon
   return {ui,sim,input,bodies,shadows,orbit,controller,reset,captured,pointer,wheel,project,pause:()=>{paused=true},feedback,append,ring,canvas}
 }
 
-function pushLift(perspective=false,rotate:[number,number]=[0,0],z=0){
+function pushLift(perspective=false,rotate:[number,number]=[0,0],z=0,vertical=false){
   vi.useFakeTimers({toFake:['setTimeout','clearTimeout','performance']})
   const view=sceneInput(perspective,[
     {id:'piece',prefab:'box@1',position:[2,.3,z],size:[.6,.6,.6],
       physics:{type:'dynamic',pushable:true,lockRotation:false},
-      behaviors:[{type:'drag',plane:'XZ',gesture:'pushLift',canPush:true,maxPushForce:20,carryHeight:1.2}]},
+      behaviors:[{type:'drag',plane:'XZ',gesture:'pushLift',canPush:true,maxPushForce:20,carryHeight:1.2,
+        ...(vertical?{liftMode:'vertical',releaseSpeed:.35}:{})}]},
     {id:'floor',prefab:'box@1',position:[0,-.25,0],size:[8,.5,7],physics:{type:'fixed'}}
-  ])
+  ],[],vertical?180:110)
   view.orbit.rotate(...rotate)
   view.ui.render()
   const local=new T.Vector3(.08,.3,.03)
@@ -79,6 +80,117 @@ function pushLift(perspective=false,rotate:[number,number]=[0,0],z=0){
   const [x,y]=anchor()
   return {...view,x,y,anchor,o:view.sim.items[1]}
 }
+
+it.each([false,true].flatMap(perspective=>Array.from({length:8},(_,i)=>({
+  perspective, yaw:i*45, dy:[-150,0,170][i%3], zoom:[.75,1,1.8][i%3]
+}))))('I36–40 I47 I52 vertical carry, yaw=$yaw, perspective=$perspective',({perspective,yaw,dy,zoom})=>{
+  const {anchor,orbit,pointer,input,sim,ui,o,wheel,project}=pushLift(perspective,[-yaw/.32,dy],0,true)
+  orbit.scale(zoom)
+  ui.render()
+  const [x,y]=anchor(),view=orbit.read()
+  const check=(x:number,y:number,z:number)=>{
+    sim.step()
+    ui.render()
+    expect(new T.Vector3().copy(o.body.translation()).distanceTo(new T.Vector3(x,y,z))).toBeLessThan(.001)
+  }
+  pointer('pointerdown',x,y)
+  pointer('pointermove',x+3,y+4)
+  vi.advanceTimersByTime(700)
+  input.sync()
+  check(2,1.2,0)
+  expect(input.carryPointer).toEqual({clientX:x+3,clientY:y+4})
+  wheel(-125)
+  check(2,1.45,0)
+  pointer('pointerdown',100,120,2)
+  pointer('pointermove',100,145,2)
+  check(2,1.2,0)
+  pointer('pointerup',100,145,2)
+  // Project the original off-centre surface point at the intended XZ
+  // displacement. The carry height must never enter the pointer target.
+  const to=project(new T.Vector3(1.68,.6,.33))
+  pointer('pointermove',...to)
+  check(1.6,1.2,.3)
+  wheel(150)
+  check(1.6,.9,.3)
+  expect(orbit.read()).toEqual(view)
+  pointer('pointerup',...to)
+  expect(input.carryPointer).toBeUndefined()
+})
+
+it.each([['mouse',3],['touch',7]] as const)('I37 I38 unintentional %s movement cannot change the landing point',(kind,dx)=>{
+  const {x,y,pointer,input,sim,o}=pushLift(false,[0,-160],0,true)
+  pointer('pointerdown',x,y,1,kind)
+  pointer('pointermove',x,y+dx,1,kind)
+  vi.advanceTimersByTime(700)
+  input.sync()
+  sim.step()
+  expect(o.body.translation().y).toBeCloseTo(1.2)
+  pointer('pointerup',x,y-dx,1,kind)
+  expect(o.body.linvel()).toMatchObject({x:0,z:0})
+  for(let i=0;i<120;i++)sim.step()
+  const p=o.body.translation()
+  expect(Math.hypot(p.x-2,p.z)).toBeLessThan(.02)
+  expect(p.y).toBeCloseTo(.3,2)
+})
+
+it('I39 I52 rejects a near-horizontal ray without consuming prior travel on release',()=>{
+  const {x,y,pointer,input,sim,o,ui,wheel}=pushLift(true,[130,-100],0,true)
+  pointer('pointerdown',x,y)
+  vi.advanceTimersByTime(700)
+  input.sync()
+  sim.step()
+  vi.spyOn(ui,'aim').mockReturnValue(new T.Ray(new T.Vector3(0,1,0),new T.Vector3(1,-.0001,0).normalize()))
+  pointer('pointermove',x,y-160)
+  wheel(-100)
+  pointer('pointerup',x,y-160)
+  expect(o.body.translation().x).toBeCloseTo(2)
+  expect(o.body.translation().z).toBeCloseTo(0)
+  expect(o.body.translation().y).toBeCloseTo(1.4)
+  expect(o.body.linvel()).toMatchObject({x:0,z:0})
+  sim.step()
+  expect(o.resetting).toBe(false)
+})
+
+it.each(['resize','orientationchange','before-resize','canvas-offset'].flatMap(event=>['pending','push','carry','pinch'].map(mode=>({event,mode}))))(
+  'I48 I49 $event clears $mode before a stale pointerup',({event,mode})=>{
+    const {x,y,pointer,input,sim,orbit,captured,o,ring,canvas}=pushLift(false,[160,10],0,true)
+    let left=0
+    if(event==='canvas-offset')Object.assign(canvas,{getBoundingClientRect:()=>({left,top:0,width:800,height:600})})
+    if(mode==='pinch'){
+      pointer('pointerdown',10,10)
+      pointer('pointerdown',100,10,2)
+    }else{
+      pointer('pointerdown',x,y)
+      if(mode==='push')pointer('pointermove',x+40,y)
+      if(mode==='carry'){
+        vi.advanceTimersByTime(700)
+        input.sync()
+        sim.step()
+        pointer('pointermove',x+40,y)
+        sim.step()
+        pointer('pointerdown',100,10,2)
+        expect(captured.size).toBe(2)
+      }
+      expect(input.gesture).toBe(mode)
+    }
+    const pose=orbit.read(),pos=o.body.translation()
+    if(event==='canvas-offset')left=140
+    else vi.stubGlobal('innerWidth',560)
+    if(event==='orientationchange'||event==='resize'){
+      window.dispatchEvent(new Event(event))
+      expect(captured.size).toBe(0)
+      pointer('pointermove',x+150,y)
+    }
+    pointer('pointerup',x+150,y)
+    vi.advanceTimersByTime(800)
+    expect(input.gesture).toBe('idle')
+    expect(input.carryPointer).toBeUndefined()
+    expect(o.dragging).toBe(false)
+    expect(captured.size).toBe(0)
+    if(mode!=='pinch')expect(ring.remove).toHaveBeenCalledOnce()
+    expect(orbit.read()).toEqual(pose)
+    expect(o.body.translation()).toEqual(pos)
+  })
 
 it.each([['mouse',4],['touch',8]] as const)('I21/I23 pushes only beyond %s tolerance, then never lifts', (kind,limit)=>{
   const {x,y,input,pointer,sim,o,ring,feedback,orbit,wheel}=pushLift()

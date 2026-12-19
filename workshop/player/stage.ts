@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {QueryFilterFlags,Ray} from '@dimforge/rapier3d-compat'
 import {orbitCamera} from './orbit'
+import {landingOverlay,predictLanding,type CarryGuide} from './landing'
 import type {Level, Sim} from '../engine/world'
 import type {Motion} from '../engine/types'
 
@@ -48,18 +49,21 @@ export function setup(canvas:HTMLCanvasElement,level:Level,signal:AbortSignal,re
   camera.lookAt(center)
   const orbit=level.scene.orbit?orbitCamera(camera,center,level.scene.orbit):undefined
   const range=camera.position.distanceTo(center)
-  let width=0
+  let width=0,lastWidth=0,lastHeight=0
   function resize(){
+    const {width:vw,height:vh}=canvas.getBoundingClientRect()
+    if(!vw||!vh)return
+    lastWidth=vw;lastHeight=vh
     width=document.body.classList.contains('collection')
-      ?Math.min(innerWidth/9.45,Math.max(innerHeight-256,innerHeight*.56)/6.6,innerHeight/9.8)
-      :Math.min(innerWidth/9.5,innerHeight/(art?13.3:13))
+      ?Math.min(vw/9.45,Math.max(vh-256,vh*.56)/6.6,vh/9.8)
+      :Math.min(vw/9.5,vh/(art?13.3:13))
     width=Math.max(1,width)
-    const halfHeight=innerHeight/width/2
+    const halfHeight=vh/width/2
     if(camera instanceof T.PerspectiveCamera){
       camera.fov=T.MathUtils.radToDeg(2*Math.atan(halfHeight/range))
-      camera.aspect=innerWidth/innerHeight
+      camera.aspect=vw/vh
     }else{
-      camera.left=-innerWidth/width/2
+      camera.left=-vw/width/2
       camera.right=-camera.left
       camera.top=halfHeight
       camera.bottom=-halfHeight
@@ -67,11 +71,21 @@ export function setup(canvas:HTMLCanvasElement,level:Level,signal:AbortSignal,re
     camera.updateProjectionMatrix()
     gl.setPixelRatio(Math.min(devicePixelRatio,2))
     // A stale inline pixel width can keep the mobile layout wider than a newly narrowed viewport.
-    gl.setSize(innerWidth,innerHeight,false)
+    gl.setSize(vw,vh,false)
   }
   resize()
   window.addEventListener('resize',resize,{signal})
-  return {gl,scene,camera,orbit,scale:()=>width*camera.zoom}
+  if(typeof ResizeObserver!=='undefined'){
+    const sizing=new ResizeObserver(()=>{
+      const r=canvas.getBoundingClientRect()
+      if(r.width!==lastWidth||r.height!==lastHeight)resize()
+    })
+    sizing.observe(canvas)
+    signal.addEventListener('abort',()=>sizing.disconnect(),{once:true})
+  }
+  const overlay=level.objects.some(o=>o.behaviors?.some(b=>b.type==='drag'&&b.liftMode==='vertical'))
+    ?landingOverlay(canvas,signal):undefined
+  return {gl,scene,camera,orbit,scale:()=>width*camera.zoom,overlay}
 }
 
 type Stage=ReturnType<typeof setup>
@@ -117,8 +131,10 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
     })
     return {lamps,toggle}
   })
+  const viewport=()=>gl?.domElement?.getBoundingClientRect()??{left:0,top:0,width:innerWidth,height:innerHeight}
   function aim(point:{clientX:number,clientY:number}){
-    ray.setFromCamera(new T.Vector2(point.clientX*2/innerWidth-1,1-point.clientY*2/innerHeight),camera)
+    const {left,top,width,height}=viewport()
+    ray.setFromCamera(new T.Vector2((point.clientX-left)*2/(width||1)-1,1-(point.clientY-top)*2/(height||1)),camera)
     return ray.ray
   }
   function pick(point:{clientX:number,clientY:number},out?:T.Vector3){
@@ -140,9 +156,15 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
   // The physical pose is frozen during a translation-only presentation.
   // Measure all mesh vertices once, including offsets and local scales in the GLB.
   let offsets:T.Box3|undefined
+  let guide:CarryGuide|null=null
   let anchor:{item:Item,local:T.Vector3}|undefined
   function setAnchor(item?:Item,point?:T.Vector3){
     anchor=item&&point?{item,local:bodies[sim.items.indexOf(item)].worldToLocal(point.clone())}:undefined
+    // A pause can cancel the gesture and suspend all future render calls.
+    if(!anchor&&guide){
+      guide=null
+      stage.overlay?.(null,gl.domElement.getBoundingClientRect(),toScreen)
+    }
   }
   const supports:Record<string,NonNullable<ReturnType<typeof below>>>=Object.create(null)
   const owners=new Map<number,string>()
@@ -155,7 +177,9 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
   marker.rotation.x=-Math.PI/2
   marker.visible=false
   scene.add(marker)
-  function render(motion?:Motion,elapsed=0,pressed?:Item){
+  function render(motion?:Motion,elapsed=0,pressed?:Item,carryPointer?:{clientX:number,clientY:number}){
+    const previousGuide=guide
+    guide=null
     marker.visible=false
     for(const node of moving){
       const {start,amplitude}=node.userData.flutter
@@ -167,7 +191,14 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
       body.position.copy(motion?.target===o.s.id ? lerpPosition(p,motion,elapsed) : p)
       body.quaternion.copy(o.body.rotation())
       const shadow=shadows[i]
-      const support=body.visible&&(o.dragging||shadow&&o.s.physics.type!=='fixed')?below(sim,o,owners):null
+      const carrying=body.visible&&o.dragging&&o.drag?.liftMode==='vertical'&&carryPointer
+      const landing=carrying?predictLanding(sim,o,owners):null
+      if(carrying&&anchor?.item===o){
+        guide={id:o.s.id,pointer:[carrying.clientX,carrying.clientY],unstable:landing?.unstable??false,
+          grip:toScreen(body.localToWorld(anchor.local.clone())),landing,
+          state:sim.canPlace(o)?'snap':sim.carryBlocked(o)||!landing?'blocked':'clear'}
+      }
+      const support=carrying?landing:body.visible&&(o.dragging||shadow&&o.s.physics.type!=='fixed')?below(sim,o,owners):null
       if(support) supports[o.s.id]=support
       else delete supports[o.s.id]
       if(shadow){
@@ -179,7 +210,7 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
           if(shadow instanceof T.Mesh) shadow.material.opacity=opacity[i]/(1+lift)
         }
       }
-      if(o.dragging&&support&&support.gap>.05){
+      if(!carrying&&o.dragging&&support&&support.gap>.05){
         marker.position.set(p.x,support.y+.042,p.z)
         marker.scale.setScalar(T.MathUtils.clamp(o.size[0]*.36,.12,.38))
         marker.visible=true
@@ -192,6 +223,7 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
       }
     })
     gl.render(scene,camera)
+    if(stage.overlay&&(guide||previousGuide))stage.overlay(guide,gl.domElement.getBoundingClientRect(),toScreen)
     if(motion && (motion.finish || import.meta.env.MODE==='observe')){
       const body=bodies[sim.items.findIndex(o=>o.s.id===motion.target)]
       if(!body.visible && motion.finish) throw Error('/onWin/0/motion/target 演出对象不可见')
@@ -202,9 +234,14 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
         bounds:{min:box.min.toArray(),max:box.max.toArray()}}
     }
   }
-  function toScreen(position:T.Vector3){
+  function toScreen(position:T.Vector3):[number,number]{
     const p=position.clone().project(camera)
-    return [(p.x+1)*innerWidth/2,(1-p.y)*innerHeight/2]
+    const {left,top,width,height}=viewport()
+    return [left+(p.x+1)*width/2,top+(1-p.y)*height/2]
+  }
+  function inView(x:number,y:number){
+    const {left,top,width,height}=viewport()
+    return x>=left&&y>=top&&x<left+width&&y<top+height&&x>=0&&y>=0&&x<innerWidth&&y<innerHeight
   }
   const project=(body:T.Object3D)=>toScreen(body.position)
   function observe(){
@@ -214,7 +251,7 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
     bodies.forEach((body,i)=>{
       const o=sim.items[i],id=o.s.id
       const [x,y]=screen[id]=project(body)
-      visible[id]=body.visible&&x>=0&&y>=0&&x<innerWidth&&y<innerHeight&&pick({clientX:x,clientY:y})===o
+      visible[id]=body.visible&&inView(x,y)&&pick({clientX:x,clientY:y})===o
       const materials=Array.from(lights[i].lamps.keys())
       rendered[id]={position:body.position.toArray(),emissive:materials.map(m=>m.emissive.getHex()),
         colors:materials.map(m=>m.color.getHex())}
@@ -222,14 +259,15 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
     const matrix=new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).toArray()
     const world=anchor&&bodies[sim.items.indexOf(anchor.item)].localToWorld(anchor.local.clone())
     const grab=anchor&&world?{id:anchor.item.s.id,local:anchor.local.toArray(),world:world.toArray(),screen:toScreen(world)}:null
-    return {frames:sim.frames,width:stage.scale(),screen,visible,visuals:rendered,
+    const {left,top,width,height}=viewport()
+    return {frames:sim.frames,width:stage.scale(),screen,visible,visuals:rendered,guide,
       orbit:stage.orbit?.read()??null,grab,supports,
-      projection:{matrix,width:innerWidth,height:innerHeight},
+      projection:{matrix,left,top,width,height},
       resources:{...gl.info.memory,bodies:sim.world.bodies.len(),colliders:sim.world.colliders.len()}}
   }
   function center(item:Item){
     const [x,y]=project(bodies[sim.items.indexOf(item)])
-    return {center:[x,y],visible:x>=0&&y>=0&&x<innerWidth&&y<innerHeight&&pick({clientX:x,clientY:y})===item}
+    return {center:[x,y],visible:inView(x,y)&&pick({clientX:x,clientY:y})===item}
   }
-  return {aim,pick,render,orbit:stage.orbit,...(import.meta.env.MODE==='observe'?{observe,center,setAnchor}:{})}
+  return {aim,pick,render,orbit:stage.orbit,setAnchor,get guide(){return guide},...(import.meta.env.MODE==='observe'?{observe,center}:{})}
 }

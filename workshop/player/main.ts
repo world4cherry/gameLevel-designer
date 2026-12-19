@@ -98,7 +98,7 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
       const {zoom,yaw,pitch}=ui.orbit.read()
       document.body.classList.toggle('close-view',zoom>1.05||Math.abs(yaw)>8||pitch>initialView.pitch+6)
     }
-    const pose=ui.render(clock.presenting?win.motion:undefined,clock.elapsed,input.pressed)
+    const pose=ui.render(clock.presenting?win.motion:undefined,clock.elapsed,input.pressed,input.carryPointer)
     overlay?.()
     if(import.meta.env.MODE==='observe' && clock.presenting){
       history.push({tick:sim.tick,time:performance.now(),elapsed:clock.elapsed,pageShown:false,...pose})
@@ -108,9 +108,14 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
     const placed=pieces.filter(o=>o.locked).length
     const progress=clock.presenting?1:total?eliminated/total:collection&&pieces.length?placed/pieces.length:
       collection&&sim.targets.length?1-sim.count/sim.targets.length:sim.hold.elapsed/Math.max(1,sim.hold.ticks)
+    const guide=ui.guide
     const hint=clock.presenting?(total?'已消灭　'+eliminated+' / '+total:'目标达成！'):
       pushLift&&input.gesture==='pending'?'继续按住拿起':
       pushLift&&input.gesture==='push'?'推动中　·　松手停止施力':
+      guide?.state==='snap'?'已对准　·　松手归位':
+      guide?.state==='blocked'?'移动受阻　·　请绕开或调高':
+      guide?.unstable?'重心偏离支撑　·　可能倾倒':
+      guide?'对准落点　·　滚轮或第二指调高':
       pushLift&&input.gesture==='carry'?'已拿起　·　滚轮或第二指调高':
       collection&&pieces.length?'已归位　'+placed+' / '+pieces.length:
       collection&&sim.targets.length?(input.pressed?.dragging?'移到警戒线外再松手':'已移开　'+(sim.targets.length-sim.count)+' / '+sim.targets.length):
