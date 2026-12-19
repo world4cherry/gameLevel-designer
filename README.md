@@ -1,5 +1,7 @@
 # gameLevel-designer · AI 互动游戏工坊
 
+**M1 生产与回归工具** · [操作手册](workshop/tools/OPERATOR.md) · [R07/R08 验收报告](reports/m1-tools.md) · [分提交清单](reports/m1-tools-commits.md)。在 workshop 下运行 `npm run workshop -- --help` 查看统一入口。沿用正式三关第 4 修订，未冻结。
+
 **当前可玩版本** · [旋转视角修复与三关第 4 修订](reports/interaction-phase3.md) · [专项计划](07-R04-R05通用三维物理交互专项.md) · [工作任务计划](05-后续工作任务计划.md) · [团队职能与交接](06-游戏开发团队.md) · [第二阶段记录](reports/interaction-phase2.md)。待负责人复玩，M0 收尾仍暂缓。
 
 在 workshop 目录完成安装与构建后，运行 `node tools/serve.mjs --play L01@4`，打开[整理书桌](http://127.0.0.1:4183/?id=L01&v=4)或[积木实验场](http://127.0.0.1:4183/?id=interaction&v=3)。拖空白处转镜，拖物品推动，按住半秒垂直拿起。用滚轮或第二指调高，观察落点轮廓和吸附提示后松手。离线打包顺序见[本轮报告](reports/interaction-phase3.md)。
