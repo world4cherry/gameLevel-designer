@@ -13,7 +13,7 @@ const save=(path:string,v:unknown)=>writeFileSync(path,JSON.stringify(v))
 it('A07.3 schedules 18 wins, 20 negatives and 3 offsets plus separate historical suites',async()=>{
   const {scope,jobs}=schedule(['--all'],root)
   const ids=await checkScope(scope,jobs)
-  expect(ids.map(r=>r.id+'@'+r.revision)).toEqual(['L01@4','L02@4','L03@4'])
+  expect(ids.map(r=>r.id+'@'+r.revision)).toEqual(['L01@6','L02@6','L03@6'])
   expect(jobs).toHaveLength(15)
   const group=(kind:string)=>jobs.filter(j=>j.group.startsWith(kind)).map(j=>options(j.args))
   expect(group('normal').flatMap(o=>o.modes)).toHaveLength(18)
@@ -23,7 +23,7 @@ it('A07.3 schedules 18 wins, 20 negatives and 3 offsets plus separate historical
     return n+o.modes.length*read(root+'/'+id+'/'+revision+'/acceptance.json').cases.length
   },0)).toBe(20)
   expect(group('offset').map(o=>[o.modes,o.offset])).toEqual(Array(3).fill([['touch'],4]))
-  expect(targets('history')).toHaveLength(9)
+  expect(targets('history')).toHaveLength(12)
   for(const suite of ['history','lab','gallery','sample']){
     const {jobs}=schedule(['--all','--scope',suite],root)
     expect(jobs).toHaveLength(targets(suite).length)
@@ -41,8 +41,8 @@ it('A07.3 missing official revision and trimmed negative cases cannot shrink a s
   using tmp=mkdtempDisposableSync('.cache/suite-')
   const {scope,jobs}=schedule(['--all','--levels',tmp.path],root)
   await expect(checkScope(scope,jobs)).rejects.toThrow('E_MISSING')
-  const dir=tmp.path+'/L01/4'
-  cpSync(root+'/L01/4',dir,{recursive:true})
+  const dir=tmp.path+'/L01/6'
+  cpSync(root+'/L01/6',dir,{recursive:true})
   const acceptance=read(dir+'/acceptance.json')
   acceptance.cases.pop()
   save(dir+'/acceptance.json',acceptance)
@@ -51,7 +51,7 @@ it('A07.3 missing official revision and trimmed negative cases cannot shrink a s
   const bytes=readFileSync(dir+'/acceptance.json')
   Object.assign(file,{bytes:bytes.length,sha256:sha(bytes)})
   save(dir+'/resources.json',manifest)
-  await expect(checkScope(scope,jobs)).rejects.toThrow('E_INCOMPLETE L01@4')
+  await expect(checkScope(scope,jobs)).rejects.toThrow('E_INCOMPLETE L01@6')
 })
 
 it('A07.4 audits retain the original report and reject a changed screenshot, trajectory or index',async()=>{
