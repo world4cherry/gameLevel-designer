@@ -180,7 +180,7 @@
               "releaseSpeed":{"type":"number","minimum":0,"maximum":5,"default":0},
               "canPush":{"type":"boolean","default":false},
               "maxPushForce":{"type":"number","exclusiveMinimum":0,"maximum":500,"default":15},
-              "liftMode":{"enum":["fixed","adaptive"],"default":"fixed"},
+              "liftMode":{"enum":["fixed","adaptive","vertical"],"default":"fixed"},
               "lift": {"type":"number","minimum":0,"maximum":10000}
             }
           }
@@ -196,6 +196,8 @@
               "version": {"$ref":"#/definitions/v"},
               "position": {"$ref":"#/definitions/playArea"},
               "radius": {"type":"number","minimum":0.001,"maximum":10000},
+              "heightTolerance":{"type":"number","minimum":0,"maximum":13},
+              "aimHeight":{"type":"number","minimum":-3,"maximum":10},
               "rotation": {"$ref":"#/definitions/vector"},
               "lock": {"type":"boolean"}
             }

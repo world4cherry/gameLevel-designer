@@ -157,6 +157,10 @@ function levelRefs(data: LevelData) {
       seen.add(b.type)
       if (b.type === 'drag' && o.physics.type === 'fixed') fail('Level',path+'/physics/type','E_DEPENDENCY','fixed body cannot drag')
       if (b.type==='drag') {
+        if(b.liftMode==='vertical'){
+          if(b.gesture!=='pushLift') fail('Level',at+'/liftMode','E_DEPENDENCY','vertical needs pushLift')
+          if(b.lift!==undefined) fail('Level',at+'/lift','E_CONFLICT','vertical uses carryHeight')
+        }
         if(b.gesture==='pushLift'){
           if(o.physics.type!=='dynamic') fail('Level',path+'/physics/type','E_DEPENDENCY','pushLift needs a dynamic body')
           if(o.physics.lockRotation) fail('Level',path+'/physics/lockRotation','E_CONFLICT','pushLift requires free rotation')
@@ -175,6 +179,8 @@ function levelRefs(data: LevelData) {
       if (b.type==='drag' && b.liftMode==='adaptive' && o.physics.translations?.[1]===false)
         fail('Level',at+'/liftMode','E_CONFLICT','adaptive lift requires vertical motion')
       if (b.type === 'snap' && !drag) fail('Level',at+'/type','E_DEPENDENCY','snap requires drag')
+      if(b.type==='snap'&&b.aimHeight!==undefined&&!o.behaviors?.some(d=>d.type==='drag'&&d.liftMode==='vertical'))
+        fail('Level',at+'/aimHeight','E_DEPENDENCY','aimHeight requires vertical drag')
       if (b.type==='click' && b.action!=='toggle' && b.initial!==undefined) fail('Level',at+'/initial','E_DEPENDENCY','initial requires toggle')
       if (b.type==='click' && b.action==='toggle') toggleIds.add(o.id)
       if (b.type==='click' && b.action==='eliminate') o.tags?.forEach(tag=>eliminableTags.add(tag))

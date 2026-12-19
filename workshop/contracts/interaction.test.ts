@@ -3,6 +3,29 @@ import {validate} from './validate'
 import registry from './registry.json'
 import {freeTower,tower} from '../capabilities/stack.fixture'
 
+it('I36–52 registers vertical carrying and rejects conflicting lift and invalid snap heights',()=>{
+  for(const id of ['drag','snap'])validate('Capability',registry.find(c=>c.id===id))
+  const l=freeTower(),drag=l.objects[1].behaviors![0]
+  Object.assign(drag,{liftMode:'vertical'})
+  validate('Level',l)
+  Object.assign(drag,{lift:.1})
+  expect(()=>validate('Level',l)).toThrow('/lift E_CONFLICT')
+  const old=tower()
+  Object.assign(old.objects[1].behaviors![0],{liftMode:'vertical'})
+  expect(()=>validate('Level',old)).toThrow('/liftMode E_DEPENDENCY')
+  const snap={type:'snap' as const,position:[0,.5,0] as [number,number,number],radius:.2,heightTolerance:0}
+  l.objects.push({id:'extra',prefab:'box@1',position:[3,.5,1],physics:{type:'dynamic'},
+    behaviors:[{type:'drag',plane:'XZ'},snap]})
+  if(drag.type==='drag')delete drag.lift
+  validate('Level',l)
+  snap.heightTolerance=-1
+  expect(()=>validate('Level',l)).toThrow('/heightTolerance E_MINIMUM')
+  Object.assign(snap,{heightTolerance:1,aimHeight:.9})
+  expect(()=>validate('Level',l)).toThrow('/aimHeight E_DEPENDENCY')
+  Object.assign(l.objects.at(-1)!.behaviors![0],{gesture:'pushLift',liftMode:'vertical',canPush:true,carryHeight:1.1})
+  validate('Level',l)
+})
+
 it('registers orbit, impacts, per-object physics and guarded stack without injecting defaults',()=>{
   const level=tower()
   const original=structuredClone(level)

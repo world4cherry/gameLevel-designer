@@ -50,6 +50,8 @@ node --import tsx contracts/cli.ts Level $third
 - `scene.orbit` 是可选对象，省略时固定镜头，空对象启用默认环绕。`center` 可指定世界内三维坐标。`yawLimit` 为单侧水平角上限，0–180°，默认 180° 连续转动。仰角 `minPitch/maxPitch` 各 5–89°，默认 25–85°。缩放 `minZoom/maxZoom` 各 0.1–5，默认 0.75–1.8。下限不能高于上限。
 - `physics.material` 可选 wood、paper、ceramic、metal、plastic、stone 或 rubber。`physics.pushable` 默认 false，仅动态刚体可开启。主动推动由拖拽物的 `drag.canPush` 控制，默认 false。开启后可指定 `maxPushForce`，大于 0 且不超过 500 N，默认 15 N。锁定和固定优先于推动。
 - `physics.stackSurface` 默认 false，供自适应提升寻找可放置面。`drag.liftMode` 默认 fixed，指定 adaptive 时要求允许竖向平移。两者仅影响移动辅助，实际落地由刚体与支撑面决定。
+- 第三阶段用 `gesture:"pushLift"` 配合 `liftMode:"vertical"`，省略 `lift`。按原始命中高度平面求水平意图，提起和调高沿世界 Y。搬运的目标中心、实际抓取点、指针、首接触轮廓分开观测。旧模式保持原有抓取行为。
+- `snap.heightTolerance` 可选，0–13 m。提供时分别比较 XZ 距离与 radius、垂直距离与 heightTolerance，省略时继续比较三维距离。`snap.aimHeight` 仅为 vertical 提供可见入口的世界 Y 值，范围 -3 至 10 m。靠近高位入口时逐渐校正水平瞄准偏差，实际归位仍检查距离、旋转和扫掠。普通桌面轮廓不需设置此项。
 - `{"type":"stack","tag":"blocks","floor":"mat"}` 必须与同标签的 `targetsValid`、`allReleased`、`still` 同置于 `hold → all` 中。指定水平固定单箱体地板和至少两个等尺寸、直立、无高度锁定和吸附锁定的动态单箱体。允许绕 Y 轴转动。物理后按中心高度排序，逐层核对地板到顶层的真实接触，上向法线分量 ≥0.9，接触间隙绝对值 ≤0.02h，水平投影重叠面积 ≥25%，堆顶距地板 ≥(层数−0.2)h，h 为单层高度。观测详情 `actual.links` 记录从地面起连续成立的支撑关系，`heightRatio` 为堆顶相对高度。三层连续一秒的完整配置见[实验场](../../production/levels/interaction/1/level.json)。
 
 ### 移动推动与长按拿起

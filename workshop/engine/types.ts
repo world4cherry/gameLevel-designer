@@ -4,9 +4,9 @@ export type Axis = 'x' | 'y' | 'z'
 type Axes = [boolean, boolean, boolean]
 type Versioned = {version?: number}
 export type Behavior = Versioned & (
-  | {type:'drag', plane:'XZ', lift?:number, canPush?:boolean, maxPushForce?:number, liftMode?:'fixed'|'adaptive',
+  | {type:'drag', plane:'XZ', lift?:number, canPush?:boolean, maxPushForce?:number, liftMode?:'fixed'|'adaptive'|'vertical',
      gesture?:'pushLift', carryHeight?:number, releaseSpeed?:number}
-  | {type:'snap', position:XYZ, radius:number, rotation?:XYZ, lock?:boolean}
+  | {type:'snap', position:XYZ, radius:number, heightTolerance?:number, aimHeight?:number, rotation?:XYZ, lock?:boolean}
   | {type:'click', action:'toggle'|'eliminate', initial?:boolean}
   | {type:'wander', min:XYZ, max:XYZ, speed:number}
 )

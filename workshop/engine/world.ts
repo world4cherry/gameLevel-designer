@@ -3,7 +3,7 @@ import {Box3, Euler, MathUtils, Matrix4, Quaternion, Vector3} from 'three'
 import {interactions} from './interaction'
 import {RuleEngine} from '../capabilities/rules'
 import registry from '../contracts/registry.json'
-import {liftWithinBounds,outside,recoveryPoint} from './bounds'
+import {carryWithinBounds,liftWithinBounds,outside,recoveryPoint} from './bounds'
 import type {Level, RuleObject, Spec, XYZ} from './types'
 export type {Level, Spec, XYZ, Zone} from './types'
 
@@ -63,6 +63,11 @@ function spawn(world:R.World, s:Spec) {
       .setFriction(p.friction??.6).setRestitution(p.restitution??.2),body)
   })
   const drag = s.behaviors?.find(b=>b.type==='drag')
+  // A flat face landing simultaneously on four corners can leave a small
+  // artificial horizontal velocity. Resolve those contacts more accurately
+  // without damping real slides or locking rotation.
+  if(drag?.liftMode==='vertical' && parts.length===1 && parts[0].shape==='box')
+    body.setAdditionalSolverIterations(2)
   const snap = s.behaviors?.find(b=>b.type==='snap')
   const click = s.behaviors?.find(b=>b.type==='click')
   const wander = s.behaviors?.find(b=>b.type==='wander')
@@ -251,6 +256,7 @@ function session(world:R.World,level:Level) {
   const carryVelocity=new Vector3()
   let lastMotion=-Infinity
   let blockedLift:{requested:number,reachable:number}|undefined
+  let blockedPlanar=false
   const surfaces=items.filter(o=>o.s.physics.stackSurface)
   const rule = level.winCondition
   const query = rule.type==='hold' && rule.child.type==='all'
@@ -355,8 +361,19 @@ function session(world:R.World,level:Level) {
   function canSnap(o:Item,at:XYZ,snap:NonNullable<Item['snap']>) {
     const target = snap.position
     if(outside(at) || outside(target)) return false
-    const roundoff = Number.EPSILON*Math.max(1,...target.map(Math.abs),...at.map(Math.abs))
-    if(Math.hypot(...at.map((v,i)=>v-target[i]))>snap.radius+roundoff) return false
+    // A preview reads a solver (float32) pose, while release can still use
+    // its pending JS pose. Keep exact tolerance boundaries equivalent.
+    if(o.drag?.liftMode==='vertical')at=[Math.fround(at[0]),Math.fround(at[1]),Math.fround(at[2])]
+    const roundoff = (snap.heightTolerance===undefined?Number.EPSILON:2**-23)*
+      Math.max(1,...target.map(Math.abs),...at.map(Math.abs))
+    const horizontal=Math.hypot(at[0]-target[0],at[2]-target[2])
+    if(snap.heightTolerance!==undefined){
+      if(horizontal>snap.radius+roundoff || Math.abs(at[1]-target[1])>snap.heightTolerance+roundoff)return false
+    }else if(Math.hypot(...at.map((v,i)=>v-target[i]))>snap.radius+roundoff) return false
+    // A long press and release in place shouldn't pull a nearby object
+    // sideways just because its origin already lay inside the snap radius.
+    if(o.drag?.liftMode==='vertical' && horizontal>.01 &&
+        Math.hypot(at[0]-o.start[0],at[2]-o.start[2])<.01)return false
     if(target.some((v,i)=>o.s.physics.translations?.[i]===false && Math.fround(v)!==o.start[i])) return false
     // Snap rotates at the last input position, then translates in the new orientation.
     // That position may differ from the body pose if release arrived before world.step().
@@ -393,6 +410,13 @@ function session(world:R.World,level:Level) {
     }
     return true
   }
+  function canPlace(o:Item) {
+    return !disposed && held===o && !pushing && valid(o) && !!o.snap &&
+      canSnap(o,xyz(o.body.translation()),o.snap)
+  }
+  function carryBlocked(o:Item) {
+    return !disposed && held===o && !pushing && (blockedPlanar || !!blockedLift)
+  }
   function grab(o:Item) {
     if(!canInteract(o) || !o.drag) return false
     hold.interrupt()
@@ -403,6 +427,7 @@ function session(world:R.World,level:Level) {
     carryVelocity.set(0,0,0)
     lastMotion=-Infinity
     blockedLift=undefined
+    blockedPlanar=false
     if(o.drag.gesture==='pushLift'){
       stop(o)
       o.destination=o.start
@@ -434,7 +459,9 @@ function session(world:R.World,level:Level) {
     const axes = o.s.physics.translations
     const [x,y,z] = o.start
     const base:XYZ=[axes?.[0]===false ? x : pos[0],y,axes?.[2]===false ? z : pos[2]]
-    const axis=o.liftAxis.set(axes?.[0]===false?0:liftAxis?.x??0,1,axes?.[2]===false?0:liftAxis?.z??0)
+    const vertical=o.drag?.liftMode==='vertical'
+    const axis=vertical ? o.liftAxis.set(0,1,0)
+      : o.liftAxis.set(axes?.[0]===false?0:liftAxis?.x??0,1,axes?.[2]===false?0:liftAxis?.z??0)
     interaction.block()
     const clearance=o.drag?.lift??0
     const carry=o.drag?.gesture==='pushLift'
@@ -447,7 +474,7 @@ function session(world:R.World,level:Level) {
     // A point over a tall stack may project beyond the table on the pickup
     // plane. Judge the actual pose, still limiting the lift at a near edge.
     let lift=axes?.[1]===false ? 0 : carry ? rise : liftWithinBounds(base,axis.toArray(),rise)
-    if(carry && axes?.[1]!==false){
+    if(carry && !vertical && axes?.[1]!==false){
       // At the new pointer position, isolate the motion caused by changing
       // height. Clip that segment in either direction, even if its projection
       // on the original pickup plane lies off-table. Real escapes still reset.
@@ -462,18 +489,32 @@ function session(world:R.World,level:Level) {
       }
     }
     const target=new Vector3(...base).addScaledVector(axis,lift).toArray()
-    o.destination = sweep(o,target)
+    const bounded=vertical?carryWithinBounds(target):target
+    const prior=o.destination
+    o.destination = sweep(o,bounded)
     if(carry&&!outside(o.destination)){
       if(Math.abs(target[1]-o.destination[1])>1e-5)blockedLift={requested,reachable:o.destination[1]}
       const travel=new Vector3(...o.destination).sub(o.body.translation())
       travel.addScaledVector(axis,-travel.y).setY(0)
-      if(travel.lengthSq()>1e-9){
+      const changedHeight=Math.abs(o.destination[1]-prior[1])>1e-5
+      const changedPlanar=Math.hypot(prior[0]-o.destination[0],prior[2]-o.destination[2])>1e-5
+      if(Math.hypot(target[0]-o.destination[0],target[2]-o.destination[2])>1e-5)blockedPlanar=true
+      else if(changedPlanar)blockedPlanar=false
+      // Wheel input, wall contact, and an edge stop cannot reuse a recent
+      // throw. Coalesce repeated same-frame samples against the actual pose.
+      if(vertical && (blockedPlanar||blockedLift||changedHeight&&!changedPlanar||
+          changedPlanar&&travel.lengthSq()<=1e-9)){
+        carryVelocity.set(0,0,0)
+      }else if(travel.lengthSq()>1e-9 && (!vertical||changedPlanar)){
         carryVelocity.copy(travel).multiplyScalar(1/dt).clampLength(0,o.drag?.releaseSpeed??0)
         lastMotion=tick
       }
     }
     // Keep extreme pointer coordinates out of the solver while retaining the escape for recovery.
     o.body.setNextKinematicTranslation(outside(o.destination) ? o.body.translation() : vector(o.destination))
+    // Don't accrue pointer lag in the edge band. Otherwise a succession of
+    // small moves could never cross it to trigger an intentional escape.
+    if(vertical)return new Vector3(o.destination[0]+target[0]-bounded[0],y,o.destination[2]+target[2]-bounded[2])
     // Report the reachable point on the input plane, including partial lifts.
     return new Vector3(...o.destination).addScaledVector(axis,y-o.destination[1])
   }
@@ -493,7 +534,10 @@ function session(world:R.World,level:Level) {
     if(!o.body.isValid()) return
     // A release can arrive before the next animation frame. Use the last input even then.
     let at = cancel ? o.start : o.destination
-    if(cancel && o.original===R.RigidBodyType.Dynamic && valid(o)){
+    if(cancel && o.drag?.liftMode==='vertical'){
+      // A viewport change invalidates pending input, not the last safe pose.
+      at=xyz(o.body.translation())
+    }else if(cancel && o.original===R.RigidBodyType.Dynamic && valid(o)){
       // An upper layer may have fallen into the start pose while its support
       // was being dragged. Don't teleport back through the newly settled body.
       const here=xyz(o.body.translation())
@@ -624,7 +668,7 @@ function session(world:R.World,level:Level) {
     inputs.length = frames.length = 0
     world.free()
   }
-  return {world,items,frames,step,grab,move,beginPush,push,release,click,hold,targets,contacts,snapshot,dispose,
+  return {world,items,frames,step,grab,move,beginPush,push,release,canPlace,carryBlocked,click,hold,targets,contacts,snapshot,dispose,
     get impacts(){return interaction.impacts},get pushes(){return interaction.pushes},
     get count(){return inZone},get tick(){return tick}}
 }

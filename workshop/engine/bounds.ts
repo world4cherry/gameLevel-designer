@@ -17,6 +17,18 @@ export function outside(position:XYZ) {
     !(minimum<=position[i] && position[i]<=maximum))
 }
 
+// For vertical carries only. A small overshoot should slide along an edge
+// at the current height. A deliberate escape still goes through resetOutside.
+export function carryWithinBounds(target:XYZ):XYZ {
+  const result:XYZ=[...target]
+  for(const i of [0,2]){
+    const {minimum,maximum}=schema.definitions.playArea.items[i]
+    if(target[i]<minimum-.1 || target[i]>maximum+.1)return target
+    result[i]=Math.max(minimum,Math.min(maximum,target[i]))
+  }
+  return result
+}
+
 // A loose object can roll into the original spawn while its owner is away.
 // Keep the authored height first, visiting nearby alternatives in radial order.
 export function recoveryPoint(home:XYZ,free:(p:XYZ)=>boolean):XYZ {

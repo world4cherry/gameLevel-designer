@@ -620,7 +620,7 @@
         "type": "string",
         "unit": "",
         "default": "fixed",
-        "range": "fixed|adaptive"
+        "range": "fixed|adaptive|vertical，vertical 仅用于 pushLift，沿世界 Y 提起"
       },
       "canPush": {
         "type": "boolean",
@@ -1007,7 +1007,19 @@
         "type": "number",
         "unit": "m",
         "default": null,
-        "range": "[0.001,10000]"
+        "range": "[0.001,10000]，指定 heightTolerance 时为 XZ 半径，否则为三维半径"
+      },
+      "aimHeight": {
+        "type": "number",
+        "unit": "m",
+        "default": null,
+        "range": "[-3,10]，vertical 可选，显示入口的世界 Y，仅辅助水平瞄准"
+      },
+      "heightTolerance": {
+        "type": "number",
+        "unit": "m",
+        "default": null,
+        "range": "[0,13]，可选，单独检验吸附的垂直距离"
       },
       "rotation": {
         "type": "vec3",
