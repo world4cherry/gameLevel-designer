@@ -64,6 +64,24 @@ function sceneInput(perspective=false,extra:Level['objects']=[],zones:Level['zon
   return {ui,sim,input,bodies,shadows,orbit,controller,reset,captured,pointer,wheel,project,pause:()=>{paused=true},feedback,append,ring,canvas}
 }
 
+it('fixed-camera kinematic lift preserves original XZ waypoints through release',()=>{
+  const {ui,sim,project,pointer}=sceneInput(false)
+  Object.assign(ui,{orbit:undefined})
+  const o=sim.items[0]
+  pointer('pointerdown',...project(new T.Vector3(0,.15,0)))
+  sim.step()
+  expect(o.body.translation().z).toBeCloseTo(0,4)
+  const goal=project(new T.Vector3(1,.15,-1))
+  pointer('pointermove',...goal)
+  sim.step()
+  expect(o.body.translation().y).toBeCloseTo(.7,4)
+  expect(o.body.translation().z).toBeCloseTo(-1,4)
+  pointer('pointerup',...goal)
+  sim.step()
+  expect(o.body.translation().x).toBeCloseTo(1,4)
+  expect(o.body.translation().z).toBeCloseTo(-1,4)
+})
+
 function pushLift(perspective=false,rotate:[number,number]=[0,0],z=0,vertical=false){
   vi.useFakeTimers({toFake:['setTimeout','clearTimeout','performance']})
   const view=sceneInput(perspective,[

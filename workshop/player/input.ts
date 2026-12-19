@@ -209,10 +209,13 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     drag.last.copy(pos)
     drag.lag.setLength(Math.max(0,drag.lag.length()-correction))
     const target=pos.sub(drag.lag).toArray()
+    // Fixed-camera kinematic drags predate ray-compensated carrying. Their
+    // waypoints refer to the original XZ plane, even for tall lifts.
+    const planar=!ui.orbit&&item.s.physics.type==='kinematic'&&item.drag?.liftMode!=='adaptive'
     const actual=height!==undefined
       ? sim.move(item,target,vertical?up:ray.direction.clone().divideScalar(ray.direction.y),height)
       : item.drag?.lift||item.drag?.liftMode==='adaptive'
-      ? sim.move(item,target,ray.direction.clone().divideScalar(ray.direction.y))
+      ? sim.move(item,target,planar?up:ray.direction.clone().divideScalar(ray.direction.y))
       : sim.move(item,target)
     if(actual) drag.lag.subVectors(drag.last,actual)
   }

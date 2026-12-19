@@ -100,7 +100,8 @@ function fixture(drag:boolean){
     hasPointerCapture:()=>true,setPointerCapture:vi.fn(),releasePointerCapture:vi.fn()
   }) as unknown as HTMLCanvasElement
   const controller=new AbortController()
-  const item={s:{id:'object'},drag,click:!drag,body:{translation:()=>new Vector3()}}
+  const item={s:{id:'object',physics:{type:'kinematic'}},
+    drag:drag?{type:'drag',plane:'XZ'}:undefined,click:!drag,body:{translation:()=>new Vector3()}}
   const sim={tick:0,grab:vi.fn(()=>true),move:vi.fn(),click:vi.fn(()=>true),release:vi.fn()}
   const ui={pick:()=>item,aim:(e:PointerEvent)=>new Ray(new Vector3(e.clientX,1,0),new Vector3(0,-1,0))}
   const effects={play:vi.fn(),burst:vi.fn()}
@@ -116,7 +117,7 @@ function fixture(drag:boolean){
 it('rejects releases when the pressed object moved away or became occluded',()=>{
   const {sim,pointer,controller,ui,item}=fixture(false)
   pointer('pointerdown')
-  ui.pick=()=>({...item,s:{id:'foreground'}})
+  ui.pick=()=>({...item,s:{...item.s,id:'foreground'}})
   pointer('pointerup')
   expect(sim.click).not.toHaveBeenCalled()
   controller.abort()
