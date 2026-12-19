@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "levelId": "L02",
+  "revision": 3,
+  "seed": 61502,
+  "source": "工坊原创程序化几何",
+  "license": "LicenseRef-Workshop-Internal",
+  "externalAssets": [],
+  "unit": "m",
+  "axes": "XYZ, +Y up",
+  "origin": "world or bound body center",
+  "colliders": "level.json",
+  "parts": 517,
+  "files": [
+    {
+      "name": "art.json",
+      "bytes": 150424,
+      "sha256": "8d03c5c25a2dde562eba80e9e66678e0639e30738824bb6db68e6f296b6e75b5",
+      "runtime": true
+    },
+    {
+      "name": "layout.json",
+      "bytes": 93288,
+      "sha256": "c83d9942b6dd1c7c0edff7bbda7ee5e9a85b179304ef27fcdf78d026a30dcdc8",
+      "runtime": false
+    },
+    {
+      "name": "level.json",
+      "bytes": 4129,
+      "sha256": "c747c9db471f0867c03f51051881681f85fe025e0fceb25e20379dab86058574",
+      "runtime": true
+    },
+    {
+      "name": "preview.webp",
+      "bytes": 46928,
+      "sha256": "fcddc69b5e234b5a8b9aac211a56bb3e2fa1c5517947cd2a2f71b58b3b00c2b5",
+      "runtime": false
+    },
+    {
+      "name": "solution.json",
+      "bytes": 1235,
+      "sha256": "7ba09c05ed500394b72b33248ca089433c0960167e7d0013aedbc11ac707ee66",
+      "runtime": false
+    },
+    {
+      "name": "acceptance.json",
+      "bytes": 7365,
+      "sha256": "5d22f3db24ef2f3f61da4bda0db79315435172ec3afb0a45e6c77aac2a84c748",
+      "runtime": false
+    }
+  ]
+}

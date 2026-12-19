@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "revision": 3,
+  "seed": 61501,
+  "levelId": "L01",
+  "cases": [
+    {
+      "id": "missing-mug",
+      "source": "author",
+      "initial": "reset",
+      "steps": [
+        {
+          "type": "down",
+          "target": "book-red",
+          "durationMs": 760,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "move",
+          "world": [-2.85, 0.65, -2],
+          "durationMs": 800,
+          "timeoutMs": 4300
+        },
+        {
+          "type": "up",
+          "world": [-2.85, 0.65, -2],
+          "durationMs": 0,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "down",
+          "target": "book-green",
+          "durationMs": 760,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "move",
+          "world": [-1.05, 0.65, -2],
+          "durationMs": 800,
+          "timeoutMs": 4300
+        },
+        {
+          "type": "up",
+          "world": [-1.05, 0.65, -2],
+          "durationMs": 0,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "down",
+          "target": "book-blue",
+          "durationMs": 760,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "move",
+          "world": [0.75, 0.65, -2],
+          "durationMs": 800,
+          "timeoutMs": 4300
+        },
+        {
+          "type": "up",
+          "world": [0.75, 0.65, -2],
+          "durationMs": 0,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "down",
+          "target": "pen-gold",
+          "durationMs": 760,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "move",
+          "world": [2.5, 1.02, -1.37],
+          "durationMs": 800,
+          "timeoutMs": 4300
+        },
+        {
+          "type": "up",
+          "world": [2.5, 1.02, -1.37],
+          "durationMs": 0,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "down",
+          "target": "pen-plum",
+          "durationMs": 760,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "move",
+          "world": [3, 1.02, -1.37],
+          "durationMs": 800,
+          "timeoutMs": 4300
+        },
+        {
+          "type": "up",
+          "world": [3, 1.02, -1.37],
+          "durationMs": 0,
+          "timeoutMs": 3500
+        }
+      ],
+      "observeMs": 950,
+      "expected": {
+        "raw": {
+          "objects/mug/locked": false,
+          "objects/mug/position/0": -2.85,
+          "objects/pen-plum/locked": true
+        },
+        "tolerance": 0.01,
+        "settlements": 0
+      }
+    },
+    {
+      "id": "wrong-outline",
+      "source": "author",
+      "initial": "reset",
+      "steps": [
+        {
+          "type": "down",
+          "target": "book-red",
+          "durationMs": 760,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "move",
+          "world": [0.75, 0.65, -2],
+          "durationMs": 700,
+          "timeoutMs": 4200
+        },
+        {
+          "type": "up",
+          "world": [0.75, 0.65, -2],
+          "durationMs": 0,
+          "timeoutMs": 3500
+        }
+      ],
+      "observeMs": 950,
+      "expected": {
+        "raw": {
+          "objects/book-red/locked": false,
+          "objects/book-red/position/0": 0.75,
+          "objects/book-red/position/2": -2
+        },
+        "tolerance": 0.12,
+        "settlements": 0
+      }
+    },
+    {
+      "id": "held-mug",
+      "source": "author",
+      "initial": "reset",
+      "steps": [
+        {
+          "type": "down",
+          "target": "book-red",
+          "durationMs": 760,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "move",
+          "world": [-2.85, 0.65, -2],
+          "durationMs": 800,
+          "timeoutMs": 4300
+        },
+        {
+          "type": "up",
+          "world": [-2.85, 0.65, -2],
+          "durationMs": 0,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "down",
+          "target": "book-green",
+          "durationMs": 760,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "move",
+          "world": [-1.05, 0.65, -2],
+          "durationMs": 800,
+          "timeoutMs": 4300
+        },
+        {
+          "type": "up",
+          "world": [-1.05, 0.65, -2],
+          "durationMs": 0,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "down",
+          "target": "book-blue",
+          "durationMs": 760,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "move",
+          "world": [0.75, 0.65, -2],
+          "durationMs": 800,
+          "timeoutMs": 4300
+        },
+        {
+          "type": "up",
+          "world": [0.75, 0.65, -2],
+          "durationMs": 0,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "down",
+          "target": "pen-gold",
+          "durationMs": 760,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "move",
+          "world": [2.5, 1.02, -1.37],
+          "durationMs": 800,
+          "timeoutMs": 4300
+        },
+        {
+          "type": "up",
+          "world": [2.5, 1.02, -1.37],
+          "durationMs": 0,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "down",
+          "target": "pen-plum",
+          "durationMs": 760,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "move",
+          "world": [3, 1.02, -1.37],
+          "durationMs": 800,
+          "timeoutMs": 4300
+        },
+        {
+          "type": "up",
+          "world": [3, 1.02, -1.37],
+          "durationMs": 0,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "down",
+          "target": "mug",
+          "durationMs": 760,
+          "timeoutMs": 3500
+        },
+        {
+          "type": "move",
+          "world": [2.7, 1.1, 0.35],
+          "durationMs": 800,
+          "timeoutMs": 4300
+        }
+      ],
+      "observeMs": 950,
+      "expected": {
+        "raw": {
+          "objects/mug/dragging": true,
+          "objects/mug/locked": false,
+          "objects/pen-plum/locked": true
+        },
+        "tolerance": 0,
+        "settlements": 0
+      }
+    }
+  ]
+}
