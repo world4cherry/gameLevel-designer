@@ -616,6 +616,12 @@
         "default": 0,
         "range": "[0,10000]"
       },
+      "rail": {
+        "type": "vec3",
+        "unit": "m",
+        "default": null,
+        "range": "单水平轴运动学滑车，依次为最小中心坐标、最大中心坐标和停靠间距。禁止越车或提起"
+      },
       "liftMode": {
         "type": "string",
         "unit": "",
@@ -1009,6 +1015,12 @@
         "default": null,
         "range": "[0.001,10000]，指定 heightTolerance 时为 XZ 半径，否则为三维半径"
       },
+      "viaTop": {
+        "type": "boolean",
+        "unit": "",
+        "default": false,
+        "range": "先在抓取高度平移至入口正上方，再沿 Y 轴下落，两段均检查碰撞"
+      },
       "aimHeight": {
         "type": "number",
         "unit": "m",
@@ -1108,6 +1120,12 @@
         "unit": "m/s",
         "default": null,
         "range": "[0.001,100]"
+      },
+      "lastSpeed": {
+        "type": "number",
+        "unit": "m/s",
+        "default": null,
+        "range": "[0.001,100]，从多个可消灭目标减到最后一个时使用"
       }
     },
     "states": [
@@ -1230,7 +1248,7 @@
     "id": "angle",
     "version": 1,
     "category": "rule",
-    "description": "指定轴的最短角差不超过容差",
+    "description": "指定轴最短角差，或物体局部向上方向与世界竖直方向的夹角偏差",
     "requires": [],
     "conflicts": [],
     "parameters": {
@@ -1244,13 +1262,13 @@
         "type": "string",
         "unit": "",
         "default": null,
-        "range": "x|y|z"
+        "range": "x|y|z|up"
       },
       "value": {
         "type": "number",
         "unit": "deg",
         "default": null,
-        "range": "[-10000,10000]"
+        "range": "up 为 [0,180]，其余轴为 [-10000,10000]"
       },
       "tolerance": {
         "type": "number",
@@ -1465,6 +1483,27 @@
       "links",
       "heightRatio"
     ],
+    "events": [],
+    "source": "workshop:procedural",
+    "license": "LicenseRef-Workshop-Internal"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "row",
+    "version": 1,
+    "category": "rule",
+    "description": "按实际 X 坐标排序，检查同一行的深度差、相邻净距、姿态与所在高度，不要求指定顺序和绝对位置",
+    "requires": [],
+    "conflicts": [],
+    "parameters": {
+      "tag": {"type":"tag","unit":"","default":null,"range":"至少两个有尺寸、无固定锚点的动态物体"},
+      "centerY": {"type":"number","unit":"m","default":null,"range":"[-3,10]，中心高度允许误差 0.04 m"},
+      "tolerance": {"type":"number","unit":"m","default":null,"range":"[0,1]，整行最大 Z 差"},
+      "angle": {"type":"number","unit":"deg","default":null,"range":"[0,45]，各轴最大角差"},
+      "maxGap": {"type":"number","unit":"m","default":null,"range":"[0,8]，相邻物体最大净距"},
+      "assist": {"type":"number","unit":"m","default":0,"range":"[0,1]，拿起后松手的邻行辅助距离"}
+    },
+    "states": ["aligned"],
     "events": [],
     "source": "workshop:procedural",
     "license": "LicenseRef-Workshop-Internal"

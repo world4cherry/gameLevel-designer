@@ -2,6 +2,7 @@ import R from '@dimforge/rapier3d-compat'
 import {Box3, Euler, MathUtils, Matrix4, Quaternion, Vector3} from 'three'
 import {interactions} from './interaction'
 import {RuleEngine} from '../capabilities/rules'
+import {upright} from '../capabilities/row'
 import registry from '../contracts/registry.json'
 import {carryWithinBounds,liftWithinBounds,outside,recoveryPoint} from './bounds'
 import type {Level, RuleObject, Spec, XYZ} from './types'
@@ -125,9 +126,10 @@ function assistedLift(o:Item,base:XYZ,axis:Vector3,surfaces:Item[],clearance:num
 }
 
 // One deterministic trajectory per object. Targets are drawn only at fixed-step boundaries.
-function wanderStep(o:Item, random:()=>number) {
+function wanderStep(o:Item, random:()=>number,last:boolean) {
   if(!o.wander || !o.alive || !valid(o)) return
-  const {min,max,speed} = o.wander
+  const {min,max} = o.wander
+  const speed=last?o.wander.lastSpeed??o.wander.speed:o.wander.speed
   const p = xyz(o.body.translation())
   if(!o.waypoint) o.waypoint = min.map((lo,i)=>lo+random()*(max[i]-lo)) as XYZ
   const delta = o.waypoint.map((v,i)=>o.s.physics.translations?.[i]===false ? 0 : v-p[i])
@@ -245,6 +247,7 @@ function session(world:R.World,level:Level) {
     specs.push({id:'$base',position:[0,-.25,0],size:[8,.5,7],physics:{type:'fixed'},prefab:'box@1'})
   }
   const items = specs.map(s=>spawn(world,s))
+  const eliminable=items.filter(o=>o.click?.action==='eliminate')
   const sensors = level.zones.map(zone=>{
     const [w,h,d] = zone.size
     const shape = R.ColliderDesc.cuboid(w/2,h/2,d/2).setTranslation(...zone.center).setSensor(true)
@@ -259,11 +262,14 @@ function session(world:R.World,level:Level) {
   let blockedPlanar=false
   const surfaces=items.filter(o=>o.s.physics.stackSurface)
   const rule = level.winCondition
+  const rows=rule.type==='hold'&&rule.child.type==='all'
+    ? rule.child.children.filter(c=>c.type==='row').filter(c=>c.assist) : []
   const query = rule.type==='hold' && rule.child.type==='all'
     ? rule.child.children.find(c=>c.type==='countInZone') : undefined
   const targets = query ? items.filter(o=>o.s.tags?.includes(query.tag)) : []
   const targetIds = new Set(targets.map(o=>o.s.id))
   const hold = new RuleEngine(level)
+  const railMoves:{item:Item,from:XYZ}[]=[]
   let tick=0, disposed=false, held:Item|undefined
   let seed = level.seed>>>0
   const random = () => {
@@ -375,6 +381,14 @@ function session(world:R.World,level:Level) {
     if(o.drag?.liftMode==='vertical' && horizontal>.01 &&
         Math.hypot(at[0]-o.start[0],at[2]-o.start[2])<.01)return false
     if(target.some((v,i)=>o.s.physics.translations?.[i]===false && Math.fround(v)!==o.start[i])) return false
+    if(snap.viaTop){
+      if(at[1]<=target[1])return false
+      const above:XYZ=[target[0],at[1],target[2]]
+      return clearSegment(o,at,above,snap,true)&&clearSegment(o,above,target,snap,false)
+    }
+    return clearSegment(o,at,target,snap,true)
+  }
+  function clearSegment(o:Item,at:XYZ,target:XYZ,snap:NonNullable<Item['snap']>,turn:boolean){
     // Snap rotates at the last input position, then translates in the new orientation.
     // That position may differ from the body pose if release arrived before world.step().
     world.propagateModifiedBodyPositionsToColliders()
@@ -390,10 +404,10 @@ function session(world:R.World,level:Level) {
         for(const b of other.colliders) {
           const final = b.contactShape(a.shape,end,q,0)
           if(final && final.distance < -snapContactTolerance) return false
-          if(snap.rotation && o.drag?.gesture==='pushLift' && !turnClear(o,a,b,at,q))return false
+          if(turn && snap.rotation && o.drag?.gesture==='pushLift' && !turnClear(o,a,b,at,q))return false
           if(!length) continue
           const initial = b.contactShape(a.shape,start,q,0)
-          if(snap.rotation && initial && initial.distance < -snapContactTolerance) {
+          if(turn && snap.rotation && initial && initial.distance < -snapContactTolerance) {
             // A settled body may already penetrate its support slightly. Rotation must
             // not deepen that penetration, and the snap must move out of the support.
             const before = new Vector3().copy(a.translationWrtParent()!).applyQuaternion(previous).add(vector(at))
@@ -459,6 +473,11 @@ function session(world:R.World,level:Level) {
     const axes = o.s.physics.translations
     const [x,y,z] = o.start
     const base:XYZ=[axes?.[0]===false ? x : pos[0],y,axes?.[2]===false ? z : pos[2]]
+    if(o.drag?.rail){
+      const [lo,hi]=o.drag.rail
+      const axis=axes?.[0]?0:2
+      base[axis]=MathUtils.clamp(base[axis],lo,hi)
+    }
     const vertical=o.drag?.liftMode==='vertical'
     const axis=vertical ? o.liftAxis.set(0,1,0)
       : o.liftAxis.set(axes?.[0]===false?0:liftAxis?.x??0,1,axes?.[2]===false?0:liftAxis?.z??0)
@@ -491,7 +510,7 @@ function session(world:R.World,level:Level) {
     const target=new Vector3(...base).addScaledVector(axis,lift).toArray()
     const bounded=vertical?carryWithinBounds(target):target
     const prior=o.destination
-    o.destination = sweep(o,bounded)
+    o.destination = sweep(o,bounded,!o.drag?.rail)
     if(carry&&!outside(o.destination)){
       if(Math.abs(target[1]-o.destination[1])>1e-5)blockedLift={requested,reachable:o.destination[1]}
       const travel=new Vector3(...o.destination).sub(o.body.translation())
@@ -518,6 +537,50 @@ function session(world:R.World,level:Level) {
     // Report the reachable point on the input plane, including partial lifts.
     return new Vector3(...o.destination).addScaledVector(axis,y-o.destination[1])
   }
+  // Straighten at the current height, optionally matching a nearby neighbour's
+  // depth. Never lock or assign a slot. Gravity handles the actual landing.
+  function rowAssist(o:Item,at:XYZ):Item['snap']{
+    const row=rows.find(r=>o.s.tags?.includes(r.tag))
+    if(!row || at[1]<row.centerY+.05 || outside(at))return
+    const near=row.assist!
+    let best=Infinity
+    const position:XYZ=[...at]
+    for(const other of items){
+      if(other===o||!other.s.tags?.includes(row.tag)||!other.alive||!valid(other))continue
+      const p=other.body.translation()
+      const gap=Math.abs(at[0]-p.x)-(o.size[0]+other.size[0])/2
+      if(Math.abs(p.y-row.centerY)>.04 || Math.abs(p.z-at[2])>near ||
+         gap<-.15 || gap>row.maxGap || !upright(degrees(other.body.rotation(),other.reference,other.referenceQ),row.angle))continue
+      const distance=Math.hypot(p.x-at[0],p.z-at[2])
+      if(distance<best){
+        best=distance
+        position[2]=p.z
+        position[0]=at[0]+Math.sign(at[0]-p.x)*Math.max(0,.045-gap)
+      }
+    }
+    return {type:'snap',radius:near+.25,position,rotation:[0,0,0]}
+  }
+  function setRailPosition(o:Item,at:XYZ){
+    o.destination=at
+    o.body.setTranslation(vector(at),true)
+    o.body.setNextKinematicTranslation(vector(at))
+    stop(o)
+    world.propagateModifiedBodyPositionsToColliders()
+    // Pointer release and undo can both arrive before the next fixed step.
+    // Refresh the HUD from sensor membership without advancing the hold.
+    inZone=count(sample())
+  }
+  function undoRail(){
+    const last=railMoves.at(-1)
+    if(!last||!canInteract(last.item))return false
+    const {item,from}=last
+    if(sweep(item,from,false)!==from)return false
+    hold.interrupt()
+    railMoves.pop()
+    setRailPosition(item,from)
+    record('undo',item)
+    return true
+  }
   function release(o:Item,cancel=false) {
     if(disposed || held!==o) return
     held = undefined
@@ -532,6 +595,19 @@ function session(world:R.World,level:Level) {
       return
     }
     if(!o.body.isValid()) return
+    if(o.drag?.rail){
+      // Round the reachable pose, never the pointer behind a blocking car.
+      const axis=o.s.physics.translations?.[0]?0:2
+      const [lo,hi,pitch]=o.drag.rail
+      const at:XYZ=[...o.start]
+      if(!cancel){
+        at[axis]=MathUtils.clamp(lo+pitch*Math.round((o.destination[axis]-lo)/pitch),lo,hi)
+        if(sweep(o,at,false)!==at)at[axis]=o.start[axis]
+        if(Math.abs(at[axis]-o.start[axis])>pitch/2)railMoves.push({item:o,from:o.start})
+      }
+      setRailPosition(o,at)
+      return
+    }
     // A release can arrive before the next animation frame. Use the last input even then.
     let at = cancel ? o.start : o.destination
     if(cancel && o.drag?.liftMode==='vertical'){
@@ -551,7 +627,7 @@ function session(world:R.World,level:Level) {
         }
       }
     }
-    const snap = o.snap
+    const snap = o.snap??(!cancel?rowAssist(o,at):undefined)
     if(!cancel && snap && canSnap(o,at,snap)) {
       at = snap.position
       if(snap.rotation) {
@@ -644,7 +720,8 @@ function session(world:R.World,level:Level) {
   function step() {
     if(disposed || hold.events) return
     if(held && !valid(held)) release(held,true)
-    for(const o of items) wanderStep(o,random)
+    const last=eliminable.length>1&&eliminable.reduce((n,o)=>n+Number(o.alive),0)===1
+    for(const o of items) wanderStep(o,random,last)
     interaction.prepare(pushing)
     world.step()
     tick++
@@ -670,6 +747,7 @@ function session(world:R.World,level:Level) {
   }
   return {world,items,frames,step,grab,move,beginPush,push,release,canPlace,carryBlocked,click,hold,targets,contacts,snapshot,dispose,
     get impacts(){return interaction.impacts},get pushes(){return interaction.pushes},
+    undoRail,get moves(){return railMoves.length},
     get count(){return inZone},get tick(){return tick}}
 }
 export type Sim = ReturnType<typeof simulate>

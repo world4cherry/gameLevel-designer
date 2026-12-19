@@ -175,6 +175,8 @@
               "type": {},
               "version": {"$ref":"#/definitions/v"},
               "plane": {"const":"XZ"},
+              "rail":{"type":"array","minItems":3,"maxItems":3,"additionalItems":false,
+                "items":[{"type":"number","minimum":-4,"maximum":4},{"type":"number","minimum":-4,"maximum":4},{"type":"number","minimum":0.05,"maximum":8}]},
               "gesture":{"const":"pushLift"},
               "carryHeight":{"type":"number","minimum":0.05,"maximum":6},
               "releaseSpeed":{"type":"number","minimum":0,"maximum":5,"default":0},
@@ -198,6 +200,7 @@
               "radius": {"type":"number","minimum":0.001,"maximum":10000},
               "heightTolerance":{"type":"number","minimum":0,"maximum":13},
               "aimHeight":{"type":"number","minimum":-3,"maximum":10},
+              "viaTop":{"type":"boolean"},
               "rotation": {"$ref":"#/definitions/vector"},
               "lock": {"type":"boolean"}
             }
@@ -223,7 +226,8 @@
               "version": {"$ref":"#/definitions/v"},
               "min": {"$ref":"#/definitions/playArea"},
               "max": {"$ref":"#/definitions/playArea"},
-              "speed": {"type":"number","minimum":0.001,"maximum":100}
+              "speed": {"type":"number","minimum":0.001,"maximum":100},
+              "lastSpeed": {"type":"number","minimum":0.001,"maximum":100}
             }
           }
         }
@@ -246,7 +250,7 @@
       "type": "object",
       "required": ["type"],
       "properties": {
-        "type": {"enum":["all","any","not","hold","targetsValid","allReleased","still","stack","at","angle","compare","eliminated","countInZone"]}
+        "type": {"enum":["all","any","not","hold","targetsValid","allReleased","still","stack","row","at","angle","compare","eliminated","countInZone"]}
       },
       "allOf": [
         {
@@ -317,6 +321,22 @@
           }
         },
         {
+          "if": {"properties":{"type":{"const":"row"}}},
+          "then": {
+            "additionalProperties":false,
+            "required":["type","tag","centerY","tolerance","angle","maxGap"],
+            "properties":{
+              "type":{}, "version":{"$ref":"#/definitions/v"},
+              "tag":{"$ref":"Solution.schema.json#/definitions/id"},
+              "centerY":{"type":"number","minimum":-3,"maximum":10},
+              "tolerance":{"type":"number","minimum":0,"maximum":1},
+              "angle":{"type":"number","minimum":0,"maximum":45},
+              "maxGap":{"type":"number","minimum":0,"maximum":8},
+              "assist":{"type":"number","minimum":0,"maximum":1}
+            }
+          }
+        },
+        {
           "if": {"properties":{"type":{"const":"stack"}}},
           "then": {
             "type":"object","additionalProperties":false,"required":["type","tag","floor"],
@@ -363,7 +383,7 @@
               "type": {},
               "version": {"$ref":"#/definitions/v"},
               "target": {"$ref":"#/definitions/id"},
-              "axis": {"enum":["x","y","z"]},
+              "axis": {"enum":["x","y","z","up"]},
               "value": {"type":"number","minimum":-10000,"maximum":10000},
               "tolerance": {"type":"number","minimum":0,"maximum":180}
             }

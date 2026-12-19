@@ -1,5 +1,6 @@
 import type {Comparison, Condition, Level, RuleObject, SupportContact, XYZ} from '../engine/types'
 import {inspectStack} from './stack'
+import {inspectRow} from './row'
 import {outside} from '../engine/bounds'
 
 export type Detail = {
@@ -11,10 +12,18 @@ export type Detail = {
   children?: Detail[]
   target?: string
   tag?: string
+  aligned?: string[]
 }
 
 const axis = {x:0, y:1, z:2}
 const magnitude = (v:XYZ) => Math.hypot(...v)
+// Y component of local +Y after the same XYZ rotation as the simulation.
+// This stays invariant across equivalent Euler representations at ±90° yaw.
+function tilt(rotation:XYZ){
+  const [x,y,z]=rotation.map(v=>v*Math.PI/180)
+  const dot=Math.cos(x)*Math.cos(z)-Math.sin(x)*Math.sin(y)*Math.sin(z)
+  return Math.acos(Math.max(-1,Math.min(1,dot)))*180/Math.PI
+}
 const ticksFor = (seconds:number) => {
   // e.g. 4.15 * 60 rounds to 249.00000000000003. Test the integer step in seconds.
   const floor = Math.floor(seconds * 60)
@@ -45,6 +54,7 @@ export class RuleEngine {
   detail: Detail | null = null
   private readonly timers = new Map<string, number>()
   private readonly ids = new Set<string>()
+  private readonly widths = new Map<string,number>()
   private readonly targets = new Set<string>()
   private readonly groups = new Map<string, Set<string>>()
   private readonly freeGroups = new Set<string>()
@@ -56,6 +66,7 @@ export class RuleEngine {
     this.ticks = this.root.type === 'hold' ? ticksFor(this.root.seconds) : 1
     for (const spec of level.objects) {
       this.ids.add(spec.id)
+      if(spec.size)this.widths.set(spec.id,spec.size[0])
       for (const tag of spec.tags ?? []) {
         if (!this.groups.has(tag)) this.groups.set(tag, new Set())
         this.groups.get(tag)!.add(spec.id)
@@ -166,9 +177,12 @@ export class RuleEngine {
         }
         case 'angle': {
           const o = byId.get(node.target)!
-          const delta = Math.abs(o.rotation[axis[node.axis]] - node.value) % 360
+          const actual=node.axis==='up'?tilt(o.rotation):o.rotation[axis[node.axis]]
+          const delta = Math.abs(actual - node.value) % 360
           const error = Math.min(delta,360-delta)
-          return result(o.alive && error <= node.tolerance, error, node.tolerance, '最短角差超过容差')
+          // acos(cos(10°)) in degrees can exceed the inclusive limit by 1e-14.
+          const limit=node.tolerance+(node.axis==='up'?1e-10:0)
+          return result(o.alive && error <= limit, error, node.tolerance, '最短角差超过容差')
         }
         case 'compare': {
           const o = byId.get(node.target)!
@@ -180,6 +194,10 @@ export class RuleEngine {
         default: {
           const targets = Array.from(this.groups.get(node.tag)!, id => byId.get(id)!)
           switch (node.type) {
+            case 'row': {
+              const aligned=inspectRow(node,targets,this.widths)
+              return {...result(aligned.length===targets.length,aligned.length,targets.length,'物体尚未摆正并排成一行'),aligned}
+            }
             case 'stack': {
               const stack=inspectStack(byId.get(node.floor)!,targets,contacts!,this.freeGroups.has(node.tag))
               const reason=stack.unsupported ? '组合重心投影越出支撑面' : '实体支撑链不完整'

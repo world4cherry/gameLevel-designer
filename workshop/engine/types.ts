@@ -5,10 +5,10 @@ type Axes = [boolean, boolean, boolean]
 type Versioned = {version?: number}
 export type Behavior = Versioned & (
   | {type:'drag', plane:'XZ', lift?:number, canPush?:boolean, maxPushForce?:number, liftMode?:'fixed'|'adaptive'|'vertical',
-     gesture?:'pushLift', carryHeight?:number, releaseSpeed?:number}
-  | {type:'snap', position:XYZ, radius:number, heightTolerance?:number, aimHeight?:number, rotation?:XYZ, lock?:boolean}
+     gesture?:'pushLift', carryHeight?:number, releaseSpeed?:number, rail?:XYZ}
+  | {type:'snap', position:XYZ, radius:number, heightTolerance?:number, aimHeight?:number, viaTop?:boolean, rotation?:XYZ, lock?:boolean}
   | {type:'click', action:'toggle'|'eliminate', initial?:boolean}
-  | {type:'wander', min:XYZ, max:XYZ, speed:number}
+  | {type:'wander', min:XYZ, max:XYZ, speed:number, lastSpeed?:number}
 )
 export type Spec = {
   id:string, prefab:string, color?:string, size?:XYZ, position:XYZ, rotation?:XYZ,
@@ -33,9 +33,10 @@ export type Condition = Versioned & (
   | {type:'targetsValid', tag:string, requirePresent:true}
   | {type:'allReleased', tag:string}
   | {type:'stack', tag:string, floor:string}
+  | {type:'row', tag:string, centerY:number, tolerance:number, angle:number, maxGap:number, assist?:number}
   | {type:'still', tag:string, linear?:number, angular?:number}
   | {type:'at', target:string, position:XYZ, tolerance:number}
-  | {type:'angle', target:string, axis:Axis, value:number, tolerance:number}
+  | {type:'angle', target:string, axis:Axis|'up', value:number, tolerance:number}
   | ({type:'compare', target:string, property:Axis|'speed'|'angularSpeed'|'on'|'alive'|'locked'|'dragging'} & Comparison)
   | ({type:'eliminated', tag:string} & Comparison)
   | ({type:'countInZone', tag:string, zone:string} & Comparison)

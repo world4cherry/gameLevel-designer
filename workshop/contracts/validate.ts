@@ -157,6 +157,18 @@ function levelRefs(data: LevelData) {
       seen.add(b.type)
       if (b.type === 'drag' && o.physics.type === 'fixed') fail('Level',path+'/physics/type','E_DEPENDENCY','fixed body cannot drag')
       if (b.type==='drag') {
+        if(b.rail){
+          const axes=o.physics.translations
+          if(o.physics.type!=='kinematic'||!axes||axes[1]||axes[0]===axes[2]||
+             b.gesture||b.lift||b.canPush||b.liftMode&&b.liftMode!=='fixed'||o.behaviors?.length!==1)
+            fail('Level',at+'/rail','E_CONFLICT','rail requires kinematic drag on one horizontal axis only')
+          const axis=axes[0]?0:2
+          const [lo,hi,step]=b.rail
+          const limit=axis===0?4:3.5
+          const station=(v:number)=>Math.abs((v-lo)/step-Math.round((v-lo)/step))<1e-6
+          if(Math.round((hi-lo)/step)<1||lo< -limit||hi>limit||o.position[axis]<lo||o.position[axis]>hi||!station(hi)||!station(o.position[axis]))
+            fail('Level',at+'/rail','E_RANGE','rail endpoints and start must be valid stations')
+        }
         if(b.liftMode==='vertical'){
           if(b.gesture!=='pushLift') fail('Level',at+'/liftMode','E_DEPENDENCY','vertical needs pushLift')
           if(b.lift!==undefined) fail('Level',at+'/lift','E_CONFLICT','vertical uses carryHeight')
@@ -179,12 +191,16 @@ function levelRefs(data: LevelData) {
       if (b.type==='drag' && b.liftMode==='adaptive' && o.physics.translations?.[1]===false)
         fail('Level',at+'/liftMode','E_CONFLICT','adaptive lift requires vertical motion')
       if (b.type === 'snap' && !drag) fail('Level',at+'/type','E_DEPENDENCY','snap requires drag')
+      if(b.type==='snap'&&b.viaTop && b.aimHeight===undefined)
+        fail('Level',at+'/viaTop','E_DEPENDENCY','viaTop requires an opening height')
       if(b.type==='snap'&&b.aimHeight!==undefined&&!o.behaviors?.some(d=>d.type==='drag'&&d.liftMode==='vertical'))
         fail('Level',at+'/aimHeight','E_DEPENDENCY','aimHeight requires vertical drag')
       if (b.type==='click' && b.action!=='toggle' && b.initial!==undefined) fail('Level',at+'/initial','E_DEPENDENCY','initial requires toggle')
       if (b.type==='click' && b.action==='toggle') toggleIds.add(o.id)
       if (b.type==='click' && b.action==='eliminate') o.tags?.forEach(tag=>eliminableTags.add(tag))
       if (b.type==='wander') {
+        if(b.lastSpeed!==undefined&&!o.behaviors?.some(d=>d.type==='click'&&d.action==='eliminate'))
+          fail('Level',at+'/lastSpeed','E_DEPENDENCY','lastSpeed requires click.eliminate')
         if (o.physics.type!=='kinematic') fail('Level',path+'/physics/type','E_DEPENDENCY','wander requires kinematic')
         if (b.min.some((v,k)=>v>b.max[k])) fail('Level',at+'/min','E_RANGE','min must not exceed max')
       }
@@ -194,12 +210,29 @@ function levelRefs(data: LevelData) {
   const objects = new Map(data.objects.map(o=>[o.id,o]))
   const tags = new Set(data.objects.flatMap(o=>o.tags??[]))
   const zones = new Set(data.zones.map(z=>z.id))
+  const assisted=new Set<string>()
   function rule(c:Condition,path:string,negated=false,parent?:Condition,grandparent?:Condition) {
     component(c,'rule',path)
     if ('child' in c) rule(c.child,path+'/child',c.type==='not' ? !negated : negated,c,parent)
     if ('children' in c) c.children.forEach((child,i)=>rule(child,path+'/children/'+i,negated,c,parent))
     if ('target' in c && !objects.has(c.target)) fail('Level',path+'/target','E_REF',c.target)
+    if(c.type==='angle'&&c.axis==='up'&&(c.value<0||c.value>180))
+      fail('Level',path+'/value','E_RANGE','up requires a tilt from 0 to 180 degrees')
     if ('tag' in c && !tags.has(c.tag)) fail('Level',path+'/tag','E_TARGET',c.tag)
+    if(c.type==='row'){
+      const members=data.objects.filter(o=>o.tags?.includes(c.tag))
+      if(members.length<2)fail('Level',path+'/tag','E_TARGET','row needs at least two members')
+      if(members.some(o=>!o.size || o.physics.type!=='dynamic' || o.behaviors?.some(b=>b.type==='snap')))
+        fail('Level',path+'/tag','E_CONFLICT','row requires sized dynamic members without anchors')
+      if(c.assist && (negated||parent?.type!=='all'||grandparent!==data.winCondition||grandparent.type!=='hold'))
+        fail('Level',path+'/assist','E_DEPENDENCY','alignment assist requires hold(all(...))')
+      if(c.assist)for(const o of members){
+        if(!o.behaviors?.some(b=>b.type==='drag'&&b.liftMode==='vertical'))
+          fail('Level',path+'/assist','E_DEPENDENCY','alignment assist requires vertical drag')
+        if(assisted.has(o.id))fail('Level',path+'/tag','E_CONFLICT','multiple alignment assists for '+o.id)
+        assisted.add(o.id)
+      }
+    }
     if (c.type==='stack') {
       const floor=objects.get(c.floor)
       if (!floor) fail('Level',path+'/floor','E_REF',c.floor)
