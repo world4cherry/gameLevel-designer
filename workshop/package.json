@@ -4,6 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "workshop": "tsx tools/workshop.ts",
+    "operator-kit": "node tools/operator-kit.mjs",
     "test": "vitest run",
     "test:browser": "node tools/basics.mjs",
     "build": "vite build && vite build --mode observe --outDir dist-test",

@@ -63,7 +63,9 @@ export function editObjects(source:Level, edits:Edit[]):Level {
   return next
 }
 
-if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+// A07 also bundles the exported edit functions into the workshop entry point.
+// Only the standalone author command owns argv in that case.
+if (/\/author\.(ts|mjs|js)$/.test(import.meta.url) && process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   try {
     const [op, a, b, out] = process.argv.slice(2)
     const json = (file:string) => JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''))
