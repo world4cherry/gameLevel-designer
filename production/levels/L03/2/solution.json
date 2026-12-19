@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "seed": 42,
+  "levelId": "L03",
+  "timeoutMs": 45000,
+  "steps": [
+    {
+      "type": "wait",
+      "durationMs": 700,
+      "timeoutMs": 4200
+    },
+    {
+      "type": "click",
+      "target": "fly-left",
+      "durationMs": 55,
+      "timeoutMs": 3555
+    },
+    {
+      "type": "wait",
+      "durationMs": 650,
+      "timeoutMs": 4150
+    },
+    {
+      "type": "click",
+      "target": "fly-right",
+      "durationMs": 55,
+      "timeoutMs": 3555
+    },
+    {
+      "type": "wait",
+      "durationMs": 550,
+      "timeoutMs": 4050
+    }
+  ]
+}
