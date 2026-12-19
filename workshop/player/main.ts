@@ -7,6 +7,7 @@ import {buildEffects} from './effects'
 import {controls} from './input'
 import {initial,resource} from './resources'
 import {debugView} from './debug-view'
+import {diagnostics} from './diagnostics'
 
 const $=(selector:string)=>document.querySelector<HTMLElement>(selector)!
 const canvas=document.querySelector('canvas')!
@@ -53,7 +54,7 @@ function showHeading(level:Level){
   }
 }
 
-function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,fail:(error:unknown)=>void){
+function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,fail:(error:unknown)=>void,startedAt:number){
   const win=level.onWin[0]
   // Always allow the success particles (340 ms) and chime to finish before opening the dialog.
   const clock=new PlayClock(performance.now(),dt,Math.max(.35,win.motion?.seconds??0))
@@ -75,6 +76,7 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
   const history:{tick:number,time:number,elapsed:number,pageShown:boolean}[]=[]
   const pauses:{tick:number,time:number,paused:boolean}[]=[]
   const stepButton=import.meta.env.MODE==='observe'?document.createElement('button'):null
+  const metrics=import.meta.env.MODE==='observe'?diagnostics(level,startedAt):undefined
 
   function simulateStep(){
     sim.step()
@@ -134,8 +136,10 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
   function draw(now:number){
     try{
       if(!clock.paused){
+        const before=metrics&&sim.tick
         const finished=clock.advance(now,simulateStep)
         render()
+        if(metrics&&ready&&before!==undefined)metrics.frame(now,sim.tick-before)
         if(finished && ready){
           pause.disabled=true
           message('挑战成功！',win.message??(clearance?'条纹区已清空':'已完成目标'),'再玩一次')
@@ -163,6 +167,7 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
     if(clock.paused||pause.disabled) return
     input.cancel()
     clock.pause()
+    metrics?.pause()
     if(import.meta.env.MODE==='observe') pauses.push({tick:sim.tick,time:performance.now(),paused:true})
     effects.pause()
     if(stepButton) stepButton.hidden=clock.presenting
@@ -196,7 +201,12 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
       }
     }
     action.before(stepButton)
-    Object.assign(window,{observe:()=>structuredClone({...ui.observe!(),input:input.samples,audioEvents,
+    // Polling a target must not clone thousands of older snapshots per input.
+    // No argument retains the full read-only export. -1 reads the last tick.
+    Object.assign(window,{observe:(since=0)=>structuredClone({...ui.observe!(),
+      frames:since===-1?sim.frames.slice(-1):since>0?sim.frames.filter(f=>f.tick>=since):sim.frames,
+      input:input.samples,audioEvents,
+      diagnostics:metrics!.read(sim.hold.detail,sim.frames.at(-1)!.objects,readyAt),
       tick:sim.tick,paused:clock.paused,detail:sim.hold.detail,
       gesture:input.gesture,liftProgress:input.liftProgress,carryHeight:input.carryHeight,
       seed:level.seed,dt,ready,readyAt,pauses,draws,
@@ -207,6 +217,7 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
 }
 
 async function restart(){
+  const startedAt=import.meta.env.MODE==='observe'?performance.now():0
   current?.abort()
   const session=current=new AbortController()
   const {signal}=session
@@ -262,7 +273,7 @@ async function restart(){
       : view(sim,level,canvas,signal)
     signal.throwIfAborted()
     $('main').hidden=false
-    run(level,sim,ui,signal,fail)
+    run(level,sim,ui,signal,fail,startedAt)
   }catch(error){fail(error)}
 }
 

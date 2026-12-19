@@ -174,11 +174,29 @@ try{
     const result=await sample('low-stack')
     assert.equal(result.events.length,1,'stack at minimum pitch')
   }
-  const desk=await load('L01',vertical?4:phase2?3:2)
+  await load('L01',vertical?4:phase2?3:2)
+  // Initial rolling is measurable even without a tap. Establish the baseline
+  // after five consecutive quiet physics steps, keeping the original 1 mm limit.
+  await page.waitForFunction(()=>{
+    const {tick}=window.observe(-1)
+    if(tick<5)return false
+    const frames=window.observe(tick-4).frames
+    return frames.length===5&&frames.every(f=>{
+      const pen=f.objects.find(o=>o.id==='pen-gold')
+      return pen&&Math.hypot(...pen.velocity)<.001&&!pen.dragging
+    })
+  },null,{timeout:5000})
+  const desk=await sample('resting-pencil')
   if(phase2)await send('Start',...desk.screen['pen-gold'])
   else await grab('pen-gold')
   await send('End')
   const tapResult=await sample('tap-pencil')
+  if(phase2){
+    const last=await page.evaluate(()=>window.observe(-1).input.filter(e=>e.type==='pointerdown').at(-1))
+    assert.equal(last?.hitId,'pen-gold')
+    assert.equal(tapResult.gesture,'idle')
+    assert.equal(tapResult.pushes.length,0)
+  }
   assert(Math.abs(tapResult.objects['pen-gold'].position[2]-desk.objects['pen-gold'].position[2])<.001)
   await grab('book-red')
   const [u,,v]=desk.objects['book-green'].position
