@@ -1,10 +1,12 @@
 # gameLevel-designer · AI 互动游戏工坊
 
-**M1 生产与回归工具** · [操作手册](workshop/tools/OPERATOR.md) · [R07/R08 验收报告](reports/m1-tools.md) · [分提交清单](reports/m1-tools-commits.md)。在 workshop 下运行 `npm run workshop -- --help` 查看统一入口。沿用正式三关第 4 修订，未冻结。
+**R09 游戏验收工作台 · 本机演练版**　Windows 双击 [R09.cmd](workshop/R09.cmd)，或按[运行手册](workshop/workbench/README.md)构建启动，打开[工作台](http://127.0.0.1:4192/desk/)。[验收报告](reports/r09-workbench.md)记录实测结果和手机端未留图的说明。[M1 体验复评](reports/m1-experience.md)中的调车组已升级为第 6 修订正式验收候选。第 4 修订归入历史，第 5 修订仍为可选体验稿。
 
-**当前可玩版本** · [旋转视角修复与三关第 4 修订](reports/interaction-phase3.md) · [专项计划](07-R04-R05通用三维物理交互专项.md) · [工作任务计划](05-后续工作任务计划.md) · [团队职能与交接](06-游戏开发团队.md) · [第二阶段记录](reports/interaction-phase2.md)。待负责人复玩，M0 收尾仍暂缓。
+**M1 生产与回归工具** · [操作手册](workshop/tools/OPERATOR.md) · [R07/R08 验收报告](reports/m1-tools.md) · [分提交清单](reports/m1-tools-commits.md)。在 workshop 下运行 `npm run workshop -- --help` 查看统一入口。默认回归和发布选择三关第 6 修订，尚未冻结。
 
-在 workshop 目录完成安装与构建后，运行 `node tools/serve.mjs --play L01@4`，打开[整理书桌](http://127.0.0.1:4183/?id=L01&v=4)或[积木实验场](http://127.0.0.1:4183/?id=interaction&v=3)。拖空白处转镜，拖物品推动，按住半秒垂直拿起。用滚轮或第二指调高，观察落点轮廓和吸附提示后松手。离线打包顺序见[本轮报告](reports/interaction-phase3.md)。
+**当前可玩版本** · [三关第 6 修订](reports/r09-workbench.md) · [历史第 4 修订](reports/interaction-phase3.md) · [专项计划](07-R04-R05通用三维物理交互专项.md) · [工作任务计划](05-后续工作任务计划.md) · [团队职能与交接](06-游戏开发团队.md) · [第二阶段记录](reports/interaction-phase2.md)。已完成第 6 修订演练，M0 收尾仍暂缓。
+
+在 workshop 目录完成安装与构建后，运行 `node tools/serve.mjs --play L01@6`，打开[整理书桌](http://127.0.0.1:4183/?id=L01&v=6)或[积木实验场](http://127.0.0.1:4183/?id=interaction&v=3)。拖空白处转镜，拖物品推动，按住半秒垂直拿起。用滚轮或第二指调高，观察落点轮廓和吸附提示后松手。第 1 关的书可任选顺序排齐，铅笔须从筒口放入。第 2 关沿箭头调车让出主轨，第 3 关最后一只会加速。
 
 M0 技术候选。目标是复用同一 3D H5 播放器、能力和数据工具生产互动关卡，不是为每个场景单独写游戏。美术对照 `gallery` 的 6 个修订不抵扣正式 L01–L06 或 P05。C03、真机及人工验收以负责人记录为准，未签收。
 
