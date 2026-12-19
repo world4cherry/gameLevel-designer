@@ -160,7 +160,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
       if(touch(e)&&!e.isPrimary){
         if(a?.mode==='carry'&&touch(a.at)&&!a.helper){
           try{canvas.setPointerCapture(e.pointerId);a.helper=e}catch{cancel()}
-        }else if(!a&&!press.drag)cancel()
+        }else if(press.item.drag?.rail||(!a&&!press.drag))cancel()
       }
       return
     }
@@ -217,7 +217,10 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
       : item.drag?.lift||item.drag?.liftMode==='adaptive'
       ? sim.move(item,target,planar?up:ray.direction.clone().divideScalar(ray.direction.y))
       : sim.move(item,target)
-    if(actual) drag.lag.subVectors(drag.last,actual)
+    if(actual){
+      drag.lag.subVectors(drag.last,actual)
+      if(item.drag?.rail)drag.lag.setComponent(item.s.physics.translations?.[0]?2:0,0)
+    }
   }
   function follow(p:Press,e:PointerEvent){
     const a=p.action

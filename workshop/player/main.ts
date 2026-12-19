@@ -3,6 +3,7 @@ import {simulate,dt,type Level,type Sim} from '../engine/world'
 import {validate} from '../contracts/validate'
 import {view} from './view'
 import {PlayClock} from './clock'
+import {placementGoals} from './placement'
 import {buildEffects} from './effects'
 import {controls} from './input'
 import {initial,resource} from './resources'
@@ -61,9 +62,24 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
   const input=controls(canvas,signal,sim,ui,effects,()=>clock.paused||!!sim.hold.events)
   const clearance=!!sim.targets.length && !level.scene.task
   const total=sim.items.filter(o=>o.click?.action==='eliminate').length
-  const pieces=sim.items.filter(o=>o.snap?.lock)
+  const goals=placementGoals(level)
   const collection=document.body.classList.contains('collection')
   const pushLift=sim.items.some(o=>o.drag?.gesture==='pushLift')
+  const rail=sim.items.some(o=>o.drag?.rail)
+  const undo=rail?document.createElement('button'):null
+  if(undo){
+    const row=document.createElement('div')
+    row.className='rail-controls'
+    undo.textContent='↶ 撤销'
+    undo.id='undo-rail'
+    undo.disabled=true
+    undo.onclick=()=>{
+      if(!input.pressed&&!clock.paused&&!clock.presenting&&sim.undoRail())effects.play('drop')
+    }
+    status.before(row)
+    row.append(status,undo)
+    signal.addEventListener('abort',()=>row.replaceWith(status),{once:true})
+  }
   const initialView=ui.orbit?.read()
   const materials=new Map(level.objects.map(o=>[o.id,o.physics.material]))
   const audioEvents:{tick:number,from:string,to:string,played:boolean}[]=[]
@@ -96,7 +112,7 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
     return true
   }
   function render(){
-    if(pushLift&&initialView&&ui.orbit){
+    if((pushLift||rail)&&initialView&&ui.orbit){
       const {zoom,yaw,pitch}=ui.orbit.read()
       document.body.classList.toggle('close-view',zoom>1.05||Math.abs(yaw)>8||pitch>initialView.pitch+6)
     }
@@ -107,11 +123,13 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
     }
     rendered++
     const eliminated=total?sim.items.filter(o=>o.click?.action==='eliminate'&&!o.alive).length:0
-    const placed=pieces.filter(o=>o.locked).length
-    const progress=clock.presenting?1:total?eliminated/total:collection&&pieces.length?placed/pieces.length:
+    const placed=goals.count(sim.hold.detail)
+    const progress=clock.presenting?1:total?eliminated/total:collection&&goals.total?placed/goals.total:
       collection&&sim.targets.length?1-sim.count/sim.targets.length:sim.hold.elapsed/Math.max(1,sim.hold.ticks)
     const guide=ui.guide
+    if(undo)undo.disabled=!sim.moves||!!input.pressed||clock.presenting
     const hint=clock.presenting?(total?'已消灭　'+eliminated+' / '+total:'目标达成！'):
+      rail?'已移开 '+(sim.targets.length-sim.count)+' / '+sim.targets.length+'　·　'+sim.moves+' 步':
       pushLift&&input.gesture==='pending'?'继续按住拿起':
       pushLift&&input.gesture==='push'?'推动中　·　松手停止施力':
       guide?.state==='snap'?'已对准　·　松手归位':
@@ -119,10 +137,12 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
       guide?.unstable?'重心偏离支撑　·　可能倾倒':
       guide?'对准落点　·　滚轮或第二指调高':
       pushLift&&input.gesture==='carry'?'已拿起　·　滚轮或第二指调高':
-      collection&&pieces.length?'已归位　'+placed+' / '+pieces.length:
+      collection&&goals.total?'已归位　'+placed+' / '+goals.total:
       collection&&sim.targets.length?(input.pressed?.dragging?'移到警戒线外再松手':'已移开　'+(sim.targets.length-sim.count)+' / '+sim.targets.length):
       input.pressed?.dragging?'松开手指':
       clearance?sim.count?'区内剩余　'+sim.count+' / '+sim.targets.length:'保持在区域外…':
+      total>1&&eliminated===total-1&&sim.items.some(o=>o.alive&&o.wander&&(o.wander.lastSpeed??0)>o.wander.speed)?
+        '已消灭　'+eliminated+' / '+total+'　·　最后一个加速了！':
       total?'已消灭　'+eliminated+' / '+total:sim.hold.elapsed?'保持当前状态…':'挑战中'
     if(status.textContent!==hint) status.textContent=hint
     track.style.width=100*progress+'%'
@@ -142,7 +162,8 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
         if(metrics&&ready&&before!==undefined)metrics.frame(now,sim.tick-before)
         if(finished && ready){
           pause.disabled=true
-          message('挑战成功！',win.message??(clearance?'条纹区已清空':'已完成目标'),'再玩一次')
+          const summary=win.message??(clearance?'条纹区已清空':'已完成目标')
+          message('挑战成功！',rail?summary+'　共 '+sim.moves+' 步':summary,'再玩一次')
           const following=nav.querySelector('a.active')?.nextElementSibling
           const link=following??nav.querySelector('a:not(.active)')
           if(collection&&link instanceof HTMLAnchorElement){

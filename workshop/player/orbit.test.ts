@@ -64,6 +64,26 @@ function sceneInput(perspective=false,extra:Level['objects']=[],zones:Level['zon
   return {ui,sim,input,bodies,shadows,orbit,controller,reset,captured,pointer,wheel,project,pause:()=>{paused=true},feedback,append,ring,canvas}
 }
 
+it('a second finger cancels a rail drag and restores the initial stop without charging a move',()=>{
+  const {sim,input,project,pointer,captured}=sceneInput(false,[{
+    id:'car',prefab:'box@1',size:[.8,.35,1],position:[2,.2,0],
+    physics:{type:'kinematic',translations:[false,false,true]},
+    behaviors:[{type:'drag',plane:'XZ',rail:[-2,2,1]}]
+  }])
+  const [x,y]=project(new T.Vector3(2,.2,0))
+  pointer('pointerdown',x,y)
+  pointer('pointermove',x,y+85)
+  sim.step()
+  expect(sim.items[1].body.translation().z).toBeGreaterThan(.6)
+  pointer('pointerdown',x+50,y,2)
+  pointer('pointerup',x,y+85)
+  sim.step()
+  expect(sim.moves).toBe(0)
+  expect(sim.items[1].body.translation().z).toBeCloseTo(0)
+  expect(input.pressed).toBeUndefined()
+  expect(captured.size).toBe(0)
+})
+
 it('fixed-camera kinematic lift preserves original XZ waypoints through release',()=>{
   const {ui,sim,project,pointer}=sceneInput(false)
   Object.assign(ui,{orbit:undefined})
