@@ -69,7 +69,7 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
     const target=s.target
     const xy=s.world?await page.evaluate(()=>(window as any).observe(-1).projection):undefined
     const point=target===undefined ? {xy:s.repeat?lastPress:s.world?project(s.world,xy):[s.x!,s.y!],visible:undefined,lastDown:undefined} :
-      await page.evaluate(async({id,align,predict})=>{
+      await page.evaluate(async({id,align,predict,tapLead})=>{
         if(align) await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
         let data=(window as any).observe(-1)
         // A resting object can still settle by a fraction of a pixel on load.
@@ -90,7 +90,7 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
         // Chromium may deliver touchStart after the compositor has advanced.
         // Estimate travel solely from two consecutive visible samples. The event-time
         // hit and offset below are authoritative, even when this estimate is wrong.
-        if(predict&&xy&&data.draws?.length>1){
+        if((predict||tapLead)&&xy&&data.draws?.length>1){
           // Lead by two rendering intervals. If a one-tick render already
           // consumed over a quarter of its budget, allow the extra tick
           // observed when the protocol round trip crosses the next frame.
@@ -100,12 +100,22 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
           const interval=Math.max(1,gaps[Math.floor(gaps.length/2)])
           const frame=data.frames.at(-1)
           const cost=recent.at(-1).time-frame.time
-          const lead=2*interval+(interval===1&&cost>data.dt*1000/4?1:0)
+          // A quick tap must still be inside the same target on release.
+          // Aim between press and release using only visible movement. Keep
+          // offset trials anchored to the predicted press, checked below.
+          const lead=tapLead||2*interval+(interval===1&&cost>data.dt*1000/4?1:0)
           const prev=recent.findLast((d:any)=>d.tick<data.tick&&d.visible[id])
-          if(prev)for(let i=0;i<2;i++)xy[i]+=(xy[i]-prev.screen[id][i])*lead/(data.tick-prev.tick)
+          if(prev){
+            const delta=xy.map((v:number,i:number)=>(v-prev.screen[id][i])*lead/(data.tick-prev.tick))
+            // A foreground target may reverse before the gesture is delivered.
+            // Bound ordinary tap prediction to a small on-screen displacement.
+            const scale=tapLead?Math.min(1,8/Math.max(1,Math.hypot(...delta))):1
+            for(let i=0;i<2;i++)xy[i]+=delta[i]*scale
+          }
         }
         return {xy,visible:data.visible[id],lastDown}
-      },{id:target,align:!!offset,predict:!!offset&&touch})
+      },{id:target,align:!!offset,predict:!!offset&&touch,
+         tapLead:!offset&&s.type==='click'&&s.durationMs===0?(touch?4:3):0})
     if(!point.xy?.every(Number.isFinite)||point.xy.length!==2) throw Error('E_INPUT '+path+'/target '+target)
     let [a,b]=point.xy as [number,number]
     const shift=offset
