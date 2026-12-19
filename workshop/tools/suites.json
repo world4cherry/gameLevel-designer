@@ -1,0 +1,7 @@
+{
+  "current": ["L01@4", "L02@4", "L03@4"],
+  "history": ["L01@1", "L01@2", "L01@3", "L02@1", "L02@2", "L02@3", "L03@1", "L03@2", "L03@3"],
+  "lab": ["lab@1", "lab@2"],
+  "gallery": ["gallery@1", "gallery@2", "gallery@3", "gallery@4", "gallery@5", "gallery@6"],
+  "sample": ["lab@1"]
+}
