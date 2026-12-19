@@ -29,12 +29,14 @@ function folders(path:string){
   return readdirSync(path,{withFileTypes:true}).filter(f=>f.isDirectory()).map(f=>f.name).sort()
 }
 export function options(args:string[]){
+  uniqueOptions(args)
   const str={type:'string'} as const
   const {values:v,positionals}=parseArgs({args,allowPositionals:true,options:{
-    id:str,revision:str,seed:str,mode:str,levels:str,case:str,'timeout-ms':str,'offset-x':str,all:{type:'boolean'}
+    id:str,revision:str,seed:str,mode:str,levels:str,case:str,viewport:str,'timeout-ms':str,'offset-x':str,all:{type:'boolean'}
   }})
   const levels=resolve(v.levels??process.env.LEVELS??'../production/levels')
   const mode=v.mode??'touch',kind=v.case??'all'
+  if(v.viewport!==undefined&&v.viewport!=='390x844')throw Error('E_RANGE /viewport')
   if(!['touch','mouse','both'].includes(mode)) throw Error('E_MODE /mode '+mode)
   if(!['solution','author','all'].includes(kind)) throw Error('E_CASE /case '+kind)
   const named=v.id!==undefined||v.revision!==undefined
@@ -47,11 +49,19 @@ export function options(args:string[]){
   }) : named ? [select(v.id??'',v.revision??'')] :
     (positionals.length?positionals:['1','2']).map(rev=>select('lab',rev))
   if(!selections.length) throw Error('E_EMPTY /levels '+levels)
-  return {levels,selections,kind,modes:mode==='both'?['mouse','touch']:[mode],
+  return {levels,selections,kind,modes:mode==='both'?['mouse','touch']:[mode],viewport:v.viewport,
     legacy:args.every(arg=>!arg.startsWith('-')),
     seed:v.seed===undefined?undefined:integer('seed',v.seed,0,4294967295),
     timeout:v['timeout-ms']===undefined?undefined:integer('timeout-ms',v['timeout-ms'],1,3600000),
     offset:integer('offset-x',v['offset-x']??'0',0,65535)}
+}
+export function uniqueOptions(args:string[]){
+  const seen=new Set<string>()
+  for(const arg of args)if(arg.startsWith('--')){
+    const key=arg.split('=')[0]
+    if(seen.has(key))throw Error('E_DUPLICATE /'+key.slice(2))
+    seen.add(key)
+  }
 }
 export type Options=ReturnType<typeof options>
 

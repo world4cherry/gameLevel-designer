@@ -76,7 +76,7 @@ function prepare(sel:Selection,opts:Options,index:number){
 }
 
 async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepare>,test:Trial,mode:string,opts:Options){
-  const touch=mode==='touch',viewport=touch?{width:390,height:844}:{width:1280,height:720}
+  const touch=mode==='touch',viewport=touch||opts.viewport==='390x844'?{width:390,height:844}:{width:1280,height:720}
   const page=await browser.newPage({viewport,hasTouch:touch,isMobile:touch,serviceWorkers:'block'})
   page.setDefaultTimeout(12000)
   const {level}=suite
@@ -106,7 +106,9 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
   const elapsedMs=performance.now()-start,actionMs=log.actionMs
   try{
     const state=await log.capture()
-    if(state.seed!==undefined&&state.seed!==level.seed) throw Error('E_TRACE /seed mismatch')
+    if(state.seed!==level.seed) throw Error('E_TRACE /seed mismatch')
+    if(!state.frames?.length||state.frames.some((f:any)=>!Array.isArray(f.objects)||!f.objects.length))
+      throw Error('E_TRACE /frames/objects missing')
     if(state.tick!==state.frames.at(-1)?.tick) throw Error('E_TRACE /tick mismatch')
     if(!Array.isArray(state.input)) throw Error('E_TRACE /input missing')
     const result=assess(state.frames,test.expected)
@@ -158,8 +160,14 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
 async function main(){
   const opts=options(summary.command)
   summary.levels=opts.levels
-  summary.commit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()
-  summary.dirty=!!execFileSync('git',['status','--porcelain','--','.'],{encoding:'utf8'}).trim()
+  if(import.meta.url.endsWith('/replay.mjs')){
+    const origin=parse(readFileSync('public/origin.json'))
+    summary.commit=origin.commit
+    summary.dirty=origin.dirty
+  }else{
+    summary.commit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()
+    summary.dirty=!!execFileSync('git',['status','--porcelain','--','.','../production'],{encoding:'utf8'}).trim()
+  }
   summary.buildHash=manifest('dist-test',run+'/build.tsv')
   process.env.LEVELS=resolve(run,'levels')
   const modulePath='./serve.mjs'

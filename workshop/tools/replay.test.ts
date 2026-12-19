@@ -1,9 +1,24 @@
 import {describe,expect,it} from 'vitest'
+import {motionSample} from './replay-browser'
 import {assess,options,plan,requireInteraction} from './replay-core'
 import level from '../contracts/examples/level.json'
 import solution from '../contracts/examples/solution.json'
 import acceptance from '../contracts/examples/acceptance.json'
 import type {Level} from '../engine/types'
+
+it('starts direct drags promptly without skipping points, shortening the path or changing a carry',()=>{
+  let time=110 // driver receipt latency, in ms
+  const fractions=Array.from({length:10},(_,i)=>{
+    const s=motionSample(i+1,620,time,true)
+    time+=s.wait
+    return s.fraction
+  })
+  expect(fractions[0]*59).toBeGreaterThan(8)
+  expect(fractions.every((f,i)=>f>(fractions[i-1]??0))).toBe(true)
+  expect(fractions.at(-1)).toBe(1)
+  expect(time).toBe(620)
+  expect(motionSample(1,620,110,false)).toEqual({fraction:.1,wait:62})
+})
 
 describe('replay CLI and trial selection',()=>{
   const args=['--id',level.id,'--revision','1','--seed','0','--mode','both','--timeout-ms','50']

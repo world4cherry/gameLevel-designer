@@ -1,0 +1,5 @@
+{
+  "L01@4": ["held-mug", "missing-mug", "wrong-outline"],
+  "L02@4": ["edge-overlap", "held-log", "outside-reset", "return-before-clear"],
+  "L03@4": ["background", "one-only", "same-spot"]
+}
