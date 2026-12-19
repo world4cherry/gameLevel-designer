@@ -8,14 +8,18 @@ import lab from '../../production/levels/interaction/2/level.json'
 import desk from '../../production/levels/L01/3/level.json'
 import rail from '../../production/levels/L02/3/level.json'
 import flies from '../../production/levels/L03/3/level.json'
+import vertical from '../../production/levels/interaction/3/level.json'
+import desk4 from '../../production/levels/L01/4/level.json'
+import rail4 from '../../production/levels/L02/4/level.json'
+import flies4 from '../../production/levels/L03/4/level.json'
 
 beforeAll(async()=>{await R.init()})
-it('I16 I18 free rotation stack has identical settlement at 30/60/120 Hz',()=>{
+it.each([lab,vertical])('I16 I18 I51 stack settlement at 30/60/120 Hz, revision $revision',scene=>{
   const results=[30,60,120].map(hz=>{
-    const sim=simulate(lab as unknown as Level)
+    const sim=simulate(scene as unknown as Level)
     try{
       const clock=new PlayClock(0,dt,1)
-      const axis=new Vector3(0,1,10/12)
+      const axis=scene===vertical?new Vector3(hz/60-1,1,60/hz):new Vector3(0,1,10/12)
       const sides=['cube-0','cube-2'].map(id=>sim.items.find(o=>o.s.id===id)!)
       for(let i=1;i<=hz*6;i++)clock.advance(i*1000/hz,()=>{
         const layer=sim.tick<130?0:1
@@ -25,7 +29,8 @@ it('I16 I18 free rotation stack has identical settlement at 30/60/120 Hz',()=>{
         if(step>=30&&step<=80){
           const t=Math.max(0,(step-40)/40)
           const rise=2.235-o.start[1]
-          sim.move(o,[o.start[0]*(1-t),0,.08-axis.z*rise*t],axis,o.start[1]+rise*Math.min(1,(step-30)/10))
+          const z=scene===vertical?.08:.08-axis.z*rise*t
+          sim.move(o,[o.start[0]*(1-t),0,z],axis,o.start[1]+rise*Math.min(1,(step-30)/10))
         }
         if(step===90)sim.release(o)
         sim.step()
@@ -38,7 +43,7 @@ it('I16 I18 free rotation stack has identical settlement at 30/60/120 Hz',()=>{
   })
   expect(new Set(results).size).toBe(1)
 })
-it.each([lab,desk,rail,flies])('I25 I35 validates shipped $id and uses authored inertia',data=>{
+it.each([lab,desk,rail,flies,vertical,desk4,rail4,flies4])('I25 I35 validates shipped $id@$revision and uses authored inertia',data=>{
   validate('Level',data)
   const sim=simulate(data as unknown as Level)
   try{

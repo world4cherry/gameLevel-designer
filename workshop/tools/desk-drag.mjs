@@ -7,6 +7,7 @@ import {preview} from './serve.mjs'
 
 const dir='evidence/desk-drag-'+Date.now()
 const phase2=!process.argv.includes('--legacy')
+const vertical=phase2&&!process.argv.includes('--phase2')
 mkdirSync(dir,{recursive:true})
 console.log(dir)
 const server=preview('dist-test')
@@ -20,9 +21,9 @@ try{
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   const read=()=>page.evaluate(()=>{
-    const {screen,frames,width}=window.observe()
+    const {screen,frames,width,guide,projection}=window.observe()
     const objects=frames.at(-1).objects
-    return {screen,width,objects:Object.fromEntries(objects.map(o=>[o.id,o]))}
+    return {screen,width,guide,projection,objects:Object.fromEntries(objects.map(o=>[o.id,o]))}
   })
   let x,y
   async function dispatch(type,px=x,py=y){
@@ -37,13 +38,19 @@ try{
   }
   const mode=touch?'touch':'mouse'
   for(const id of ['pen-gold','pen-plum']){
-    await page.goto('http://127.0.0.1:'+server.address().port+'/?id=L01&v='+(phase2?3:2))
+    await page.goto('http://127.0.0.1:'+server.address().port+'/?id=L01&v='+(vertical?4:phase2?3:2))
     await page.waitForSelector('canvas[data-ready]',{timeout:10000})
-    const {screen,width}=await read()
+    const {screen,width,projection}=await read()
+    const project=(x,y,z)=>{
+      const {matrix:m,top=0,left=0,width:w,height:h}=projection
+      const r=i=>m[i]*x+m[i+4]*y+m[i+8]*z+m[i+12]
+      return [left+w*(1+r(0)/r(3))/2,top+h*(1-r(1)/r(3))/2]
+    }
     const [mx,my]=screen.mug
     await dispatch('Start',mx,my)
     if(phase2)await page.waitForTimeout(760)
-    for(let i=1;i<=16;i++) await dispatch('Move',mx+5.55*width*i/16,my-(2.35*12+(phase2?6.3:0))*width/Math.sqrt(244)*i/16)
+    const [tx,ty]=project(2.7,vertical?.47:phase2?1.1:.47,.35)
+    for(let i=1;i<=16;i++) await dispatch('Move',mx+(tx-mx)*i/16,my+(ty-my)*i/16)
     await dispatch('End')
     const ready=await read()
     assert(ready.objects.mug.locked)
@@ -51,10 +58,10 @@ try{
     const offset=id==='pen-plum'?width*.24:0
     const track=[]
     async function sample(phase){
-      const {screen,objects}=await read()
+      const {screen,objects,guide}=await read()
       assert(objects[id].dragging)
       assert.deepEqual(objects.mug.position,ready.objects.mug.position)
-      track.push({phase,x,y,center:screen[id],position:objects[id].position})
+      track.push({phase,x,y,center:screen[id],position:objects[id].position,pointer:guide?.pointer,state:guide?.state})
     }
     await dispatch('Start',cx+offset,cy-offset*.13)
     if(phase2)await page.waitForTimeout(760)
@@ -73,7 +80,12 @@ try{
       await dispatch('Move',x,y+width*.1)
       await sample('back')
     }
-    const gap=Math.hypot(track[0].center[0]-cx,track[0].center[1]-cy)
+    const gap=vertical?Math.hypot(track[0].pointer[0]-track[0].x,track[0].pointer[1]-track[0].y):
+      Math.hypot(track[0].center[0]-cx,track[0].center[1]-cy)
+    if(vertical){
+      for(const i of [0,2])assert(Math.abs(track[0].position[i]-ready.objects[id].position[i])<.01)
+      assert(track.some(s=>s.state==='blocked'),'pen did not hit cup')
+    }
     const slide=(track[18].center[0]-track[26].center[0])/width
     const jump=Math.max(...track.slice(19).map(({center:[a,b]},i)=>
       Math.hypot(track[18+i].center[0]-a,track[18+i].center[1]-b)/width))
@@ -83,8 +95,8 @@ try{
     assert(slide>.45,'slide left while the pointer is still past the mug')
     assert(jump<.19,'no catch-up jump on clearing or reversing')
     // Stay captured. Go around the left side of the locked cup, then insert.
-    const targetY=viewport.height/2+(-1.37*12-(1.01-.4)*10)*width/Math.sqrt(244)-offset*.13
-    const targetX=viewport.width/2+(id==='pen-plum'?3:2.5)*width+offset
+    const [px,py]=project(id==='pen-plum'?3:2.5,vertical?.11:1.01,-1.37)
+    const targetY=py-offset*.13,targetX=px+offset
     const lastX=x,lastY=y
     for(let i=1;i<=14;i++)await dispatch('Move',lastX,lastY+(targetY-lastY)*i/14)
     for(let i=1;i<=14;i++)await dispatch('Move',lastX+(targetX-lastX)*i/14,targetY)

@@ -5,11 +5,11 @@ import type {Trial} from './replay-core'
 type Dispatch={step:number,type:string,x:number,y:number,ms:number,target?:string,visible?:boolean}
 
 // Project a data-defined waypoint via the last rendered camera. Interaction still uses browser input.
-function project([x,y,z]:number[],{matrix:m,width,height}:{matrix:number[],width:number,height:number}){
+function project([x,y,z]:number[],{matrix:m,width,height,left=0,top=0}:{matrix:number[],width:number,height:number,left?:number,top?:number}){
   const row=(i:number)=>x*m[i]+y*m[i+4]+z*m[i+8]+m[i+12]
   const w=row(3)
   if(!(w>0)) throw Error('E_INPUT /world behind camera')
-  return [width*(1+row(0)/w)/2,height*(1-row(1)/w)/2]
+  return [left+width*(1+row(0)/w)/2,top+height*(1-row(1)/w)/2]
 }
 
 /** Only the public read-only snapshot crosses from the game into the driver. */

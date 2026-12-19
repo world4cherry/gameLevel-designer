@@ -39,9 +39,9 @@ try{
   await ready()
   if(name==='index.html'){
     for(const id of ['L02','L03','L01']){
-      await page.click('nav a[href="?id='+id+'&v=3"]')
+      await page.click('nav a[href="?id='+id+'&v=4"]')
       await ready()
-      assert.equal(await page.locator('nav a.active').getAttribute('href'),'?id='+id+'&v=3')
+      assert.equal(await page.locator('nav a.active').getAttribute('href'),'?id='+id+'&v=4')
       assert.equal(await page.locator('#view-reset').count(),id==='L03'?0:1)
     }
   }else{
@@ -54,7 +54,7 @@ try{
       await page.mouse.down()
       await page.waitForTimeout(760)
       for(let j=1;j<=36;j++){
-        await page.mouse.move(x+(640-x)*j/36,y(.43+(2.235-.43)*j/36))
+        await page.mouse.move(x+(640-x)*j/36,y(.43))
         await page.waitForTimeout(16)
       }
       await page.waitForTimeout(160)

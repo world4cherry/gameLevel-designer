@@ -66,8 +66,12 @@ export async function preflight({check,test,ready,read,load,obj,fixture,on,toggl
     const baseline=new Map()
     async function verify(v){
       await ready(p)
-      const {frames,resources,input,pauses,presentation}=await read(p)
-      record.samples.push({v,...resources})
+      // Ready counts draws. The first physics step populates Rapier's query
+      // pipeline, so the drops' shadow meshes can still be absent at tick 0.
+      await p.waitForFunction(()=>window.observe().tick>0,undefined,{timeout:3000})
+      const {frames,resources,input,pauses,presentation,tick,supports}=await read(p)
+      assert.equal(Object.keys(supports).length,v)
+      record.samples.push({v,tick,...resources})
       if(!baseline.has(v)) baseline.set(v,resources)
       assert.deepEqual(resources,baseline.get(v))
       assert.equal(frames[0].objects.length,v+1)

@@ -12,7 +12,8 @@ console.log(out)
 const server=preview('dist-test')
 await once(server,'listening')
 const browser=await chromium.launch({channel:'msedge'})
-const fixture=JSON.parse(readFileSync('../production/levels/interaction/2/level.json','utf8'))
+const rev=process.argv.includes('--phase2')?2:3
+const fixture=JSON.parse(readFileSync('../production/levels/interaction/'+rev+'/level.json','utf8'))
 for(const [id,p] of Object.entries({'cube-1':[-.4,.43,-.118],'mug':[1.1,.472,-1.3],'book-red':[2.85,.11,.6]}))
   fixture.objects.find(o=>o.id===id).position=p
 writeFileSync(out+'/fixture.json',JSON.stringify(fixture))
@@ -21,8 +22,8 @@ try{
   const page=await browser.newPage({viewport:{width:1280,height:720}})
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
-  await page.route('**/levels/interaction/2/level.json',r=>r.fulfill({json:fixture}))
-  await page.goto('http://127.0.0.1:'+server.address().port+'/?id=interaction&v=2')
+  await page.route('**/levels/interaction/'+rev+'/level.json',r=>r.fulfill({json:fixture}))
+  await page.goto('http://127.0.0.1:'+server.address().port+'/?id=interaction&v='+rev)
   await page.waitForSelector('canvas[data-ready]',{timeout:12000})
   await page.mouse.move(55,220)
   await page.mouse.down()
@@ -66,7 +67,7 @@ try{
   const retreat=samples.slice(1).map((f,i)=>sx(f)-sx(samples[i]))
   const hits=new Set(samples.flatMap(f=>[...f.contacts,...f.impacts].filter(e=>[e.from,e.to].includes('cube-1')).flatMap(e=>[e.from,e.to])))
   const summary={mode,orbit,hits:[...hits],backOver2px:retreat.filter(d=>d>2).length,
-    maxBackPx:Math.max(...retreat),travelPx:sx(samples[0])-sx(samples.at(-1)),
+    maxBackPx:Math.max(0,...retreat),travelPx:sx(samples[0])-sx(samples.at(-1)),
     endMotion:Math.abs(sx(frames.at(-1))-sx(frames.at(-10))),errors}
   console.log(summary)
   writeFileSync(out+'/'+mode+'.json',JSON.stringify({summary,frames}))

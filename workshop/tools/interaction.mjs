@@ -7,6 +7,7 @@ import assert from 'node:assert/strict'
 
 const out='evidence/interaction-'+Date.now()
 const phase2=!process.argv.includes('--legacy')
+const vertical=phase2&&!process.argv.includes('--phase2')
 mkdirSync(out,{recursive:true})
 console.log(out)
 const server=preview('dist-test')
@@ -21,9 +22,9 @@ try{
   const cdp=await page.context().newCDPSession(page)
   const wait=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true)))))
   const read=()=>page.evaluate(()=>{
-    const {screen,orbit,grab,supports,projection,frames,audioEvents,detail,tick,gesture,liftProgress,carryHeight}=window.observe()
+    const {screen,orbit,grab,guide,supports,projection,frames,audioEvents,detail,tick,gesture,liftProgress,carryHeight}=window.observe()
     const last=frames.at(-1),objects=Object.fromEntries(last.objects.map(o=>[o.id,o]))
-    return {screen,orbit,grab,supports,projection,objects,detail,tick,audioEvents,gesture,liftProgress,carryHeight,contacts:last.contacts,elapsed:last.elapsed,
+    return {screen,orbit,grab,guide,supports,projection,objects,detail,tick,audioEvents,gesture,liftProgress,carryHeight,contacts:last.contacts,elapsed:last.elapsed,
       impacts:frames.flatMap(f=>f.impacts),pushes:frames.flatMap(f=>f.pushes),events:frames.filter(f=>f.events).map(f=>f.tick)}
   })
   const series=[]
@@ -34,7 +35,7 @@ try{
     writeFileSync(out+'/'+mode+'.json',JSON.stringify(series))
     return s
   }
-  async function load(id='interaction',v=phase2?2:1){
+  async function load(id='interaction',v=vertical?3:phase2?2:1){
     await page.goto('http://127.0.0.1:'+server.address().port+'/?id='+id+'&v='+v)
     await page.waitForSelector('canvas[data-ready],dialog[open]',{timeout:12000})
     assert.equal(await page.locator('dialog[open]').count(),0,await page.innerText('body'))
@@ -51,9 +52,9 @@ try{
     }
   }
   const tap=selector=>touch?page.tap(selector):page.click(selector)
-  const project=({projection:{matrix:m,width,height}},[a,b,c])=>{
+  const project=({projection:{matrix:m,width,height,left=0,top=0}},[a,b,c])=>{
     const r=i=>a*m[i]+b*m[i+4]+c*m[i+8]+m[i+12]
-    return [width*(1+r(0)/r(3))/2,height*(1-r(1)/r(3))/2]
+    return [left+width*(1+r(0)/r(3))/2,top+height*(1-r(1)/r(3))/2]
   }
   async function move([a,b],steps=24){
     const u=x,v=y
@@ -63,7 +64,7 @@ try{
     }
   }
   async function grab(id){
-    const [a,b]=(await read()).screen[id]
+    const before=await read(),[a,b]=before.screen[id]
     await send('Start',a,b)
     if(phase2){
       await page.waitForTimeout(120)
@@ -77,7 +78,13 @@ try{
     }
     const s=await sample('grab-'+id)
     assert.equal(s.grab?.id,id)
-    assert(Math.hypot(s.grab.screen[0]-a,s.grab.screen[1]-b)<2,'anchor '+id)
+    const anchor=vertical?s.guide.pointer:s.grab.screen
+    assert(Math.hypot(anchor[0]-a,anchor[1]-b)<2,'anchor '+id)
+    if(vertical){
+      const [u,,v]=before.objects[id].position
+      const [i,,k]=s.objects[id].position
+      assert(Math.hypot(i-u,k-v)<.01,'vertical '+id)
+    }
   }
   const initial=await load()
   await page.screenshot({path:out+'/'+mode+'.png'})
@@ -99,7 +106,8 @@ try{
   await send('Move',x+7,y-4)
   const held=await sample('rotated-grab')
   assert.deepEqual(held.orbit,zoomed.orbit)
-  assert(Math.hypot(held.grab.screen[0]-x,held.grab.screen[1]-y)<2)
+  const pointer=vertical?held.guide.pointer:held.grab.screen
+  assert(Math.hypot(pointer[0]-x,pointer[1]-y)<2)
   if(phase2){
     if(touch){
       const points=(v)=>[{x,y,id:0},{x:80,y:v,id:1}]
@@ -108,6 +116,7 @@ try{
     }else await page.mouse.wheel(0,-200)
     const adjusted=await sample('height')
     assert(adjusted.carryHeight>held.carryHeight)
+    if(vertical)for(const i of [0,2])assert(Math.abs(held.objects['cube-1'].position[i]-adjusted.objects['cube-1'].position[i])<.01)
     assert.deepEqual(adjusted.orbit,zoomed.orbit)
   }
   await send('End')
@@ -133,9 +142,10 @@ try{
   await tap('button:text("显示碰撞")')
   for(const [id,n] of [['cube-0',1],['cube-2',2]]){
     await grab(id)
-    await move(project(initial,[0,phase2?2.235:(n+.5)*.86+.085,.08]),36)
+    await move(vertical?initial.screen['cube-1']:project(initial,[0,phase2?2.235:(n+.5)*.86+.085,.08]),36)
     if(phase2)await page.waitForTimeout(160)
     const end=await sample('hover-'+id)
+    if(vertical)assert.equal(end.guide.landing.id,n===1?'cube-1':'cube-0')
     console.log(mode,id,end.objects[id].position,end.supports[id])
     await page.screenshot({path:out+'/'+mode+'-'+id+'.png'})
     await send('End')
@@ -156,7 +166,7 @@ try{
     assert.equal(low.orbit.pitch,30)
     for(const [id,n] of [['cube-0',1],['cube-2',2]]){
       await grab(id)
-      await move(project(low,[0,phase2?2.235:(n+.5)*.86+.085,.08]),36)
+      await move(vertical?low.screen['cube-1']:project(low,[0,phase2?2.235:(n+.5)*.86+.085,.08]),36)
       if(phase2)await page.waitForTimeout(160)
       await send('End')
       await page.waitForTimeout(n===1?550:1650)
@@ -164,7 +174,7 @@ try{
     const result=await sample('low-stack')
     assert.equal(result.events.length,1,'stack at minimum pitch')
   }
-  const desk=await load('L01',phase2?3:2)
+  const desk=await load('L01',vertical?4:phase2?3:2)
   if(phase2)await send('Start',...desk.screen['pen-gold'])
   else await grab('pen-gold')
   await send('End')
@@ -172,7 +182,7 @@ try{
   assert(Math.abs(tapResult.objects['pen-gold'].position[2]-desk.objects['pen-gold'].position[2])<.001)
   await grab('book-red')
   const [u,,v]=desk.objects['book-green'].position
-  await move(project(desk,[u,phase2?.65:.61,v]),36)
+  await move(vertical?desk.screen['book-green']:project(desk,[u,phase2?.65:.61,v]),36)
   await send('End')
   await page.waitForTimeout(700)
   const stacked=await sample('books')
