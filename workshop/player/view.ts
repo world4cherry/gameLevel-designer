@@ -14,7 +14,9 @@ export function view(sim:Sim,level:Level,canvas:HTMLCanvasElement,signal:AbortSi
  const models=sim.items.map(({s,radius,size:[w,h,d]})=>{
   const base=s.physics.type==='fixed' && !s.behaviors?.length && s.position[1]+h/2===0
   const book=s.prefab==='book@1'
-  const body=mesh(radius?new T.IcosahedronGeometry(radius,2):box(w,h,d,book ? .022 : .19),s.color??(base?'#ffefc6':'#ff784e'))
+  const cylinder=s.physics.collider?.shape==='cylinder'
+  const body=mesh(cylinder?new T.CylinderGeometry(w/2,w/2,h,24):
+    radius?new T.IcosahedronGeometry(radius,2):box(w,h,d,book ? .022 : .19),s.color??(base?'#ffefc6':'#ff784e'))
   if(book){
    const page=mesh(box(w*.97,h*.7,d*.94,.01),'#fff3ce',body)
    page.position.x=w*.03

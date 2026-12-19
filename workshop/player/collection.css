@@ -1,0 +1,74 @@
+body.collection{
+ --ink:#1d403d; --paper:#fffdf5; --green:#205f54;
+ background-color:var(--sky);
+ background-image:radial-gradient(#805a3112 .9px,transparent 1px),radial-gradient(ellipse at 50% 44%,#fffdf2 2%,transparent 70%);
+ background-size:17px 17px,auto;color:var(--ink);font-family:"Microsoft YaHei UI","PingFang SC",sans-serif
+}
+.collection:before{display:none}
+body.collection nav:empty{display:none}
+.collection canvas{filter:drop-shadow(0 14px 10px #62462e28)}
+body.collection header{width:min(92%,1320px);top:max(22px,env(safe-area-inset-top))}
+body.collection .brand{letter-spacing:2px;font-size:20px;font-weight:900}
+body.collection .brand svg{background:var(--green);padding:6px;border-radius:14px;box-shadow:0 3px 0 #103f39}
+body.collection .brand svg path+path{stroke:var(--green)}
+body.collection .bar button{width:44px;height:44px;color:var(--ink);border-radius:50%;background:#fffdf5ed;box-shadow:0 2px 2px #35270819,0 0 0 1px #514a2810}
+.collection .bar button:hover{background:white;transform:translateY(-1px)}
+body.collection main{top:clamp(16px,4vh,65px);max-width:540px}
+body.collection small{display:inline-block;font-size:12px;line-height:23px;color:var(--green);background:#ffffff98;border:1px solid #34604f28;border-radius:24px;padding:0 14px;letter-spacing:2px;opacity:1}
+body.collection h1{font-weight:900;letter-spacing:.07em;font-size:clamp(30px,4.6vh,52px);margin:5px 0;line-height:1.25}
+body.collection p{font-size:clamp(14px,1.85vh,18px);color:#365951;letter-spacing:.03em;line-height:1.62;max-width:32em}
+body.collection footer{display:flex;align-items:center;flex-direction:column;bottom:max(3.2vh,env(safe-area-inset-bottom))}
+.collection #status{letter-spacing:1px;color:var(--green);font-size:15px}
+body.collection main{transition:opacity .16s}
+body.collection.close-view main{opacity:0}
+.collection.close-view #status{background:#fffdf5f2;border-radius:16px;box-shadow:0 0 0 5px #fffdf5f2}
+body.collection #track{height:7px;margin:10px auto clamp(17px,3vh,44px);border-radius:8px;overflow:hidden;background:#184c4117;width:162px}
+.collection #track div{background:var(--green);height:7px;transition:width .2s}
+body.collection nav{width:max-content;display:flex;gap:4px;background:#fffef6dc;border-radius:23px;box-shadow:0 6px 24px #5b4d2612,0 1px 0 #6d5b3724;padding:6px}
+body.collection nav a{display:flex;align-items:center;gap:9px;justify-content:center;counter-increment:chapter;border-radius:17px;color:#52655c;padding:12px 22px;font-size:15px;letter-spacing:.03em}
+.collection nav a:before{content:counter(chapter,decimal-leading-zero);font-variant-numeric:tabular-nums;font-size:12px;opacity:.75}
+body.collection nav a:hover{background:#e2eee6}
+body.collection nav a.active{background:var(--green);color:white}
+body.collection dialog{padding:32px 28px;border-radius:30px;background:var(--paper);color:var(--ink);box-sizing:border-box}
+.collection dialog::backdrop{background:#16382d66;backdrop-filter:blur(4px)}
+.collection .icon{color:#f09b3c}
+.collection dialog p{margin-top:10px}
+.collection #next,.collection #action{padding:0 22px;margin-top:18px;width:auto;min-width:112px;height:44px;font-size:16px;color:#fff;background:var(--green);border-radius:24px}
+.collection #next{margin-left:8px}
+.collection #action:has(+ #next:not([hidden])){background:#e6ece5;color:var(--green)}
+@media(max-width:860px){
+ body.collection header{top:max(16px,env(safe-area-inset-top))}
+ body.collection main{top:max(10.5vh,75px);max-width:340px}
+ body.collection h1{font-size:32px}
+ body.collection .brand{font-size:17px}
+ body.collection .bar{gap:7px}
+ body.collection .bar button{width:40px;height:40px}
+ body.collection small{font-size:11px;line-height:21px}
+ body.collection p{font-size:14px}
+ body.collection footer{bottom:max(4.5vh,env(safe-area-inset-bottom))}
+ body.collection nav{width:100%;max-width:440px;gap:3px;padding:5px;box-sizing:border-box}
+ body.collection nav a{padding:13px 2px;flex:1;font-size:13px;gap:5px}
+ body.collection nav a:before{font-size:10px}
+}
+@media(min-width:861px) and (max-height:780px){
+ body.collection main{top:14px}
+ body.collection h1{margin:2px auto}
+ body.collection footer{bottom:16px}
+ body.collection #track{margin:6px auto 14px}
+}
+@media(max-width:860px) and (max-height:720px){
+ body.collection main{top:65px}
+ body.collection h1{font-size:26px;margin:0}
+ body.collection small{display:none}
+ body.collection footer{bottom:14px}
+}
+@media(max-height:540px){
+ body.collection .brand,body.collection small,body.collection #track{display:none}
+ body.collection header{justify-content:end}
+ body.collection main{top:8px;max-width:52vw}
+ body.collection h1{font-size:21px;margin:0}
+ body.collection p{font-size:12px}
+ body.collection footer{bottom:5px}
+ body.collection nav a{padding:6px 9px}
+ body.collection nav{width:auto}
+}

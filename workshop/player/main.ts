@@ -5,6 +5,8 @@ import {view} from './view'
 import {PlayClock} from './clock'
 import {buildEffects} from './effects'
 import {controls} from './input'
+import {initial,resource} from './resources'
+import {debugView} from './debug-view'
 
 const $=(selector:string)=>document.querySelector<HTMLElement>(selector)!
 const canvas=document.querySelector('canvas')!
@@ -16,6 +18,10 @@ const defaultLinks=Array.from(nav.children)
 const status=$('#status')
 const track=$('#track div')
 const action=$('#action')
+const next=document.createElement('button')
+next.id='next'
+next.hidden=true
+action.after(next)
 let current:AbortController|undefined
 let physicsReady:Promise<void>|undefined
 
@@ -54,9 +60,18 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
   const input=controls(canvas,signal,sim,ui,effects,()=>clock.paused||!!sim.hold.events)
   const clearance=!!sim.targets.length && !level.scene.task
   const total=sim.items.filter(o=>o.click?.action==='eliminate').length
+  const pieces=sim.items.filter(o=>o.snap?.lock)
+  const collection=document.body.classList.contains('collection')
+  const pushLift=sim.items.some(o=>o.drag?.gesture==='pushLift')
+  const initialView=ui.orbit?.read()
+  const materials=new Map(level.objects.map(o=>[o.id,o.physics.material]))
+  const audioEvents:{tick:number,from:string,to:string,played:boolean}[]=[]
+  const overlay=import.meta.env.MODE==='observe'&&level.scene.orbit ? debugView(sim,ui,signal) : undefined
   let raf=0
   let rendered=0
   let ready=false
+  let readyAt:number|undefined
+  const draws:object[]=[]
   const history:{tick:number,time:number,elapsed:number,pageShown:boolean}[]=[]
   const pauses:{tick:number,time:number,paused:boolean}[]=[]
   const stepButton=import.meta.env.MODE==='observe'?document.createElement('button'):null
@@ -64,24 +79,52 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
   function simulateStep(){
     sim.step()
     input.sync()
+    for(const {from,to,speed} of sim.impacts){
+      const played=effects.impact(materials.get(from),materials.get(to),speed)
+      if(import.meta.env.MODE==='observe'){
+        audioEvents.push({tick:sim.tick,from,to,played})
+        if(audioEvents.length>1200)audioEvents.splice(0,200)
+      }
+    }
     if(!sim.hold.events) return false
+    // Reveal the full authored path even if the player zoomed in while clearing it.
+    if(win.motion)ui.orbit?.reset()
     effects.play('win')
     effects.burst(innerWidth/2,innerHeight*.45)
     return true
   }
   function render(){
+    if(pushLift&&initialView&&ui.orbit){
+      const {zoom,yaw,pitch}=ui.orbit.read()
+      document.body.classList.toggle('close-view',zoom>1.05||Math.abs(yaw)>8||pitch>initialView.pitch+6)
+    }
     const pose=ui.render(clock.presenting?win.motion:undefined,clock.elapsed,input.pressed)
+    overlay?.()
     if(import.meta.env.MODE==='observe' && clock.presenting){
       history.push({tick:sim.tick,time:performance.now(),elapsed:clock.elapsed,pageShown:false,...pose})
     }
     rendered++
     const eliminated=total?sim.items.filter(o=>o.click?.action==='eliminate'&&!o.alive).length:0
-    const progress=clock.presenting?1:total?eliminated/total:sim.hold.elapsed/Math.max(1,sim.hold.ticks)
-    const hint=clock.presenting?'目标达成！':input.pressed?.dragging?'松开手指':
+    const placed=pieces.filter(o=>o.locked).length
+    const progress=clock.presenting?1:total?eliminated/total:collection&&pieces.length?placed/pieces.length:
+      collection&&sim.targets.length?1-sim.count/sim.targets.length:sim.hold.elapsed/Math.max(1,sim.hold.ticks)
+    const hint=clock.presenting?(total?'已消灭　'+eliminated+' / '+total:'目标达成！'):
+      pushLift&&input.gesture==='pending'?'继续按住拿起':
+      pushLift&&input.gesture==='push'?'推动中　·　松手停止施力':
+      pushLift&&input.gesture==='carry'?'已拿起　·　滚轮或第二指调高':
+      collection&&pieces.length?'已归位　'+placed+' / '+pieces.length:
+      collection&&sim.targets.length?(input.pressed?.dragging?'移到警戒线外再松手':'已移开　'+(sim.targets.length-sim.count)+' / '+sim.targets.length):
+      input.pressed?.dragging?'松开手指':
       clearance?sim.count?'区内剩余　'+sim.count+' / '+sim.targets.length:'保持在区域外…':
       total?'已消灭　'+eliminated+' / '+total:sim.hold.elapsed?'保持当前状态…':'挑战中'
     if(status.textContent!==hint) status.textContent=hint
     track.style.width=100*progress+'%'
+    if(import.meta.env.MODE==='observe'&&collection){
+      const {screen,visible}=ui.observe!()
+      draws.push({tick:sim.tick,time:performance.now(),screen,visible,eliminated,status:hint,
+        particles:document.getElementById('particles')!.childElementCount})
+      if(draws.length>4800) draws.splice(1,600)
+    }
   }
   function draw(now:number){
     try{
@@ -91,12 +134,20 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
         if(finished && ready){
           pause.disabled=true
           message('挑战成功！',win.message??(clearance?'条纹区已清空':'已完成目标'),'再玩一次')
+          const following=nav.querySelector('a.active')?.nextElementSibling
+          const link=following??nav.querySelector('a:not(.active)')
+          if(collection&&link instanceof HTMLAnchorElement){
+            next.textContent=following?'下一关　→':'回到首关'
+            next.hidden=false
+            next.onclick=()=>{dialog.close();link.click()}
+          }
           if(import.meta.env.MODE==='observe') history.push({...history.at(-1)!,time:performance.now(),pageShown:true})
           return
         }
       }
       if(!ready&&rendered>=3){
         ready=true
+        readyAt=performance.now()
         canvas.dataset.ready='1'
         performance.mark('interactive')
       }
@@ -140,9 +191,10 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
       }
     }
     action.before(stepButton)
-    Object.assign(window,{observe:()=>structuredClone({...ui.observe!(),input:input.samples,
+    Object.assign(window,{observe:()=>structuredClone({...ui.observe!(),input:input.samples,audioEvents,
       tick:sim.tick,paused:clock.paused,detail:sim.hold.detail,
-      seed:level.seed,dt,ready,pauses,
+      gesture:input.gesture,liftProgress:input.liftProgress,carryHeight:input.carryHeight,
+      seed:level.seed,dt,ready,readyAt,pauses,draws,
       presentation:{active:clock.presenting,started:history[0]?.time,history,elapsed:clock.elapsed},rendered})})
   }
   render()
@@ -164,9 +216,11 @@ async function restart(){
   }
   dialog.close()
   action.onclick=null
+  next.hidden=true
+  next.onclick=null
   pause.disabled=true
   nav.replaceChildren()
-  document.body.classList.remove('gallery')
+  document.body.classList.remove('gallery','collection','close-view')
   for(const property of ['--sky','--base','--accent']) document.body.style.removeProperty(property)
   delete canvas.dataset.models
   delete canvas.dataset.ready
@@ -178,9 +232,9 @@ async function restart(){
     if(!canvas.getContext('webgl2',{alpha:true,antialias:true})) throw Error('需要支持 WebGL 2 的浏览器')
     canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('图形设备连接中断')},{signal})
     if(typeof WebAssembly==='undefined') throw Error('WASM 不可用')
-    const q=new URLSearchParams(location.search),id=q.get('id')??'lab',v=q.get('v')??'1'
+    const q=new URLSearchParams(location.search),id=q.get('id')??initial?.[0]??'lab',v=q.get('v')??initial?.[1]??'1'
     if(!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}$/.test(id)||!/^\d+$/.test(v)) throw Error('关卡地址无效')
-    const resp=await fetch('/levels/'+id+'/'+v+'/level.json',{signal})
+    const resp=await resource('/levels/'+id+'/'+v+'/level.json',signal)
     if(!resp.ok) throw Error('找不到关卡资源')
     const level:Level=await resp.json()
     signal.throwIfAborted()
@@ -213,6 +267,7 @@ nav.addEventListener('click',event=>{
   const link=event.target instanceof Element?event.target.closest('a'):null
   if(!link||event.button!==0||event.ctrlKey||event.shiftKey||event.altKey||event.metaKey) return
   event.preventDefault()
+  if(location.protocol==='file:'){ location.href=link.href;return }
   if(link.href!==location.href) history.pushState(null,'',link.href)
   void restart()
 })
