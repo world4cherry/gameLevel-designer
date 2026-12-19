@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "revision": 4,
+  "seed": 61501,
+  "levelId": "L01",
+  "timeoutMs": 45000,
+  "steps": [
+    {
+      "type": "down",
+      "target": "book-red",
+      "durationMs": 760,
+      "timeoutMs": 3500
+    },
+    {
+      "type": "move",
+      "world": [-2.85, 0.11, -2],
+      "durationMs": 800,
+      "timeoutMs": 4300
+    },
+    {
+      "type": "up",
+      "world": [-2.85, 0.11, -2],
+      "durationMs": 0,
+      "timeoutMs": 3500
+    },
+    {
+      "type": "down",
+      "target": "book-green",
+      "durationMs": 760,
+      "timeoutMs": 3500
+    },
+    {
+      "type": "move",
+      "world": [-1.05, 0.11, -2],
+      "durationMs": 800,
+      "timeoutMs": 4300
+    },
+    {
+      "type": "up",
+      "world": [-1.05, 0.11, -2],
+      "durationMs": 0,
+      "timeoutMs": 3500
+    },
+    {
+      "type": "down",
+      "target": "book-blue",
+      "durationMs": 760,
+      "timeoutMs": 3500
+    },
+    {
+      "type": "move",
+      "world": [0.75, 0.11, -2],
+      "durationMs": 800,
+      "timeoutMs": 4300
+    },
+    {
+      "type": "up",
+      "world": [0.75, 0.11, -2],
+      "durationMs": 0,
+      "timeoutMs": 3500
+    },
+    {
+      "type": "down",
+      "target": "pen-gold",
+      "durationMs": 760,
+      "timeoutMs": 3500
+    },
+    {
+      "type": "move",
+      "world": [2.5, 0.11, -1.37],
+      "durationMs": 800,
+      "timeoutMs": 4300
+    },
+    {
+      "type": "up",
+      "world": [2.5, 0.11, -1.37],
+      "durationMs": 0,
+      "timeoutMs": 3500
+    },
+    {
+      "type": "down",
+      "target": "pen-plum",
+      "durationMs": 760,
+      "timeoutMs": 3500
+    },
+    {
+      "type": "move",
+      "world": [3, 0.11, -1.37],
+      "durationMs": 800,
+      "timeoutMs": 4300
+    },
+    {
+      "type": "up",
+      "world": [3, 0.11, -1.37],
+      "durationMs": 0,
+      "timeoutMs": 3500
+    },
+    {
+      "type": "down",
+      "target": "mug",
+      "durationMs": 760,
+      "timeoutMs": 3500
+    },
+    {
+      "type": "move",
+      "world": [2.7, 0.47, 0.35],
+      "durationMs": 800,
+      "timeoutMs": 4300
+    },
+    {
+      "type": "up",
+      "world": [2.7, 0.47, 0.35],
+      "durationMs": 0,
+      "timeoutMs": 3500
+    },
+    {
+      "type": "wait",
+      "durationMs": 950,
+      "timeoutMs": 4450
+    }
+  ]
+}
