@@ -4,6 +4,14 @@ import type {Trial} from './replay-core'
 
 type Dispatch={step:number,type:string,x:number,y:number,ms:number,target?:string,visible?:boolean}
 
+// Project a data-defined waypoint via the last rendered camera. Interaction still uses browser input.
+function project([x,y,z]:number[],{matrix:m,width,height}:{matrix:number[],width:number,height:number}){
+  const row=(i:number)=>x*m[i]+y*m[i+4]+z*m[i+8]+m[i+12]
+  const w=row(3)
+  if(!(w>0)) throw Error('E_INPUT /world behind camera')
+  return [width*(1+row(0)/w)/2,height*(1-row(1)/w)/2]
+}
+
 /** Only the public read-only snapshot crosses from the game into the driver. */
 export function recorder(page:Page){
   const frames:any[]=[],input:Dispatch[]=[]
@@ -42,21 +50,33 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
     }
     check()
   }
-  let step=0
+  let step=0,lastPress:number[]|undefined
   for(const s of test.steps){
     path='/steps/'+step
     end=Math.min(deadline,performance.now()+s.timeoutMs)
     check()
     if(s.type==='wait'){await wait(s.durationMs);step++;continue}
     const target=s.target
-    const point=target===undefined ? {xy:[s.x!,s.y!],visible:undefined,lastDown:undefined} :
-      await page.evaluate(id=>{
+    const xy=s.world?await page.evaluate(()=>(window as any).observe().projection):undefined
+    const point=target===undefined ? {xy:s.repeat?lastPress:s.world?project(s.world,xy):[s.x!,s.y!],visible:undefined,lastDown:undefined} :
+      await page.evaluate(async({id,align,lead})=>{
+        if(align) await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
         const data=(window as any).observe()
         const lastDown=data.input.filter((e:any)=>e.type==='pointerdown').at(-1)?.time
-        return {xy:data.screen[id],visible:data.visible[id],lastDown}
-      },target)
+        const xy=data.screen[id]?.slice()
+        // Chromium may deliver touchStart after the compositor has advanced.
+        // Estimate travel solely from two consecutive visible samples. The event-time
+        // hit and offset below are authoritative, even when this estimate is wrong.
+        if(lead&&xy&&data.draws?.length>1){
+          const prev=data.draws.at(-2)
+          const ticks=data.tick-prev.tick
+          if(ticks>0&&prev.visible[id])for(let i=0;i<2;i++)xy[i]+=(xy[i]-prev.screen[id][i])*lead/ticks
+        }
+        return {xy,visible:data.visible[id],lastDown}
+      },{id:target,align:!!offset,lead:offset&&touch?2:0})
     if(!point.xy?.every(Number.isFinite)||point.xy.length!==2) throw Error('E_INPUT '+path+'/target '+target)
     let [a,b]=point.xy as [number,number]
+    const shift=offset
     if(offset&&(s.type==='down'||s.type==='click')){
       if(!target||!point.visible) throw Error('E_OFFSET '+path+'/target requires a visible center')
       a+=offset
@@ -83,6 +103,7 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
       }
     }else{
       if(s.type!=='up'){
+        lastPress=[a,b]
         if(!cdp) await page.mouse.move(a,b)
         await send('down',a,b)
       }else if(x!==a||y!==b){
@@ -96,6 +117,10 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
           .filter((e:any)=>e.type==='pointerdown').at(-1))
         if(!point.visible||!hit||hit.time===point.lastDown||hit.hitId!==target)
           throw Error('E_HIT '+path+'/target expected '+target+', visible '+point.visible+', hit '+(hit?.hitId??null))
+        // CDP exposes client coordinates as floats. A moving target may advance after sampling.
+        if(shift&&(!hit.center||!hit.visible||Math.fround(hit.center[0]+shift)!==Math.fround(hit.x)||
+            Math.fround(hit.center[1])!==Math.fround(hit.y)))
+          throw Error('E_OFFSET '+path+' pointer did not land at the requested event-time offset')
         check()
       }
     }

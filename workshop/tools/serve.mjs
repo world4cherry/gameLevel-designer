@@ -7,8 +7,9 @@ import {once} from 'node:events'
 import assert from 'node:assert/strict'
 const levels=resolve(process.env.LEVELS || '../production/levels')
 const base=Number(process.env.PORT??4183)
-export function preview(build,port=0) {
+export function preview(build,port=0,first) {
  return http.createServer(async(req,res)=>{
+  if(req.url==='/'&&first){res.writeHead(302,{Location:'/?id='+first[0]+'&v='+first[1]});return res.end()}
   if(req.url==='/'&&process.env.SHOWCASE==='1'){res.writeHead(302,{Location:'/?id=gallery&v=1'});return res.end()}
   const path=new URL(req.url,'http://localhost').pathname
   const level=/^\/levels\/[a-zA-Z0-9][a-zA-Z0-9_.-]{0,95}\/\d+\/(level|art)\.json$/.test(path)
@@ -25,7 +26,14 @@ export function preview(build,port=0) {
   }catch{res.writeHead(404);res.end('Not found')}
  }).listen(port,'127.0.0.1')
 }
-if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+const cli=process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url
+if(cli && process.argv[2]==='--play'){
+ const selection=process.argv[3]
+ assert(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}@[1-9][0-9]*$/.test(selection),'--play <id>@<revision>')
+ const server=preview('dist',base,selection.split('@'))
+ await once(server,'listening')
+ console.log('http://127.0.0.1:'+server.address().port+'/')
+}else if(cli){
  for(const [port,build] of [[base,'dist'],[base+1,'dist-test']]){
   if(process.argv[2]!=='--check'){
    preview(build,port).on('listening',()=>console.log(`${build}: http://127.0.0.1:${port}/`))

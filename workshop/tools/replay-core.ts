@@ -6,7 +6,7 @@ import type {Level} from '../engine/types'
 
 export type Step = {
   type:'click'|'down'|'move'|'up'|'wait', target?:string, x?:number, y?:number,
-  durationMs:number, timeoutMs:number
+  durationMs:number, timeoutMs:number, world?:[number,number,number],repeat?:true
 }
 type Raw = Record<string,number|boolean>
 type Expected = {raw:Raw,tolerance:number,settlements:number}
@@ -66,7 +66,7 @@ export function requireInteraction(frames:any[],samples:any[],settled:number|nul
     if(settled===null||frame.tick>settled) break
     for(const action of frame.inputs??[]){
       const tick=hits.get(action.id)
-      if(tick!==undefined&&tick<frame.tick&&['grab','toggle','eliminate'].includes(action.type)) return
+      if(tick!==undefined&&tick<frame.tick&&['push','grab','toggle','eliminate'].includes(action.type)) return
     }
   }
   throw Error('E_INTERACTION /steps no accepted input before first settlement at tick '+settled)
