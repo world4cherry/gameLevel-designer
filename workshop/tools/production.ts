@@ -181,14 +181,20 @@ export function verifyDelivery(dir:string,options:Verification={}){
 export function deliveryUsage(docs:ReturnType<typeof snapshot>[],installationBytes?:number,budget:DeliveryBudget={}){
   const checked=(kind:keyof DeliveryBudget,actual:number,key='')=>{
     const limit=budget[kind]
-    if(!Number.isSafeInteger(actual)||actual<0||
-       limit!==undefined&&(!Number.isSafeInteger(limit)||limit<0||actual>limit))
+    if(!Number.isSafeInteger(actual)||actual<0||limit!==undefined&&actual>limit)
       fail('E_BUDGET','budget/'+kind,key+' actual='+actual+' limit='+limit+' bytes')
     return actual
   }
+  const kinds=['installation','collection','level'] as const
   if(!budget||typeof budget!=='object'||Array.isArray(budget)||
-    Object.keys(budget).some(k=>!['installation','collection','level'].includes(k)))
+    Object.keys(budget).some(k=>!kinds.some(kind=>kind===k)))
     fail('E_BUDGET','budget','expected installation/collection/level byte limits')
+  // Kit packing and preflight have no levels yet. Validate every configured cap now.
+  for(const kind of kinds){
+    const limit=budget[kind]
+    if(limit!==undefined&&(!Number.isSafeInteger(limit)||limit<0))
+      fail('E_BUDGET','budget/'+kind,'expected non-negative safe integer bytes')
+  }
   if(installationBytes===undefined&&budget.installation!==undefined)
     fail('E_BUDGET','budget/installation','supply measured installationBytes')
   const shared=new Map<string,number>()

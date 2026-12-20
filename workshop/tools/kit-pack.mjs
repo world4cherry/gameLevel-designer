@@ -2,7 +2,7 @@
 // tree, a generated example, editable outputs or local browser profiles.
 import {buildSync} from 'esbuild'
 import {execFileSync} from 'node:child_process'
-import {cpSync,lstatSync,mkdirSync,readFileSync,realpathSync,readdirSync,writeFileSync} from 'node:fs'
+import {cpSync,lstatSync,mkdirSync,readFileSync,realpathSync,readdirSync,renameSync,writeFileSync} from 'node:fs'
 import {dirname,resolve} from 'node:path'
 import {tsImport} from 'tsx/esm/api'
 import assert from 'node:assert/strict'
@@ -15,6 +15,7 @@ const budget=budgetFile?JSON.parse(readFileSync(budgetFile,'utf8').replace(/^\uF
 const {auditCatalog}=await tsImport('./intake-assets.ts',import.meta.url)
 const {deliveryUsage,guardOutput}=await tsImport('./production.ts',import.meta.url)
 guardOutput(root)
+deliveryUsage([],0,budget)
 const catalog='../art-review/catalog'
 const audit=auditCatalog(catalog)
 mkdirSync(root)
@@ -58,8 +59,11 @@ function manifest(directory,out){
 const players={release:manifest(resolve(root,'dist'),'dist.tsv'),observe:manifest(resolve(root,'dist-test'),'dist-test.tsv')}
 save('kit.json',{schemaVersion:1,scope:'E03',origin,players,budget,audit})
 // public.tsv is deliberately external to the files it inventories.
-const digest=manifest(root,'public.tsv')
-const list=readFileSync(resolve(root,'public.tsv'))
+// Publish the completion manifest only when the measured installation fits.
+const pending='public.tsv.pending'
+const digest=manifest(root,pending)
+const list=readFileSync(resolve(root,pending))
 const installation=list.length+list.toString().trimEnd().split('\n').reduce((n,row)=>n+Number(row.split('\t')[1]),0)
 deliveryUsage([],installation,budget)
+renameSync(resolve(root,pending),resolve(root,'public.tsv'))
 console.log(JSON.stringify({root,digest,origin,players,audit,installation,budget},null,2))

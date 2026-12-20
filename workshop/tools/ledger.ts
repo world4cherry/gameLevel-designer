@@ -11,8 +11,14 @@ export type Task={
   costs?:{model?:number,assets?:number,currency?:string,tokens?:number}
 }
 function time(value:string){
+  if(typeof value!=='string'||!/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)$/i.test(value))
+    throw Error('E_TIME /at 含时区的 ISO 时间必填')
   const t=Date.parse(value)
-  if(!Number.isFinite(t)||!/(Z|[+-]\d\d:\d\d)$/.test(value))throw Error('E_TIME /at 含时区的时间必填')
+  // Date.parse silently rolls 30 February into March. Check the local date
+  // independently of the offset, which may shift the UTC calendar day.
+  const date=value.slice(0,10)
+  if(!Number.isFinite(t)||new Date(date).toISOString().slice(0,10)!==date)
+    throw Error('E_TIME /at 无效日期或时间')
   return t
 }
 const nonempty=(v:unknown)=>typeof v==='string'&&v.trim().length>0
@@ -61,7 +67,8 @@ function taskRow(t:Task){
     }
   }
   const {model,assets,currency,tokens}=t.costs??{}
-  for(const v of [model,assets,tokens])if(v!==undefined&&(!Number.isFinite(v)||v<0))throw Error('E_COST /costs')
+  for(const v of [model,assets])if(v!==undefined&&(!Number.isFinite(v)||v<0))throw Error('E_COST /costs')
+  if(tokens!==undefined&&(!Number.isSafeInteger(tokens)||tokens<0))throw Error('E_COST /costs/tokens')
   if((model!==undefined||assets!==undefined)&&!nonempty(currency))throw Error('E_COST /costs/currency')
   return {id:t.id,task:t.task,author:t.author,category:t.category??'未分类',reused:t.reused,added:t.added,
     firstCheck,firstReview,rounds,interventions,rescued,wallMs:submitted===undefined?null:submitted-start,

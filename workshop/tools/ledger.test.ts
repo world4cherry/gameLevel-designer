@@ -34,6 +34,21 @@ describe('E09 按关时间线',()=>{
     items[0].events.splice(3,1)
     expect(()=>summarize(items)).toThrow(/E_FULL/)
   })
+  it.each(['2026-02-30T09:00:00+08:00','2100-02-29T01:00:00Z','2026-04-31T00:00:00-04:00',
+    '2026-12-20T24:00:00Z','2026-12-20Z'])('拒绝无效日期或时间 %s',received=>{
+    expect(()=>summarize([{...base,received}])).toThrow(/E_TIME/)
+    expect(()=>summarize([{...base,events:[{type:'draft',at:received,attempt:'d',exit:0}]}])).toThrow(/E_TIME/)
+  })
+  it.each([1.25,-1,Number.MAX_SAFE_INTEGER+1])('拒绝无效 token 计数 %s',tokens=>{
+    expect(()=>summarize([{...base,costs:{tokens}}])).toThrow(/E_COST/)
+  })
+  it('保留跨时区闰日、毫秒、零 token 和小数费用',()=>{
+    const costs={tokens:0,model:0.1,assets:0.25,currency:'CNY'}
+    const result=summarize([{...base,costs,received:'2028-02-29T23:59:59.999-04:00',events:[
+      {attempt:'f',type:'full',at:'2028-03-01T04:00:00Z',exit:0},
+      {attempt:'s',type:'submit',at:'2028-03-01T12:00:00+08:00'}]}])
+    expect(result.rows[0]).toMatchObject({...costs,wallMs:1})
+  })
   it('拒绝重复、缺时区、倒序、缺费用依据',()=>{
     expect(()=>summarize([base,base])).toThrow(/E_DUPLICATE/)
     expect(()=>summarize([{...base,received:'2026-12-20'}])).toThrow(/E_TIME/)

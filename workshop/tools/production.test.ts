@@ -21,6 +21,14 @@ beforeEach(()=>{
 })
 afterEach(()=>{vi.resetAllMocks();tmp.remove()})
 
+it('rejects malformed budget before creating a public kit directory',()=>{
+  const file=join(tmp.path,'budget.json')
+  writeFileSync(file,JSON.stringify({level:-1}))
+  expect(()=>execFileSync(process.execPath,['tools/operator-kit.mjs',out,file],{stdio:'pipe'}))
+    .toThrow('E_BUDGET')
+  expect(existsSync(out)).toBe(false)
+})
+
 it('A07.2 protects original data, author kit, player and tool directories',()=>{
   for(const dir of ['../production','public','dist','dist-test','tools','player','engine','contracts']){
     expect(()=>guardOutput(join(dir,'new.json'))).toThrow('E_PATH')
@@ -196,6 +204,11 @@ it('E03 cross-level shared model bytes count once, every declared limit is enfor
     expect(()=>deliveryUsage(docs,123,{[key]:limits[key]-1})).toThrow('E_BUDGET /budget/'+key)
   expect(()=>verifyDelivery(gallery,{draft:true,budget:{installation:1}})).toThrow('installationBytes')
   expect(()=>verifyDelivery(gallery,{draft:true,budget:{level:-1}})).toThrow('E_BUDGET')
+})
+it.each(['level','collection','installation'])('E03 preflight validates %s even before a delivery exists',kind=>{
+  expect(deliveryUsage([],0,{[kind]:0}).collection).toBe(0)
+  for(const limit of [-1,0.5,Number.MAX_SAFE_INTEGER+1,'1',null])
+    expect(()=>deliveryUsage([],0,{[kind]:limit})).toThrow('E_BUDGET /budget/'+kind)
 })
 it('E03 rejects a remote GLB image and a truncated BIN chunk independently of digest validation',()=>{
   const model=[...verifyDelivery(gallery,{draft:true}).models.values()][0]
