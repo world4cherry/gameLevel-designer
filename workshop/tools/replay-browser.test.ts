@@ -93,7 +93,7 @@ const trial:Trial={
   expected:{raw:{},tolerance:0,settlements:1},id:'tap',timeoutMs:2000,observeMs:0
 }
 
-function browser({error=false,x=104,moving=true}={}){
+function browser({error=false,x=104,moving=true,noWindow=false}={}){
   const events:string[]=[]
   let downPending=false,queued=false
   const cdp={async send(_:string,e:{type:string}){
@@ -105,7 +105,7 @@ function browser({error=false,x=104,moving=true}={}){
       if(error)throw Error('receipt failed')
     }else queued=downPending
   }}
-  const results=[{xy:[100,200],visible:true,moving},
+  const results=[{xy:[100,200],visible:true,moving,sample:noWindow?{reason:'no-window'}:undefined},
     {time:10,hitId:'target',center:[100,200],x,y:200,visible:true},true]
   const page={context:()=>({newCDPSession:async()=>cdp}),evaluate:async()=>results.shift()} as unknown as Page
   const log=recorder(page)
@@ -133,4 +133,12 @@ it('preserves receipt failures and strict event-time offset checks',async()=>{
   await expect(b.run()).rejects.toThrow('receipt failed')
   expect(b.log.input.map(e=>e.type)).toEqual(['down','up'])
   await expect(browser({x:104.00001}).run()).rejects.toThrow('E_OFFSET')
+})
+
+it('does not dispatch a stale center when a moving offset has no eligible interval',async()=>{
+  const b=browser({noWindow:true})
+  await expect(b.run()).rejects.toThrow('no stable visible sampling window')
+  expect(b.events).toEqual([])
+  expect(b.log.input).toEqual([])
+  expect(b.log.timing[0]).toMatchObject({sample:{reason:'no-window'}})
 })

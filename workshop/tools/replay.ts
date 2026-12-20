@@ -1,5 +1,4 @@
 import {execFileSync} from 'node:child_process'
-import {once} from 'node:events'
 import {copyFileSync,mkdirSync,mkdtempSync,readFileSync,realpathSync,writeFileSync} from 'node:fs'
 import type {Server} from 'node:http'
 import {resolve} from 'node:path'
@@ -9,6 +8,7 @@ import {validate,validateCaseReport} from '../contracts/validate'
 import {validateArt} from '../contracts/art'
 import {assess,options,plan,requireInteraction,type Options,type Selection,type Trial} from './replay-core'
 import {drive,recorder} from './replay-browser'
+import {captureFailure} from './replay-failure'
 
 const parse=(bytes:Buffer)=>JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/,''))
 // The read-only operator package is mounted separately from the run directory.
@@ -110,6 +110,7 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
     failures.push(String(e))
   }
   const elapsedMs=performance.now()-start,actionMs=log.actionMs
+  let observationError:string|undefined
   try{
     const state=await log.capture()
     if(state.seed!==level.seed) throw Error('E_TRACE /seed mismatch')
@@ -125,10 +126,30 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
       failures.push(...result.failures)
     }
   }catch(e){
-    code??=String(e).includes('E_INTERACTION')?'E_INTERACTION':'E_TRACE'
-    failures.push(String(e))
+    observationError=String(e)
+    // The first capture can precede the next draw. Preserve that fact in
+    // the checkpoint. A pending draw alone is not a second input failure.
+    if(!code||!observationError.startsWith('Error: E_TRACE /draws/received '))failures.push(observationError)
+    code??=observationError.includes('E_INTERACTION')?'E_INTERACTION':'E_TRACE'
   }
   const evidence=[prefix+'.frames.json',suite.list,run+'/build.tsv']
+  const execution=summary.job?summary.job+'/'+summary.cases.length:undefined
+  const trace=()=>({...log.state,requests,errors,dispatch:log.input,timing:log.timing,execution})
+  let failureCapture:Awaited<ReturnType<typeof captureFailure>>|undefined
+  async function checkpoint(errorCode:string){
+    const path=prefix+'.first-error.json'
+    const capture=await captureFailure(path,trace(),{errorCode,firstFailure:failures[0],elapsedMs,observationError},
+      async(received,timeout)=>{
+        await page.waitForFunction(seq=>(window as any).observe(-1,-1).draws.at(-1)?.received>=seq,
+          received,{timeout,polling:'raf'})
+        // The recorder appends actual samples and reruns full validation.
+        return log.capture()
+      })
+    evidence.push(path)
+    if(capture.status==='missing'&&'reason' in capture)failures.push('E_TRACE /draws/received '+capture.reason)
+    return capture
+  }
+  if(code)failureCapture=await checkpoint(code)
   try{
     await page.screenshot({path:prefix+'.png'})
     evidence.push(prefix+'.png')
@@ -141,8 +162,8 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
     code??='E_BROWSER'
     failures.push(...errors)
   }
-  const execution=summary.job?summary.job+'/'+summary.cases.length:undefined
-  writeFileSync(evidence[0],JSON.stringify({...log.state,requests,errors,dispatch:log.input,execution}))
+  if(code&&!failureCapture)failureCapture=await checkpoint(code)
+  writeFileSync(evidence[0],JSON.stringify({...trace(),failureCapture}))
   const report={
     schemaVersion:1,levelId:level.id,revision:level.revision,seed:level.seed,
     runtimeVersion:summary.runtimeVersion,commit:summary.commit,buildHash:summary.buildHash,
@@ -183,7 +204,7 @@ async function main(){
   summary.buildHash=manifest(observe,run+'/build.tsv')
   process.env.LEVELS=resolve(run,'levels')
   const modulePath='./serve.mjs'
-  const {preview}=await import(modulePath)
+  const {preview,browserReady}=await import(modulePath)
   if(kitTrial&&opts.selections.length!==1)throw Error('E_SCOPE /selections single draft only')
   const selected=opts.selections[0]
   const nav=kitTrial?{schemaVersion:1,defaultKey:selected.id+'@'+selected.revision,
@@ -192,7 +213,7 @@ async function main(){
     process.env.WORKSHOP_APPROVED_NAV?JSON.parse(process.env.WORKSHOP_APPROVED_NAV):undefined))
   let browser:Browser|undefined
   try{
-    await once(server,'listening')
+    await browserReady(server)
     const address=server.address()
     if(!address||typeof address==='string') throw Error('E_SERVER /port')
     const base='http://127.0.0.1:'+address.port+'/'

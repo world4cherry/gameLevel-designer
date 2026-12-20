@@ -45,7 +45,8 @@ export function recorder(page:Page,level?:Level){
     if(level&&!checkpoint)verifyObservation(state,level,input)
     return state
   }
-  return {capture,input,get state(){return state},start(){
+  const timing:Record<string,unknown>[]=[]
+  return {capture,input,timing,get state(){return state},start(){
     startedAt=performance.now()
     return startedAt
   },get actionMs(){return startedAt===undefined?undefined:performance.now()-startedAt}}
@@ -60,10 +61,26 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
   if(shift||tap) await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
   let data=(window as any).observe(-1,-24)
   let moving=false,turnedAt:number|undefined
-  let aim:number[]|undefined
+  let aim:number[]|undefined,lead=0
+  const costs:number[]=[]
+  const intervals:number[]=[]
+  let lastFrame:number|undefined,phaseAge:number|undefined,phaseSupport:number|undefined
+  let reason='direct'
   let stable=0,last:[number,number]|undefined,lastTick:number|undefined
   while(data.visible[id]&&(shift||tap)){
     const [x,y]=data.screen[id]
+    const latest=data.draws?.at(-1)
+    const frame=data.frames?.at(-1)
+    if(frame&&frame.tick===data.tick&&latest&&Number.isFinite(frame.time)){
+      costs.push(latest.time-frame.time)
+      if(costs.length>8)costs.shift()
+    }
+    if(typeof document!=='undefined'){
+      const now=Number(document.timeline?.currentTime)
+      if(lastFrame!==undefined&&now>lastFrame)intervals.push(now-lastFrame)
+      if(intervals.length>8)intervals.shift()
+      lastFrame=now
+    }
     const previous=data.draws?.findLast((d:any)=>d.tick<data.tick&&d.visible[id])
     if(!previous)break
     const gap=data.tick-previous.tick
@@ -76,6 +93,8 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
       if(tap&&moving){
         const scale=Math.min(1,4/Math.hypot(dx,dy))
         aim=[x+dx*scale,y+dy*scale]
+        lead=scale
+        reason='ordinary'
       }
       break
     }
@@ -110,12 +129,33 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
       const sinceTurn=turnedAt===undefined?Infinity:data.tick-turnedAt
       const measuredPair=gap===2&&sinceTurn>=6&&sinceTurn<=10
       const singles=recent.at(-2)?.tick===data.tick-1&&recent.at(-3)?.tick===data.tick-2
-      const inWindow=measuredPair||singles&&(correction<0||age>=2&&age<=10)
+      // A long stall is capped by the physics clock and does not establish
+      // the phase of the next step. Only use measured two-step corrections.
+      const corrected=correction>0&&recent[correction].tick-recent[correction-1].tick===2
+      const cadence=intervals.length>=4?[...intervals].sort((a,b)=>a-b)[Math.floor(intervals.length/2)]:undefined
+      const drifting=cadence!==undefined&&cadence>1000/60+.25
+      const anchored=corrected&&age<=8
+      phaseAge=corrected?age:undefined
+      // A duplicate draw can cancel a double step on a near-60 Hz display.
+      // Deduplicating first would hide that oscillation. Compare the current
+      // physics tick minus draw index to the preceding raw render sequence.
+      const raw=data.draws.slice(-10)
+      const oscillates=!drifting&&cadence!==undefined&&raw.some((d:any,i:number)=>
+        i>0&&d.tick===raw[i-1].tick)&&raw.some((d:any,i:number)=>i>0&&d.tick-raw[i-1].tick===2)
+      phaseSupport=oscillates?raw.filter((d:any,i:number)=>
+        data.tick-d.tick===raw.length-1-i).length:undefined
+      const aligned=phaseSupport===undefined||phaseSupport>raw.length/2&&raw.at(-2)?.tick===data.tick-1
+      const inWindow=aligned&&(measuredPair||singles&&(anchored&&age>=2||!drifting&&correction<0))
+      // Measure recent render cost rather than relying on one fast outlier.
+      const typical=costs.length>=5?[...costs].sort((a,b)=>a-b)[Math.floor(costs.length/2)]:0
+      const interval=cadence??1000/60
+      const congested=(typical>interval/3&&costs.at(-1)!>interval/4)||
+        (lastFrame!==undefined&&lastFrame>0&&performance.now()-lastFrame>interval/2)
       // Prefer a measured turn. Extrapolating a long initial segment just
       // before a waypoint can miss the exact offset even on a valid hit.
       // Keep a quarter of the observation window for uniform motion.
       const fallback=.75*Math.min(1200,budget)
-      if(inWindow&&stable>=4&&(turnedAt!==undefined||performance.now()-start>=fallback)&&performance.now()-data.draws.at(-1).time<6){
+      if(inWindow&&!congested&&stable>=4&&(turnedAt!==undefined||performance.now()-start>=fallback)&&performance.now()-data.draws.at(-1).time<6){
         // Browser touch takes about two rendering intervals. Use displacement
         // over that exact interval to avoid amplifying per-step rounding.
         const prev=data.draws.findLast((d:any)=>d.tick===data.tick-2)
@@ -129,6 +169,8 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
           })
           if(safe){
             aim=[tx,ty]
+            lead=2
+            reason=measuredPair?'measured-pair':anchored?'post-correction':'steady'
             break
           }
         }
@@ -138,8 +180,14 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
     await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
     data=(window as any).observe(-1,-24)
   }
+  // No suitable render interval was observed. Sending the unprojected
+  // center would test a stale coordinate and can even miss the target.
+  if(shift&&touch&&moving&&!aim&&data.visible[id])reason='no-window'
   const lastDown=data.input.filter((e:any)=>e.type==='pointerdown').at(-1)?.time
-  return {xy:aim??data.screen[id]?.slice(),visible:data.visible[id],lastDown,moving}
+  const sample={tick:data.tick,seq:data.draws?.at(-1)?.seq,drawMs:data.draws?.at(-1)?.time,
+    selectedMs:performance.now(),frameMs:lastFrame,lead,reason,phaseAge,phaseSupport,costs,intervals,
+    center:data.screen[id]?.slice(),viewport:typeof innerWidth==='number'?[innerWidth,innerHeight]:undefined}
+  return {xy:aim??data.screen[id]?.slice(),visible:data.visible[id],lastDown,moving,sample}
 }
 
 export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log:ReturnType<typeof recorder>){
@@ -174,14 +222,19 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
         tap:s.type==='click'&&s.durationMs===0,budget:end-performance.now()})
     if(!point.xy?.every(Number.isFinite)||point.xy.length!==2) throw Error('E_INPUT '+path+'/target '+target)
     let [a,b]=point.xy as [number,number]
+    const timing:Record<string,unknown>={step,target,touch,offset,sample:'sample' in point?point.sample:undefined}
+    if(target)log.timing.push(timing)
     const shift=offset
     if(offset&&(s.type==='down'||s.type==='click')){
       if(!target||!point.visible) throw Error('E_OFFSET '+path+'/target requires a visible center')
+      if('sample' in point&&point.sample?.reason==='no-window')
+        throw Error('E_OFFSET '+path+'/target no stable visible sampling window')
       a+=offset
       offset=0
     }
     async function send(type:'down'|'move'|'up',u:number,v:number){
       check()
+      if(type==='down')timing.dispatchActionMs=performance.now()-start
       log.input.push({step,type,x:u,y:v,ms:performance.now()-start,target,visible:point.visible})
       if(cdp){
         await cdp.send('Input.dispatchTouchEvent',{
@@ -225,6 +278,8 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
       if(target&&(s.type==='down'||s.type==='click')){
         const hit=await page.evaluate(()=>(window as any).observe(-1,-1).input
           .filter((e:any)=>e.type==='pointerdown').at(-1))
+        if(hit)Object.assign(timing,{eventMs:hit.time,receivedMs:hit.receivedAt,receivedTick:hit.tick,
+          actual:[hit.x,hit.y],receivedCenter:hit.center,hitId:hit.hitId})
         if(hit&&hit.time===point.lastDown)
           throw Error('E_HIT '+path+'/target expected '+target+', no new pointerdown was recorded')
         if(!point.visible||!hit||hit.hitId!==target)
