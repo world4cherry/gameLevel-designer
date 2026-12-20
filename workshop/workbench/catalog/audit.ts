@@ -1,4 +1,5 @@
 import {checkObservation} from '../../tools/trace-audit'
+import {existsSync} from 'node:fs'
 import {basename,resolve} from 'node:path'
 import {isDeepStrictEqual} from 'node:util'
 import {checkScope,schedule} from '../../tools/runs'
@@ -145,7 +146,7 @@ export async function readRun(path:string,entries:Entry[],items:Map<string,Revis
     if(jobs.length!==groups.length)issues.push('执行组数量不符')
     const partial=scope==='single'||(args.includes('--mode')&&args[args.indexOf('--mode')+1]!=='both')||
       args.some(a=>a.startsWith('--mode=')&&a!=='--mode=both')
-    const paths=new Set<string>()
+    const paths=new Set<string>(),traces=new Set<string>()
     let count=0,failed=false,commit=''
     for(const [i,job] of jobs.entries()){
       let location=where(job)
@@ -211,7 +212,9 @@ export async function readRun(path:string,entries:Entry[],items:Map<string,Revis
             if(approved){
               const trace=json(fields.get(prefix+'.frames.json')!)
               assert(raw.execution===summary.job+'/'+index&&trace.execution===raw.execution,'核验失败，原始轨迹跨轮次')
-              checkObservation(trace,suite.level,mode,opt.offset,trial.steps,png!,passed,data)
+              const legacy=!existsSync(resolve(approved.root,'workshop/tools/input-proof.ts'))
+              checkObservation(trace,suite.level,mode,opt.offset,trial.steps,png!,passed,
+                {report:data,trial,viewport,legacy,seen:traces})
             }
             assert(raw.caseId===trial.id&&raw.kind===trial.kind&&raw.mode===mode&&raw.path===p+'/'+prefix+'.json'&&
               raw.id===job.id&&raw.revision===item.revision&&raw.seed===seed&&raw.result===data.result&&

@@ -3,24 +3,10 @@ import {setTimeout as delay} from 'node:timers/promises'
 import type {Trial} from './replay-core'
 import type {Level} from '../engine/types'
 import {verifyObservation} from './observe-r10'
+import {inViewport,project,motionSample,type Interval} from './input-proof'
+export {motionSample} from './input-proof'
 
 type Dispatch={step:number,type:string,x:number,y:number,ms:number,target?:string,visible?:boolean}
-
-// A pending push/lift gesture followed by motion is an immediate push. Start it
-// briskly, then decelerate along the same line. Keep all ten samples and the
-// full requested duration, including time spent waiting for input receipts.
-export function motionSample(index:number,duration:number,elapsed:number,immediate:boolean){
-  const t=index/10
-  return {fraction:immediate?t*(2-t):t,wait:immediate?Math.max(0,duration*t-elapsed):duration/10}
-}
-
-// Project a data-defined waypoint via the last rendered camera. Interaction still uses browser input.
-function project([x,y,z]:number[],{matrix:m,width,height,left=0,top=0}:{matrix:number[],width:number,height:number,left?:number,top?:number}){
-  const row=(i:number)=>x*m[i]+y*m[i+4]+z*m[i+8]+m[i+12]
-  const w=row(3)
-  if(!(w>0)) throw Error('E_INPUT /world behind camera')
-  return [left+width*(1+row(0)/w)/2,top+height*(1-row(1)/w)/2]
-}
 
 /** Only the public read-only snapshot crosses from the game into the driver. */
 export function recorder(page:Page,level?:Level){
@@ -46,7 +32,8 @@ export function recorder(page:Page,level?:Level){
     return state
   }
   const timing:Record<string,unknown>[]=[]
-  return {capture,input,timing,get state(){return state},start(){
+  const timeline:Interval[]=[]
+  return {capture,input,timing,timeline,get state(){return state},start(){
     startedAt=performance.now()
     return startedAt
   },get actionMs(){return startedAt===undefined?undefined:performance.now()-startedAt}}
@@ -60,7 +47,7 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
   const start=performance.now()
   if(shift||tap) await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
   let data=(window as any).observe(-1,-24)
-  let moving=false,turnedAt:number|undefined
+  let moving=false,turnedAt:number|undefined,lastRun:number|undefined
   let aim:number[]|undefined,lead=0
   const costs:number[]=[]
   const intervals:number[]=[]
@@ -108,6 +95,9 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
       // A fresh turn gives a new line of travel. Otherwise take a longer
       // sample of uninterrupted motion. Never wait through occlusion.
       if(last&&Math.hypot(last[0]-dx,last[1]-dy)>.001){
+        // A turn can include a shortened step followed by a new direction.
+        // Count only a completed straight run, not the transition itself.
+        if(turnedAt!==undefined&&stable>=4)lastRun=data.tick-gap-turnedAt
         stable=0
         turnedAt=data.tick
       }
@@ -145,7 +135,11 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
       phaseSupport=oscillates?raw.filter((d:any,i:number)=>
         data.tick-d.tick===raw.length-1-i).length:undefined
       const aligned=phaseSupport===undefined||phaseSupport>raw.length/2&&raw.at(-2)?.tick===data.tick-1
-      const inWindow=aligned&&(measuredPair||singles&&(anchored&&age>=2||!drifting&&correction<0))
+      // Keep a two-tick safety margin before the end of the last
+      // measured run. On a short zigzag a perfect two-frame delivery can
+      // otherwise straddle the next turn. No waypoint or seed is consulted.
+      const early=lastRun===undefined||sinceTurn+2<=lastRun-2||sinceTurn>lastRun+2
+      const inWindow=early&&aligned&&(measuredPair||singles&&(anchored&&age>=2||!drifting&&correction<0))
       // Measure recent render cost rather than relying on one fast outlier.
       const typical=costs.length>=5?[...costs].sort((a,b)=>a-b)[Math.floor(costs.length/2)]:0
       const interval=cadence??1000/60
@@ -192,6 +186,7 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
 
 export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log:ReturnType<typeof recorder>){
   const cdp=touch?await page.context().newCDPSession(page):null
+  const viewport=page.viewportSize?.()??(touch?{width:390,height:844}:{width:1280,height:720})
   const start=log.start(),deadline=start+test.timeoutMs
   let end=deadline,path='',lastCapture=start,x=0,y=0
   function check(){
@@ -212,12 +207,21 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
   let step=0,lastPress:number[]|undefined,pressStart=0,pendingPush=false
   for(const s of test.steps){
     path='/steps/'+step
-    end=Math.min(deadline,performance.now()+s.timeoutMs)
+    const begin=performance.now()
+    end=Math.min(deadline,begin+s.timeoutMs)
+    const span:Interval={start:begin-start}
+    log.timeline.push(span)
     check()
-    if(s.type==='wait'){await wait(s.durationMs);step++;continue}
+    if(s.type==='wait'){await wait(s.durationMs);span.end=performance.now()-start;step++;continue}
     const target=s.target
-    const xy=s.world?await page.evaluate(()=>(window as any).observe(-1,-1).projection):undefined
-    const point=target===undefined ? {xy:s.repeat?lastPress:s.world?project(s.world,xy):[s.x!,s.y!],visible:undefined,lastDown:undefined,moving:false} :
+    if(s.repeat&&(s.type!=='click'||!lastPress))throw Error('E_INPUT '+path+'/repeat')
+    const view=s.world?await page.evaluate(()=>{
+      const data=(window as any).observe(-1,-1)
+      const draw=data.draws.at(-1)
+      return {projection:draw?.projection,seq:draw?.seq,selectedMs:performance.now()}
+    }):undefined
+    if(view)Object.assign(span,{draw:view.seq,selectedMs:view.selectedMs})
+    const point=target===undefined ? {xy:s.repeat?lastPress:s.world?project(s.world,view?.projection):[s.x!,s.y!],visible:undefined,lastDown:undefined,moving:false} :
       await page.evaluate(sampleTarget,{id:target,shift:offset,touch,
         tap:s.type==='click'&&s.durationMs===0,budget:end-performance.now()})
     if(!point.xy?.every(Number.isFinite)||point.xy.length!==2) throw Error('E_INPUT '+path+'/target '+target)
@@ -232,6 +236,7 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
       a+=offset
       offset=0
     }
+    if(!inViewport(a,b,viewport))throw Error('E_INPUT '+path+' outside viewport')
     async function send(type:'down'|'move'|'up',u:number,v:number){
       check()
       if(type==='down')timing.dispatchActionMs=performance.now()-start
@@ -292,6 +297,7 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
         check()
       }
     }
+    span.end=performance.now()-start
     step++
     if(performance.now()-lastCapture>=15000){
       await log.capture(true)
@@ -300,8 +306,11 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
   }
   end=deadline
   path='/observeMs'
-  const afterDispatch=test.kind==='author'&&log.input.length?
+  const observation:Interval={start:performance.now()-start}
+  log.timeline.push(observation)
+  const afterDispatch=test.kind==='author'?
     await page.evaluate(()=>(window as any).observe(-1,-1).tick):undefined
+  if(afterDispatch!==undefined)observation.tick=afterDispatch
   if(test.observeMs) await wait(test.observeMs)
   if(afterDispatch!==undefined){
     // Pointer samples carry the last completed tick. The transition caused by
@@ -319,13 +328,13 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
     // A final click may arrive between two physics ticks.
     while(!await page.evaluate(()=>{
       const state=(window as any).observe(-1,-1)
-      // Keep the entire presentation when the observer exports a history.
-      // Older lab builds only have the physical settlement event.
-      const history=state.presentation?.history
-      return state.frames.at(-1)?.events&&(!history||history.at(-1)?.pageShown)
+      const frame=state.frames.at(-1),history=state.presentation?.history
+      const last=Array.isArray(history)?history.at(-1):undefined
+      return frame?.events===1&&last?.pageShown===true&&last.tick===frame.tick
     })){
       await wait(50)
     }
     check()
   }
+  observation.end=performance.now()-start
 }

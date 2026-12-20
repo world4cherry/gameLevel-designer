@@ -4,11 +4,11 @@ afterEach(()=>vi.unstubAllGlobals())
 
 // Keep the scheduler independent of gameplay: only rendered positions, frame
 // timestamps and tick numbers are available. Never dispatch a synthetic hit.
-function track(ticks:number[],cost:(tick:number)=>number,interval=17.6,budget=2200){
+function track(ticks:number[],cost:(tick:number)=>number,interval=17.6,budget=2200,position?:(tick:number)=>number){
   let i=1
   const rows=ticks.map((tick,seq)=>({
     tick,seq,time:seq*interval+cost(tick),visible:{item:true},
-    screen:{item:[tick<=ticks[2]?100+tick:100+2*ticks[2]-tick,200]}
+    screen:{item:[position?.(tick)??(tick<=ticks[2]?100+tick:100+2*ticks[2]-tick),200]}
   }))
   vi.stubGlobal('document',{timeline:{get currentTime(){return i*interval}}})
   vi.stubGlobal('performance',{now:()=>rows[i].time+0.4})
@@ -47,4 +47,14 @@ it('distinguishes exhaustion from a measured projection without changing the sam
   const result=await track(Array.from({length:22},(_,i)=>i+10),()=>11,1000/60,230)
   expect(result.sample.reason).toBe('no-window')
   expect(result.sample.lead).toBe(0)
+})
+
+it('defers a late extrapolation after observing a short turn interval',async()=>{
+  // Straight runs at ticks 4–15 and 16–25. The first uncongested
+  // opportunity at 25 would predict the old direction through a turn.
+  const position=(t:number)=>t<4?100-t:t<16?94+t:t<26?124-t:74+t
+  const result=await track(Array.from({length:37},(_,i)=>i),t=>t<25?8:1,1000/60,1200,position)
+  expect(result.sample.tick).toBeGreaterThanOrEqual(29)
+  expect(result.sample.lead).toBe(2)
+  expect(result.xy).toEqual([position(result.sample.tick+2),200])
 })

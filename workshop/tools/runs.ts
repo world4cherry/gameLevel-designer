@@ -6,7 +6,7 @@ import {parseArgs} from 'node:util'
 import {resolve,basename} from 'node:path'
 import {jobStamp,loadApproval,approvalRoot,checkLive,runBinding,matchRun,checkSets,digest,type Approval} from './approval'
 import {production} from './production'
-import {options,uniqueOptions} from './replay-core'
+import {options,plan as replayPlan,uniqueOptions} from './replay-core'
 import required from './candidate-cases.json'
 import suites from './suites.json'
 
@@ -113,7 +113,7 @@ export function report(dir:string){
   if(!existsSync(dir+'/run.tsv')||readFileSync(dir+'/run.tsv','utf8')!==hashFile(dir+'/plan.json')+'\t'+hashFile(dir+'/index.json')+'\n')
     errors.push('E_HASH /plan or /index')
   if(!plan.jobs.length||plan.jobs.length!==groups.length)errors.push('E_INCOMPLETE /groups')
-  const builds=new Set<string>(),seenPaths=new Set<string>()
+  const builds=new Set<string>(),seenPaths=new Set<string>(),traces=new Set<string>()
   for(const [i,g] of groups.entries()){
     try{
       const job=plan.jobs[i]
@@ -132,6 +132,8 @@ export function report(dir:string){
       if(summary.errors.length)errors.push(...summary.errors)
       builds.add(summary.buildHash)
       const opts=options(job.args)
+      if(opts.selections.length!==1||opts.selections[0].id!==g.id||String(opts.selections[0].revision)!==g.rev)
+        throw Error('E_MISMATCH /selection')
       const source:Input|undefined=plan.inputs?.find((v:Input)=>v.id===g.id&&String(v.revision)===g.rev)
       if(!source)throw Error('E_INCOMPLETE /inputs')
       const seed=opts.seed??source.seed
@@ -146,10 +148,17 @@ export function report(dir:string){
           doc.seed=source.seed
         }
         if(docHash(doc)!==source.docs[name])throw Error('E_HASH /inputs/'+name)
+        if(plan.approval){
+          const pinned=resolve(approvalRoot(plan.approval.id),'production/levels',g.id,g.rev,name+'.json')
+          if(docHash(read(pinned))!==source.docs[name])throw Error('E_HASH /approved/inputs/'+name)
+        }
       }
-      const expectations=opts.kind==='solution'?[]:read(g.path+'/levels/'+g.id+'/'+g.rev+'/acceptance.json').cases.map((c:any)=>'author/'+c.id)
-      if(opts.kind!=='author')expectations.push('solution/solve')
-      const expected=opts.modes.flatMap(mode=>expectations.map((s:string)=>mode+'/'+s))
+      const root=g.path+'/levels/'+g.id+'/'+g.rev+'/'
+      const suite=replayPlan(opts.selections[0],opts,read(root+'level.json'),
+        opts.kind==='author'?undefined:read(root+'solution.json'),
+        opts.kind==='solution'?undefined:read(root+'acceptance.json'))
+      const trials=opts.modes.flatMap(mode=>suite.trials.map(trial=>({mode,trial})))
+      const expected=trials.map(({mode,trial})=>mode+'/'+trial.kind+'/'+trial.id)
       const actual=summary.cases.map((c:any)=>c.mode+'/'+c.kind+'/'+c.caseId)
       if(JSON.stringify(actual)!==JSON.stringify(expected))errors.push('E_INCOMPLETE '+g.path+'/modes')
       for(const [index,c] of summary.cases.entries()){
@@ -159,11 +168,11 @@ export function report(dir:string){
         if(plan.approval){
           const trace=read(prefix+'.frames.json')
           if(c.execution!==summary.job+'/'+index||trace.execution!==c.execution)throw Error('E_BINDING /case')
-          const root=g.path+'/levels/'+g.id+'/'+g.rev+'/'
-          const test=c.kind==='solution'?read(root+'solution.json'):
-            read(root+'acceptance.json').cases.find((t:any)=>t.id===c.caseId)
-          checkObservation(trace,read(root+'level.json'),c.mode,opts.offset,test.steps,
-            readFileSync(prefix+'.png'),item.result==='通过',item)
+          const {trial,mode}=trials[index]
+          if(c.result!==item.result||c.code!==item.errorCode||c.expectedTimeout)throw Error('E_MISMATCH /result')
+          const legacy=!existsSync(resolve(approvalRoot(plan.approval.id),'workshop/tools/input-proof.ts'))
+          checkObservation(trace,suite.level,mode,opts.offset,trial.steps,readFileSync(prefix+'.png'),item.result==='通过',
+            {report:item,trial,viewport:mode==='touch'?'390x844':'1280x720',legacy,seen:traces})
         }
         if(c.id!==g.id||String(c.revision)!==g.rev||item.buildHash!==summary.buildHash||
            item.levelId!==g.id||item.revision!==source.revision||c.seed!==seed||

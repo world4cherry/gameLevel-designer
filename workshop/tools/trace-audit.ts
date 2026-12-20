@@ -1,6 +1,9 @@
 import {isDeepStrictEqual} from 'node:util'
+import {createHash} from 'node:crypto'
 import {inflateSync} from 'node:zlib'
 import {verifyObservation} from './observe-r10'
+import {checkInput} from './input-proof'
+import {assess,requireInteraction,type Trial} from './replay-core'
 import type {Level} from '../engine/types'
 
 // Playwright emits 8-bit RGB/RGBA non-interlaced PNGs. A signature alone is
@@ -38,14 +41,37 @@ export function checkPress(state:any,mode:string,offset:number,steps:{type:strin
   }
 }
 export function checkObservation(state:any,level:Level,mode:string,offset:number,
-  steps:{type:string,target?:string}[],png:Buffer,passed:boolean,report?:any){
+  steps:{type:string,target?:string}[],png:Buffer,passed:boolean,
+  proof?:{report:any,trial:Trial,viewport:string,legacy?:boolean,seen?:Set<string>}){
   checkCapture(png)
   // Preserve genuine interrupted runs as failures. Only complete observations
   // can contribute a pass, even when summary and index both claim success.
   if(!passed)return
   if(!Array.isArray(state.dispatch))throw Error('核验失败，缺少派发记录')
   try{verifyObservation(state,level)}catch{throw Error('核验失败，缺少原始观测量或时序不符')}
-  if(report&&(!isDeepStrictEqual(state.dispatch,report.input)||!isDeepStrictEqual(state.input,report.actual.samples)))
+  if(!proof||!isDeepStrictEqual(steps,proof.trial.steps))throw Error('核验失败，缺少用例或逐局报告')
+  const {report,trial,viewport,legacy,seen}=proof
+  if(!isDeepStrictEqual(state.dispatch,report.input)||!isDeepStrictEqual(state.input,report.actual.samples))
     throw Error('核验失败，逐局报告与派发、实收轨迹不符')
   checkPress(state,mode,offset,steps)
+  const [width,height]=viewport.split('x').map(Number)
+  if(!report.device.endsWith(' '+viewport+' '+mode)||png.readUInt32BE(16)!==width||png.readUInt32BE(20)!==height||
+    report.levelId!==level.id||report.revision!==level.revision||report.seed!==level.seed||
+    report.actual.observedSeed!==level.seed||report.caseId!==trial.id||report.actual.kind!==trial.kind||
+    report.result!=='通过'||report.errorCode!==null||!isDeepStrictEqual(report.failures,[])||
+    !isDeepStrictEqual(state.errors,[])||state.failureCapture||!Number.isFinite(report.elapsedMs)||report.actual.actionMs>report.elapsedMs||
+    !isDeepStrictEqual(report.expected,{...trial.expected,observeMs:trial.observeMs,timeoutMs:trial.timeoutMs}))
+    throw Error('核验失败，设备、身份、窗口或用例预期不符')
+  try{
+    checkInput(state,mode,offset,trial,report.actual.actionMs,{width,height},legacy)
+    const {actual,failures}=assess(state.frames,trial.expected)
+    if(failures.length||Object.entries({...actual,raw:{...actual.raw}}).some(([k,v])=>!isDeepStrictEqual(v,report.actual[k])))
+      throw Error('原始量或结算次数不符')
+    if(trial.kind==='solution')requireInteraction(state.frames,state.input,actual.firstSettlementTick)
+    if(seen){
+      const hash=createHash('sha256').update(JSON.stringify([state.frames,state.draws,state.input])).digest('hex')
+      if(seen.has(hash))throw Error('重复轨迹')
+      seen.add(hash)
+    }
+  }catch(error){throw Error('核验失败，'+String(error))}
 }

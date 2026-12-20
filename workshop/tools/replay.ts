@@ -8,6 +8,7 @@ import {validate,validateCaseReport} from '../contracts/validate'
 import {validateArt} from '../contracts/art'
 import {assess,options,plan,requireInteraction,type Options,type Selection,type Trial} from './replay-core'
 import {drive,recorder} from './replay-browser'
+import {checkInput} from './input-proof'
 import {captureFailure} from './replay-failure'
 
 const parse=(bytes:Buffer)=>JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/,''))
@@ -121,6 +122,8 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
     const result=assess(state.frames,test.expected)
     measured=result.actual
     if(!code&&test.kind==='solution') requireInteraction(state.frames,state.input,result.actual.firstSettlementTick)
+    if(!code)checkInput({...state,dispatch:log.input,timing:log.timing,timeline:log.timeline},
+      mode,test.kind==='solution'?opts.offset:0,test,actionMs!,viewport)
     if(!code&&result.failures.length){
       code='E_ASSERT'
       failures.push(...result.failures)
@@ -134,7 +137,7 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
   }
   const evidence=[prefix+'.frames.json',suite.list,run+'/build.tsv']
   const execution=summary.job?summary.job+'/'+summary.cases.length:undefined
-  const trace=()=>({...log.state,requests,errors,dispatch:log.input,timing:log.timing,execution})
+  const trace=()=>({...log.state,requests,errors,dispatch:log.input,timing:log.timing,timeline:log.timeline,execution})
   let failureCapture:Awaited<ReturnType<typeof captureFailure>>|undefined
   async function checkpoint(errorCode:string){
     const path=prefix+'.first-error.json'

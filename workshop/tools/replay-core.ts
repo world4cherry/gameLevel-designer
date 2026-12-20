@@ -94,7 +94,11 @@ export function plan(selection:Selection,opts:Options,source:Level,solution?:any
     validate('Acceptance',acceptance,source)
     if(acceptance.cases[0].source!=='author') throw Error('E_SOURCE Acceptance /cases/0/source author only')
     documents.acceptance={...acceptance,seed}
-    for(const c of acceptance.cases){
+    for(const [i,c] of acceptance.cases.entries()){
+      for(const key of Object.keys(c.expected.raw)){
+        if(key.startsWith('objects/')&&!source.objects.some(o=>o.id===key.split('/')[1]))
+          throw Error('E_REF Acceptance /cases/'+i+'/expected/raw '+key)
+      }
       const budget=c.steps.reduce((sum:number,s:Step)=>sum+s.timeoutMs,c.observeMs+1000)
       trials.push({...c,kind:'author',timeoutMs:Math.min(opts.timeout??budget,budget)})
     }

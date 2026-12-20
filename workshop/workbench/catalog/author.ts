@@ -88,7 +88,7 @@ export function attachAuthors(root:string,{a}:Approved,entries:Entry[],items:Map
         equal(trace.errors,[])&&
         trace.seed===seed&&trace.tick===trace.frames.at(-1)?.tick&&equal(trace.dispatch,data.input)&&
         Array.isArray(trace.input)&&equal(trace.input,data.actual.samples),stem+' 轨迹或截图')
-      checkObservation(trace,suite.level,mode,0,trial.steps,png,true)
+      checkObservation(trace,suite.level,mode,0,trial.steps,png,true,{report:data,trial,viewport:'390x844',legacy:true})
       const measured=assess(trace.frames,trial.expected)
       const actual={...measured.actual,raw:{...measured.actual.raw}}
       check(!measured.failures.length&&Object.entries(actual).every(([k,v])=>equal(v,data.actual[k])),stem+' 复算')
