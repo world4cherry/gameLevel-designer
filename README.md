@@ -1,5 +1,9 @@
 # gameLevel-designer · AI 互动游戏工坊
 
+**M1 总复审与 R10 方案准备**　[验收报告](reports/m1-final-review.md) · [逐项矩阵](reports/m1-acceptance-matrix.md) · [本轮提交建议](reports/m1-r10-commits.md)。本轮本机复测使用[修复版 4194](http://127.0.0.1:4194/desk/)，[干净对照 4195](http://127.0.0.1:4195/desk/)保留提交时的行为。两处仅在对应服务运行时可用。双击入口默认使用下文的 4192 和原档案。启动时核对构建与报告，旧档案按原版本回看。
+
+**R10 待确认**　[需求规格](11-R10游戏生产复用能力需求规格.md) · [验收设计](12-R10游戏生产复用能力验收标准.md) · [开发计划](13-R10游戏生产复用能力开发计划.md) · [架构复审](reports/r10-architecture-review.md) · [生产与美术复评](reports/r10-production-readiness.md)。M0 收尾、冻结和新关卡继续暂缓。
+
 **R09 游戏验收工作台 · 本机演练版**　Windows 双击 [R09.cmd](workshop/R09.cmd)，或按[运行手册](workshop/workbench/README.md)构建启动，打开[工作台](http://127.0.0.1:4192/desk/)。[验收报告](reports/r09-workbench.md)记录实测结果和手机端未留图的说明。[M1 体验复评](reports/m1-experience.md)中的调车组已升级为第 6 修订正式验收候选。第 4 修订归入历史，第 5 修订仍为可选体验稿。
 
 **M1 生产与回归工具** · [操作手册](workshop/tools/OPERATOR.md) · [R07/R08 验收报告](reports/m1-tools.md) · [分提交清单](reports/m1-tools-commits.md)。在 workshop 下运行 `npm run workshop -- --help` 查看统一入口。默认回归和发布选择三关第 6 修订，尚未冻结。
