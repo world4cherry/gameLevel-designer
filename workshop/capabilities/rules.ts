@@ -1,6 +1,7 @@
 import type {Comparison, Condition, Level, RuleObject, SupportContact, XYZ} from '../engine/types'
 import {inspectStack} from './stack'
 import {inspectRow} from './row'
+import {atMost} from './geometry'
 import {outside} from '../engine/bounds'
 
 export type Detail = {
@@ -42,7 +43,7 @@ export function matches(actual:number | boolean, rule:Comparison): boolean {
     case '<=': return actual <= value
     case '>': return actual > value
     case '>=': return actual >= value
-    case 'approx': return rule.tolerance !== undefined && Math.abs(actual - value) <= rule.tolerance
+    case 'approx': return rule.tolerance !== undefined && atMost(Math.abs(actual - value),rule.tolerance)
   }
 }
 
@@ -173,7 +174,7 @@ export class RuleEngine {
           // An exact assignment of a decimal anchor comes back from Rapier as float32.
           // Collapse only that exact representation, keeping the configured tolerance elsewhere.
           const distance = Math.hypot(...o.position.map((v,i) => v===Math.fround(node.position[i]) ? 0 : v-node.position[i]))
-          return result(o.alive && distance <= node.tolerance, distance, node.tolerance, '目标未到达锚点')
+          return result(o.alive && atMost(distance,node.tolerance), distance, node.tolerance, '目标未到达锚点')
         }
         case 'angle': {
           const o = byId.get(node.target)!
@@ -214,7 +215,7 @@ export class RuleEngine {
             case 'still': {
               const linear = node.linear ?? 0.05, angular = node.angular ?? 0.1
               const speeds = targets.map(o => ({id:o.id,linear:magnitude(o.velocity),angular:magnitude(o.angularVelocity)}))
-              return result(speeds.every((s,i) => targets[i].alive && s.linear <= linear && s.angular <= angular),
+              return result(speeds.every((s,i) => targets[i].alive && atMost(s.linear,linear) && atMost(s.angular,angular)),
                 speeds,{linear,angular},'目标无效或速度超过静止阈值')
             }
             case 'countInZone':

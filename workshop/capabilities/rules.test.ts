@@ -23,6 +23,26 @@ describe('A06 numeric and state predicates',()=>{
     [{op:'approx',value:1,tolerance:.125},1.125,true], [{op:'approx',value:1,tolerance:.125},.87,false]
   ]
   it.each(cases)('evaluates %j for %j', (rule,actual,expected) => expect(matches(actual,rule)).toBe(expected))
+  it('handles inclusive decimal differences without weakening exact or tiny tolerances',()=>{
+    expect(matches(2.56,{op:'approx',value:2.5,tolerance:.06})).toBe(true)
+    expect(matches(2.56+1e-10,{op:'approx',value:2.5,tolerance:.06})).toBe(false)
+    expect(matches(Number.EPSILON,{op:'approx',value:0,tolerance:0})).toBe(false)
+    expect(matches(2e-18,{op:'approx',value:0,tolerance:1e-18})).toBe(false)
+  })
+  it('counts all 30 steps at both velocity limits and rejects either excess',()=>{
+    const edge=object({velocity:[.02688,0,.04216],angularVelocity:[.05376,0,.08432]})
+    for(const key of ['velocity','angularVelocity'] as const){
+      const high=structuredClone(edge)
+      high[key][0]+=1e-10
+      const e=engine(hold)
+      for(let i=0;i<29;i++)expect(e.step([edge])).toBe(0)
+      expect(e.elapsed).toBe(29)
+      expect(e.step([high])).toBe(0)
+      expect(e.elapsed).toBe(0)
+      for(let i=1;i<=31;i++)expect(e.step([edge])).toBe(Number(i===30))
+    }
+    expect(engine({...still,linear:0}).step([object({velocity:[1e-18,0,0]})])).toBe(0)
+  })
   it('measures shortest angle including wrap, exact boundary and near miss',()=>{
     const rule:Condition={type:'angle',target:'rock1',axis:'y',value:1,tolerance:10}
     const e=engine(rule)

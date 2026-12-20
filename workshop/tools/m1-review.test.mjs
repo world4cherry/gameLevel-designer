@@ -165,6 +165,46 @@ it('credits and revokes a pushed cup without a snap lock',()=>check(level,sim=>{
   }
 }))
 
+// Isolate inclusive decimal endpoints on the registered revision, without
+// letting physics move the objects while the rule accumulates its hold.
+const desk6=read('../production/levels/L01/6/level.json')
+it.each([
+  ['minimum gap',{pitch:1.335},true],
+  ['below minimum gap',{pitch:1.335-1e-10},false],
+  ['maximum gap',{pitch:2.11,shift:-.6},true],
+  ['above maximum gap',{pitch:2.11+1e-10},false],
+  ['row depth',{end:.92},true],
+  ['row drift',{end:.92+1e-10},false],
+  ['height',{y:.15},true],
+  ['too high',{y:.15+1e-10},false],
+  ['book angle',{angle:10},true],
+  ['book rotated',{angle:10.1},false],
+  ['pen radius',{pen:2.56},true],
+  ['pen too far',{pen:2.56+1e-10},false],
+  ['cup radius',{cup:2.48},true],
+  ['cup too far',{cup:2.48-1e-10},false],
+  ['cup tilt',{tilt:10},true],
+  ['cup tipped',{tilt:10.1},false]
+])('counts progress and settles only within the inclusive %s boundary',(_,config,pass)=>check(desk6,sim=>{
+  const {pitch=1.5,shift=0,end=.85,y=.11,angle=0,pen=2.5,cup=2.7,tilt=0}=config
+  const objects=sim.snapshot().objects
+  for(const o of objects){
+    const anchor=find(sim,o.id).snap
+    if(anchor)o.position=[...anchor.position]
+    o.rotation=[0,0,0]
+  }
+  const books=objects.filter(o=>o.id.startsWith('book-')).reverse()
+  books.forEach((o,i)=>{o.position=[shift+(i-1)*pitch,y,[.7,.8,end][i]];o.rotation[1]=angle})
+  objects.find(o=>o.id==='pen-gold').position[0]=pen
+  const mug=objects.find(o=>o.id==='mug')
+  mug.position[0]=cup
+  mug.rotation[0]=tilt
+  const rule=new RuleEngine(desk6)
+  for(let i=1;i<=31;i++)assert.equal(rule.step(objects),Number(pass&&i===30))
+  assert.equal(placementGoals(desk6).count(rule.detail)===6,pass)
+  assert.equal(rule.events,Number(pass))
+}))
+
 it('accepts every order but rejects drift, tilt, stacks and invalid members',()=>check(level,sim=>{
   const snapshot=sim.snapshot().objects
   for(const obj of snapshot){
