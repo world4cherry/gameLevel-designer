@@ -60,7 +60,10 @@ export function draw(canvas:HTMLCanvasElement, data:Snapshot, zones:boolean, fal
   }
   if(zones){
     ctx.beginPath()
-    for(const s of frame.sensors) if(s.enabled && s.sensor) wire('box',s.center,s.size,null,line)
+    for(const s of frame.sensors) if(s.enabled && s.sensor) {
+      const [x,y,z]=s.size
+      wire('box',s.center,[x,y,z],s.orientation,line)
+    }
     ctx.setLineDash([6,3])
     ctx.lineWidth=2
     ctx.strokeStyle='#b31760'

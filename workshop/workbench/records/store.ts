@@ -5,7 +5,7 @@ import {isDeepStrictEqual} from 'node:util'
 import type {Decision, Entry, Item, Mode, Review, State} from '../shared/types'
 
 const digest=(x:unknown)=>createHash('sha256').update(JSON.stringify(x)).digest('hex')
-const reports=(e:Entry)=>[...e.author,...e.independent].map(r=>r.run)
+const reports=(e:Entry)=>[...e.selfchecks??[],...e.author,...e.independent].map(r=>r.run)
 const textFields=['operator','comment','viewport'] as const
 const returnFields=['steps','expected','actual','evidence','owner','retest'] as const
 
@@ -47,7 +47,7 @@ function load<T>(file:string):T{
   if(digest(value)!==checksum)throw Error('记录校验失败')
   return value
 }
-type Register={key:string;contentHash:string;playerHash:string;batch:string;round?:string}
+type Register={key:string;contentHash:string;playerHash:string;batch:string;round?:string;submissionHash?:string}
 type History={registration:Register;review?:Review}
 type Verify=(key:string,checkReports?:boolean)=>Promise<void>
 type Options={root:string;mode:Mode;entries:Entry[];siteHash:string;canShare:boolean;verify:Verify
@@ -80,7 +80,8 @@ export function createStore(opts:Options){
   if(opts.revision!==undefined&&!selectable(opts.revision))throw Error('指定修订不在本轮演练范围')
   let revision=opts.revision??pair?.candidate
   const registrations=new Map<string,Register>()
-  const index=join(home,'selection.json')
+  const approved=entries.some(e=>e.submission)
+  const index=join(home,approved?'selection-approved.json':'selection.json')
   let round:string|undefined
   type Selection={revision?:number;roster?:string;round?:string;batches:Record<string,string>}
   function selection():Selection{
@@ -88,7 +89,7 @@ export function createStore(opts:Options){
   }
   const conflicts=new Map<string,string>()
   const evidence=new Map(entries.map(e=>[e.key,digest([mode,e.key,e.playerHash,e.contentHash,e.observeHash,
-    e.coverHash,e.author,e.independent,opts.gateHash])]))
+    e.coverHash,e.author,e.independent,opts.gateHash,...(e.submission?[e.submission]:[])])]))
   function readAll(){
     const all:History[]=[]
     const files=new Set(readdirSync(home))
@@ -106,7 +107,8 @@ export function createStore(opts:Options){
         if(load<string>(join(home,receipt))!==digest(review))throw Error('决定回执不一致')
         files.delete(receipt)
         if(review.key!==key||review.mode!==mode||review.playerHash!==playerHash||review.contentHash!==contentHash||
-           review.batch!==batch||review.seq!==1)throw Error('决定与批次不一致')
+           review.batch!==batch||review.seq!==1||registration.submissionHash!==
+             (review.submission?review.proof:undefined))throw Error('决定与批次不一致')
         files.delete(record)
       }
       all.push({registration,review})
@@ -128,7 +130,7 @@ export function createStore(opts:Options){
     if(last&&Object.entries(last.batches).some(([key,batch])=>!saved.some(h=>h.registration.batch===batch&&h.registration.key===key)))
       throw Error('缺少批次记录')
     // Keep the selected registration across temporary missing inputs.
-    for(const {registration:r} of saved)if(last?.batches[r.key]===r.batch)registrations.set(r.key,r)
+    for(const {registration:r} of saved)if(!approved&&last?.batches[r.key]===r.batch)registrations.set(r.key,r)
     for(const e of entries){
       const prior=saved.filter(h=>h.registration.key===e.key)
       if(!e.playable||e.errors.length)continue
@@ -136,9 +138,11 @@ export function createStore(opts:Options){
         conflicts.set(e.key,'同修订内容发生变化，请登记新修订')
         continue
       }
-      const existing=prior.find(h=>h.registration.playerHash===e.playerHash&&h.registration.round===round)
+      const submissionHash=e.submission?evidence.get(e.key):undefined
+      const existing=prior.find(h=>h.registration.playerHash===e.playerHash&&h.registration.round===round&&
+        h.registration.submissionHash===submissionHash)
       if(existing){registrations.set(e.key,existing.registration);continue}
-      const registration={key:e.key,contentHash:e.contentHash,playerHash:e.playerHash,batch:randomUUID(),round}
+      const registration={key:e.key,contentHash:e.contentHash,playerHash:e.playerHash,batch:randomUUID(),round,submissionHash}
       publish(join(home,registration.batch+'.registration.json'),registration)
       registrations.set(e.key,registration)
     }
@@ -162,19 +166,23 @@ export function createStore(opts:Options){
       const proof=evidence.get(e.key)!
       const reviews=saved.flatMap(h=>h.registration.batch===batch&&h.review?[h.review]:[])
       const archived=saved.flatMap(h=>h.registration.key===e.key&&h.registration.batch!==batch&&h.review?[h.review]:[])
+      const old=e.comparison
+      const comparison=old&&{...old,reviews:saved.flatMap(({review:r})=>r&&r.submission?.id===old.id&&
+        r.key===old.key&&r.siteHash===old.siteHash&&r.contentHash===old.contentHash&&r.playerHash===old.playerHash?[r]:[])}
       if(batch&&!saved.some(h=>h.registration.batch===batch))problems.push('送验登记已丢失')
       const blockers=[...problems]
-      if(!demo){
+      if(!demo||e.submission){
         for(const [label,list] of [['作者自检',e.author],['独立复验',e.independent]] as const){
           const last=list.at(-1)
-          if(!last||last.result!=='通过'||last.expected!==last.actual||last.actual<=0)blockers.push(label+'未完整通过')
+          if(!last||last.result!=='通过'||last.expected!==last.actual||last.actual<=0)
+            blockers.push((e.submission&&list===e.author?'集成复测':label)+'未完整通过')
         }
-        blockers.push(...(opts.gates?.(e)??['缺少正式必验清单']))
+        if(!demo)blockers.push(...(opts.gates?.(e)??['缺少正式必验清单']))
       }
       if(warning)blockers.push(warning)
       const action=reviews.at(-1)?.action
       if(action==='签收'&&reviews.at(-1)?.proof!==proof)blockers.push('原决定的送验材料与当前不匹配')
-      return {...e,group,proof,errors:problems,playable:e.playable&&!conflict,batch,reviews,archived,blockers,
+      return {...e,group,proof,comparison,errors:problems,playable:e.playable&&!conflict,batch,reviews,archived,blockers,
         status:action==='退回'?'已退回':action==='签收'?(blockers.length?'不可核验':'已签收'):'待验收',
         readonly:!!warning||!!action||group!=='current'||!batch||!!problems.length}
     })
@@ -197,7 +205,7 @@ export function createStore(opts:Options){
     return state()
   }
   function fresh(){
-    if(!demo||state().warning)throw Error('当前模式不允许重开演练')
+    if(!demo||approved||state().warning)throw Error('当前模式不允许重开演练')
     const next=new Map(registrations),newRound=randomUUID()
     for(const [key,row] of registrations){
       const nextRow={...row,batch:randomUUID(),round:newRound}
@@ -215,7 +223,7 @@ export function createStore(opts:Options){
     if(row.proof!==d.proof)throw Error('送验材料已变化，请刷新后重新核对')
     const previous=row.reviews.find(r=>r.requestId===d.requestId)
     if(previous){
-      const {mode,seq,time,reports,contentHash,playerHash,siteHash,previous:prev,...stored}=previous
+      const {mode,seq,time,reports,contentHash,playerHash,siteHash,previous:prev,submission,...stored}=previous
       if(isDeepStrictEqual(stored,d))return
       throw Error('重复请求与原决定不一致')
     }
@@ -237,7 +245,7 @@ export function createStore(opts:Options){
     if(!row)return state()
     const prior=state().entries.filter(e=>e.id===row.id&&e.revision<row.revision&&e.status==='已退回')
       .sort((a,b)=>b.revision-a.revision)[0]
-    const review:Review={...d,time:new Date().toISOString(),seq:1,mode,reports:reports(row),
+    const review:Review={...d,time:new Date().toISOString(),seq:1,mode,reports:reports(row),submission:row.submission,
       previous:prior?.batch,contentHash:row.contentHash,playerHash:row.playerHash,siteHash:opts.siteHash}
     const receipt=join(home,row.batch+'.receipt.json')
     publish(receipt,digest(review))
@@ -259,17 +267,17 @@ export function createStore(opts:Options){
     return current
   }
   function exportRecords(key:string,batch?:string){
-    const row=item(key)
+    const rows=state().entries,row=rows.find(e=>e.key===key)
     if(warning)throw Error(warning)
-    const review=[...row.reviews,...row.archived??[]].find(r=>r.batch===(batch||row.batch))
+    const old=rows.find(e=>e.comparison?.key===key)?.comparison
+    const review=(row?[...row.reviews,...row.archived??[]]:old?.reviews??[]).find(r=>r.batch===(batch||row?.batch))
     if(!review)throw Error('该批次尚无决定可导出')
     return {schemaVersion:1,mode,exportedAt:new Date().toISOString(),...{record:review}}
   }
   async function checkedExport(key:string,batch?:string){
     const data=exportRecords(key,batch)
-    const current=(await checkedState()).entries.find(e=>e.key===key)!
-    return {...data,verification:current.batch===data.record.batch?current.status:'历史决定，当前未复核',
-      blockers:current.batch===data.record.batch?current.blockers:[]}
+    const current=(await checkedState()).entries.find(e=>e.key===key&&e.batch===data.record.batch)
+    return {...data,verification:current?.status??'历史决定，当前未复核',blockers:current?.blockers??[]}
   }
   return {state,checkedState,select,fresh,item,decide,exportRecords,checkedExport}
 }

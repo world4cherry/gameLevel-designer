@@ -57,7 +57,7 @@ function Workspace({state,update,first}:{state:State,update:(state:State)=>void,
   const item=state.entries.find(i=>i.key===key)??first
   const playing=state.entries.find(i=>i.key===session.key)
   const src=playing?.playable?(diagnose?'/diagnose/':'/')+'?'+new URLSearchParams({
-    id:playing.id,v:String(playing.revision)
+    id:playing.id,v:String(playing.revision),...(playing.submission?{nav:'1'}:{})
   }):''
   const {w,h,scale}=fit(bounds.width,bounds.height,viewport)
   const ready=frame.ready && frame.key===item.key && item.playable && !frame.error
@@ -298,13 +298,15 @@ function Workspace({state,update,first}:{state:State,update:(state:State)=>void,
       </>}
     </Modal>}
     {modal==='rehearse' && <Modal title="演练模式" close={()=>open('')}>
+      {item.submission?<p>本轮只展示已审范围，签收需要完整集成复测及独立回执。演练决定不计入正式验收。导入新运行或重出报告会另开待验批，原决定仍可导出。</p>:<>
       <p>当前使用独立演练库，签收按样例证据检查。自检和复验栏仍显示实际结果，演练决定不计入正式验收。</p>
       {pair?<p>先在第 {pair.baseline} 修订演练退回，再切回验收候选第 {pair.candidate} 修订，在「版本」对照差异并重新验收。生产目录保持原样。</p>:
         <p>没有完整配对的候选与历史版本，暂不能切换演练修订。</p>}
       <p>需要重新体验时可新建演练批次。在「验收」页展开「旧批次」可查看并导出原决定。</p>
+      </>}
       {warning&&<Notice>{warning}</Notice>}
       <div className="modal-actions">
-        <button className="outline" data-testid="fresh" disabled={switching} onClick={()=>rehearse(true)}>新一轮演练</button>
+        {!item.submission&&<button className="outline" data-testid="fresh" disabled={switching} onClick={()=>rehearse(true)}>新一轮演练</button>}
         {next&&<button className="primary" data-testid="rehearse" disabled={switching} onClick={()=>rehearse(false)}>切换到第 {next} 修订</button>}
       </div>
     </Modal>}

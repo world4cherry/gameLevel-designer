@@ -5,11 +5,12 @@ import {existsSync} from 'node:fs'
 import {createCatalog} from './catalog'
 import {file,tree,json,sha,manifest} from './catalog/manifest'
 import {createStore} from './records/store'
-import {listen,privateIP,send,shareHost,siteFile} from './share/host'
+import {listen,privateIP,send,shareHost,siteFile,legacyNavigation} from './share/host'
+import type {ApprovedOptions} from './catalog/approved'
 import {archives} from './share/archive'
 import type {Entry,Mode} from './shared/types'
 
-export type Settings={
+export type Settings=ApprovedOptions&{
   home:string;port:number;mode:Mode;runs:string[];qa:string[];drafts?:string[];gates?:string
   shareIP?:string;sharePort?:number;revision?:number
 }
@@ -47,10 +48,13 @@ export async function startDesk(settings:Settings){
   if(shareIP&&!privateIP(shareIP))throw Error('请使用本机局域网 IPv4 地址')
   const ui=tree('dist-desk')
   if(!ui.has('index.html'))throw Error('请先运行 npm run desk:build')
-  const sourceCommit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()
-  const c=await createCatalog({archiveDir:resolve(home,'archive'),runs,qa,drafts,sourceCommit})
-  const observe=existsSync('dist-test/index.html')?tree('dist-test'):new Map<string,Buffer>()
+  const sourceCommit=settings.approved===undefined?execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim():undefined
+  const {approved,seal,reissue,reason,compare,author}=settings
+  const c=await createCatalog({archiveDir:resolve(home,'archive'),runs,qa,drafts,sourceCommit,approved,seal,reissue,reason,compare,author})
+  const observe=existsSync(resolve(c.observeDir,'index.html'))?tree(c.observeDir):new Map<string,Buffer>()
   if(observe.size&&manifest(observe).hash!==c.entries[0]?.observeHash)throw Error('观测版已变更，请重启')
+  for(const [name,bytes] of observe)if(name.startsWith('assets/')&&c.files.has(name)&&c.files.get(name)!==sha(bytes))
+    throw Error('同名播放器资源冲突')
   const gates=readGates(settings.gates)
   const archive=archives(home)
   const db=createStore({root:home,mode,entries:c.entries,siteHash:c.siteHash,verify:c.verify,canShare:!!shareIP,
@@ -86,9 +90,10 @@ export async function startDesk(settings:Settings){
         return reply(await db.checkedState())
       }
       if(path==='/api/diff')return reply(c.diff(q('from'),q('to')))
-      if(path==='/api/archive'){
+      if(path==='/api/archive'||path==='/api/compare'){
         try{
-          const {record}=db.exportRecords(q('key'),q('batch'))
+          const record=path==='/api/compare'?db.item(q('key')).comparison:db.exportRecords(q('key'),q('batch')).record
+          if(!record)throw Error('没有匹配的旧站')
           const location=await archive.open(record)
           res.writeHead(302,{Location:location,'Cache-Control':'no-store','Referrer-Policy':'no-referrer'})
           return res.end()
@@ -112,16 +117,17 @@ export async function startDesk(settings:Settings){
       if(path.startsWith('/desk/')){
         const name=path.slice(6)||'index.html'
         if(ui.has(name))return send(res,name,ui.get(name)!)
-      }else if(path==='/diagnose/'||path==='/'){
-        const key=q('id')+'@'+q('v')
+      }else if(path==='/diagnose/'||path==='/'||path==='/diagnose/index.html'){
+        const key=(!url.search&&c.entries[0]?.submission?.defaultKey)||q('id')+'@'+q('v')
         if(!db.item(key).playable)throw Error('版本不可用')
         if(path==='/')return send(res,'index.html',siteFile(c,'index.html'))
         const html=observe.get('index.html')
         if(!html)throw Error('观测版未就绪')
-        return send(res,'index.html',html.toString().replaceAll('"/assets/','"/diagnose/assets/'))
+        return send(res,'index.html',html)
       }else{
         const name=path.slice(1)
         if(c.files.has(name))return send(res,name,siteFile(c,name))
+        if(name==='navigation.json')return legacyNavigation(res)
         if(c.draftFiles.has(name))return send(res,name,c.draftFiles.get(name)!)
         const asset=name.replace(/^diagnose\//,'')
         if(/^assets\/[\w.-]+\.(js|css|wasm)$/.test(asset)&&observe.has(asset))return send(res,asset,observe.get(asset)!)

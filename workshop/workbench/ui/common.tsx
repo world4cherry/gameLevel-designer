@@ -72,7 +72,8 @@ export function Catalog({items,selected,choose,group,setGroup,pair}:{
     <div className="catalog-title"><h2>关卡目录 <small>{rows.length}</small></h2>
       <label className="simple-select">{labels[group]} <ChevronDown size={14}/>
         <select aria-label="目录分组" value={group} onChange={e=>setGroup(e.target.value as Group)}>
-          {Object.entries(labels).map(([key,name])=><option key={key} value={key}>{name}</option>)}
+          {Object.entries(labels).filter(([key])=>!items[0]?.submission||key==='current')
+            .map(([key,name])=><option key={key} value={key}>{name}</option>)}
         </select>
       </label>
     </div>
@@ -91,7 +92,7 @@ export function Catalog({items,selected,choose,group,setGroup,pair}:{
         <Cover key={item.coverHash} item={item}/>
         <span className="level-index">{item.id} · v{item.revision}　{sourceLabel(item,pair)}</span>
         <span className="level-title"><strong>{item.title}</strong><Status value={item.errors.length&&item.status!=='不可核验'?'异常':decisionLabel(item)}/></span>
-        <span className="level-check"><Summary title="自检" reports={item.author}/><Summary title="复验" reports={item.independent}/></span>
+        <span className="level-check"><Summary title={item.submission?'集成':'自检'} reports={item.author}/><Summary title="复验" reports={item.independent}/></span>
       </button>)}
       {!rows.length && <div className="empty">未找到符合条件的关卡
         <button className="text" onClick={()=>{show('');filter('');setGroup('current')}}>查看{labels.current}</button>

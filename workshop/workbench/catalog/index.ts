@@ -6,8 +6,11 @@ import type {Change,Entry,Group,Report} from '../shared/types'
 import {readQA,readRun} from './audit'
 import {file,manifest,sha,tree} from './manifest'
 import {archive,pin,snapshot,type Revision} from './snapshot'
+import {approvedScope,attachReceipt,chronologicalRuns,type ApprovedOptions} from './approved'
+import {loadApproval} from '../../tools/approval'
+import {attachAuthors} from './author'
 
-interface Config {
+interface Config extends ApprovedOptions {
   archiveDir:string
   runs:string[]
   qa:string[]
@@ -24,7 +27,8 @@ function detail(data:Revision,entry:Entry) {
   const named=(list:any[],name:string)=>Object.fromEntries((list??[]).map((v,i)=>[v[name]??i,v]))
   return {'版本':{内容:entry.contentHash,播放器:entry.playerHash,封面:entry.coverHash},
     '参数':settings,'规则':{winCondition,onWin},'对象':named(objects,'id'),'检测区':named(zones,'id'),
-    '导航':navigation??[],'资源':named(assets,'id'),'外观':style,'模型':models??[]}
+    '导航':entry.submission?{默认:entry.submission.defaultKey,顺序:data.links}:navigation??[],
+    '资源':named(assets,'id'),'外观':style,'模型':models??[]}
 }
 function diffObjects(a:object,b:object){
   const changes:Change[]=[]
@@ -79,17 +83,26 @@ function issue(error:unknown){
   const reason=message.includes('同修订内容冲突')?'同修订内容冲突':field==='preview.webp'?'请核对封面并补拍':'请检查版本文件与清单'
   return [code,field,reason].filter(Boolean).join(' · ')
 }
-export async function createCatalog({archiveDir,runs,qa,levels='../production/levels',sourceCommit,drafts=[],
-  playerDir='dist',observeDir='dist-test'}:Config) {
+async function loadCatalog({archiveDir,runs,qa,levels='../production/levels',sourceCommit,drafts=[],
+  playerDir='dist',observeDir='dist-test',...options}:Config) {
+  const approved=approvedScope(options,runs,qa,drafts)
+  if(approved){
+    runs=chronologicalRuns(runs)
+    levels=resolve(approved.root,'production/levels')
+    sourceCommit=approved.a.source.commit
+    playerDir=resolve(approved.root,'site')
+    observeDir=resolve(approved.root,'observe')
+  }
   const entries:Entry[]=[],items=new Map<string,Revision>()
   const images=new Map<string,{path:string;hash:string}>()
   const checks=new Map<string,(()=>void)[]>()
   const observed=existsSync(resolve(observeDir,'index.html'))?manifest(tree(observeDir)):undefined
   const observeHash=observed?.hash??''
+  if(approved&&observeHash!==approved.a.observeHash)throw Error('E_HASH 已审观测包不符')
   if(observed)pin(resolve(archiveDir,'observe',observeHash+'.tsv'),observed.tsv)
   const draftFiles=new Map<string,Buffer>()
   const draftRoots=new Map<string,string>()
-  const scopes=[...groups]
+  const scopes:[Group,string[]][]=approved?[['current',approved.keys]]:[...groups]
   // Never let a cached draft shadow a registered revision. Older launchers
   // still pass m1-yard, which may also contain stale copies of revision 5.
   const registered=new Set(groups.flatMap(([,keys])=>keys))
@@ -119,6 +132,12 @@ export async function createCatalog({archiveDir,runs,qa,levels='../production/le
       }
       const draft=group==='draft'
       const item=await snapshot(draftRoots.get(key)??levels,id,revision,draft)
+      if(approved){
+        const m=approved.a.members.find(m=>m.key===key)!
+        if(m.content!==item.content.hash||m.delivery!==item.source||m.cover!==item.coverHash||m.seed!==item.level.seed)
+          throw Error('E_HASH 已审关卡内容不符')
+        item.links=approved.keys
+      }
       const restricted=draft||group==='current'
       const missing=item.links.find(k=>restricted?!list.includes(k):!keys.includes(k)||draftRoots.has(k))
       if(missing){e.errors.push('导航目标未在本组登记 '+missing);continue}
@@ -134,19 +153,23 @@ export async function createCatalog({archiveDir,runs,qa,levels='../production/le
       e.contentHash=item.content.hash
       e.coverHash=item.coverHash
       e.playable=true
-    }catch(error){ e.errors.push(issue(error)) }
+    }catch(error){
+      if(approved)throw error
+      e.errors.push(issue(error))
+    }
   }
   const published=new Map([...items].filter(([key])=>!draftRoots.has(key)))
-  const {siteRoot,siteHash,files,playerHash,verifySite}=archive(archiveDir,published,playerDir)
+  const {siteRoot,siteHash,files,playerHash,verifySite}=archive(archiveDir,published,playerDir,approved?.a)
   for(const e of entries){
     e.playerHash=playerHash
     const missing=items.get(e.key)?.links.filter(key=>!items.has(key))
     if(missing?.length)e.errors.push('关联版本不可用 '+missing.join('、'))
     checks.set(e.key,[])
   }
-  // The operator registers runs oldest first. Preserve errors and partial batches.
+  // Legacy runs retain operator order. Approved runs use the suite timestamp.
   for(const path of runs) {
-    const results=await readRun(path,entries,items,levels,images,sourceCommit)
+    const scope=approved&&path!==runs.at(-1)?{...approved,reissue:undefined}:approved
+    const results=await readRun(path,entries,items,levels,images,sourceCommit,scope)
     const bound=entries.filter(e=>results.get(e.key)?.report.proof)
     let mismatch=false
     if(bound.length){
@@ -170,7 +193,11 @@ export async function createCatalog({archiveDir,runs,qa,levels='../production/le
       }
     }
   }
-  for(const path of qa){
+  if(approved){
+    const check=attachReceipt(approved,entries,runs.at(-1),options.seal,qa[0])
+    for(const e of entries)checks.get(e.key)!.push(check)
+    if(options.author)attachAuthors(options.author,approved,entries,items,images,checks)
+  }else for(const path of qa){
     try{
       const results=readQA(path,entries,levels)
       for(const e of entries)for(const audit of results.get(e.key)??[]){
@@ -195,6 +222,7 @@ export async function createCatalog({archiveDir,runs,qa,levels='../production/le
   async function verify(key:string,checkReports=false){
     const {entry,revision}=find(key)
     verifySite()
+    if(approved)loadApproval(approved.id)
     const fresh=await snapshot(draftRoots.get(key)??levels,entry.id,entry.revision,entry.group==='draft')
     if(fresh.content.hash!==entry.contentHash||fresh.source!==revision.source||fresh.coverHash!==entry.coverHash)
       throw Error('原始版本变化，请重新登记')
@@ -210,5 +238,26 @@ export async function createCatalog({archiveDir,runs,qa,levels='../production/le
     if(sha(data)!==image.hash)throw Error('截图文件变化')
     return data
   }
-  return {entries,siteRoot,siteHash,files,draftFiles,diff,verify,evidence,cover:(key:string)=>items.get(key)?.cover}
+  return {entries,siteRoot,siteHash,files,observeDir,draftFiles,diff,verify,evidence,find,cover:(key:string)=>items.get(key)?.cover}
+}
+
+export async function createCatalog(config:Config){
+  const {find,...current}=await loadCatalog(config)
+  if(config.compare===undefined)return current
+  // A separate archive keeps historical files and links out of the live site.
+  // Only expose matching IDs to the UI. It never registers a comparison batch.
+  const prior=await loadCatalog({approved:config.compare,archiveDir:config.archiveDir,runs:[],qa:[]})
+  for(const e of current.entries){
+    const old=prior.entries.find(v=>v.id===e.id)
+    if(!old)continue
+    e.comparison={id:config.compare,key:old.key,title:old.title,siteHash:prior.siteHash,
+      playerHash:old.playerHash,contentHash:old.contentHash,reviews:[]}
+  }
+  if(!current.entries.some(e=>e.comparison))throw Error('E_SCOPE 对照快照未包含同 ID 关卡')
+  return {...current,diff(from:string,to:string){
+    const next=find(to)
+    if(next.entry.comparison?.key!==from)throw Error('仅支持已登记的同关对照')
+    const previous=prior.find(from)
+    return diffObjects(detail(previous.revision,previous.entry),detail(next.revision,next.entry))
+  }}
 }

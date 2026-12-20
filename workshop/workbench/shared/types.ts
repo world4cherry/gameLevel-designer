@@ -2,12 +2,21 @@ export type Result='通过'|'失败'|'未测'|'阻塞'
 export type Group='current'|'history'|'lab'|'gallery'|'interaction'|'draft'
 export interface Report {
   proof?:string
+  reportHash?:string
+  reissue?:{folder:string;reason:string;originalHash:string;originalResult:string}
+  extras?:{label:string;expected:number;actual:number}[]
   run:string
   result:Result
   summary:string
   expected:number
   actual:number
   cases?:{name:string; mode:string; seed:number; result:string; detail:string; image?:string; viewport?:string}[]
+}
+export type Submission={
+  id:string;source:string;dataRef:string;range:string;matrix:string;defaultKey:string;observe:string
+  runs:Pick<Report,'run'|'proof'|'reportHash'|'reissue'|'result'>[]
+  seal?:string;receipt?:string
+  authors?:Pick<Report,'run'|'proof'|'reportHash'|'result'>[]
 }
 export interface Identity {
   key:string
@@ -16,6 +25,9 @@ export interface Identity {
 }
 export type QAInput=Identity & Report & {observeHash:string}
 export interface Entry extends Identity {
+  submission?:Submission
+  selfchecks?:Report[]
+  comparison?:Identity&{id:string;title:string;siteHash:string;reviews:Review[]}
   id:string
   revision:number
   group:Group
@@ -52,6 +64,7 @@ export interface Decision {
   confirmed?:boolean
 }
 export interface Review extends Decision,Identity {
+  submission?:Submission
   siteHash?:string
   seq:number
   time:string

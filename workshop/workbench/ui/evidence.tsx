@@ -8,11 +8,23 @@ export function Info({label,children}:{label:string,children:ReactNode}){
   return <div className="info"><span>{label}</span><div>{children || '无'}</div></div>
 }
 
-export function Identity({item}:{item:Pick<Item,'batch'|'contentHash'|'playerHash'>}){
+export function Identity({item}:{item:Pick<Item,'batch'|'contentHash'|'playerHash'|'submission'>}){
+  const s=item.submission
   return <div className="identity">
     <Info label="送验批次">{item.batch}</Info>
     <Info label="内容摘要">{item.contentHash}</Info>
     <Info label="播放器">{item.playerHash}</Info>
+    {s&&<>
+      <Info label="已审快照">{s.id}</Info>
+      <Info label="基座提交">{s.source}</Info>
+      <Info label="数据版本">{s.dataRef}</Info>
+      <Info label="范围">{s.range}</Info>
+      <Info label="必测计划">{s.matrix}</Info>
+      <Info label="观测包">{s.observe}</Info>
+      {s.authors?.map(a=><Info key={a.run} label="作者证据">{a.run} · {a.proof}</Info>)}
+      <Info label="公开封存">{s.seal}</Info>
+      <Info label="独立回执">{s.receipt}</Info>
+    </>}
   </div>
 }
 
@@ -23,6 +35,12 @@ function Runs({title,rows}:{title:string,rows:Report[]}){
     {rows.slice().reverse().map((r,index)=><details key={r.run+'-'+index} open={!index}>
       <summary>{index?'历史':'最新'} · {r.actual} / {r.expected} 局　{r.result}</summary>
       <div className="mono">{r.run}</div><p>{r.summary}</p>
+      {r.extras?.map(x=><p key={x.label}>{x.label} · {x.actual} / {x.expected} 局</p>)}
+      {r.reportHash&&<Info label="报告摘要">{r.reportHash}</Info>}
+      {r.reissue&&<>
+        <Info label="报告重出">{r.reissue.folder} · {r.reissue.reason}</Info>
+        <Info label="原报告">{r.reissue.originalResult} · {r.reissue.originalHash}</Info>
+      </>}
       {r.cases?.map((c,i)=><details key={i} className="case">
         <summary>{c.result}　{c.name}</summary>
         <small>{c.mode} · {c.viewport} · 种子 {c.seed}</small>
@@ -37,12 +55,14 @@ function Runs({title,rows}:{title:string,rows:Report[]}){
 
 export function Reports({item}:{item:Item}){
   return <>
-    <Runs title="作者自检" rows={item.author}/>
+    {item.submission&&<Runs title="作者自检" rows={item.selfchecks??[]}/>}
+    <Runs title={item.submission?'集成复测':'作者自检'} rows={item.author}/>
     <Runs title="独立复验" rows={item.independent}/>
   </>
 }
 
-function ReviewHistory({item,archived=false}:{item:Item,archived?:boolean}){
+type HistoryItem=Pick<Item,'key'|'reviews'|'archived'|'batch'>
+function ReviewHistory({item,archived=false}:{item:HistoryItem,archived?:boolean}){
   const records=archived?item.archived??[]:item.reviews
   return <section>
     <h3><History/>{archived?'旧批次 · 只读':'验收记录'} <small>{records.length}</small></h3>
@@ -75,7 +95,7 @@ function ReviewHistory({item,archived=false}:{item:Item,archived?:boolean}){
   </section>
 }
 
-export function Export({item,batch}:{item:Item,batch?:string}){
+export function Export({item,batch}:{item:HistoryItem,batch?:string}){
   const [error,fail]=useState('')
   const [working,setWorking]=useState(false)
   async function download(){
@@ -106,7 +126,8 @@ export function Overview({item,state,report}:{
     <section>
       <h3>验收进度<button className="text" onClick={report}>查看报告 <ArrowRight size={14}/></button></h3>
       <ul className="progress">
-        <li>作者自检 <Status value={result(item.author)}/></li>
+        {item.submission&&<li>作者自检 <Status value={item.selfchecks?.length?result(item.selfchecks):'未提供'}/></li>}
+        <li>{item.submission?'集成复测':'作者自检'} <Status value={result(item.author)}/></li>
         <li>独立复验 <Status value={result(item.independent)}/></li>
         <li>人工验收 <Status value={decisionLabel(item)}/></li>
       </ul>
@@ -130,21 +151,16 @@ export function Overview({item,state,report}:{
   </>
 }
 
-function Diff({from,to}:{from:Item,to:Item}){
+function Changes({from,to}:{from:string,to:string}){
   const [error,fail]=useState('')
   const [changes,save]=useState<Change[]>()
   useEffect(()=>{
     const ctrl=new AbortController()
-    api<Change[]>('diff?'+new URLSearchParams({from:from.key,to:to.key}),undefined,ctrl.signal)
+    api<Change[]>('diff?'+new URLSearchParams({from,to}),undefined,ctrl.signal)
       .then(save).catch(err=>{if(!ctrl.signal.aborted)fail(explain(err))})
     return ()=>ctrl.abort()
-  },[from.key,to.key])
+  },[from,to])
   return <>
-    <h3><GitCompare/>{from.key} → {to.key}</h3>
-    <Info label="修订说明">{to.summary}</Info>
-    <Info label="作者自检">{result(from.author)} → {result(to.author)}</Info>
-    <Info label="独立复验">{result(from.independent)} → {result(to.independent)}</Info>
-    <Info label="人工决定">{decisionLabel(from)} → {decisionLabel(to)}</Info>
     {error?<Notice>{error}</Notice>:!changes?<p>比对中…</p>:
       (['新增','删除','修改','未变'] as const).map(kind=>{
         const list=changes.filter(c=>c.kind===kind)
@@ -157,6 +173,17 @@ function Diff({from,to}:{from:Item,to:Item}){
           </div>)}
         </details>
       })}
+  </>
+}
+
+function Diff({from,to}:{from:Item,to:Item}){
+  return <>
+    <h3><GitCompare/>{from.key} → {to.key}</h3>
+    <Info label="修订说明">{to.summary}</Info>
+    <Info label="作者自检">{result(from.author)} → {result(to.author)}</Info>
+    <Info label="独立复验">{result(from.independent)} → {result(to.independent)}</Info>
+    <Info label="人工决定">{decisionLabel(from)} → {decisionLabel(to)}</Info>
+    <Changes from={from.key} to={to.key}/>
     <h4>{from.key}</h4>
     <ReviewHistory item={from}/>
     <h4>{to.key}</h4>
@@ -168,6 +195,17 @@ export function Versions({item,state,choose}:{item:Item,state:State,choose:(item
   const versions=state.entries.filter(i=>i.id===item.id && i.key!==item.key).sort((a,b)=>b.revision-a.revision)
   const [key,compare]=useState((versions.find(v=>v.group==='history'&&v.revision<item.revision)??versions[0])?.key)
   const base=versions.find(v=>v.key===key)
+  const old=item.comparison
+  if(old)return <>
+    <h3><GitCompare/>{old.key} → {item.key}</h3>
+    <Info label="旧快照">{old.id}</Info>
+    <Info label="本次快照">{item.submission?.id}</Info>
+    <a className="outline" href={'/api/compare?'+new URLSearchParams({key:item.key})}
+      target="_blank" rel="noreferrer"><Play size={15}/>打开旧站 · {old.title} <ArrowUpRight size={14}/></a>
+    <Changes key={old.id+item.key} from={old.key} to={item.key}/>
+    <ReviewHistory item={{key:old.key,batch:'',reviews:[],archived:old.reviews}} archived/>
+    <ReviewHistory item={item}/>
+  </>
   if(!base)return <p className="hint">暂无其他修订可供对照</p>
   return <>
     <div className="compare">

@@ -29,7 +29,7 @@ beforeEach(()=>{
 })
 afterEach(()=>tmp.remove())
 
-it('does not publish previews or test files and binds the final HTML, not the input build',archiveIO,async()=>{
+it('does not publish previews or test files and preserves original player bytes',archiveIO,async()=>{
   const c=await load()
   expect(c.entries.filter(e=>e.group==='current').map(e=>e.key)).toEqual(suites.current)
   expect(c.entries.filter(e=>e.group==='history').map(e=>e.key)).toEqual(suites.history)
@@ -43,10 +43,10 @@ it('does not publish previews or test files and binds the final HTML, not the in
   expect(c.cover('L01@5')).toBeUndefined()
   expect([...c.files.keys()].join(' ')).not.toMatch(/solution|acceptance|preview|layout|resources|observe/)
   const published=readFileSync(resolve(c.siteRoot,'index.html'),'utf8')
-  expect(published).not.toContain('unknown')
+  expect(published).toBe(readFileSync(resolve(playerDir,'index.html'),'utf8'))
   expect(new Set([entry.contentHash,entry.playerHash,entry.observeHash,c.siteHash]).size).toBe(4)
   expect(entry.playerHash).toBe(sha(readFileSync(resolve(c.siteRoot,'..','player.tsv'))))
-  expect(entry.playerHash).not.toBe(sha(readFileSync(resolve(c.siteRoot,'..','player-original.tsv'))))
+  expect(entry.playerHash).toBe(sha(readFileSync(resolve(c.siteRoot,'..','player-original.tsv'))))
   expect(c.diff('L01@4','L01@6').some(row=>row.kind==='修改'&&row.path.includes('导航'))).toBe(true)
   expect(()=>c.diff('L01@3','L02@4')).toThrow('同关')
   await c.verify(entry.key,true)

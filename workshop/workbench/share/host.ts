@@ -13,6 +13,10 @@ export function send(res:ServerResponse,name:string,body:Buffer|string,status=20
     'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cache-Control':'no-store','Cross-Origin-Resource-Policy':'same-origin'})
   res.end(body)
 }
+export function legacyNavigation(res:ServerResponse){
+  res.setHeader('X-Navigation-Mode','legacy')
+  return send(res,'navigation.json','')
+}
 export async function listen(server:Server,host:string,port:number){
   server.listen(port,host)
   await once(server,'listening')
@@ -37,7 +41,7 @@ export async function shareHost(c:Catalog,ip:string,port:number){
   const entries=c.entries.filter(e=>e.group==='current'&&e.playable&&!e.errors.length)
   const paths=new Set<string>()
   for(const name of c.files.keys()){
-    if(/^assets\/[\w.-]+\.(js|css|wasm)$/.test(name)||name==='index.html')paths.add(name)
+    if(/^assets\/[\w.-]+\.(js|css|wasm)$/.test(name)||name==='index.html'||name==='navigation.json')paths.add(name)
   }
   for(const entry of entries){
     const folder='levels/'+entry.id+'/'+entry.revision+'/'
@@ -53,8 +57,11 @@ export async function shareHost(c:Catalog,ip:string,port:number){
       const url=new URL(req.url!,origin)
       const root='/play/'+c.siteHash+'/'
       const name=url.pathname===root?'index.html':url.pathname.slice(1)
-      if(req.method!=='GET'||req.headers.host!==new URL(origin).host||!paths.has(name))throw Error()
-      if(name==='index.html'&&(url.pathname!==root||!entries.some(e=>e.key===url.searchParams.get('id')+'@'+url.searchParams.get('v'))))throw Error()
+      if(req.method!=='GET'||req.headers.host!==new URL(origin).host)throw Error()
+      if(name==='navigation.json'&&!paths.has(name))return legacyNavigation(res)
+      if(!paths.has(name))throw Error()
+      const key=(!url.search&&entries[0]?.submission?.defaultKey)||url.searchParams.get('id')+'@'+url.searchParams.get('v')
+      if(name==='index.html'&&(url.pathname!==root||!entries.some(e=>e.key===key)))throw Error()
       send(res,name,siteFile(c,name))
     }catch{send(res,'','该试玩版本未开放或已下架',404)}
   })
@@ -64,7 +71,7 @@ export async function shareHost(c:Catalog,ip:string,port:number){
     const e=entries.find(entry=>entry.key===key)
     if(!e)throw Error('仅当前正式候选可分享')
     await c.verify(key)
-    const url=origin+'/play/'+c.siteHash+'/?id='+e.id+'&v='+e.revision
+    const url=origin+'/play/'+c.siteHash+'/?id='+e.id+'&v='+e.revision+(e.submission?'&nav=1':'')
     const response=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(3000)})
     if(!response.ok||sha(Buffer.from(await response.arrayBuffer()))!==c.files.get('index.html'))
       throw Error('分享站点不可达或内容不匹配')

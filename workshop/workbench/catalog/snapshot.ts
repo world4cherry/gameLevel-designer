@@ -3,7 +3,8 @@ import {dirname,resolve} from 'node:path'
 import {validate} from '../../contracts/validate'
 import {validateArt} from '../../contracts/art'
 import {production} from '../../tools/production'
-import {releaseFiles,siteIndex} from '../../tools/publish'
+import {releaseFiles} from '../../tools/publish'
+import type {Approval} from '../../tools/approval'
 import {file,json,manifest,sha,tree} from './manifest'
 
 export type Revision=Awaited<ReturnType<typeof snapshot>>
@@ -53,26 +54,33 @@ export function pin(path:string,data:string|Buffer) {
   if(!file(path).equals(Buffer.from(data))) throw Error('E_HASH 归档或同修订内容冲突')
 }
 
-export function archive(archiveDir:string,items:Map<string,Revision>,playerDir='dist'){
-  const player=new Map(releaseFiles(playerDir).map(name=>[name,file(resolve(playerDir,name))]))
-  const original=manifest(player)
-  const html=siteIndex(player.get('index.html')!.toString(),[...items.values()])
-  player.set('index.html',Buffer.from(html))
+export function archive(archiveDir:string,items:Map<string,Revision>,playerDir='dist',approval?:Approval){
+  const approvedSite=approval?tree(playerDir):undefined
+  const player=approvedSite
+    ?new Map([...approvedSite].filter(([name])=>name==='index.html'||/^assets\/[\w-]+\.(js|css|wasm)$/.test(name)))
+    :new Map(releaseFiles(playerDir).map(name=>[name,file(resolve(playerDir,name))]))
   const published=manifest(player)
   const site=new Map<string,Buffer>(player)
+  if(approval&&approvedSite){
+    const nav=approvedSite.get('navigation.json')
+    if(!nav||!player.has('index.html')||published.hash!==approval.playerHash||sha(nav)!==approval.navigationHash)
+      throw Error('E_HASH 批准的导航或正式包不符')
+    site.set('navigation.json',nav)
+  }
   for(const {data} of items.values()) for(const [name,bytes] of data) site.set(name,bytes)
   const whole=manifest(site)
+  if(approvedSite&&manifest(approvedSite).hash!==whole.hash)throw Error('E_HASH 已审站点与运行内容不符')
   const root=resolve(archiveDir,'sites',whole.hash)
   const siteRoot=resolve(root,'site')
   for(const [name,bytes] of site) pin(resolve(siteRoot,name),bytes)
   const verifySite=()=>{
     if(manifest(tree(siteRoot)).hash!==whole.hash) throw Error('E_HASH 正式站文件缺失、变化或含未登记文件')
-    for(const [name,expected] of [['site',whole],['player',published],['player-original',original]] as const)
+    for(const [name,expected] of [['site',whole],['player',published],['player-original',published]] as const)
       if(sha(file(resolve(root,name+'.tsv')))!==expected.hash)throw Error('E_HASH 发布清单变化')
     for(const [key,item] of items)
       if(sha(file(resolve(root,'content',key+'.tsv')))!==item.content.hash)throw Error('E_HASH 关卡清单变化')
   }
-  pin(resolve(root,'player-original.tsv'),original.tsv)
+  pin(resolve(root,'player-original.tsv'),published.tsv)
   pin(resolve(root,'player.tsv'),published.tsv)
   pin(resolve(root,'site.tsv'),whole.tsv)
   for(const [key,item] of items) pin(resolve(root,'content',key+'.tsv'),item.content.tsv)

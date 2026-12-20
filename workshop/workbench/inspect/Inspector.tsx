@@ -96,7 +96,7 @@ const valueOf=(v:unknown):string=>{
 const names:Record<Detail['type'],string>={
   all:'全部满足',any:'任一满足',not:'排除',hold:'连续保持',angle:'角度误差',at:'锚点距离',still:'静止',
   targetsValid:'目标有效',allReleased:'全部松开',row:'并排',countInZone:'区内数量',eliminated:'已消灭',
-  stack:'堆叠',compare:'比较',release:'松手',invalid:'无效对象'
+  predicate:'扩展规则',stack:'堆叠',compare:'比较',release:'松手',invalid:'无效对象'
 }
 function Rule({node,condition,choose}:{node:Detail;condition?:Level['winCondition'];choose:(id:string)=>void}){
   const unit=node.type==='hold'?' 步':node.type==='at'?' m':node.type==='angle'?'°':''

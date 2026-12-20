@@ -2,7 +2,7 @@ import type { Item } from '../shared/types'
 
 export function initialItem(items:Item[],search:string) {
   const keys=new URLSearchParams(search).getAll('key')
-  if(!keys.length)return items.find(item=>item.group==='current')??items[0]
+  if(!keys.length)return items.find(item=>item.key===item.submission?.defaultKey)??items.find(item=>item.group==='current')??items[0]
   if(keys.length!==1 || !keys[0])return
   return items.find(item=>item.key===keys[0])
 }

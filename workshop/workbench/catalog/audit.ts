@@ -1,6 +1,9 @@
+import {checkObservation} from '../../tools/trace-audit'
 import {basename,resolve} from 'node:path'
 import {isDeepStrictEqual} from 'node:util'
 import {checkScope,schedule} from '../../tools/runs'
+import {jobStamp,matchRun,checkSets,digest} from '../../tools/approval'
+import type {Approved} from './approved'
 import required from '../../tools/candidate-cases.json'
 import {options,plan} from '../../tools/replay-core'
 import type {Entry,QAInput,Report} from '../shared/types'
@@ -62,13 +65,15 @@ export function readQA(path:string,entries:Entry[],levels='../production/levels'
 
 // R07 report() writes an audit directory and mutates the CLI exit code. Reuse its
 // schedule and input checks, auditing the original files strictly read-only.
-export async function readRun(path:string,entries:Entry[],items:Map<string,Revision>,levels:string,images:Images,sourceCommit?:string){
+export async function readRun(path:string,entries:Entry[],items:Map<string,Revision>,levels:string,images:Images,
+  sourceCommit?:string,approved?:Approved){
   const dir=path.replaceAll('\\','/')
   assert(/^evidence\/suite-[\w-]+$/.test(dir),'核验失败，运行目录应为 evidence/suite-*')
   const run=basename(dir)
   const results=new Map<string,Audit>()
   const byKey=new Map<string,Case[]>(),totals=new Map<string,number>()
   const issues:string[]=[]
+  const actualKeys:string[]=[]
   const where=(job:Job,mode?:string)=>{
     const opt=options(job.args),key=job.id+'@'+job.rev
     return [key,job.group,'seed',opt.seed??items.get(key)?.level.seed,mode??opt.modes.join('/')].join(' ')
@@ -86,6 +91,10 @@ export async function readRun(path:string,entries:Entry[],items:Map<string,Revis
     const command:string[]=saved.command
     assert(Array.isArray(command)&&command[0]==='test'&&command.every(s=>typeof s==='string'),'核验失败，命令格式')
     const args=command.slice(1)
+    if(approved){
+      checkEqual(args,['--all','--approved',approved.id],'核验失败，运行未绑定本次批准范围')
+      matchRun(approved.id,approved.a,saved,run)
+    }else assert(!args.includes('--approved')&&!saved.approval,'核验失败，请指定批准范围')
     // Never ask the scheduler to read arbitrary locations from a report.
     assert(!args.some(arg=>arg.startsWith('--levels='))&&
       (!args.includes('--levels')||resolve(args[args.indexOf('--levels')+1])===resolve(levels)),
@@ -113,7 +122,17 @@ export async function readRun(path:string,entries:Entry[],items:Map<string,Revis
       totals.set(key,(totals.get(key)??0)+expectedCases(job,levels))
       byKey.set(key,[])
     }
-    const indexBytes=read('index.json'),groups=json(indexBytes),report=json(read('report.json'))
+    const indexBytes=read('index.json'),groups=json(indexBytes),original=read('report.json')
+    const reissue=approved?.reissue
+    const reportBytes=reissue?read(reissue.folder+'/report.json'):original
+    const report=json(reportBytes)
+    const metadata:Partial<Report>=approved?{reportHash:sha(reportBytes)}:{}
+    if(reissue){
+      const previous=json(original)
+      assert(isDeepStrictEqual(previous.command,command)&&isDeepStrictEqual(previous.groups,groups)&&
+        ['失败','通过'].includes(previous.result),'核验失败，重出报告缺少可关联的原始结果')
+      metadata.reissue={...reissue,originalHash:sha(original),originalResult:previous.result}
+    }
     if(!isDeepStrictEqual(saved.jobs,jobs)){
       const lost=jobs.find(job=>!saved.jobs?.some((savedJob:Job)=>isDeepStrictEqual(savedJob,job)))
       issues.push('计划缺组或种子变化 '+(lost?where(lost):'次序异常'))
@@ -156,9 +175,12 @@ export async function readRun(path:string,entries:Entry[],items:Map<string,Revis
         const summary=json(summaryBytes)
         assert(sha(summaryBytes)===group.digest&&summary.buildHash===sha(fields.get('build.tsv')!)&&
           summary.buildHash===affected.find(e=>e.key===key)?.observeHash,'核验失败，观测构建不符')
+        if(approved)checkEqual(summary.job,jobStamp(run,i+1,job),'核验失败，执行组来自其他运行或轮次')
         checkEqual(summary.command,job.args,'核验失败，回放命令变化')
         commit ||= summary.commit
         assert(commit&&summary.commit===commit&&(!sourceCommit||commit===sourceCommit),'核验失败，源码提交不符')
+        if(approved)assert(summary.dirty===approved.a.source.dirty&&commit===approved.a.source.commit&&
+          summary.buildHash===approved.a.observeHash,'核验失败，批准基座不符')
         const opt=options(job.args),base='levels/'+item.id+'/'+item.revision+'/'
         const authored=(name:string)=>json(file(resolve(levels,item.id,job.rev,name+'.json')))
         const suite=plan(item,opt,item.level,opt.kind==='author'?undefined:authored('solution'),
@@ -186,6 +208,11 @@ export async function readRun(path:string,entries:Entry[],items:Map<string,Revis
             const viewport=mode==='touch'||opt.viewport?'390x844':'1280x720'
             const passed=data.result==='通过'
             const seed=suite.level.seed
+            if(approved){
+              const trace=json(fields.get(prefix+'.frames.json')!)
+              assert(raw.execution===summary.job+'/'+index&&trace.execution===raw.execution,'核验失败，原始轨迹跨轮次')
+              checkObservation(trace,suite.level,mode,opt.offset,trial.steps,png!,passed,data)
+            }
             assert(raw.caseId===trial.id&&raw.kind===trial.kind&&raw.mode===mode&&raw.path===p+'/'+prefix+'.json'&&
               raw.id===job.id&&raw.revision===item.revision&&raw.seed===seed&&raw.result===data.result&&
               data.levelId===job.id&&data.revision===item.revision&&data.caseId===trial.id&&data.seed===seed&&
@@ -202,6 +229,8 @@ export async function readRun(path:string,entries:Entry[],items:Map<string,Revis
               content:content.hash,tick:data.actual.firstSettlementTick,evidence:data.evidence,firstFailure:raw.firstFailure??null},
             '核验失败，报告逐局结果不符')
             const token=sha(png)
+            if(approved)actualKeys.push(digest({key,group:job.group,caseId:raw.caseId,kind:raw.kind,
+              mode:raw.mode,viewport,seed:raw.seed,repeat:Number(job.group.split('-')[1]??1),offset:opt.offset}))
             count++
             images.set(token,{path:p+'/'+prefix+'.png',hash:token})
             const reason=!passed?' · '+(String(raw.code).match(/^E_[A-Z_]+$/)?.[0]??'执行失败'):''
@@ -217,6 +246,10 @@ export async function readRun(path:string,entries:Entry[],items:Map<string,Revis
     }
     if(report.cases.length!==count||report.result!==(failed?'失败':'通过')||(!failed&&report.errors.length))
       issues.push('汇总不符')
+    if(approved){
+      try{checkSets(approved.a.matrix.map(digest),actualKeys)}
+      catch{issues.push('逐局键与批准矩阵不符')}
+    }
     for(const [key,cases] of byKey){
       const first=cases.find(c=>c.result==='失败')
       const failedRow=issues.length?report.cases.find((row:any)=>row?.id+'@'+row?.revision===key&&row.result==='失败'):null
@@ -226,7 +259,12 @@ export async function readRun(path:string,entries:Entry[],items:Map<string,Revis
       const summary=(partial?(first?'局部测试失败':'局部核对，不能证明全量'):(issues.length?'待核验批次 ':'完整批次 ')+scope)+' · '+commit.slice(0,8)+
         (first?' · 首败 '+first.name+' '+first.mode+' seed '+first.seed:failed?' · 批次存在失败':'')+
         unverified+(issues.length?' · '+issues.slice(0,6).join('；'):'')
-      results.set(key,{verify,report:{run,proof:issues.length?undefined:sha(indexBytes),result:first?'失败':partial||failed||issues.length?'阻塞':'通过',summary,
+      if(approved){
+        const extra=approved.a.members.find(m=>m.key===key)!.extra
+        metadata.extras=[{label:'作者加测（已含在计划内）',expected:extra.length*2,
+          actual:cases.filter(c=>extra.some(name=>c.name==='negative · '+name)).length}]
+      }
+      results.set(key,{verify,report:{...metadata,run,proof:issues.length?undefined:sha(indexBytes),result:first?'失败':partial||failed||issues.length?'阻塞':'通过',summary,
         actual:cases.length,expected:totals.get(key)!,cases}})
     }
   }catch(error){
