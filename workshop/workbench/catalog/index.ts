@@ -71,7 +71,8 @@ const changes:Record<string,string>={
 }
 function description(entry:Entry){
   if(entry.group==='draft')return '第 5 修订 · 挡栏体验稿，限本机对照。'
-  if(entry.group==='history'||entry.group==='current')return (changes[entry.key]??summaries[entry.revision]??'无作者说明。')+
+  const historical=suites.history.includes(entry.key)?summaries[entry.revision]:undefined
+  if(entry.group==='history'||entry.group==='current')return (changes[entry.key]??historical??'无作者说明。')+
     (entry.group==='history'?' 现播放器兼容试玩，原包以历史决定关联的归档为准。':'')
   return '实验或对照样例，独立于正式候选。'
 }

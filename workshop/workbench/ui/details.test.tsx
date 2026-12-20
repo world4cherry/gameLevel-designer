@@ -16,6 +16,20 @@ const entry:Item={
 const state:State={entries:[entry],siteHash:'candidate',mode:'演练',canShare:false}
 
 describe('工作台版本和意见显示',()=>{
+  const integrated:Report={run:'suite-a',expected:1,actual:1,result:'通过',summary:'成功'}
+  const approved:Item={...entry,submission:{id:'a',source:'b',dataRef:'c',range:'d',matrix:'e',
+    defaultKey:entry.key,observe:'f',runs:[]},author:[integrated],independent:[{...integrated}],qaRun:'qa-b'}
+  it('已审报告缺少自检时显示未提供，旧模式仍为未测',()=>{
+    expect(renderToStaticMarkup(<Reports item={approved}/>)).toContain('>未提供</span>')
+    expect(renderToStaticMarkup(<Reports item={entry}/>)).toContain('>未测</span>')
+  })
+  it('报告展示独立执行号，决定表单同时关联自检、集成、独立运行',()=>{
+    const item={...approved,selfchecks:[{...integrated,run:'self-c'}]}
+    expect(renderToStaticMarkup(<Reports item={item}/>)).toContain('qa-b')
+    const html=renderToStaticMarkup(<DecisionForm item={item} state={state} action="退回"
+      viewport="390x844" valid={()=>true} saved={()=>{}} cancel={()=>{}}/>)
+    expect(html).toContain('作者自检 · self-c、集成复测 · suite-a、独立复验 · qa-b')
+  })
   it('按送验清单识别候选，优先对照最近历史版本而非较新的体验稿',()=>{
     const current:Item={...entry,key:'L01@6',revision:6}
     const previous:Item={...entry,group:'history',readonly:true}

@@ -24,12 +24,12 @@ function write(path:string,value:unknown){
   mkdirSync(dirname(resolve(path)),{recursive:true})
   writeFileSync(resolve(path),Buffer.isBuffer(value)||typeof value==='string'?value:JSON.stringify(value))
 }
-async function release(revision:number){
-  const key='L01@'+revision
-  cpSync(resolve(source,String(revision)),resolve('input/production/levels/L01',String(revision)),{recursive:true})
-  const item=await snapshot('input/production/levels','L01',revision)
+async function release(revision:number,level='L01'){
+  const key=level+'@'+revision,path=resolve(source,'..',level,String(revision))
+  cpSync(path,resolve('input/production/levels',level,String(revision)),{recursive:true})
+  const item=await snapshot('input/production/levels',level,revision)
   const {seed,id}=item.level,label=item.level.scene.title||id+' · '+revision
-  const negative=json(file(resolve(source,String(revision),'acceptance.json'))).cases.map((c:any)=>c.id)
+  const negative=json(file(resolve(path,'acceptance.json'))).cases.map((c:any)=>c.id)
   const members=[{key,seed,id,revision,label,negative,extra:[],random:false,parent:null,
     content:item.content.hash,cover:item.coverHash,delivery:item.source}]
   const matrix=makeMatrix(members)
@@ -47,6 +47,13 @@ async function release(revision:number){
   renameSync(resolve('input'),resolve('evidence/approved',approved))
   return {approved,archiveDir:resolve('home/archive'),runs:[],qa:[]}
 }
+
+it('已审样例不套用同修订号的三关说明，原三关说明保留',async()=>{
+  const sample=await createCatalog(await release(1,'lab'))
+  expect(sample.entries[0]).toMatchObject({key:'lab@1',summary:'无作者说明。'})
+  const old=await createCatalog(await release(1))
+  expect(old.entries[0].summary).toContain('首版三关')
+})
 
 it('orders suites by creation time and preserves the actual count of complete failed receipts',async()=>{
   const old='evidence/suite-1789000000000-old',run='suite-1790000000000-latest',latest='evidence/'+run
@@ -67,11 +74,13 @@ it('orders suites by creation time and preserves the actual count of complete fa
   }
   checks[0].result='失败'
   expect(verify()).toMatchObject({actual:13,expected:13,result:'失败'})
+  expect(e.qaRun).toBe('qa')
   checks[0].result='通过'
   receipt.extra[0].result='失败'
   expect(verify()).toMatchObject({result:'失败',actual:13,extras:[{actual:1}]})
   checks.pop()
   expect(verify()).toMatchObject({result:'阻塞',actual:0})
+  expect(e.qaRun).toBeUndefined()
 })
 
 it('compares old approval bytes and decisions without adding the old level to the live site',{timeout:60_000},async()=>{

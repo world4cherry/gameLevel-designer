@@ -147,6 +147,9 @@ it('keeps original decisions and exports separate on an explicitly reissued repo
   const {opts,receipt}=await fixture()
   const store=(c:Awaited<ReturnType<typeof createCatalog>>)=>createStore({...c,root:resolve('home'),mode:'演练',canShare:false})
   const original=store(await createCatalog(opts)),row=original.item(key)
+  const prior=await createCatalog(opts)
+  delete prior.entries[0].qaRun
+  expect(store(prior).item(key)).toMatchObject({batch:row.batch,proof:row.proof})
   await original.decide({key,batch:row.batch,proof:row.proof,expectedSeq:0,requestId:'back',action:'退回',
     operator:'测试',steps:'操作',expected:'预期',actual:'实测',evidence:'图',owner:'开发',retest:'本组',comment:'重测',viewport:'390x844'})
   expect(store(await createCatalog(opts)).item(key)).toMatchObject({batch:row.batch,status:'已退回'})
@@ -159,6 +162,6 @@ it('keeps original decisions and exports separate on an explicitly reissued repo
   const fresh=store(await createCatalog({...next,qa:['renew.json']}))
   expect(fresh.item(key)).toMatchObject({status:'待验收',blockers:[],reviews:[],archived:[{batch:row.batch}]})
   expect(fresh.item(key).batch).not.toBe(row.batch)
-  expect(fresh.exportRecords(key,row.batch).record.action).toBe('退回')
+  expect(fresh.exportRecords(key,row.batch).record).toMatchObject({action:'退回',reports:[basename(run),receipt.qaRun]})
   expect(store(await createCatalog(opts)).item(key)).toMatchObject({batch:row.batch,status:'已退回'})
 })

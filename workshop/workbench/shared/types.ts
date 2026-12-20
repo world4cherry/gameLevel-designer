@@ -26,6 +26,8 @@ export interface Identity {
 export type QAInput=Identity & Report & {observeHash:string}
 export interface Entry extends Identity {
   submission?:Submission
+  // Display reference from the verified receipt. Its hash already binds the batch.
+  qaRun?:string
   selfchecks?:Report[]
   comparison?:Identity&{id:string;title:string;siteHash:string;reviews:Review[]}
   id:string

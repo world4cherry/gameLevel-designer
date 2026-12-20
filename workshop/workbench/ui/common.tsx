@@ -21,7 +21,7 @@ export function decisionLabel(item:Item){
   return item.status
 }
 
-export function result(data:Report[]){ return data.at(-1)?.result ?? '未测' }
+export function result(data:Report[],empty:'未测'|'未提供'='未测'){ return data.at(-1)?.result ?? empty }
 
 export function Status({value}:{value:string}){
   const tone= value==='演练已签收'?'blue':['通过','已签收'].includes(value)?'green':

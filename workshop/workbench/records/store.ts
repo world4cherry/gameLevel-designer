@@ -3,9 +3,9 @@ import {mkdirSync,existsSync,readFileSync,writeFileSync,renameSync,unlinkSync,re
 import {join} from 'node:path'
 import {isDeepStrictEqual} from 'node:util'
 import type {Decision, Entry, Item, Mode, Review, State} from '../shared/types'
+import {reportLinks} from '../shared/reports'
 
 const digest=(x:unknown)=>createHash('sha256').update(JSON.stringify(x)).digest('hex')
-const reports=(e:Entry)=>[...e.selfchecks??[],...e.author,...e.independent].map(r=>r.run)
 const textFields=['operator','comment','viewport'] as const
 const returnFields=['steps','expected','actual','evidence','owner','retest'] as const
 
@@ -245,7 +245,7 @@ export function createStore(opts:Options){
     if(!row)return state()
     const prior=state().entries.filter(e=>e.id===row.id&&e.revision<row.revision&&e.status==='已退回')
       .sort((a,b)=>b.revision-a.revision)[0]
-    const review:Review={...d,time:new Date().toISOString(),seq:1,mode,reports:reports(row),submission:row.submission,
+    const review:Review={...d,time:new Date().toISOString(),seq:1,mode,reports:reportLinks(row).map(r=>r.run),submission:row.submission,
       previous:prior?.batch,contentHash:row.contentHash,playerHash:row.playerHash,siteHash:opts.siteHash}
     const receipt=join(home,row.batch+'.receipt.json')
     publish(receipt,digest(review))

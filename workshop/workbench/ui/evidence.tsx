@@ -28,13 +28,15 @@ export function Identity({item}:{item:Pick<Item,'batch'|'contentHash'|'playerHas
   </div>
 }
 
-function Runs({title,rows}:{title:string,rows:Report[]}){
+function Runs({title,rows,empty,qaRun}:{title:string,rows:Report[],empty?:'未提供',qaRun?:string}){
   return <section className="runs">
-    <h3>{title}<Status value={result(rows)}/></h3>
+    <h3>{title}<Status value={result(rows,empty)}/></h3>
     {!rows.length && <p className="hint">尚无匹配本版的{title}记录</p>}
     {rows.slice().reverse().map((r,index)=><details key={r.run+'-'+index} open={!index}>
       <summary>{index?'历史':'最新'} · {r.actual} / {r.expected} 局　{r.result}</summary>
-      <div className="mono">{r.run}</div><p>{r.summary}</p>
+      {qaRun?<><Info label="独立执行">{qaRun}</Info><Info label="关联集成">{r.run}</Info></>:
+        <div className="mono">{r.run}</div>}
+      <p>{r.summary}</p>
       {r.extras?.map(x=><p key={x.label}>{x.label} · {x.actual} / {x.expected} 局</p>)}
       {r.reportHash&&<Info label="报告摘要">{r.reportHash}</Info>}
       {r.reissue&&<>
@@ -55,9 +57,9 @@ function Runs({title,rows}:{title:string,rows:Report[]}){
 
 export function Reports({item}:{item:Item}){
   return <>
-    {item.submission&&<Runs title="作者自检" rows={item.selfchecks??[]}/>}
+    {item.submission&&<Runs title="作者自检" rows={item.selfchecks??[]} empty="未提供"/>}
     <Runs title={item.submission?'集成复测':'作者自检'} rows={item.author}/>
-    <Runs title="独立复验" rows={item.independent}/>
+    <Runs title="独立复验" rows={item.independent} qaRun={item.qaRun}/>
   </>
 }
 
@@ -126,7 +128,7 @@ export function Overview({item,state,report}:{
     <section>
       <h3>验收进度<button className="text" onClick={report}>查看报告 <ArrowRight size={14}/></button></h3>
       <ul className="progress">
-        {item.submission&&<li>作者自检 <Status value={item.selfchecks?.length?result(item.selfchecks):'未提供'}/></li>}
+        {item.submission&&<li>作者自检 <Status value={result(item.selfchecks??[],'未提供')}/></li>}
         <li>{item.submission?'集成复测':'作者自检'} <Status value={result(item.author)}/></li>
         <li>独立复验 <Status value={result(item.independent)}/></li>
         <li>人工验收 <Status value={decisionLabel(item)}/></li>

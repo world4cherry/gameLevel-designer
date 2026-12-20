@@ -50,7 +50,7 @@ export function attachReceipt({id,a,reissue}:Approved,entries:Entry[],path?:stri
     checks.push(()=>{if(sha(file(name))!==hash)throw Error('核验失败，独立回执、封存或运行索引变动')})
     return {bytes,hash}
   }
-  let sealHash:string|undefined,receiptHash:string|undefined,proof:string|undefined
+  let sealHash:string|undefined,receiptHash:string|undefined,proof:string|undefined,qaRun:string|undefined
   let summary='缺少匹配的完整运行、公开封存或独立回执'
   let extra=0,extraFailed=0
   const failed=new Set<string>()
@@ -71,6 +71,7 @@ export function attachReceipt({id,a,reissue}:Approved,entries:Entry[],path?:stri
       extraFailed=receipt.extra.filter(c=>c.result==='失败').length
       for(const c of receipt.checks)if(c.result==='失败')failed.add(c.token)
       proof=digest([sealHash,receiptHash])
+      qaRun=receipt.qaRun
       summary='逐局脱敏键与封存计划一致 · '+seal.planHash
     }catch{summary='独立回执未通过核验，请核对封存、运行、报告及完整用例集合'}
   }
@@ -83,6 +84,7 @@ export function attachReceipt({id,a,reissue}:Approved,entries:Entry[],path?:stri
     const report:Report={run,expected,actual:proof?expected:0,result,summary:summary+failure,proof}
     if(proof)report.extras=[{label:'QA 加测（全批）',expected:extra,actual:extra}]
     e.independent.push(report)
+    e.qaRun=qaRun
     e.submission={id,source:a.source.commit,dataRef:a.dataRef,range:a.rangeHash,matrix:a.matrixHash,
       observe:a.observeHash,defaultKey:a.defaultKey,seal:sealHash,receipt:receiptHash,
       runs:e.author.map(({run,proof,reportHash,reissue,result})=>({run,proof,reportHash,reissue,result}))}

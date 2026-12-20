@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Item, State, Decision } from '../shared/types'
+import { reportLinks } from '../shared/reports'
 import { Identity, Info } from './evidence'
 import { Modal, Notice } from './common'
 import { api, explain } from './runtime'
@@ -33,7 +34,7 @@ export function DecisionForm({item,state,viewport,action,cancel,saved,valid}:Pro
   const formal=signing&&state.mode==='正式'
   const [verified,verify]=useState(!signing)
   const intent=useRef({body:'',requestId:''})
-  const reports=[...item.author,...item.independent].map(r=>r.run)
+  const reports=reportLinks(item).map(({role,run})=>role+' · '+run)
   const preset={
     evidence:reports.join('、')||'本版尚无可用报告',
     owner:'关卡制作团队',
