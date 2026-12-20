@@ -111,8 +111,43 @@ function fixture(drag:boolean){
   function pointer(type:string,x=1,pointerId=1){
     canvas.dispatchEvent(Object.assign(new Event(type),{clientX:x,clientY:0,isPrimary:true,button:0,pointerId}))
   }
-  return {item,sim,input,pointer,controller,ui}
+  return {item,sim,input,pointer,controller,ui,canvas}
 }
+
+it.each([
+  {from:12,to:18,clicks:0},
+  {from:2,to:4,clicks:1},
+])('rechecks a moving target under a stationary touch ($from → $to px from center)',({from,to,clicks})=>{
+  const {item,sim,input,controller,ui,canvas}=fixture(false)
+  vi.stubGlobal('innerWidth',400)
+  vi.stubGlobal('innerHeight',800)
+  // One world unit per CSS pixel, with the touch fixed at the viewport center.
+  const camera=new OrthographicCamera(-200,200,400,-400,.1,30)
+  camera.position.z=8
+  camera.updateMatrixWorld()
+  const body=new Mesh(new BoxGeometry(30,30,1),new MeshStandardMaterial())
+  const scene=new Scene().add(body)
+  const stage={camera,scene} as Parameters<typeof bindView>[0]
+  const view=bindView(stage,{items:[item]} as unknown as Parameters<typeof bindView>[1],[body],[body])
+  Object.assign(ui,{pick:view.pick})
+  function touch(type:string,offset:number){
+    body.position.x=offset
+    scene.updateMatrixWorld(true)
+    canvas.dispatchEvent(Object.assign(new Event(type),{
+      pointerType:'touch',pointerId:1,isPrimary:true,button:0,clientX:200,clientY:400
+    }))
+  }
+  touch('pointerdown',from)
+  expect(input.pressed).toBe(item)
+  expect(sim.click).not.toHaveBeenCalled()
+  sim.tick+=2
+  touch('pointerup',to)
+  expect(input.pressed).toBeUndefined()
+  expect(sim.click).toHaveBeenCalledTimes(clicks)
+  if(clicks)expect(sim.click).toHaveBeenCalledWith(item)
+  controller.abort()
+  disposeTrees([scene])
+})
 
 it('rejects releases when the pressed object moved away or became occluded',()=>{
   const {sim,pointer,controller,ui,item}=fixture(false)
