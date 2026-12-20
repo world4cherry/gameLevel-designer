@@ -250,9 +250,22 @@
       "type": "object",
       "required": ["type"],
       "properties": {
-        "type": {"enum":["all","any","not","hold","targetsValid","allReleased","still","stack","row","at","angle","compare","eliminated","countInZone"]}
+        "type": {"enum":["all","any","not","hold","targetsValid","allReleased","still","stack","row","at","angle","compare","eliminated","countInZone","predicate"]}
       },
       "allOf": [
+        {
+          "if": {"properties":{"type":{"const":"predicate"}}},
+          "then": {
+            "type":"object","additionalProperties":false,
+            "required":["id","version","target","params"],
+            "properties":{
+              "type":{},"id":{"$ref":"#/definitions/id"},"target":{"$ref":"#/definitions/id"},
+              "version":{"type":"integer","minimum":1,"maximum":2147483647},
+              "params":{"type":"object","propertyNames":{"$ref":"#/definitions/id"},
+                "additionalProperties":{"anyOf":[{"type":"number"},{"type":"boolean"}]}}
+            }
+          }
+        },
         {
           "if": {"properties":{"type":{"const":"all"}}},
           "then": {

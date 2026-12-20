@@ -3,6 +3,7 @@ import {inspectStack} from './stack'
 import {inspectRow} from './row'
 import {atMost} from './geometry'
 import {outside} from '../engine/bounds'
+import {resolvePredicate} from '../contracts/validate'
 
 export type Detail = {
   type: Condition['type'] | 'invalid' | 'release'
@@ -58,6 +59,7 @@ export class RuleEngine {
   private readonly widths = new Map<string,number>()
   private readonly targets = new Set<string>()
   private readonly groups = new Map<string, Set<string>>()
+  private readonly predicates = new Map<Condition,ReturnType<typeof resolvePredicate>>()
   private readonly freeGroups = new Set<string>()
   private readonly root: Condition
   readonly needsContacts:boolean
@@ -76,7 +78,9 @@ export class RuleEngine {
     }
     // Resolve every branch once. Missing targets must never turn into a success under NOT.
     let needsContacts=false
-    const bind = (node:Condition) => {
+    const bind = (node:Condition,path:string) => {
+      if(node.type==='predicate')this.predicates.set(node,resolvePredicate(node,path))
+      else if(node.version!==undefined && node.version!==1)throw Error('未知规则版本 '+node.type+'@'+node.version)
       if (node.type==='stack') {
         if (!this.ids.has(node.floor)) throw Error('缺少支撑面 '+node.floor)
         needsContacts=true
@@ -92,11 +96,11 @@ export class RuleEngine {
       }
       if ('children' in node) {
         if (!node.children.length) throw Error('条件组不能为空')
-        node.children.forEach(bind)
+        node.children.forEach((child,i)=>bind(child,path+'/children/'+i))
       }
-      if ('child' in node) bind(node.child)
+      if ('child' in node) bind(node.child,path+'/child')
     }
-    bind(this.root)
+    bind(this.root,'/winCondition')
     this.needsContacts=needsContacts
   }
 
@@ -150,6 +154,10 @@ export class RuleEngine {
       const compare = (value:number|boolean, rule:Comparison) =>
         result(matches(value,rule), value, {op:rule.op,value:rule.value,tolerance:rule.tolerance}, '实测值不满足比较条件')
       switch (node.type) {
+        case 'predicate': {
+          const {ok,actual,expected}=this.predicates.get(node)!(byId.get(node.target)!)
+          return result(ok,actual,expected,'目标状态不满足 '+expected.ref)
+        }
         case 'all':
         case 'any': {
           // Every sibling advances on the same snapshot, even if an earlier branch is false.

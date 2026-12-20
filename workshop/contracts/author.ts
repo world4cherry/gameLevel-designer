@@ -1,13 +1,18 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { ContractError, validate } from './validate'
-import registry from './registry.json'
+import { capabilities, capabilityReferences, ContractError, validate } from './validate'
+export {capabilityReferences}
 import type { Level, Spec } from '../engine/types'
 
 export function findCapabilities(category = '*', term = '') {
   const word = term.trim().toLowerCase()
-  return registry.filter(c => (category === '*' || c.category === category) &&
-    `${c.id}@${c.version} ${c.description}`.toLowerCase().includes(word))
+  const exact=/^[\w.-]+@\d+$/.test(word)
+  const matches=capabilities().filter(c => (category === '*' || c.category === category) &&
+    (exact ? `${c.id}@${c.version}`===term.trim()
+      : `${c.id}@${c.version} ${c.description}`.toLowerCase().includes(word)))
+  if(exact&&!matches.length)throw new ContractError('Capability','/id','E_CAPABILITY',
+    `${category} ${term} 未装配，请按类别查询当前可用 ID 和主版本`)
+  return matches
 }
 
 type Fields = Partial<Omit<Spec, 'id' | 'physics'>> & {physics?: Partial<Spec['physics']>}
@@ -70,11 +75,12 @@ if (/\/author\.(ts|mjs|js)$/.test(import.meta.url) && process.argv[1] && pathToF
     const [op, a, b, out] = process.argv.slice(2)
     const json = (file:string) => JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''))
     if (op === 'list') console.log(JSON.stringify(findCapabilities(a,b),null,2))
+    else if(op==='refs' && a)console.log(JSON.stringify(capabilityReferences(json(a)),null,2))
     else if (op === 'edit' && a && b && out) {
       const result = editObjects(json(a), json(b))
       writeFileSync(out, JSON.stringify(result,null,2)+'\n', {flag:'wx'})
       console.log(JSON.stringify({id:result.id, revision:result.revision, out}))
-    } else error('/', 'author.ts list [category] [term] | edit level.json edits.json new-level.json')
+    } else error('/', 'author.ts list [category] [term] | refs level.json | edit level.json edits.json new-level.json')
   } catch (e) {
     console.error(e instanceof Error ? e.message : e)
     process.exitCode = 1

@@ -5,16 +5,15 @@ import Solution from './Solution.schema.json'
 import Acceptance from './Acceptance.schema.json'
 import Report from './Report.schema.json'
 import registry from './registry.json'
+import {trustedPredicates} from './assembly'
+import {bindPredicate, descriptor, type PredicateNode} from './predicates'
+import {ContractError} from './errors'
+export {ContractError} from './errors'
 import type { Condition, Level as LevelData } from '../engine/types'
 
 const ajv = new Ajv({ schemas: [Solution, Level, Capability, Acceptance, Report], ownProperties: true })
 const checkers = new Map([Solution, Level, Capability, Acceptance, Report].map(s => [s.title, ajv.getSchema(s.$id)!]))
 
-export class ContractError extends Error {
-  constructor(readonly protocol: string, readonly path: string, readonly code: string, detail: string) {
-    super(`${protocol} ${path || '/'} ${code}: ${detail}`)
-  }
-}
 function fail(name: string, path: string, code: string, detail: string): never {
   throw new ContractError(name, path, code, detail)
 }
@@ -38,15 +37,37 @@ function shape(name: string, data: any, prefix = '') {
   }
 }
 
-const key = (c: any) => `${c.id}@${c.version}`
-const builtin = new Map(registry.map(c => [key(c), c]))
+const key = (c: {id:string,version:number}) => `${c.id}@${c.version}`
+const reserved = new Set(['predicate',...registry.map(c=>c.id)])
+const installed=trustedPredicates.map(({evaluate,...metadata})=>({...structuredClone(metadata),evaluate}))
+const extensions=installed.map((pkg,i)=>{
+  if(reserved.has(pkg.id))fail('Capability','/predicates/'+i+'/id','E_DUPLICATE',pkg.id)
+  reserved.add(pkg.id)
+  return descriptor(pkg,i)
+})
+const assembled=[...registry,...extensions]
+const entries = new Map(assembled.map(c => [key(c), c]))
+const prefabs = new Map(registry.filter(c=>c.geometry).map(c=>[key(c),c.geometry!]))
+const predicates=new Map(installed.map(pkg=>[key(pkg),pkg]))
+export function resolvePredicate(node:PredicateNode,path:string) {
+  const pkg=predicates.get(key(node))
+  if(!pkg || pkg.version!==node.version || pkg.id!==node.id)fail('Level',path+'/id','E_CAPABILITY',key(node))
+  return bindPredicate(pkg,node,path)
+}
+
+export function capabilities(){
+  return structuredClone(assembled)
+}
+
 function catalog(rows: any[], single = false) {
   if (!rows.length) fail('Capability', '/', 'E_EMPTY', 'empty registry')
-  const entries = new Map<string, any>(single ? builtin : [])
+  const entries = new Map<string, any>(single ? assembled.map(c=>[key(c),c] as const) : [])
+  const seen=new Set<string>()
   const path = (i: number) => single ? '' : '/' + i
   rows.forEach((c, i) => {
     shape('Capability', c, path(i))
-    if (!single && entries.has(key(c))) fail('Capability', path(i) + '/id', 'E_DUPLICATE', key(c))
+    if (seen.has(c.id)) fail('Capability', path(i) + '/id', 'E_DUPLICATE', key(c))
+    seen.add(c.id)
     entries.set(key(c), c)
   })
   rows.forEach((c, i) => {
@@ -73,7 +94,7 @@ function catalog(rows: any[], single = false) {
     }
   })
 }
-catalog(registry)
+catalog(assembled)
 
 /** Bound recursion before Ajv traverses the recursive condition schema. */
 function checkTreeSize(root:unknown) {
@@ -100,17 +121,33 @@ function acceptsEmpty(rule:Extract<Condition,{type:'countInZone'}>) {
   }
 }
 
-function levelRefs(data: LevelData) {
+type Reference = {ref:string,category:string,paths:string[]}
+export function capabilityReferences(data:LevelData) {
+  checkTreeSize(data?.winCondition)
+  shape('Level',data)
+  const references=new Map<string,Reference>()
+  levelRefs(data,references)
+  return [...references.values()]
+}
+
+function levelRefs(data: LevelData,references?:Map<string,Reference>) {
   const used = new Set<string>()
+  const active = new Set<string>()
   function use(ref: string, category: string, path: string, scope = used) {
-    const entry = builtin.get(ref)
+    const entry = entries.get(ref)
     if (!entry || entry.category !== category) fail('Level', path, 'E_CAPABILITY', ref)
-    if (scope.has(ref)) return
+    if(references){
+      const row=references.get(ref)??{ref,category,paths:[] as string[]}
+      if(row.paths.at(-1)!==path)row.paths.push(path)
+      references.set(ref,row)
+    }
+    if (scope.has(ref) && !references) return
     for (const prev of scope) {
-      if ((entry.conflicts as string[]).includes(prev) || (builtin.get(prev)!.conflicts as string[]).includes(ref)) fail('Level', path, 'E_CONFLICT', ref)
+      if ((entry.conflicts as string[]).includes(prev) || (entries.get(prev)!.conflicts as string[]).includes(ref)) fail('Level', path, 'E_CONFLICT', ref)
     }
     scope.add(ref)
-    for (const dep of entry.requires) use(dep, builtin.get(dep)!.category, path, scope)
+    active.add(ref)
+    for (const dep of entry.requires) use(dep, entries.get(dep)!.category, path, scope)
   }
   function component(c: any, category: string, path: string, scope = used) {
     use(`${c.type}@${c.version ?? 1}`, category, path + '/type', scope)
@@ -139,7 +176,7 @@ function levelRefs(data: LevelData) {
       if (shape==='ball' && size?.some(v=>v!==size[0])) fail('Level',at+'/size','E_SPHERE','equal diameters required')
       if (shape==='cylinder' && size && size[0]!==size[2]) fail('Level',at+'/size','E_RANGE','cylinder needs matching X and Z diameters')
     }
-    dimensions(builtin.get(o.prefab)?.geometry?.collider,o.size,path)
+    dimensions(prefabs.get(o.prefab)?.collider,o.size,path)
     const {collider,parts} = o.physics
     if (o.physics.material) use('impact@1','feedback',path+'/physics/material')
     if (o.physics.pushable && o.physics.type!=='dynamic')
@@ -212,7 +249,10 @@ function levelRefs(data: LevelData) {
   const zones = new Set(data.zones.map(z=>z.id))
   const assisted=new Set<string>()
   function rule(c:Condition,path:string,negated=false,parent?:Condition,grandparent?:Condition) {
-    component(c,'rule',path)
+    if(c.type==='predicate'){
+      resolvePredicate(c,path)
+      use(key(c),'rule',path+'/id')
+    } else component(c,'rule',path)
     if ('child' in c) rule(c.child,path+'/child',c.type==='not' ? !negated : negated,c,parent)
     if ('children' in c) c.children.forEach((child,i)=>rule(child,path+'/children/'+i,negated,c,parent))
     if ('target' in c && !objects.has(c.target)) fail('Level',path+'/target','E_REF',c.target)
@@ -245,7 +285,7 @@ function levelRefs(data: LevelData) {
       for (const o of [floor,...blocks]) {
         const at='/objects/'+data.objects.indexOf(o)
         const {parts,collider,type,translations}=o.physics
-        const geom=builtin.get(o.prefab)!.geometry!
+        const geom=prefabs.get(o.prefab)!
         const shape=parts?.[0]??collider??{shape:geom.collider,size:o.size??geom.size}
         if ((parts && parts.length!==1) || shape.shape!=='box')
           fail('Level',at+'/physics','E_DEPENDENCY','stack requires a single box collider')
@@ -297,6 +337,12 @@ function levelRefs(data: LevelData) {
   }
   rule(data.winCondition,'/winCondition')
   component(data.onWin[0], 'feedback', '/onWin/0')
+  for(const pkg of extensions){
+    if(!active.has(key(pkg)))continue
+    for(const ref of pkg.conflicts){
+      if(active.has(ref))fail('Level','/winCondition','E_CONFLICT',key(pkg)+' conflicts with '+ref)
+    }
+  }
   const motion = data.onWin[0].motion
   if (motion && !objects.has(motion.target)) fail('Level','/onWin/0/motion/target','E_REF',motion.target)
   if (motion?.finish) {

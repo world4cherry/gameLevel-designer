@@ -277,7 +277,9 @@ function session(world:R.World,level:Level) {
     return seed/4294967296
   }
   const observe = import.meta.env.MODE==='observe'
-  const inputs:{type:string,id:string}[]=[]
+  type Switches=Record<string,boolean>
+  const switches=()=>Object.fromEntries(items.filter(o=>o.click?.action==='toggle').map(o=>[o.s.id,o.on]))
+  const inputs:{type:string,id:string,before?:Switches,after?:Switches}[]=[]
   const record = (type:string,o:Item) => {if(observe) inputs.push({type,id:o.s.id})}
   const canInteract = (o:Item) => !disposed && !hold.events && !held && items.includes(o) && o.alive &&
     !o.locked && !o.resetting && !o.escaped && valid(o) && !outside(xyz(o.body.translation()))
@@ -654,11 +656,13 @@ function session(world:R.World,level:Level) {
   }
   function click(o:Item) {
     if(!canInteract(o) || !o.click) return false
+    const before=observe&&o.click.action==='toggle'?switches():undefined
     if(o.click.action==='eliminate') {
       o.alive = false
       o.body.setEnabled(false)
     } else o.on = !o.on
-    record(o.click.action,o)
+    if(before)inputs.push({type:'toggle',id:o.s.id,before,after:switches()})
+    else record(o.click.action,o)
     hold.recheck(sample(),contacts())
     return true
   }
@@ -710,10 +714,27 @@ function session(world:R.World,level:Level) {
   const count = (objects:RuleObject[]) => query ?
     objects.filter(o=>targetIds.has(o.id)&&o.zones.includes(query.zone)).length : 0
   function snapshot(events=0,objects=sample(),pairs=contacts()) {
-    return {tick,events,time:performance.now(),inZone:count(objects),elapsed:hold.elapsed,objects,contacts:pairs,inputs:inputs.slice(),
+    // Capture physical witnesses independently of the rule tree and HUD counts.
+    const measured=objects.map((o,i)=>{
+      const item=items[i]
+      const colliders=o.colliders.map((part,j)=>{
+        const c=item.colliders[j]
+        const q=part.present?c.rotationWrtParent():null
+        return {...part,sensor:part.present?c.isSensor():null,localOrientation:q?[q.x,q.y,q.z,q.w]:null}
+      })
+      return {...o,colliders,sleeping:item.body.isValid()?item.body.isSleeping():null,
+        zoneParts:sensors.map(({collider})=>item.colliders.map(c=>
+          o.enabled&&collider.intersectsShape(c.shape,c.translation(),c.rotation())))}
+    })
+    return {tick,events,time:performance.now(),inZone:count(objects),elapsed:hold.elapsed,objects:measured,
+      contacts:pairs,contactCount:pairs.length,inputs:inputs.slice(),actionCount:inputs.length,
       impacts:interaction.impacts,pushes:interaction.pushes,
-      sensors:sensors.map(({zone,collider})=>({id:zone.id,center:xyz(collider.translation()),size:zone.size,
-        enabled:collider.isEnabled(),sensor:collider.isSensor()}))}
+      sensors:sensors.map(({zone,collider})=>{
+        const q=collider.rotation(),h=collider.halfExtents()
+        if(!h)throw Error('检测区形状无效 '+zone.id)
+        return {id:zone.id,center:xyz(collider.translation()),size:[2*h.x,2*h.y,2*h.z],
+          orientation:[q.x,q.y,q.z,q.w],enabled:collider.isEnabled(),sensor:collider.isSensor()}
+      })}
   }
   let inZone = count(sample())
   const frames = observe ? [snapshot()] : []

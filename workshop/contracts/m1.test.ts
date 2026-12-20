@@ -48,7 +48,9 @@ describe('M1 authoring',()=>{
     const definitions = schema.definitions
     for (const name of ['behavior','condition'] as const) {
       const category=name==='behavior'?'behavior':'rule'
-      expect(findCapabilities(category).map(c=>c.id).sort()).toEqual([...definitions[name].properties.type.enum].sort())
+      // The predicate envelope carries a separate capability ID. It has no built-in implementation.
+      const wrappers = name==='condition' ? ['predicate'] : []
+      expect([...findCapabilities(category).map(c=>c.id),...wrappers].sort()).toEqual([...definitions[name].properties.type.enum].sort())
     }
     expect(findCapabilities('object').map(c=>c.id+'@'+c.version).sort())
       .toEqual([...schema.properties.objects.items.properties.prefab.enum].sort())

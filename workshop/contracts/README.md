@@ -2,6 +2,29 @@
 
 本目录是受保护的基座，不属于制关写区。五个 `*.schema.json` 是 JSON Schema draft-07；`$id` 用作离线标识符，不访问网络。第三方工具应将五份同时按 `$id` 注册（共用 Solution 的 ID、修订、种子与输入定义），再做引用和语义校验；只用 Schema 不等于完成联调。`validate.ts` 适用于 Vite 和 tsx，不导入 Node 文件 API、解法实例、断言库或测试数据。`cli.ts` 仅 Node 使用。
 
+## R10 · 查询已装配能力与验证引用
+
+在 workshop 目录运行以下命令。公开包用 `npm run workshop -- list rule hold@1` 及 `npm run workshop -- refs <level.json>`，把路径换成写区内的文件。
+
+```powershell
+node --import tsx contracts/author.ts list
+node --import tsx contracts/author.ts list rule hold@1
+node --import tsx contracts/author.ts refs contracts/examples/level.json
+node --import tsx contracts/author.ts list rule hold@2
+```
+
+前三条成功退出。最后一条是未知版本反例，预期退出 1 并报 `E_CAPABILITY`。关键词允许模糊匹配，完整 `ID@主版本` 按大小写精确查找。七类为 scene、object、material、behavior、interaction、rule、feedback。空单位表示无单位，空状态或事件列表表示未单独声明。对象的 ID、标签、刚体类型和行为列表由 Level 结构定义，颜色归 solid。单独校验 Capability 描述符只证明格式和引用合法，不能安装代码。
+
+`refs` 先完成 Level 校验，返回 ref、category 和引用路径 paths，依赖沿用引入它的路径。例中 rock@1 经 ball@1 使用 solid@1，drag@1 使用 pointer@1。缺省组件版本沿用 1，场景和模板始终写完整引用。冲突按同一对象检查，另一个对象可以使用其他手势。此表仅说明已装配和引用情况，完整交付还须另验美术许可、资源、实际输入和画面。
+
+### 受信谓词接口与 E02 复核
+
+生产追加清单 `contracts/assembly.ts` 当前为空。仅基座维护者在获准扩展时可追加经审查的静态导入及新 ID。包遵循 `contracts/predicates.ts` 的 PredicatePackage，提供主版本、说明、来源、许可、依赖、冲突、状态、参数与同步布尔函数 evaluate。禁止覆盖旧 ID、引入外部依赖、环境读取及写入世界。纯度需代码审查，冻结输入无法隔离任意 JavaScript。关卡不能指定模块路径或提供实现。
+
+Level 的扩展节点必须同时给出 `type="predicate"`、id、version、target 和 params。当前生产版会拒绝所有此类引用。参数只接受布尔或有限数值，数值须声明单位和闭区间。无默认值即必填。校验及执行共用同一约束，有默认值时仅为调用补齐，不改写数据。函数只收到目标声明字段的冻结副本及参数。可选字段有 position、rotation、velocity、angularVelocity、alive、dragging、locked。规则详情 actual 给出本步实测值，expected 给出 ref 和生效参数。松手、保持、中断与一次结算仍由公共解释器负责。
+
+在源码工作区执行 `node node_modules/vitest/vitest.mjs run contracts/e02.test.ts contracts/predicates.test.ts`。测试构建单独替换静态清单，检查双向判定、原始物理步、非法参数、依赖环及旧语义，并在内存比对两份规则构建的输入图。发布时还要分别核对正式、观测和公开工具整包，排除测试夹具及其标识。这里的测试不构成实际 B 类制关或正式验收。
+
 ## M1 体验稿新增参数
 
 - `angle.axis="up"` 以物体局部 +Y 与世界 +Y 的实际夹角判断直立程度。目标角为 0–180°，容差含边界。绕竖直方向转动不影响直立判定，原 x、y、z 轴判定保留。

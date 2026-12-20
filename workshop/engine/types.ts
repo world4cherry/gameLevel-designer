@@ -27,6 +27,7 @@ export type Comparison = {
   value:number|boolean|[number, number], tolerance?:number
 }
 export type Condition = Versioned & (
+  | {type:'predicate', id:string, version:number, target:string, params:Record<string,number|boolean>}
   | {type:'hold', seconds:number, child:Condition}
   | {type:'all'|'any', children:Condition[]}
   | {type:'not', child:Condition}
