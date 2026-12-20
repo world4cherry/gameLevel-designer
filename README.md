@@ -1,6 +1,8 @@
 # gameLevel-designer · AI 互动游戏工坊
 
-**当前进度 · 任务计划修订 17**　以 `26e21c9` 为基线，已执行到 3.7。作者可按签发任务在隔离区新建和返修，接收方复算后列入待集成。当前仅作工程演练，第四批待确认。继续暂缓 M0 收尾、P01 和新关卡。
+**当前进度 · 任务计划修订 18**　正式基线 `246158bc52`。[第三批正式版复评](reports/r11-clean-246158b.md) · [第四批需求及验收](17-第四批制作与审批需求验收.md)。本轮实施至 4.4，限隔离工程演练。继续暂缓 M0 收尾、P01 和新关卡。
+
+[第四批验收报告](reports/r11-stage44.md) · [证据索引](reports/r11-stage44.json) · [审批与恢复](workshop/tools/HANDOFF-APPROVAL.md) · [拟提交清单](reports/r11-stage44-commits.md)
 
 [第三批验收报告](reports/h10-stage3.md) · [证据登记](reports/h10-stage3.json) · [四份交件快照](reports/h10-inbox.html) · [交接运行手册](workshop/H10.md)
 
