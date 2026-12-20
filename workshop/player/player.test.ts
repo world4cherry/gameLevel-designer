@@ -137,6 +137,7 @@ it.each([
       pointerType:'touch',pointerId:1,isPrimary:true,button:0,clientX:200,clientY:400
     }))
   }
+  Object.assign(item,{alive:true,wander:{},click:{action:'eliminate'}})
   touch('pointerdown',from)
   expect(input.pressed).toBe(item)
   expect(sim.click).not.toHaveBeenCalled()
@@ -144,9 +145,40 @@ it.each([
   touch('pointerup',to)
   expect(input.pressed).toBeUndefined()
   expect(sim.click).toHaveBeenCalledTimes(clicks)
+  expect(input.missed).toBe(!clicks)
   if(clicks)expect(sim.click).toHaveBeenCalledWith(item)
   controller.abort()
   disposeTrees([scene])
+})
+
+it('limits miss feedback to a short tap on a moving elimination target',()=>{
+  const {item,sim,pointer,input,ui,controller}=fixture(false)
+  const clock=vi.spyOn(performance,'now').mockReturnValue(100)
+  try{
+    const original=ui.pick
+    const miss=(end='pointerup',x=1)=>{
+      ui.pick=original
+      pointer('pointerdown')
+      expect(input.missed).toBe(false)
+      ui.pick=()=>({...item})
+      pointer(end,x)
+      return input.missed
+    }
+    Object.assign(item,{alive:true,click:{action:'eliminate'}})
+    expect(miss()).toBe(false)
+    Object.assign(item,{wander:{}})
+    expect(miss('pointercancel')).toBe(false)
+    expect(miss('pointerup',12)).toBe(false)
+    expect(miss()).toBe(true)
+    clock.mockReturnValue(1000)
+    expect(input.missed).toBe(false)
+    expect(miss()).toBe(true)
+    expect(miss('pointercancel')).toBe(false)
+    expect(miss()).toBe(true)
+    controller.abort()
+    expect(input.missed).toBe(false)
+    expect(sim.click).not.toHaveBeenCalled()
+  }finally{clock.mockRestore()}
 })
 
 it('rejects releases when the pressed object moved away or became occluded',()=>{

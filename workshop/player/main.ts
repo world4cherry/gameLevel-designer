@@ -132,8 +132,11 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
       collection&&sim.targets.length?1-sim.count/sim.targets.length:sim.hold.elapsed/Math.max(1,sim.hold.ticks)
     const guide=ui.guide
     if(undo)undo.disabled=!sim.moves||!!input.pressed||clock.presenting
+    const clearing=sim.targets.length>0&&!sim.count
+      ?input.pressed?.dragging?'请松手':'保持清空…'
+      :''
     const hint=clock.presenting?(total?'已消灭　'+eliminated+' / '+total:'目标达成！'):
-      rail?'已移开 '+(sim.targets.length-sim.count)+' / '+sim.targets.length+'　·　'+sim.moves+' 步':
+      rail?'已移开 '+(sim.targets.length-sim.count)+' / '+sim.targets.length+'　·　'+sim.moves+' 步'+(clearing?'　'+clearing:''):
       pushLift&&input.gesture==='pending'?'继续按住拿起':
       pushLift&&input.gesture==='push'?'推动中　·　松手停止施力':
       guide?.state==='snap'?'已对准　·　松手归位':
@@ -145,6 +148,7 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
       collection&&sim.targets.length?(input.pressed?.dragging?'移到警戒线外再松手':'已移开　'+(sim.targets.length-sim.count)+' / '+sim.targets.length):
       input.pressed?.dragging?'松开手指':
       clearance?sim.count?'区内剩余　'+sim.count+' / '+sim.targets.length:'保持在区域外…':
+      total&&input.missed?'已消灭　'+eliminated+' / '+total+'　·　错过了，试试轻点':
       total>1&&eliminated===total-1&&sim.items.some(o=>o.alive&&o.wander&&(o.wander.lastSpeed??0)>o.wander.speed)?
         '已消灭　'+eliminated+' / '+total+'　·　最后一个加速了！':
       total?'已消灭　'+eliminated+' / '+total:sim.hold.elapsed?'保持当前状态…':'挑战中'

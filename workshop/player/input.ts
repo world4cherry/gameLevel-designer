@@ -70,7 +70,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     const r=viewport()
     return r.left!==basis.left||r.top!==basis.top||r.width!==basis.width||r.height!==basis.height
   }
-  let received=0
+  let received=0,missUntil=0
   const samples:{type:string,tick:number,time:number,x:number,y:number,hitId:string|null,capturedId:string|null,
     seq:number,receivedAt:number,captured:ReturnType<NonNullable<typeof ui.center>>|null,
     gesture:'camera'|'drag'|'click'|Action['mode']|null,orbit:{yaw:number,pitch:number,zoom:number}|null,
@@ -106,6 +106,8 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     return current
   }
   function cancel(e?:PointerEvent){
+    // A normal pointerup also generates lostpointercapture after clear().
+    if(!e)missUntil=0
     if(!e||camera?.owns(e.pointerId)){
       if(e) record(e)
       camera?.cancel()
@@ -168,6 +170,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
       return
     }
     if(!e.isPrimary&&!camera?.active) return
+    missUntil=0
     const point=new Vector3()
     const item=ui.pick(e,point)
     if(camera?.active || !item || item.locked || !(item.drag||item.click)){
@@ -321,9 +324,13 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
       sim.release(item)
       effects.play('drop')
       if(item.locked) effects.burst(e.clientX,e.clientY)
-    }else if(item.click&&Math.hypot(x-e.clientX,y-e.clientY)<=10 && ui.pick(e)===item && sim.click(item)){
-      effects.play('hit')
-      effects.burst(e.clientX,e.clientY)
+    }else if(item.click&&Math.hypot(x-e.clientX,y-e.clientY)<=10){
+      if(ui.pick(e)!==item){
+        if(item.alive&&item.wander&&item.click.action==='eliminate')missUntil=performance.now()+800
+      }else if(sim.click(item)){
+        effects.play('hit')
+        effects.burst(e.clientX,e.clientY)
+      }
     }
   }
   canvas.addEventListener('pointerdown',start,{signal})
@@ -353,6 +360,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     return a?.mode==='pending'?Math.min(1,(performance.now()-a.since)/waitMs):0
   }
   return {cancel,sync,samples,get received(){return received},get pressed(){return press?.item},
+    get missed(){return missUntil>performance.now()},
     get gesture(){return press?.action?.mode??'idle'},
     get carryPointer(){
       const a=press?.action
