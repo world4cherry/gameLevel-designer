@@ -7,6 +7,9 @@ import {join,resolve} from 'node:path'
 import assert from 'node:assert/strict'
 
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim()
+if(process.argv.length>2){
+  await import('./kit-pack.mjs')
+}else{
 mkdirSync('../.cache',{recursive:true})
 const run=mkdtempSync(resolve('../.cache/operator-')),base=join(run,'author')
 console.log(base)
@@ -27,7 +30,8 @@ copy('contracts/README.md','public/contracts.md')
 copy('contracts/registry.json','public/registry.json')
 copy('../art-review/catalog/assets.json','public/catalog/assets.json')
 copy('../production/levels/lab/1','public/levels/lab/1')
-json('public/origin.json',{commit:git('rev-parse','HEAD'),dirty:!!git('status','--porcelain','--','.','../production')})
+json('public/origin.json',{commit:git('rev-parse','HEAD'),dirty:!!git('status','--porcelain','--','.','../production')||
+  !git('ls-files','index.html')})
 json('package.json',{name:'workshop-operator',version:JSON.parse(readFileSync('package.json')).version,
   type:'module',private:true,scripts:{workshop:'node tools/workshop.mjs'}})
 buildSync({entryPoints:['tools/workshop.ts','tools/replay.ts'],bundle:true,platform:'node',
@@ -41,3 +45,4 @@ const protectedPaths=['public','tools','node_modules','dist','dist-test','packag
 for(const path of protectedPaths)protect(join(base,path))
 console.log(execFileSync(process.execPath,['tools/hash.mjs',base,join(run,'public.tsv'),...protectedPaths],
   {encoding:'utf8',env:{...process.env,CHECK:'0'}}))
+}

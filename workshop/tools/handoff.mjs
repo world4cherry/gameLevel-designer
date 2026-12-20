@@ -4,6 +4,9 @@ import {buildSync} from 'esbuild'
 import {chmodSync,cpSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,writeFileSync,lstatSync,openSync,closeSync} from 'node:fs'
 import {resolve,join} from 'node:path'
 import {execFileSync,spawnSync} from 'node:child_process'
+if(process.argv.length>2){
+  await import('./kit-pack.mjs')
+}else{
 const root=resolve('../.cache')
 mkdirSync(root,{recursive:true})
 const run=mkdtempSync(join(root,'m1-handoff-')),base=join(run,'author'),kit=join(base,'public')
@@ -71,3 +74,4 @@ const receipt={digest,created:new Date().toISOString(),catalogSelectionBytes:sel
   positive:['list','edit','validate','choose','compose','check','preview both packages','byte comparison','protected manifest']}
 writeFileSync(join(run,'receipt.json'),JSON.stringify(receipt,null,2)+'\n')
 console.log(receipt)
+}
