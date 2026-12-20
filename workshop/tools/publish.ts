@@ -134,10 +134,10 @@ export async function publish(command:string,args:string[],root:string){
   }
   process.env.SHOWCASE='0'
   const serverPath='./serve.mjs'
-  const {preview}=await import(serverPath)
+  const {preview,browserReady}=await import(serverPath)
   const server:Server=preview('dist',0,[id,String(revision)],undefined,nav,levels)
   try{
-    await once(server,'listening')
+    await browserReady(server)
     const address=server.address()
     if(!address||typeof address==='string')throw Error('E_SERVER /port')
     const url='http://127.0.0.1:'+address.port+'/'+query

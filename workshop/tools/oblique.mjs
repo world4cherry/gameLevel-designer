@@ -1,8 +1,7 @@
 // I31: reproduce the pictured corner with a test-only initial layout. Use
 // browser input for the camera and both kinds of motion. No runtime mutation.
 import {chromium} from 'playwright'
-import {once} from 'node:events'
-import {preview} from './serve.mjs'
+import {preview,browserReady} from './serve.mjs'
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 
@@ -10,7 +9,7 @@ const out='evidence/oblique-'+Date.now()
 mkdirSync(out,{recursive:true})
 console.log(out)
 const server=preview('dist-test')
-await once(server,'listening')
+await browserReady(server)
 const browser=await chromium.launch({channel:'msedge'})
 const rev=process.argv.includes('--phase2')?2:3
 const fixture=JSON.parse(readFileSync('../production/levels/interaction/'+rev+'/level.json','utf8'))

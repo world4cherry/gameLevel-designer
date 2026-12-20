@@ -2,11 +2,10 @@
 // here checks the diagnostics UI contract and does not count as T01 evidence.
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
-import {once} from 'node:events'
 import {mkdirSync,mkdtempSync,readFileSync,readdirSync,writeFileSync} from 'node:fs'
 import {relative,sep} from 'node:path'
 import {chromium} from 'playwright'
-import {preview} from './serve.mjs'
+import {preview,browserReady} from './serve.mjs'
 
 const [release='dist',observe='dist-test']=process.argv.slice(2)
 mkdirSync('evidence',{recursive:true})
@@ -20,7 +19,7 @@ const save=(name,data)=>writeFileSync(dir+'/'+name+'.json',JSON.stringify(data,n
 async function serve(path){
   if(server)server.close()
   server=preview(path)
-  await once(server,'listening')
+  await browserReady(server)
 }
 async function load(name,id,revision){
   const origin='http://127.0.0.1:'+server.address().port

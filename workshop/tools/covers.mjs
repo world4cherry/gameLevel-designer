@@ -1,11 +1,10 @@
 // Generate covers from the release build and check that the public UI loads without a test interface.
 import {chromium} from 'playwright'
-import {preview} from './serve.mjs'
-import {once} from 'node:events'
+import {preview,browserReady} from './serve.mjs'
 import assert from 'node:assert/strict'
 import {mkdirSync,writeFileSync} from 'node:fs'
 const server=preview('dist')
-await once(server,'listening')
+await browserReady(server)
 const out='evidence/screens-'+Date.now()
 mkdirSync(out,{recursive:true})
 console.log(out)

@@ -1,10 +1,9 @@
 // Development integration checks. No production levels are written or modified here.
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
-import {once} from 'node:events'
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
-import {preview} from './serve.mjs'
+import {preview,browserReady} from './serve.mjs'
 import {preflight} from './preflight.mjs'
 
 const dir = 'evidence/basics-'+Date.now()
@@ -13,7 +12,7 @@ console.log(dir)
 const browser = await chromium.launch({channel:'msedge'})
 const servers = [preview('dist'),preview('dist-test')]
 const [release,test] = await Promise.all(servers.map(async s=>{
-  await once(s,'listening')
+  await browserReady(s)
   return 'http://127.0.0.1:'+s.address().port+'/'
 }))
 const results = {browser:browser.version(),cases:[]}

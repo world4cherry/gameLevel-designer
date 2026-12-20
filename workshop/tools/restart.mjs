@@ -1,12 +1,11 @@
 // Revisit the same revision after a real solution. Never assign game state.
 import {chromium} from 'playwright'
-import {once} from 'node:events'
-import {preview} from './serve.mjs'
+import {preview,browserReady} from './serve.mjs'
 import {drive,recorder} from './replay-browser.ts'
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const server=preview('dist-test')
-await once(server,'listening')
+await browserReady(server)
 const browser=await chromium.launch({channel:'msedge'})
 const out='evidence/restart-'+Date.now()
 mkdirSync(out)

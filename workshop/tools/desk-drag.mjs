@@ -1,9 +1,8 @@
 // Reproduce the cup-first drag with native input. Only read the observation build.
 import {chromium} from 'playwright'
-import {once} from 'node:events'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {preview} from './serve.mjs'
+import {preview,browserReady} from './serve.mjs'
 
 const dir='evidence/desk-drag-'+Date.now()
 const phase2=!process.argv.includes('--legacy')
@@ -14,7 +13,7 @@ const revision=highCarry?6:vertical?4:phase2?3:2
 mkdirSync(dir,{recursive:true})
 console.log(dir)
 const server=preview('dist-test')
-await once(server,'listening')
+await browserReady(server)
 const browser=await chromium.launch({channel:'msedge'})
 try{
  for(const touch of [false,true]){

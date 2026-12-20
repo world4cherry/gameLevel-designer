@@ -5,7 +5,29 @@ import {readFile} from 'node:fs/promises'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {once} from 'node:events'
+import {randomInt} from 'node:crypto'
 import assert from 'node:assert/strict'
+
+// Windows can allocate a low port (e.g. 6666) that browsers refuse before
+// loading a page. Finalize a dynamic binding before anyone sees the URL.
+// A user-specified port is never changed. No navigation or trial is retried.
+export async function browserReady(server,requested=0){
+ await once(server,'listening')
+ const address=server.address()
+ if(requested!==0||!address||typeof address==='string'||address.port>=16384)return
+ const closed=once(server,'close')
+ server.close()
+ await closed
+ for(let attempt=1;attempt<=12;attempt++){
+  try{
+   server.listen(randomInt(49152,65536),address.address)
+   await once(server,'listening')
+   return
+  }catch(error){
+   if(error.code!=='EADDRINUSE'||attempt===12)throw error
+  }
+ }
+}
 
 const base=Number(process.env.PORT??4183)
 export function preview(build,port=0,first,indexHtml,navigation,levelRoot) {
@@ -60,17 +82,19 @@ if(cli && process.argv[2]==='--play'){
  const selection=process.argv[3]
  assert(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}@[1-9][0-9]*$/.test(selection),'--play <id>@<revision>')
  const server=preview('dist',base,selection.split('@'))
- await once(server,'listening')
+ await browserReady(server,base)
  console.log('http://127.0.0.1:'+server.address().port+'/')
 }else if(cli){
  for(const [port,build] of [[base,'dist'],[base+1,'dist-test']]){
   if(process.argv[2]!=='--check'){
-   preview(build,port).on('listening',()=>console.log(`${build}: http://127.0.0.1:${port}/`))
+   const live=preview(build,port)
+   await browserReady(live,port)
+   console.log(`${build}: http://127.0.0.1:${live.address().port}/`)
    continue
   }
   const server=preview(build)
   try{
-   await once(server,'listening')
+   await browserReady(server)
    const get=async(path,status=200)=>{
     const response=await fetch('http://127.0.0.1:'+server.address().port+path)
     assert.equal(response.status,status,path)

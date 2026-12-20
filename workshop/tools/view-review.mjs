@@ -5,10 +5,9 @@ const dir='evidence/view-review-'+Date.now()
 mkdirSync(dir,{recursive:true})
 console.log(dir)
 import {chromium} from 'playwright'
-import {once} from 'node:events'
-import {preview} from './serve.mjs'
+import {preview,browserReady} from './serve.mjs'
 const server=preview('dist-test')
-await once(server,'listening')
+await browserReady(server)
 const b=await chromium.launch({channel:'msedge'})
 try {
 const p=await b.newPage({viewport:{width:1280,height:720},deviceScaleFactor:2})

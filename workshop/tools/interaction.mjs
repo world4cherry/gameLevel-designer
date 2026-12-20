@@ -1,7 +1,6 @@
 // Run the public experiment and authored revisions using browser input only.
 import {chromium} from 'playwright'
-import {once} from 'node:events'
-import {preview} from './serve.mjs'
+import {preview,browserReady} from './serve.mjs'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 
@@ -11,7 +10,7 @@ const vertical=phase2&&!process.argv.includes('--phase2')
 mkdirSync(out,{recursive:true})
 console.log(out)
 const server=preview('dist-test')
-await once(server,'listening')
+await browserReady(server)
 const browser=await chromium.launch({channel:'msedge'})
 try{
  for(const touch of [false,true]){

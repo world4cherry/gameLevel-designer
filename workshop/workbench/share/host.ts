@@ -1,5 +1,4 @@
 import {createServer,type Server,type ServerResponse} from 'node:http'
-import {once} from 'node:events'
 import {resolve,extname} from 'node:path'
 import {isIPv4} from 'node:net'
 import {file,sha} from '../catalog/manifest'
@@ -18,8 +17,10 @@ export function legacyNavigation(res:ServerResponse){
   return send(res,'navigation.json','')
 }
 export async function listen(server:Server,host:string,port:number){
+  const modulePath='../../tools/serve.mjs'
+  const {browserReady}=await import(modulePath)
   server.listen(port,host)
-  await once(server,'listening')
+  await browserReady(server,port)
   const addr=server.address()
   if(!addr||typeof addr==='string')throw Error('启动本机站点失败')
   return 'http://'+host+':'+addr.port

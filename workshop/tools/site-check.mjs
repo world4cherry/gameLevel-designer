@@ -1,7 +1,6 @@
 // Verify the assembled current site in isolation, including its actual links.
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
-import {once} from 'node:events'
 import {mkdtempSync,readFileSync,writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {chromium} from 'playwright'
@@ -18,14 +17,14 @@ assert(current.length&&new Set(current).size===current.length&&current.includes(
 
 const routes=current.map(key=>key.split('@')).map(([id,v])=>'?id='+id+'&v='+v)
 process.env.LEVELS=resolve(site,'levels')
-const {preview}=await import('./serve.mjs')
+const {preview,browserReady}=await import('./serve.mjs')
 const out=mkdtempSync('evidence/site-')
 console.log(out)
 const record={digest,visits:[],requests:[],errors:[],ok:false}
 const server=preview(site)
 let browser
 try{
-  await once(server,'listening')
+  await browserReady(server)
   const origin='http://127.0.0.1:'+server.address().port
   for(const path of allowed){
     const response=await fetch(origin+(path==='/index.html'?'/':path))

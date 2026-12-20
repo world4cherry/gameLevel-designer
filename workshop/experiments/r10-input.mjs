@@ -1,15 +1,14 @@
 // Supplementary R10 experience observations. Never part of the 41-case denominator.
 import {chromium} from 'playwright'
-import {once} from 'node:events'
 import {mkdtempSync,readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {tsImport} from 'tsx/esm/api'
-import {preview} from '../tools/serve.mjs'
+import {preview,browserReady} from '../tools/serve.mjs'
 const {drive,recorder}=await tsImport('../tools/replay-browser.ts',import.meta.url)
 const out=mkdtempSync('evidence/r10-input-')
 console.log(out)
 const server=preview('dist-test')
-await once(server,'listening')
+await browserReady(server)
 const browser=await chromium.launch({channel:'msedge'})
 const results=[]
 try{

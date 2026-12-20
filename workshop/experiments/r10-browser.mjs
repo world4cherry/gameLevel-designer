@@ -2,9 +2,8 @@
 import assert from 'node:assert/strict'
 import {mkdirSync,mkdtempSync,writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
-import {once} from 'node:events'
 import {chromium} from 'playwright'
-import {preview} from '../tools/serve.mjs'
+import {preview,browserReady} from '../tools/serve.mjs'
 import {drive,recorder} from '../tools/replay-browser.ts'
 import {approvalRoot,loadApproval} from '../tools/approval.ts'
 import {startDesk} from '../workbench/server.ts'
@@ -30,7 +29,7 @@ async function checkSite(token){
   const a=loadApproval(token),site=resolve(approvalRoot(token),'site')
   const server=preview(site)
   active.push(server)
-  await once(server,'listening')
+  await browserReady(server)
   const origin='http://127.0.0.1:'+server.address().port
   await verify(origin,site)
   for(const path of ['/api/state','/diagnose/','/levels/L01/6/solution.json','/levels/L01/6/preview.webp','/levels/L01/5/level.json'])
