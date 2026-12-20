@@ -4,7 +4,20 @@
 
 ## R10 · 查询已装配能力与验证引用
 
-在 workshop 目录运行以下命令。公开包用 `npm run workshop -- list rule hold@1` 及 `npm run workshop -- refs <level.json>`，把路径换成写区内的文件。
+以下为仓库开发者命令，在 workshop 目录执行。公开包作者只用发放的 `author-run.mjs`，详见[作者指引和一页设计单](AUTHOR.md)。`list` 保留原描述符数组，`search` 附命中字段和限制，`inspect` 检查同对象依赖与冲突，`assets` 单列素材。能力表来自当前静态装配，检索词和建议不参与装配。预审 `assess` 只给分类建议。
+
+### 既有任务复盘（开发侧）
+
+以 L01 第 6 修订的中文指令作案例，目录依据为同一候选的静态装配。依赖实际输入、松手和持续稳定，假设默认视角可看清目标。A 类建议限现有能力及已批准资源，范围和预算由接收方核验。候选验证见 `author-guide.test.ts`。不将此复盘作为新任务的独立生产记录。
+
+| 编号与要求 | 能力与依据 | 正反验证 | 反馈和纠错 |
+|---|---|---|---|
+| 1 三本书横排对齐，顺序不限 | drag@1、row@1，按 X 排序 | 换序后整齐可过，错行应拒绝。查深度差、间距与姿态 | 对齐后显示完成，移出即回退，可继续推齐 |
+| 2 笔入筒 | drag@1、snap@1、at@1、angle@1 | 正确入筒，近筒或姿态不符不计。查位置和角度 | 显示两笔进度，偏差时重新拿起 |
+| 3 杯放垫 | drag@1、snap@1、at@1、angle@1 | 杯到位且直立，缺杯或手托不胜。查中心和倾角 | 识别垫位，重新放置 |
+| 4 长按拿起并完成整理 | hold@1、all@1、targetsValid@1、allReleased@1、still@1 | 单指或鼠标长按提起，全部释放并静止保持才结算。中断后重新计时 | 指令和长按进度帮助辨识推提，可重放和重置 |
+
+无提示观察重点是玩家能否区分推动和提起、理解横排无需指定书位、主动纠正被挡物。增大横排容差会降低操作难度，需反测过宽导致的误判。体验意见未采集，不代替人工签收。
 
 ```powershell
 node --import tsx contracts/author.ts list
@@ -104,6 +117,6 @@ node --import tsx contracts/cli.ts Level $third
 
 - **Capability** 支持单条和目录解析，数组作为封闭目录检查重复、未知引用、依赖环和冲突。描述符不能注册可执行代码。`parameters` 记录类型、单位、默认值及范围，`default:null` 表示无固定默认值。必填项以 Level Schema 为准。七类内置能力及程序化几何来源见 `registry.json`，内部使用标识不授予第三方发布权。`railway@1` 和 `rock@1` 是产品示例的 `studio@1` 和 `ball@1` 兼容别名，不含专关行为。
 - **Level** 使用米、千克、秒，Y 向上、XZ 拖动，全尺寸三元组、球等径。初始内置能力省略 `version` 表示 1。默认尺寸见模板 `geometry.size`，书本为 `[1,0.2,1.4]`，其余为 `[1,1,1]`。默认颜色 `#ff784e`、质量 1、摩擦 0.6、弹性 0.2、阻尼 1。默认锁旋转，`pushLift` 默认开放旋转。对象与区域共用 ID 空间。固定 1/60 秒，物理后先标记失效和复位，再采样、判条件、连续计时、单次结算和反馈。暂停冻结，中断清零。检测按碰撞体相交、按对象去重，不以中心点代替。运行行为还需要实测。
-- **Solution**：与后两种文档一样，必须提供第三参 Level（`E_CONTEXT`），核对 `levelId/revision/seed`。按顺序 `click/down/move/up/wait`，等待不带位置，其他动作只能给对象 `target` 或屏幕 CSS px 的 `x,y`。按下后方可移动、抬起；标准解不留悬空按压。`durationMs`、单步和全局 `timeoutMs` 都显式填写。预算不足是可执行的超时负例，不能判 Schema 错；执行器必须按真实时钟判超时失败。连续移动由输入端插值，T02 的实际轨迹、时长和命中另行留证。
+- **Solution**：与后两种文档一样，必须提供第三参 Level（`E_CONTEXT`），核对 `levelId/revision/seed`。按顺序 `click/down/move/up/wait`，等待不带位置，其他动作可给对象 `target`、屏幕 CSS px 的 `x,y` 或世界坐标 `world`，点击还可用 `repeat: true` 重用上次按下点。按下后方可移动、抬起；标准解不留悬空按压。`durationMs`、单步和全局 `timeoutMs` 都显式填写。预算不足是可执行的超时负例，不能判 Schema 错；执行器必须按真实时钟判超时失败。连续移动由输入端插值，T02 的实际轨迹、时长和命中另行留证。
 - **Acceptance**：单文件只有一种 `source`（`author` 或 `independent`），`initial:reset`，可空步骤或保持按下，`observeMs` 观察；`expected.raw` 为原始数值/布尔量，数值按绝对容差、布尔量精确匹配，另验 `settlements`。缺量不可通过。该标记不能代替独立仓库权限隔离。
 - **Report**：一局一条。`caseId` 可为执行器的解法/故障实验编号；反例报告用 `validateCaseReport(report,level,acceptance)` 或 CLI 第四个参数额外校验用例归属。`input` 是实际输入记录，可带对象 `target/hitId` 或空命中 null。允许保留运行器扩展观测量；不执行其中内容。通过要求非空证据路径及空错误码，其余结果给错误码。`manual` 和 `failures` 是字符串历史，不得因重试删除。校验器不访问证据文件、不重算构建清单、不复判结果、不代签；集成和独立测试需核实路径、哈希、真实输入与原始量后再作阶段结论。

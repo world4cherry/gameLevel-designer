@@ -1,19 +1,10 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { capabilities, capabilityReferences, ContractError, validate } from './validate'
-export {capabilityReferences}
+import { resolve } from 'node:path'
+import { capabilityReferences, ContractError, validate } from './validate'
+import {assessDesign, findCapabilities, inspectCombination, searchAssets, searchCapabilities} from './author-guide'
+export {capabilityReferences, findCapabilities, inspectCombination, searchAssets, searchCapabilities}
 import type { Level, Spec } from '../engine/types'
-
-export function findCapabilities(category = '*', term = '') {
-  const word = term.trim().toLowerCase()
-  const exact=/^[\w.-]+@\d+$/.test(word)
-  const matches=capabilities().filter(c => (category === '*' || c.category === category) &&
-    (exact ? `${c.id}@${c.version}`===term.trim()
-      : `${c.id}@${c.version} ${c.description}`.toLowerCase().includes(word)))
-  if(exact&&!matches.length)throw new ContractError('Capability','/id','E_CAPABILITY',
-    `${category} ${term} 未装配，请按类别查询当前可用 ID 和主版本`)
-  return matches
-}
 
 type Fields = Partial<Omit<Spec, 'id' | 'physics'>> & {physics?: Partial<Spec['physics']>}
 export type Edit =
@@ -75,12 +66,32 @@ if (/\/author\.(ts|mjs|js)$/.test(import.meta.url) && process.argv[1] && pathToF
     const [op, a, b, out] = process.argv.slice(2)
     const json = (file:string) => JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''))
     if (op === 'list') console.log(JSON.stringify(findCapabilities(a,b),null,2))
+    else if (op==='search'&&!out)console.log(JSON.stringify(searchCapabilities(a,b),null,2))
+    else if (op==='inspect'){
+      // A separate public registry can describe a component but cannot load it.
+      // Legacy bundles may be deployed without an adjacent registry.
+      const file=new URL('registry.json',import.meta.url)
+      const declared=existsSync(file)?JSON.parse(readFileSync(file,'utf8'))
+        .map((c:{id:string,version:number})=>c.id+'@'+c.version):[]
+      const report=inspectCombination(process.argv.slice(3),declared)
+      console.log(JSON.stringify(report,null,2))
+      if(report.issues.length)process.exitCode=1
+    }
+    else if (op==='assets'&&a&&!b){
+      const catalog=resolve(process.env.CATALOG??'../art-review/catalog','assets.json')
+      console.log(JSON.stringify(searchAssets(json(catalog).assets,a),null,2))
+    }
+    else if (op==='assess'&&a&&!b){
+      const report=assessDesign(json(a))
+      console.log(JSON.stringify(report,null,2))
+      if(report.proposal!=='A')process.exitCode=1
+    }
     else if(op==='refs' && a)console.log(JSON.stringify(capabilityReferences(json(a)),null,2))
     else if (op === 'edit' && a && b && out) {
       const result = editObjects(json(a), json(b))
       writeFileSync(out, JSON.stringify(result,null,2)+'\n', {flag:'wx'})
       console.log(JSON.stringify({id:result.id, revision:result.revision, out}))
-    } else error('/', 'author.ts list [category] [term] | refs level.json | edit level.json edits.json new-level.json')
+    } else error('/', 'author list|search [category] [term] | inspect ID@major ... | assets keyword | assess design.json | refs level.json | edit level.json edits.json new-level.json')
   } catch (e) {
     console.error(e instanceof Error ? e.message : e)
     process.exitCode = 1
