@@ -4,7 +4,9 @@ import {sampleTarget} from './replay-browser'
 afterEach(()=>vi.unstubAllGlobals())
 it('waits out late phase drift for moving offsets while retaining the latest visible point',async()=>{
   // A turn at tick 13 makes the straight run eligible from tick 16.
-  // The next draw skips tick 17. No input or simulation is injected.
+  // The next draw skips tick 17. Its measured velocity is unchanged.
+  // After single steps 19 and 20, project to tick 22. Never aim at
+  // tick 16 using the aged interval, or use tick 18 itself to dispatch.
   const steps=[0,1,2,4,5,6,7,8,9,10,11,12,13,14,15,16,18,19,20,21,22]
   let index=10
   function read(){
@@ -19,6 +21,6 @@ it('waits out late phase drift for moving offsets while retaining the latest vis
     cb()
   })
   const r=await sampleTarget({id:'obj',shift:4,touch:true,tap:true,budget:2000})
-  expect(steps[index]).toBe(22)
-  expect(r).toMatchObject({visible:true,moving:true,xy:[100,100]})
+  expect(steps[index]).toBe(20)
+  expect(r).toMatchObject({visible:true,moving:true,xy:[102,100]})
 })

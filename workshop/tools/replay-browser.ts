@@ -59,9 +59,9 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
   const start=performance.now()
   if(shift||tap) await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
   let data=(window as any).observe(-1,-24)
-  let moving=false,changed=false
+  let moving=false,turnedAt:number|undefined
   let aim:number[]|undefined
-  let stable=0,last:[number,number]|undefined
+  let stable=0,last:[number,number]|undefined,lastTick:number|undefined
   while(data.visible[id]&&(shift||tap)){
     const [x,y]=data.screen[id]
     const previous=data.draws?.findLast((d:any)=>d.tick<data.tick&&d.visible[id])
@@ -90,21 +90,32 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
       // sample of uninterrupted motion. Never wait through occlusion.
       if(last&&Math.hypot(last[0]-dx,last[1]-dy)>.001){
         stable=0
-        changed=true
+        turnedAt=data.tick
       }
-      stable=gap===1?stable+1:0
+      // dx and dy are already normalized per tick. A two-tick draw
+      // with unchanged velocity is still a sample on the same line.
+      if(data.tick!==lastTick)stable=gap===1||gap===2?stable+1:0
+      lastTick=data.tick
       last=[dx,dy]
       // The display and fixed physics clocks drift relative to each other.
       // After a double step, sample early in the new sequence of single
       // steps. Near the end of that sequence a two-draw touch can advance
       // three ticks. Keep the ordinary path on displays with no such drift.
-      const recent=data.draws.slice(-22)
+      const recent=data.draws.slice(-22).filter((d:any,i:number,rows:any[])=>!i||rows[i-1].tick!==d.tick)
       const correction=recent.findLastIndex((d:any,i:number)=>i>0&&d.tick-recent[i-1].tick>1)
       const age=recent.length-1-correction
-      const inWindow=correction<0||age<=8
-      // Select a fresh straight section first. Allow uniform motion when
-      // no turn is observed, while keeping the entire step on its deadline.
-      if(inWindow&&stable>=4&&(changed||performance.now()-start>=500)&&performance.now()-data.draws.at(-1).time<6){
+      // Usually project from two single-step draws. A double step is
+      // itself a complete measurement over the projection interval, but
+      // only trust it after three measured intervals on a fresh line.
+      const sinceTurn=turnedAt===undefined?Infinity:data.tick-turnedAt
+      const measuredPair=gap===2&&sinceTurn>=6&&sinceTurn<=10
+      const singles=recent.at(-2)?.tick===data.tick-1&&recent.at(-3)?.tick===data.tick-2
+      const inWindow=measuredPair||singles&&(correction<0||age>=2&&age<=10)
+      // Prefer a measured turn. Extrapolating a long initial segment just
+      // before a waypoint can miss the exact offset even on a valid hit.
+      // Keep a quarter of the observation window for uniform motion.
+      const fallback=.75*Math.min(1200,budget)
+      if(inWindow&&stable>=4&&(turnedAt!==undefined||performance.now()-start>=fallback)&&performance.now()-data.draws.at(-1).time<6){
         // Browser touch takes about two rendering intervals. Use displacement
         // over that exact interval to avoid amplifying per-step rounding.
         const prev=data.draws.findLast((d:any)=>d.tick===data.tick-2)

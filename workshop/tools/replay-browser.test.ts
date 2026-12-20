@@ -5,16 +5,16 @@ import type {Trial} from './replay-core'
 
 afterEach(()=>vi.unstubAllGlobals())
 
-function render(points:number[],hiddenAt=-1){
+function render(points:number[],hiddenAt=-1,doubleAt=-1,repeat=false,lateUntil=0){
   let tick=1
-  const draws=points.map((x,tick)=>({tick,screen:{target:[x,200]},visible:{target:tick!==hiddenAt},time:0}))
+  const draws=points.map((x,tick)=>({tick:tick+(doubleAt>=0&&tick>=doubleAt?1:0),screen:{target:[x,200]},visible:{target:tick!==hiddenAt},time:0}))
   vi.stubGlobal('requestAnimationFrame',(fn:()=>void)=>{
     if(++tick>=points.length)throw Error('unexpected frame')
     fn()
   })
   vi.stubGlobal('window',{observe:()=>{
-    draws[tick].time=performance.now()
-    return {...draws[tick],draws:draws.slice(0,tick+1),input:[]}
+    draws[tick].time=performance.now()-(tick<lateUntil?10:0)
+    return {...draws[tick],draws:draws.slice(0,tick+1).flatMap(d=>repeat?[d,d]:[d]),input:[]}
   }})
   return ()=>tick
 }
@@ -30,6 +30,49 @@ it('uses the new direction after a turn and rejects an aim at a float rounding e
   expect(tick()).toBe(7)
   expect(p.xy).toEqual([57,200])
   expect(p.moving).toBe(true)
+})
+
+it('prefers a fresh direction over extrapolating the first straight segment after 500 ms',async()=>{
+  const tick=render([10,11,12,13,14,15,16,17,18,19,18,17,16,15])
+  vi.stubGlobal('performance',{now:()=>tick()*80})
+  const p=await sampleTarget({...request,budget:3500})
+  expect(tick()).toBe(13)
+  expect(p.xy).toEqual([13,200])
+})
+
+it('keeps a bounded fallback for uninterrupted motion',async()=>{
+  const tick=render(Array.from({length:20},(_,i)=>10+i))
+  vi.stubGlobal('performance',{now:()=>tick()*80})
+  const p=await sampleTarget({...request,budget:3500})
+  expect(tick()).toBeLessThan(16)
+  expect(p.xy).toEqual([10+tick()+2,200])
+})
+
+it('keeps measured velocity across a two-step draw but projects from two single draws',async()=>{
+  // Direction changes at draw 3. Draw 6 advances two ticks at the same
+  // velocity. The first two single draws after it are still on that line.
+  const tick=render([60,62,64,63,62,61,59,58,57,58,59,60,61],-1,6)
+  const p=await sampleTarget(request)
+  expect(tick()).toBe(8)
+  expect(p.xy).toEqual([55,200])
+})
+
+it('uses a full two-tick interval on an established new line before the next turn',async()=>{
+  const tick=render([60,62,64,63,62,61,60,59,58,56,55,54,53,54],-1,9,false,9)
+  expect((await sampleTarget(request)).xy).toEqual([54,200])
+  expect(tick()).toBe(9)
+})
+
+it('discards the old direction when a two-step draw contains a turn',async()=>{
+  const tick=render([60,62,64,63,62,61,62,63,64,65,66,67],-1,6)
+  expect((await sampleTarget(request)).xy).toEqual([68,200])
+  expect(tick()).toBe(10)
+})
+
+it('uses distinct physics ticks even when each tick is drawn twice',async()=>{
+  const tick=render([60,62,64,63,62,61,60,59],-1,-1,true)
+  expect((await sampleTarget(request)).xy).toEqual([58,200])
+  expect(tick()).toBe(6)
 })
 
 it('does not wait through occlusion or lead a stationary target',async()=>{
