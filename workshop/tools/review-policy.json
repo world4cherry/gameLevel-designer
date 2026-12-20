@@ -1,0 +1,5 @@
+{
+  "L01@6": {"random":false,"negative":["held-mug","misaligned-row","missing-mug"]},
+  "L02@6": {"random":false,"negative":["blocked-car","held-rock","partial-clear","return-before-clear"]},
+  "L03@6": {"random":true,"negative":["background","one-only","same-spot"]}
+}

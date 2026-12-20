@@ -1,8 +1,10 @@
+import {checkObservation} from './trace-audit'
 import {spawnSync,execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {existsSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs'
 import {parseArgs} from 'node:util'
-import {resolve} from 'node:path'
+import {resolve,basename} from 'node:path'
+import {jobStamp,loadApproval,approvalRoot,checkLive,runBinding,matchRun,checkSets,digest,type Approval} from './approval'
 import {production} from './production'
 import {options,uniqueOptions} from './replay-core'
 import required from './candidate-cases.json'
@@ -30,6 +32,19 @@ export function targets(scope:string):string[]{
 // Pin each revision before starting any browser. Missing files remain planned failures.
 export function schedule(args:string[],root:string){
   uniqueOptions(args)
+  if(args.includes('--approved')){
+    if(args.length!==3||args[0]!=='--all'||args[1]!=='--approved')throw Error('E_ARGS --all --approved <hash>')
+    const id=args[2],a=loadApproval(id)
+    const jobs:Job[]=[]
+    for(const m of a.members){
+      const add=(group:string,...extra:string[])=>jobs.push({id:m.id,rev:String(m.revision),group,
+        args:['--levels','evidence/approved/'+id+'/production/levels','--id',m.id,'--revision',String(m.revision),...extra]})
+      add('negative','--case','author','--mode','both')
+      for(let i=1;i<=3;i++)add('normal-'+i,'--case','solution','--mode','both',...(m.random?['--seed',String(41+i)]:[]))
+      add('offset','--case','solution','--mode','touch','--offset-x','4')
+    }
+    return {scope:'approved',jobs}
+  }
   const single=!args.includes('--all')
   if(single){
     if(!args.includes('--id')||!args.includes('--revision'))throw Error('E_ID /id /revision or --all')
@@ -67,9 +82,9 @@ export function evidenceRun(){
 }
 
 type Group=Omit<Job,'args'>&{path:string,exit:number,count:number,failed:string[][],errors:string[],digest:string,tree?:string}
-function runOne(job:Job,dir:string,index:number):Group{
+function runOne(job:Job,dir:string,index:number,approval?:Approval,nav?:string):Group{
   const runner=import.meta.url.endsWith('.mjs')?['tools/replay.mjs']:['--import','tsx','tools/replay.ts']
-  const proc=spawnSync(process.execPath,[...runner,...job.args],{encoding:'utf8',env:{...process.env,SHOWCASE:'0'}})
+  const proc=spawnSync(process.execPath,[...runner,...job.args],{encoding:'utf8',env:{...process.env,SHOWCASE:'0',WORKSHOP_JOB:approval?jobStamp(basename(dir),index,job):undefined,WORKSHOP_APPROVED_ORIGIN:approval?JSON.stringify(approval.source):undefined,WORKSHOP_APPROVED_NAV:nav}})
   const output=proc.stdout??'',path=output.trim().split(/\r?\n/)[0]
   writeFileSync(dir+'/'+index+'.log',output+'\n'+(proc.stderr??'')+(proc.error??''))
   const {id,rev,group}=job
@@ -98,17 +113,20 @@ export function report(dir:string){
   if(!existsSync(dir+'/run.tsv')||readFileSync(dir+'/run.tsv','utf8')!==hashFile(dir+'/plan.json')+'\t'+hashFile(dir+'/index.json')+'\n')
     errors.push('E_HASH /plan or /index')
   if(!plan.jobs.length||plan.jobs.length!==groups.length)errors.push('E_INCOMPLETE /groups')
-  const builds=new Set<string>()
+  const builds=new Set<string>(),seenPaths=new Set<string>()
   for(const [i,g] of groups.entries()){
     try{
       const job=plan.jobs[i]
       if(!job||g.id!==job.id||g.rev!==job.rev||g.group!==job.group||
           !/^evidence\/replay-[\w-]+$/.test(g.path))throw Error('E_MISMATCH /group')
+      if(seenPaths.has(g.path))throw Error('E_DUPLICATE /group/path')
+      seenPaths.add(g.path)
       if(g.exit||g.errors.length||g.failed.length)errors.push(...g.errors,'E_RUN '+g.path)
       const file=g.path+'/summary.json'
       if(hashFile(file)!==g.digest)throw Error('E_HASH '+file)
       if(!g.tree||g.tree!==evidenceHash(g.path,dir+'/'+(i+1)+'.tsv',true))throw Error('E_HASH /evidence')
       const summary=read(file)
+      if(plan.approval&&summary.job!==jobStamp(basename(dir),i+1,job))throw Error('E_BINDING /job')
       if(!g.count||summary.cases.length!==g.count||JSON.stringify(summary.command)!==JSON.stringify(job.args))
         throw Error('E_INCOMPLETE /cases')
       if(summary.errors.length)errors.push(...summary.errors)
@@ -138,6 +156,15 @@ export function report(dir:string){
         const prefix=g.path+'/case-'+(index+1)
         if(c.path!==prefix+'.json')throw Error('E_MISMATCH /cases/'+index+'/path')
         const item=read(c.path)
+        if(plan.approval){
+          const trace=read(prefix+'.frames.json')
+          if(c.execution!==summary.job+'/'+index||trace.execution!==c.execution)throw Error('E_BINDING /case')
+          const root=g.path+'/levels/'+g.id+'/'+g.rev+'/'
+          const test=c.kind==='solution'?read(root+'solution.json'):
+            read(root+'acceptance.json').cases.find((t:any)=>t.id===c.caseId)
+          checkObservation(trace,read(root+'level.json'),c.mode,opts.offset,test.steps,
+            readFileSync(prefix+'.png'),item.result==='通过',item)
+        }
         if(c.id!==g.id||String(c.revision)!==g.rev||item.buildHash!==summary.buildHash||
            item.levelId!==g.id||item.revision!==source.revision||c.seed!==seed||
            item.actual.contentHash!==content||item.actual.kind!==c.kind||item.commit!==summary.commit||item.actual.observedSeed!==seed||
@@ -151,6 +178,21 @@ export function report(dir:string){
           evidence:item.evidence,firstFailure:c.firstFailure??null})
       }
     }catch(e){errors.push(g.path+' '+String(e).slice(0,400))}
+  }
+  if(plan.scope==='approved'||plan.approval||plan.command?.includes('--approved')){
+    try{
+      const id=plan.approval.id,a=loadApproval(id)
+      matchRun(id,a,plan,basename(dir))
+      const expected=schedule(['--all','--approved',id],'').jobs
+      if(digest(expected)!==digest(plan.jobs))throw Error('E_PLAN /jobs')
+      const actual=cases.map(c=>{
+        const job=plan.jobs.find((j:Job)=>j.id===c.id&&j.group===c.group)
+        if(c.build!==a.observeHash||c.commit!==a.source.commit||c.dirty!==a.source.dirty)throw Error('E_BINDING /case')
+        return digest({key:c.id+'@'+c.revision,group:c.group,caseId:c.caseId,kind:c.kind,mode:c.mode,
+          viewport:c.device.split(' ').at(-2),seed:c.seed,repeat:Number(c.group.split('-')[1]??1),offset:options(job.args).offset})
+      })
+      checkSets(a.matrix.map(digest),actual)
+    }catch(e){errors.push(String(e))}
   }
   if(builds.size>1)errors.push('E_MISMATCH /build')
   const result=errors.length||!cases.length?'失败':'通过'
@@ -208,14 +250,23 @@ export async function runTests(args:string[],root:string){
   let plan:{scope:string,jobs:Job[],errors?:string[],inputs?:unknown[]}
   try{plan=schedule(args,root)}
   catch(e){plan={scope:'invalid',jobs:[],errors:[String(e)]}}
+  let approval:Approval|undefined,nav:string|undefined
   if(!plan.errors){
-    try{plan.inputs=await checkScope(plan.scope,plan.jobs)}
+    try{
+      if(plan.scope==='approved'){
+        approval=loadApproval(args[2])
+        checkLive(approval)
+        nav=readFileSync(resolve(approvalRoot(args[2]),'site/navigation.json'),'utf8')
+        Object.assign(plan,{approval:runBinding(args[2],approval,basename(dir))})
+      }
+      plan.inputs=await checkScope(plan.scope,plan.jobs)
+    }
     catch(e){plan.errors=[String(e)]}
   }
   save(dir+'/plan.json',{...plan,command:['test',...args]})
   save(dir+'/index.json',groups)
   for(const job of plan.errors?[]:plan.jobs){
-    const row=runOne(job,dir,groups.length+1)
+    const row=runOne(job,dir,groups.length+1,approval,nav)
     groups.push(row)
     save(dir+'/index.json',groups)
     console.log(row.id,row.rev,row.group,row.path,row.count,row.failed,row.errors)
