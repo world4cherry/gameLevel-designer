@@ -54,7 +54,10 @@ for(const name of ['dist','dist-test','tools/hash.mjs','tools/serve.mjs','node_m
 for(const name of ['author-run.mjs','kit-launch.mjs','kit-boundary.mjs'])copy('tools/'+name,name)
 copy('contracts/AUTHOR.md','AUTHOR.md')
 // Do not ship developer commands or the legacy embedded-kit instructions.
-if(task)copy('tools/TASK-DELIVERY.md','DELIVERY.md')
+if(task){
+  copy('tools/TASK-DELIVERY.md','DELIVERY.md')
+  for(const name of ['LAYOUT.md','INPUT.md'])copy('tools/'+name,name)
+}
 else{
   const guide=readFileSync('tools/DELIVERY.md','utf8')
   const section=(a,b)=>guide.slice(guide.indexOf(a),b?guide.indexOf(b):undefined)

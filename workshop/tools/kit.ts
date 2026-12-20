@@ -1,3 +1,6 @@
+import {existsSync} from 'node:fs'
+import {assistLayout} from './layout-assist'
+import {sizes,inspectView,auditInspection} from './kit-inspection'
 import {execFileSync,spawnSync} from 'node:child_process'
 import {createServer,type Server} from 'node:http'
 import {copyFileSync,constants,mkdirSync,readFileSync,statfsSync,writeFileSync} from 'node:fs'
@@ -113,12 +116,14 @@ async function capture(s:Choice,doc:Doc){
           const cdp=await page.context().newCDPSession(page)
           screenshot=Buffer.from((await cdp.send('Page.captureScreenshot',{format:'webp',quality:94})).data,'base64')
           writeFileSync(join(attempt,'release.webp'),screenshot,{flag:'wx'})
-          for(const layout of issued?.plan.layouts??[]){
-            const [width,height]=layout.split('x').map(Number)
-            await page.setViewportSize({width,height})
-            await page.waitForFunction(([w,h])=>innerWidth===w&&innerHeight===h,[width,height])
-            await page.waitForSelector('canvas[data-ready]')
-            await page.screenshot({path:join(attempt,'layout-'+layout+'.png')})
+          if(issued)for(const size of sizes(issued.plan))await inspectView(page,attempt,doc,size,true)
+        }else if(issued){
+          for(const size of sizes(issued.plan)){
+            const view=await inspectView(page,attempt,doc,size,false)
+            if(size===issued.plan.touch&&view){
+              save(join(attempt,'colliders.json'),view.state)
+              writeFileSync(join(attempt,'colliders.png'),view.image,{flag:'wx'})
+            }
           }
         }else{
           const state=await page.evaluate(()=>{
@@ -163,7 +168,10 @@ function selfcheck(s:Choice,doc:Doc,task:string){
       result.exitCode!==0||result.kitHash!==capture.kitHash||JSON.parse(result.stdout).hash!==capture.hash||
       !readFileSync(join(dir,'release.webp')).equals(doc.data.get('preview.webp')!))
       throw Error('E_STALE /capture')
-    for(const layout of issued.plan.layouts)readFileSync(join(dir,'layout-'+layout+'.png'))
+    for(const size of sizes(issued.plan)){
+      for(const tag of ['layout','overlay'])readFileSync(join(dir,tag+'-'+size+'.png'))
+      auditInspection(doc,size,read(join(dir,'inspection-'+size+'.json')))
+    }
   }
   const child=spawnSync(process.execPath,[join(kit,'tools/replay.mjs'),'--id',s.id,'--revision',s.v,
     '--levels',issued?'data/levels':resolve('data/levels'),'--mode','both','--case','all',
@@ -176,7 +184,7 @@ function selfcheck(s:Choice,doc:Doc,task:string){
     throw Error('E_REPLAY '+run+' '+child.stderr+' inspect selfcheck replay.json')
   const path=issued?run+'/summary.json':join(run,'summary.json'),report=read(path)
   const tests=read(join(s.dir,'acceptance.json')).cases.map((c:{id:string})=>'author/'+c.id)
-  const want=['mouse','touch'].flatMap(mode=>[...tests,'solution/solve'].map(id=>mode+'/'+id)).sort()
+  const want=['mouse','touch'].flatMap(mode=>[...tests,'solution/solve'].map(id=>mode+'/'+id))
   const seen=report.cases.map((c:any)=>{
     if(c.id!==s.id||c.revision!==s.revision||c.seed!==doc.info.seed||c.result!=='通过')throw Error('E_REPORT '+c.path)
     if(issued){
@@ -185,9 +193,10 @@ function selfcheck(s:Choice,doc:Doc,task:string){
         row.actual.observedSeed!==issued.seed||row.result!=='通过')throw Error('E_REPORT /device '+c.path)
     }
     return c.mode+'/'+c.kind+'/'+c.caseId
-  }).sort()
+  })
   if(report.buildHash!==meta.players.observe||report.errors.length||JSON.stringify(seen)!==JSON.stringify(want)||
     verify(s).info.hash!==doc.info.hash)throw Error('E_REPORT /cases check input, build and coverage')
+  seen.sort() // Only the proposal inventory uses canonical rather than execution order.
   if(issued&&changes){
     const content=authorContent(kit,work,issued)
     if(content.hash!==before?.hash||JSON.stringify(changes)!==JSON.stringify(readChanges(work)))
@@ -246,6 +255,12 @@ async function main(){
     for(const file of ['level','solution','acceptance',...(s.id==='gallery'?['layout']:[])])
       copyFileSync(join(kit,'sources',s.id,s.v,file+'.json'),join(s.dir,file+'.json'),constants.COPYFILE_EXCL)
     return {draft:true,dir:s.dir}
+  }
+  if(issued&&op==='layout'){
+    const plan=resolve('selfcheck/layout-plan.json')
+    const result=assistLayout(verify(s,true),existsSync(plan)?read(plan):undefined)
+    save(join(attempt,'layout-result.json'),result)
+    return result
   }
   if(op==='check')return selfcheck(s,verify(s),args[1])
   if(issued&&op==='refresh'){

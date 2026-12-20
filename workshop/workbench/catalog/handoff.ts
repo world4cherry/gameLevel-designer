@@ -1,10 +1,13 @@
 // This reader is for versioned H10 rehearsal tasks only. E03 retains its
 // original import and viewport contract in author.ts.
 import {resolve} from 'node:path'
+import {existsSync} from 'node:fs'
+import {sizes,auditInspection} from '../../tools/kit-inspection'
+import {verifyDelivery} from '../../tools/production'
 import {isDeepStrictEqual as same} from 'node:util'
 import {validate,validateCaseReport} from '../../contracts/validate'
 import {handoffContent,keyParts,readProposal,type HandoffTask} from '../../tools/handoff.ts'
-import {assess,options,plan,requireInteraction} from '../../tools/replay-core'
+import {options,plan} from '../../tools/replay-core'
 import {checkCapture,checkObservation} from '../../tools/trace-audit'
 import {json,manifest,sha,tree} from './manifest'
 
@@ -72,7 +75,19 @@ export function auditSubmission(copy:string,task:HandoffTask,kitHash:string,atte
   dimensions(take(bytes,before+'colliders.png'),'390x844')
   const colliders=get(before+'colliders.json')
   const level=get('data/'+prefix+'level.json')
-  check(same(colliders.initial.objects.map((o:any)=>o.id).sort(),level.objects.map((o:any)=>o.id).sort()),'碰撞图对象')
+  const bodies=level.objects.map((o:any)=>o.id)
+  if(!level.objects.some((o:any)=>o.physics.type==='fixed'))bodies.push('$base')
+  check(same(colliders.initial.objects.map((o:any)=>o.id).sort(),bodies.sort()),'碰撞图对象')
+  // The inventory of the issued kit is pinned by the registry at intake.
+  // Pre-4.1 packages did not require the extra four paired views.
+  if(catalog&&existsSync(resolve(catalog,'../LAYOUT.md'))){
+    const doc=verifyDelivery(resolve(copy,'data',prefix),{catalog})
+    for(const size of sizes(task.plan)){
+      for(const tag of ['layout','overlay'])dimensions(take(bytes,before+tag+'-'+size+'.png'),size)
+      auditInspection(doc,size,get(before+'inspection-'+size+'.json'))
+    }
+    check(take(bytes,before+'colliders.png').equals(take(bytes,before+'overlay-'+task.plan.touch+'.png')),'触摸叠图')
+  }
   const requests=get(before+'requests.json')
   for(const build of ['dist','dist-test']){
     const event=requests.find((r:any)=>r.build===build)
@@ -129,14 +144,8 @@ export function auditSubmission(copy:string,task:HandoffTask,kitHash:string,atte
     check(same(report.evidence,[file+'.frames.json',directory+'/content-0.tsv',directory+'/build.tsv',file+'.png'])&&
       trace.seed===seed&&same(trace.errors,[])&&trace.tick===trace.frames.at(-1)?.tick&&
       trace.projection.width+'x'+trace.projection.height===viewport,stem+' 实收视口')
-    checkObservation(trace,level,mode,0,trial.steps,png,true,report)
-    const identity=sha(JSON.stringify([trace.frames,trace.draws,trace.input]))
-    check(!unique.has(identity),stem+' 重复轨迹')
-    unique.add(identity)
-    const result=assess(trace.frames,trial.expected)
-    const actual={...result.actual,raw:{...result.actual.raw}}
-    check(!result.failures.length&&Object.entries(actual).every(([k,v])=>same(v,report.actual[k])),stem+' 原始量复算')
-    if(trial.kind==='solution')requireInteraction(trace.frames,trace.input,result.actual.firstSettlementTick)
+    const legacy=!!catalog&&!existsSync(resolve(catalog,'../INPUT.md'))
+    checkObservation(trace,level,mode,0,trial.steps,png,true,{report,trial,viewport,seen:unique,legacy})
   }
   const failedChecks=priorFailures(bytes,kitHash,attempt)
   return {proposalHash:sha(take(bytes,path+'proposal.json')),task:task.task,key,attempt,

@@ -64,6 +64,7 @@ bash tools/isolated-author.sh "$runtime" "$tmp/kit" "$tmp/out" bash -ceu '
   run author refs "$dir/level.json"
   run validate Level "$dir/level.json"
   run draft "$key"
+  run layout "$key"
   if [[ "$key" == lab@101 ]]; then
     # Controlled author error: use the edge counterexample as the first
     # solution. It must fail and its trace must survive a complete recheck.

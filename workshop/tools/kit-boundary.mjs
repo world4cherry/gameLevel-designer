@@ -63,11 +63,11 @@ export function inventory(kit,issued){
 
 export function checkCommand(task,op,args){
   if(!task){
-    if(op==='init'||op==='refresh')throw Error('E_SCOPE use source for E03')
+    if(op==='init'||op==='refresh'||op==='layout')throw Error('E_SCOPE use source for E03')
     return
   }
   if(op==='source'||op==='init'&&args.length||
-    ['preview','draft','cover','refresh','usage'].includes(op)&&(args.length!==1||args[0]!==task.key)||
+    ['layout','preview','draft','cover','refresh','usage'].includes(op)&&(args.length!==1||args[0]!==task.key)||
     op==='check'&&(args.length!==2||args[0]!==task.key||args[1]!==task.task))
     throw Error('E_SCOPE /command see DELIVERY.md and issued key')
 }

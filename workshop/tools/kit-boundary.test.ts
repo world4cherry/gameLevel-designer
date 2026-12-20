@@ -71,7 +71,7 @@ it('admits E03 samples only under the matching profile',()=>{
   expect(legacy.run(['source','lab@1']).status).toBe(0)
   expect(legacy.run(['init']).status).not.toBe(0)
   const task=fixture()
-  for(const args of [['source','lab@1'],['cover','other@1'],['check','demo@1','wrong']])
+  for(const args of [['source','lab@1'],['cover','other@1'],['layout','other@1'],['layout','demo@1','bad'],['check','demo@1','wrong']])
     expect(task.launch(...args).stderr).toContain('E_SCOPE')
 })
 it('rejects expired assignments, unsupported versions, role confusion and leaked sources',()=>{
