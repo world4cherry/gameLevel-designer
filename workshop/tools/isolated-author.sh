@@ -3,15 +3,30 @@
 # user, PID and network namespace. Launch from a trusted integration account.
 set -euo pipefail
 if [ "$#" -lt 4 ]; then echo 'isolated-author.sh <readonly-runtime> <public-kit> <author-root> <command> [args...]' >&2; exit 2; fi
-runtime=$(realpath -e -- "$1")
-kit=$(realpath -e -- "$2")
-out=$(realpath -e -- "$3")
+check_root() {
+  local path links
+  path=$(realpath -e -- "$1") || { echo "E_PATH $1" >&2; return 1; }
+  if [[ ! -d "$path" || "$path" == / || "$path" != "$(realpath -ms -- "$1")" ]] ||
+      ! links=$(find "$path" -type l -print -quit) || [[ -n "$links" ]]; then
+    echo "E_PATH $1" >&2
+    return 1
+  fi
+  printf '%s\n' "$path"
+}
+runtime=$(check_root "$1")
+kit=$(check_root "$2")
+out=$(check_root "$3")
 shift 3
-for path in "$kit" "$out" "$runtime"; do
-  if [[ "$path" == / || -n "$(find "$path" -type l -print -quit)" ]]; then echo "E_PATH $path" >&2; exit 1; fi
-done
-case "$out/" in "$kit/"*|"$runtime/"*) echo E_OVERLAP >&2; exit 1;; esac
-case "$kit/" in "$out/"*) echo E_OVERLAP >&2; exit 1;; esac
+# A read-only mount must never be reachable via another, writable ancestor.
+disjoint() {
+  if [[ "$1/" == "$2/"* || "$2/" == "$1/"* ]]; then
+    echo "E_OVERLAP $1 $2" >&2
+    exit 1
+  fi
+}
+disjoint "$out" "$runtime"
+disjoint "$out" "$kit"
+disjoint "$runtime" "$kit"
 # WSL distributions without CJK fonts may render Chinese labels as boxes.
 # Read one host font for the local rehearsal, never copy it into the kit.
 font=()
