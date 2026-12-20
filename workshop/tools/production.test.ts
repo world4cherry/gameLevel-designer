@@ -2,7 +2,8 @@ import {afterEach,beforeEach,expect,it,vi} from 'vitest'
 import {execFileSync} from 'node:child_process'
 import {cpSync,existsSync,mkdirSync,mkdtempDisposableSync,readFileSync,readdirSync,realpathSync,writeFileSync} from 'node:fs'
 import {join,resolve} from 'node:path'
-import {guardOutput,production} from './production'
+import {deliveryUsage,guardOutput,production,verifyDelivery} from './production'
+import {auditCatalog,checkGlb} from './intake-assets'
 
 vi.mock('node:fs',async importOriginal=>{
   const fs=await importOriginal<typeof import('node:fs')>()
@@ -113,4 +114,97 @@ it('A07.2 copies only the referenced GLBs and rejects a mismatched model',async(
   expect(readdirSync(join(tmp.path,'models')).sort()).toEqual(refs.sort())
   writeFileSync(join(tmp.path,'models',refs[0]),'modified')
   await expect(validate(target)).rejects.toThrow('E_HASH /models/')
+})
+
+const gallery='../production/levels/gallery/1',catalog='../art-review/catalog'
+const save=(name:string,value:unknown)=>writeFileSync(name,JSON.stringify(value))
+it('E03 audits the approved offline GLBs, conversion records and licences',()=>{
+  expect(auditCatalog(catalog)).toEqual({assets:739,models:739,bytes:27802192})
+})
+it('E03 validates all existing revisions without regenerating their manifests',()=>{
+  for(const id of ['L01','L02','L03'])for(const revision of [1,2,3,4,6])
+    expect(verifyDelivery('../production/levels/'+id+'/'+revision).info).toMatchObject({id,revision})
+})
+it('E03 draft is explicit and requires valid data even outside the current group',()=>{
+  cpSync(lab,out,{recursive:true,filter:p=>!p.endsWith('preview.webp')})
+  expect(verifyDelivery(out,{draft:true}).level.id).toBe('lab')
+  expect(()=>verifyDelivery(out)).toThrow('E_MISSING /preview.webp')
+  writeFileSync(join(out,'preview.webp'),'not an image')
+  expect(()=>verifyDelivery(out)).toThrow('E_COVER')
+  cpSync(join(lab,'preview.webp'),join(out,'preview.webp'))
+  expect(()=>verifyDelivery(out)).toThrow('E_MISSING /resources.json')
+  const resources=verifyDelivery(out,{draft:true}).resources
+  save(join(out,'resources.json'),resources)
+  expect(verifyDelivery(out).resources.files).toHaveLength(4)
+  cpSync(join(gallery,'preview.webp'),join(out,'preview.webp'))
+  expect(()=>verifyDelivery(out)).toThrow('E_HASH')
+})
+it('E03 unregistered existing interaction fixture still requires a formal screenshot',()=>{
+  cpSync('../production/levels/interaction/3',out,{recursive:true,filter:p=>!p.endsWith('preview.webp')})
+  expect(()=>verifyDelivery(out)).toThrow('E_MISSING /preview.webp')
+})
+it('E03 reports a missing or altered proof, altered catalogue and missing delivery GLB',()=>{
+  const alt=join(tmp.path,'catalog')
+  mkdirSync(alt)
+  cpSync(join(catalog,'assets.json'),join(alt,'assets.json'))
+  const draft={catalog:alt,draft:true}
+  expect(()=>verifyDelivery(gallery,draft)).toThrow(/E_PROOF.*furniture-kit-license.txt/)
+  writeFileSync(join(tmp.path,'furniture-kit-license.txt'),'CC0')
+  expect(()=>verifyDelivery(gallery,draft)).toThrow(/E_PROOF.*expected/)
+  const altered=read(join(alt,'assets.json'))
+  altered.assets[0].inputHash='0'.repeat(64)
+  save(join(alt,'assets.json'),altered)
+  expect(()=>verifyDelivery(gallery,draft)).toThrow('E_CATALOG')
+  const dir=join(tmp.path,'levels/gallery/1')
+  cpSync(gallery,dir,{recursive:true})
+  expect(()=>verifyDelivery(dir,{draft:true})).toThrow(/E_MISSING.*\.glb/)
+})
+it('E03 rejects stale layouts, duplicate asset IDs and untrusted conversion metadata',async()=>{
+  const dir=join(tmp.path,'levels/gallery/1')
+  await run('init','--from',gallery,'--out',dir)
+  const options={draft:true}
+  const resources=verifyDelivery(dir,options).resources
+  save(join(dir,'resources.json'),resources)
+  expect(verifyDelivery(dir).models.size).toBe(7)
+  resources.externalAssets[0].inputHash='0'.repeat(64)
+  save(join(dir,'resources.json'),resources)
+  expect(()=>verifyDelivery(dir)).toThrow('/resources.json/externalAssets')
+  const path=join(dir,'layout.json'),layout=read(path)
+  layout.placements[0].yaw+=1
+  save(path,layout)
+  expect(()=>verifyDelivery(dir,options)).toThrow('differs from art.json')
+  const art=read(join(dir,'art.json'))
+  art.assets.push(art.assets[0])
+  save(join(dir,'art.json'),art)
+  expect(()=>verifyDelivery(dir,options)).toThrow('E_DUPLICATE')
+})
+it('E03 cross-level shared model bytes count once, every declared limit is enforced',()=>{
+  const docs=[gallery,'../production/levels/gallery/2'].map(path=>verifyDelivery(path,{draft:true}))
+  expect(read(join(gallery,'art.json')).placements.length).toBeGreaterThan(docs[0].models.size)
+  // Published fixtures use distinct packs. Simulate a shared asset in the
+  // metering inputs only, without manufacturing another level or revision.
+  const [name,model]=[...docs[0].models][0]
+  docs[1].models.set(name,model)
+  const duplicates=[...docs[0].models].filter(([name])=>docs[1].models.has(name))
+  const usage=deliveryUsage(docs,123)
+  const shared=duplicates.reduce((n,[,model])=>n+model.length,0)
+  expect(shared).toBeGreaterThan(0)
+  expect(usage.collection).toBe(usage.levels[0].bytes+usage.levels[1].bytes-shared)
+  const limits={level:Math.max(...usage.levels.map(l=>l.bytes)),installation:123,collection:usage.collection}
+  expect(deliveryUsage(docs,123,limits).collection).toBe(usage.collection)
+  for(const key of ['installation','level','collection'] as const)
+    expect(()=>deliveryUsage(docs,123,{[key]:limits[key]-1})).toThrow('E_BUDGET /budget/'+key)
+  expect(()=>verifyDelivery(gallery,{draft:true,budget:{installation:1}})).toThrow('installationBytes')
+  expect(()=>verifyDelivery(gallery,{draft:true,budget:{level:-1}})).toThrow('E_BUDGET')
+})
+it('E03 rejects a remote GLB image and a truncated BIN chunk independently of digest validation',()=>{
+  const model=[...verifyDelivery(gallery,{draft:true}).models.values()][0]
+  expect(()=>checkGlb(model.subarray(0,-1),'fixture')).toThrow('E_GLB')
+  const n=model.readUInt32LE(12),doc=JSON.parse(model.toString('utf8',20,n+20))
+  doc.images=[{uri:'https://invalid.example/texture.png'}]
+  const json=Buffer.from(JSON.stringify(doc)),padding=Buffer.alloc((4-json.length%4)%4,32)
+  const changed=Buffer.concat([model.subarray(0,20),json,padding,model.subarray(20+n)])
+  changed.writeUInt32LE(changed.length,8)
+  changed.writeUInt32LE(json.length+padding.length,12)
+  expect(()=>checkGlb(changed,'fixture')).toThrow('fixture/uri')
 })

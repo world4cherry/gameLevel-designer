@@ -6,6 +6,7 @@ import {ContractError,validate} from '../contracts/validate'
 import {validateArt} from '../contracts/art'
 import type {Level} from '../engine/types'
 import suites from './suites.json'
+import {approvedCatalog} from './intake-assets'
 
 const formal=new Set([...suites.current,...suites.history])
 const withPreview=new Set([...formal,...suites.lab,...suites.gallery,...suites.sample])
@@ -68,7 +69,28 @@ function checkLocation(dir:string,level:Level,hasModels:boolean){
   }else if(hasModels)fail('E_PATH','dir','external models require <base>/levels/<id>/<revision>')
 }
 
-function snapshot(dir:string){
+export type DeliveryBudget=Partial<Record<'level'|'installation'|'collection',number>>
+type Verification={catalog?:string,draft?:boolean,budget?:DeliveryBudget,installationBytes?:number}
+function checkCover(b:Buffer){
+  const invalid=()=>fail('E_COVER','preview.webp','expected WebP screenshot from release player')
+  if(b.length<30||b.toString('latin1',0,4)!=='RIFF'||b.toString('latin1',8,12)!=='WEBP'||
+     b.readUInt32LE(4)!==b.length-8)invalid()
+  let image=false
+  for(let pos=12;pos<b.length;){
+    if(pos+8>b.length)invalid()
+    const tag=b.toString('latin1',pos,pos+4),n=b.readUInt32LE(pos+4)
+    pos+=8
+    if(pos+n+(n%2)>b.length)invalid()
+    if(tag==='VP8 '||tag==='VP8L'){
+      if(image||n<10||(tag==='VP8 '?b.readUIntLE(pos+3,3)!==0x2a019d:b[pos]!==0x2f))invalid()
+      image=true
+    }else if(!['VP8X','ICCP','ALPH','EXIF','XMP '].includes(tag))invalid()
+    pos+=n+(n%2)
+  }
+  if(!image)invalid()
+}
+
+function snapshot(dir:string,options?:Verification){
   const s=stat(dir)
   if(!s)fail('E_MISSING','dir',dir)
   if(!s.isDirectory()||realpathSync(dir)!==dir)fail('E_PATH','dir',dir)
@@ -86,8 +108,12 @@ function snapshot(dir:string){
   check('level.json',()=>validate('Level',level))
   checkLocation(dir,level,false)
   const key=level.id+'@'+level.revision
-  if(withPreview.has(key)&&!data.get('preview.webp')?.length)fail('E_MISSING','preview.webp',dir)
-  if(formal.has(key)&&!data.get('resources.json')?.length)fail('E_MISSING','resources.json',dir)
+  if(options?!options.draft:withPreview.has(key)){
+    if(!data.get('preview.webp')?.length)fail('E_MISSING','preview.webp',dir+' capture release screenshot')
+  }
+  if(options&&data.has('preview.webp'))checkCover(data.get('preview.webp')!)
+  if((options?!options.draft:formal.has(key))&&!data.get('resources.json')?.length)
+    fail('E_MISSING','resources.json',dir+' generate manifest after capture')
   const solution=json('solution.json'),acceptance=json('acceptance.json')
   check('solution.json',()=>validate('Solution',solution,level))
   check('acceptance.json',()=>validate('Acceptance',acceptance,level))
@@ -100,6 +126,7 @@ function snapshot(dir:string){
     }
   }
   const models=new Map<string,Buffer>()
+  const externalAssets:ReturnType<ReturnType<typeof approvedCatalog>['verify']>[]=[]
   let parts=0
   if(level.scene.art){
     const art=json('art.json')
@@ -109,12 +136,9 @@ function snapshot(dir:string){
     parts=art.models?.reduce((n:number,m:{parts:unknown[]})=>n+m.parts.length,0)??0
     if(assets.length){
       checkLocation(dir,level,true)
-      const catalog=resolve(process.env.CATALOG||'../art-review/catalog','assets.json')
-      const approved=parse(bytes(catalog),'assets.json').assets
+      const catalog=approvedCatalog(resolve(options?.catalog||process.env.CATALOG||'../art-review/catalog'))
       for(const [i,asset] of assets.entries()){
-        const entry=approved.find((a:{id:string})=>a.id===asset.id)
-        if(entry?.license!=='CC0-1.0'||entry.sha256!==asset.sha256||entry.bytes!==asset.bytes)
-          fail('E_ASSET','art.json/assets/'+i,asset.id)
+        check('art.json/assets/'+i+' '+asset.id,()=>externalAssets.push(catalog.verify(asset)))
         const name=asset.sha256+'.glb',model=bytes(resolve(dir,'../../../models',name))
         if(model.length!==asset.bytes||sha(model)!==asset.sha256)fail('E_HASH','models/'+name,asset.id)
         models.set(name,model)
@@ -122,12 +146,67 @@ function snapshot(dir:string){
     }
   }else if(data.has('art.json')||data.has('layout.json'))fail('E_REF','level.json/scene/art','missing art reference')
   const files=Array.from(data,([name,b])=>fileInfo(name,b))
-  if(data.has('resources.json'))verifyResources(json('resources.json'),files,level,parts)
+  const resources={schemaVersion:1,levelId:level.id,revision:level.revision,seed:level.seed,
+    source:externalAssets.length?'catalog/assets.json':'工坊原创程序化几何',
+    license:externalAssets.length?'CC0-1.0':'LicenseRef-Workshop-Internal',externalAssets,
+    unit:'m',axes:'XYZ, +Y up',origin:'world or bound body center',colliders:'level.json',parts,
+    files:files.filter(f=>f.name!=='resources.json').map(f=>({...f,runtime:['level.json','art.json'].includes(f.name)}))}
+  if(data.has('resources.json')){
+    const manifest=json('resources.json')
+    verifyResources(manifest,files,level,parts)
+    if(options){
+      // Existing v1 manifests use a different file order. Validate all other
+      // fields, including the exact approved conversion and licence references.
+      const actual={...manifest,files:[...manifest.files].sort((a,b)=>a.name<b.name?-1:1)}
+      for(const name of new Set([...Object.keys(resources),...Object.keys(actual)]))
+        if(!isDeepStrictEqual(actual[name],resources[name as keyof typeof resources]))
+          fail('E_REF','resources.json/'+name,'stale or unapproved field, regenerate manifest')
+    }
+  }
   // Same sorted, relative, LF-terminated digest as tools/hash.mjs. External
   // GLBs are content-addressed in art.json and verified independently above.
   const hash=sha(files.map(f=>[f.sha256,f.bytes,f.name].join('\t')+'\n').join(''))
   const info={id:level.id,revision:level.revision,seed:level.seed,dir,hash,files,models:[...models.keys()]}
-  return {info,data,models,level}
+  return {info,data,models,level,resources}
+}
+
+export function verifyDelivery(dir:string,options:Verification={}){
+  const doc=snapshot(resolve(dir),options)
+  deliveryUsage([doc],options.installationBytes,options.budget)
+  return doc
+}
+
+// Payload only. The installation includes tools and source material, the
+// runtime includes level/art and referenced GLBs, counted once by digest.
+export function deliveryUsage(docs:ReturnType<typeof snapshot>[],installationBytes?:number,budget:DeliveryBudget={}){
+  const checked=(kind:keyof DeliveryBudget,actual:number,key='')=>{
+    const limit=budget[kind]
+    if(!Number.isSafeInteger(actual)||actual<0||
+       limit!==undefined&&(!Number.isSafeInteger(limit)||limit<0||actual>limit))
+      fail('E_BUDGET','budget/'+kind,key+' actual='+actual+' limit='+limit+' bytes')
+    return actual
+  }
+  if(!budget||typeof budget!=='object'||Array.isArray(budget)||
+    Object.keys(budget).some(k=>!['installation','collection','level'].includes(k)))
+    fail('E_BUDGET','budget','expected installation/collection/level byte limits')
+  if(installationBytes===undefined&&budget.installation!==undefined)
+    fail('E_BUDGET','budget/installation','supply measured installationBytes')
+  const shared=new Map<string,number>()
+  let total=0
+  const levels=docs.map(({resources,models,info})=>{
+    const key=info.id+'@'+info.revision
+    const runtime=resources.files.reduce((n,f)=>n+(f.runtime?f.bytes:0),0)
+    total+=runtime
+    let modelBytes=0
+    for(const [name,b] of models){
+      modelBytes+=b.length
+      if(!shared.has(name))total+=b.length
+      shared.set(name,b.length)
+    }
+    return {key,runtime,modelBytes,bytes:checked('level',runtime+modelBytes,key)}
+  })
+  return {installation:installationBytes===undefined?null:checked('installation',installationBytes),
+    levels,models:shared.size,collection:checked('collection',total),budget}
 }
 
 export function guardOutput(path:string,source?:string){
