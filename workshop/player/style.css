@@ -6,6 +6,9 @@ main{white-space:normal;overflow-wrap:anywhere}
 button:disabled{opacity:.5}
 button,a{touch-action:manipulation}
 #step{width:70px;font-size:15px;border-radius:24px;margin-right:8px}
+nav.external{display:flex;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+nav.external a{white-space:nowrap;flex-shrink:0;min-width:max-content}
+body:not(.collection) #next{width:auto;padding:0 16px;margin:8px;font-size:16px;border-radius:24px}
 main{white-space:normal;overflow-wrap:anywhere}
 #particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #particles i{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 3px #ffdb72;animation:burst .34s ease-out forwards}

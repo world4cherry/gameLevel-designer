@@ -12,7 +12,10 @@ const site=resolve(dir,'site')
 const digest=execFileSync(process.execPath,['tools/hash.mjs',site,dir+'/site.tsv'],
   {env:{...process.env,CHECK:'1'},encoding:'utf8'}).split(' ')[0]
 const allowed=new Set(readFileSync(dir+'/site.tsv','utf8').trim().split('\n').map(row=>'/'+row.split('\t')[2]))
-const {current}=JSON.parse(readFileSync('tools/suites.json','utf8'))
+const nav=JSON.parse(readFileSync(resolve(site,'navigation.json'),'utf8'))
+const current=nav.entries.map(e=>e.id+'@'+e.revision)
+assert(current.length&&new Set(current).size===current.length&&current.includes(nav.defaultKey))
+
 const routes=current.map(key=>key.split('@')).map(([id,v])=>'?id='+id+'&v='+v)
 process.env.LEVELS=resolve(site,'levels')
 const {preview}=await import('./serve.mjs')
@@ -24,6 +27,15 @@ let browser
 try{
   await once(server,'listening')
   const origin='http://127.0.0.1:'+server.address().port
+  for(const path of allowed){
+    const response=await fetch(origin+(path==='/index.html'?'/':path))
+    assert.equal(response.status,200,path)
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()),readFileSync(resolve(site,path.slice(1))),path)
+    if(path==='/index.html'||path.startsWith('/assets/'))
+      assert.deepEqual(readFileSync(resolve(site,path.slice(1))),readFileSync(resolve('dist',path.slice(1))),path)
+  }
+  for(const path of ['/api/state','/diagnose/','/levels/'+current[0].replace('@','/')+'/solution.json'])
+    assert.equal((await fetch(origin+path)).status,404)
   browser=await chromium.launch({channel:'msedge'})
   const page=await browser.newPage({serviceWorkers:'block'})
   page.on('pageerror',e=>record.errors.push(e.message))

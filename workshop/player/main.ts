@@ -7,8 +7,9 @@ import {placementGoals} from './placement'
 import {buildEffects} from './effects'
 import {controls} from './input'
 import {initial,resource} from './resources'
+import {selectLevel,showGroup} from './navigation'
 import {debugView} from './debug-view'
-import {diagnostics} from './diagnostics'
+import {diagnostics,drawSample} from './diagnostics'
 
 const $=(selector:string)=>document.querySelector<HTMLElement>(selector)!
 const canvas=document.querySelector('canvas')!
@@ -26,6 +27,7 @@ next.hidden=true
 action.after(next)
 let current:AbortController|undefined
 let physicsReady:Promise<void>|undefined
+let external=false
 
 function message(title:string,text:string,button:string,onAction:()=>void=restart){
   $('h2').textContent=title
@@ -49,7 +51,7 @@ function showHeading(level:Level){
   $('main p').textContent=task??(legacy?'将目标移出条纹区，松手后保持 '+rule.seconds+' 秒':'')
   $('small').textContent=legacy?'PHYSICS　/　01':'V '+level.revision
   $('.brand').lastChild!.textContent=legacy?'浮岛实验室':'互动工坊'
-  if(legacy && defaultLinks.some(link=>link.getAttribute('href')==='?id='+level.id+'&v='+level.revision)){
+  if(!external && legacy && defaultLinks.some(link=>link.getAttribute('href')==='?id='+level.id+'&v='+level.revision)){
     nav.replaceChildren(...defaultLinks)
     for(const el of nav.querySelectorAll('a')) el.classList.toggle('active',el.search==='?id='+level.id+'&v='+level.revision)
   }
@@ -83,12 +85,14 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
   const initialView=ui.orbit?.read()
   const materials=new Map(level.objects.map(o=>[o.id,o.physics.material]))
   const audioEvents:{tick:number,from:string,to:string,played:boolean}[]=[]
-  const overlay=import.meta.env.MODE==='observe'&&level.scene.orbit ? debugView(sim,ui,signal) : undefined
+  const overlay=import.meta.env.MODE==='observe'&&(level.scene.orbit||new URLSearchParams(location.search).get('colliders')==='1')
+    ? debugView(sim,ui,signal) : undefined
   let raf=0
   let rendered=0
   let ready=false
   let readyAt:number|undefined
-  const draws:object[]=[]
+  const draws:{seq:number}[]=[]
+  const switches=import.meta.env.MODE==='observe'?sim.items.filter(o=>o.click?.action==='toggle'):[]
   const history:{tick:number,time:number,elapsed:number,pageShown:boolean}[]=[]
   const pauses:{tick:number,time:number,paused:boolean}[]=[]
   const stepButton=import.meta.env.MODE==='observe'?document.createElement('button'):null
@@ -146,10 +150,11 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
       total?'已消灭　'+eliminated+' / '+total:sim.hold.elapsed?'保持当前状态…':'挑战中'
     if(status.textContent!==hint) status.textContent=hint
     track.style.width=100*progress+'%'
-    if(import.meta.env.MODE==='observe'&&collection){
-      const {screen,visible}=ui.observe!()
-      draws.push({tick:sim.tick,time:performance.now(),screen,visible,eliminated,status:hint,
-        particles:document.getElementById('particles')!.childElementCount})
+    if(import.meta.env.MODE==='observe'){
+      const draw={...drawSample(ui,switches,input.pressed,rendered,sim.tick,input.received),
+        eliminated,status:hint,
+        particles:document.getElementById('particles')!.childElementCount}
+      draws.push(draw)
       if(draws.length>4800) draws.splice(1,600)
     }
   }
@@ -166,7 +171,7 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
           message('挑战成功！',rail?summary+'　共 '+sim.moves+' 步':summary,'再玩一次')
           const following=nav.querySelector('a.active')?.nextElementSibling
           const link=following??nav.querySelector('a:not(.active)')
-          if(collection&&link instanceof HTMLAnchorElement){
+          if((collection||external)&&link instanceof HTMLAnchorElement){
             next.textContent=following?'下一关　→':'回到首关'
             next.hidden=false
             next.onclick=()=>{dialog.close();link.click()}
@@ -225,13 +230,17 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
     // Polling a target must not clone thousands of older snapshots per input.
     // No argument retains the full read-only export. -1 reads the last tick.
     // -2 is the live inspector. Avoid cloning thousands of input and render samples on every poll.
-    Object.assign(window,{observe:(since=0)=>structuredClone({...ui.observe!(),
+    const subjects=sim.items.map(({s})=>({id:s.id,tags:s.tags??[],prefab:s.prefab}))
+    Object.assign(window,{observe:(since=0,afterDraw=0,afterInput=0)=>structuredClone({...ui.observe!(),
+      raw:{schemaVersion:1,id:level.id,revision:level.revision,subjects,received:input.received},
       frames:since===-1||since===-2?sim.frames.slice(-1):since>0?sim.frames.filter(f=>f.tick>=since):sim.frames,
-      input:since===-2?input.samples.slice(-1):input.samples,audioEvents:since===-2?[]:audioEvents,
+      input:since===-2?input.samples.slice(-1):afterInput?input.samples.filter(e=>e.seq>afterInput):input.samples,
+      audioEvents:since===-2?[]:audioEvents,
       diagnostics:metrics!.read(sim.hold.detail,sim.frames.at(-1)!.objects,readyAt),
       tick:sim.tick,paused:clock.paused,detail:sim.hold.detail,
       gesture:input.gesture,liftProgress:input.liftProgress,carryHeight:input.carryHeight,
-      seed:level.seed,dt,ready,readyAt,pauses:since===-2?[]:pauses,draws:since===-2?[]:draws,
+      seed:level.seed,dt,ready,readyAt,pauses:since===-2?[]:pauses,
+      draws:since===-2?[]:afterDraw<0?draws.slice(afterDraw):afterDraw?draws.filter(d=>d.seq>afterDraw):draws,
       presentation:{active:clock.presenting,started:history[0]?.time,history:since===-2?[]:history,elapsed:clock.elapsed},rendered})})
   }
   render()
@@ -258,6 +267,7 @@ async function restart(){
   next.onclick=null
   pause.disabled=true
   nav.replaceChildren()
+  nav.classList.remove('external')
   document.body.classList.remove('gallery','collection','close-view')
   for(const property of ['--sky','--base','--accent']) document.body.style.removeProperty(property)
   delete canvas.dataset.models
@@ -270,8 +280,10 @@ async function restart(){
     if(!canvas.getContext('webgl2',{alpha:true,antialias:true})) throw Error('需要支持 WebGL 2 的浏览器')
     canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('图形设备连接中断')},{signal})
     if(typeof WebAssembly==='undefined') throw Error('WASM 不可用')
-    const q=new URLSearchParams(location.search),id=q.get('id')??initial?.[0]??'lab',v=q.get('v')??initial?.[1]??'1'
-    if(!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}$/.test(id)||!/^\d+$/.test(v)) throw Error('关卡地址无效')
+    const q=new URLSearchParams(location.search)
+    const {id,v,group}=await selectLevel(await resource('/navigation.json',signal),q,initial,external)
+    signal.throwIfAborted()
+    external=!!group
     const resp=await resource('/levels/'+id+'/'+v+'/level.json',signal)
     if(!resp.ok) throw Error('找不到关卡资源')
     const level:Level=await resp.json()
@@ -291,9 +303,10 @@ async function restart(){
     const sim=simulate(level)
     signal.addEventListener('abort',sim.dispose,{once:true})
     const ui=level.scene.art
-      ? await (await import('./gallery')).gallery(sim,level,canvas,signal)
+      ? await (await import('./gallery')).gallery(sim,level,canvas,signal,external)
       : view(sim,level,canvas,signal)
     signal.throwIfAborted()
+    if(group)$('small').textContent=showGroup(nav,group,id,v,q.has('nav'))
     $('main').hidden=false
     run(level,sim,ui,signal,fail,startedAt)
   }catch(error){fail(error)}

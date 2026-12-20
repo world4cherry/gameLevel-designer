@@ -3,6 +3,7 @@ import {once} from 'node:events'
 import {copyFileSync,mkdirSync,mkdtempSync,readFileSync,realpathSync,writeFileSync} from 'node:fs'
 import type {Server} from 'node:http'
 import {resolve} from 'node:path'
+import {fileURLToPath} from 'node:url'
 import {chromium,type Browser} from 'playwright'
 import {validate,validateCaseReport} from '../contracts/validate'
 import {validateArt} from '../contracts/art'
@@ -10,9 +11,13 @@ import {assess,options,plan,requireInteraction,type Options,type Selection,type 
 import {drive,recorder} from './replay-browser'
 
 const parse=(bytes:Buffer)=>JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/,''))
+// The read-only operator package is mounted separately from the run directory.
+const kit=import.meta.url.endsWith('/replay.mjs')?fileURLToPath(new URL('../',import.meta.url)):undefined
+const kitRoot=kit??'.'
+const kitTrial=!!kit&&process.env.OPERATOR_TRIAL==='1'
 const save=(path:string,value:unknown)=>writeFileSync(path,JSON.stringify(value,null,2)+'\n')
 function manifest(root:string,out:string,...paths:string[]){
-  return execFileSync(process.execPath,['tools/hash.mjs',root,out,...paths],
+  return execFileSync(process.execPath,[resolve(kitRoot,'tools/hash.mjs'),root,out,...paths],
     {encoding:'utf8',env:{...process.env,CHECK:'0'}}).split(' ')[0]
 }
 function sourceFile(path:string){
@@ -24,7 +29,8 @@ mkdirSync('evidence',{recursive:true})
 const run=mkdtempSync('evidence/replay-'+Date.now()+'-')
 console.log(run)
 const summary={
-  scope:'开发自检',command:process.argv.slice(2),runtimeVersion:parse(readFileSync('package.json')).version,
+  job:process.env.WORKSHOP_JOB,
+  scope:'开发自检',command:process.argv.slice(2),runtimeVersion:parse(readFileSync(resolve(kitRoot,'package.json'))).version,
   commit:'',dirty:false,buildHash:'',levels:'',cases:[] as object[],errors:[] as string[]
 }
 const flush=()=>save(run+'/summary.json',summary)
@@ -81,7 +87,7 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
   page.setDefaultTimeout(12000)
   const {level}=suite
   const prefix=run+'/case-'+(summary.cases.length+1)
-  const log=recorder(page),errors:string[]=[],requests:object[]=[],failures:string[]=[]
+  const log=recorder(page,level),errors:string[]=[],requests:object[]=[],failures:string[]=[]
   const start=performance.now()
   let code:string|null=null,ready=false
   let measured:object={}
@@ -92,7 +98,7 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
     if(!r.ok()) errors.push(r.status()+' '+path)
   })
   try{
-    await page.goto(base+'?id='+level.id+'&v='+level.revision)
+    await page.goto(base+'?id='+level.id+'&v='+level.revision+(kitTrial?'&nav=1':''))
     await page.waitForSelector('canvas[data-ready],dialog[open]')
     if(!await page.locator('canvas[data-ready]').count())
       throw Error('E_LOAD '+await page.locator('dialog').innerText())
@@ -135,11 +141,12 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
     code??='E_BROWSER'
     failures.push(...errors)
   }
-  writeFileSync(evidence[0],JSON.stringify({...log.state,requests,errors,dispatch:log.input}))
+  const execution=summary.job?summary.job+'/'+summary.cases.length:undefined
+  writeFileSync(evidence[0],JSON.stringify({...log.state,requests,errors,dispatch:log.input,execution}))
   const report={
     schemaVersion:1,levelId:level.id,revision:level.revision,seed:level.seed,
     runtimeVersion:summary.runtimeVersion,commit:summary.commit,buildHash:summary.buildHash,
-    device:'Edge '+browser.version()+' '+viewport.width+'x'+viewport.height+' '+mode,
+    device:(process.env.WORKSHOP_BROWSER_PATH?'Chromium ':'Edge ')+browser.version()+' '+viewport.width+'x'+viewport.height+' '+mode,
     caseId:test.id,input:log.input,expected:{...test.expected,timeoutMs:test.timeoutMs,observeMs:test.observeMs},
     actual:{...measured,kind:test.kind,contentHash:suite.contentHash,actionMs,samples:log.state?.input,
       observedSeed:log.state?.seed},
@@ -148,7 +155,7 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
   const path=prefix+'.json'
   save(path,report)
   const expectedTimeout=test.kind==='probe'&&code==='E_TIMEOUT'&&failures.length===1
-  summary.cases.push({path,id:level.id,revision:level.revision,seed:level.seed,mode,kind:test.kind,
+  summary.cases.push({execution,path,id:level.id,revision:level.revision,seed:level.seed,mode,kind:test.kind,
     caseId:test.id,result:report.result,code,expectedTimeout,firstFailure:failures[0]})
   if(test.kind==='author') validateCaseReport(report,level,suite.documents.acceptance)
   else validate('Report',report,level)
@@ -160,19 +167,29 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
 async function main(){
   const opts=options(summary.command)
   summary.levels=opts.levels
-  if(import.meta.url.endsWith('/replay.mjs')){
-    const origin=parse(readFileSync('public/origin.json'))
+  if(kit){
+    const origin=parse(readFileSync(resolve(kit,'public/origin.json')))
+    summary.commit=origin.commit
+    summary.dirty=origin.dirty
+  }else if(process.env.WORKSHOP_APPROVED_ORIGIN){
+    const origin=JSON.parse(process.env.WORKSHOP_APPROVED_ORIGIN)
     summary.commit=origin.commit
     summary.dirty=origin.dirty
   }else{
     summary.commit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()
-    summary.dirty=!!execFileSync('git',['status','--porcelain','--','.','../production'],{encoding:'utf8'}).trim()
+    summary.dirty=!execFileSync('git',['ls-files','index.html'],{encoding:'utf8'}).trim()||!!execFileSync('git',['status','--porcelain','--','.','../production'],{encoding:'utf8'}).trim()
   }
-  summary.buildHash=manifest('dist-test',run+'/build.tsv')
+  const observe=resolve(kitRoot,'dist-test')
+  summary.buildHash=manifest(observe,run+'/build.tsv')
   process.env.LEVELS=resolve(run,'levels')
   const modulePath='./serve.mjs'
   const {preview}=await import(modulePath)
-  const server:Server=preview('dist-test')
+  if(kitTrial&&opts.selections.length!==1)throw Error('E_SCOPE /selections single draft only')
+  const selected=opts.selections[0]
+  const nav=kitTrial?{schemaVersion:1,defaultKey:selected.id+'@'+selected.revision,
+    entries:[{...selected,label:selected.id}]}:undefined
+  const server:Server=preview(observe,0,undefined,undefined,nav??(
+    process.env.WORKSHOP_APPROVED_NAV?JSON.parse(process.env.WORKSHOP_APPROVED_NAV):undefined))
   let browser:Browser|undefined
   try{
     await once(server,'listening')
@@ -182,7 +199,7 @@ async function main(){
     for(const [index,sel] of opts.selections.entries()){
       try{
         const suite=prepare(sel,opts,index)
-        browser??=await chromium.launch({channel:'msedge'})
+        browser??=await chromium.launch(process.env.WORKSHOP_BROWSER_PATH?{executablePath:process.env.WORKSHOP_BROWSER_PATH}:{channel:'msedge'})
         for(const mode of opts.modes) for(const test of suite.trials)
           await replay(browser,base,suite,test,mode,opts)
       }catch(e){failure(sel.id+'/'+sel.revision+' '+String(e))}

@@ -1,7 +1,7 @@
 import {afterEach,beforeEach,expect,it} from 'vitest'
 import {cpSync,mkdirSync,mkdtempDisposableSync,writeFileSync} from 'node:fs'
 import {join,resolve} from 'node:path'
-import {publish,releaseFiles,siteIndex} from './publish'
+import {publish,releaseFiles,siteIndex,navigation} from './publish'
 
 const html='<script type="module" src="/assets/index-A.js"></script><link rel="stylesheet" href="/assets/index-B.css">'
 const entry='const d=["assets/gallery-X.js","assets/gallery-Y.css"];await import("./gallery-X.js");fetch("/level.json");canvas.dataset.ready="1"'
@@ -36,11 +36,16 @@ it.each([
   put(file,data)
   expect(()=>releaseFiles(tmp.path)).toThrow(code)
 })
-it('A07.4 includes only bundled default lab links in site navigation',()=>{
-  const a='<a href="?id=lab&v=1">单球</a>',b='<a href="?id=lab&v=2">双球</a>'
-  expect(siteIndex(a+b,[{id:'lab',revision:1}])).toBe(a)
-  expect(siteIndex(a+b,[{id:'lab',revision:1},{id:'lab',revision:2}])).toBe(a+b)
-  expect(siteIndex(a+b,[{id:'L01',revision:4}])).toBe('')
+it('A07.4 keeps the player intact and supplies only selected links through external navigation',()=>{
+  const a={id:'lab',revision:1},b={id:'lab',revision:2},c={id:'L01',revision:4}
+  const index='<a href="?id=lab&v=1">单球</a><a href="?id=lab&v=2">双球</a>'
+  for(const selection of [[a],[a,b],[c]]){
+    expect(siteIndex(index,selection)).toBe(index)
+    const group=navigation(selection,'../production/levels')
+    expect(group.entries.map(({id,revision})=>({id,revision}))).toEqual(selection)
+    expect(group.defaultKey).toBe(selection[0].id+'@'+selection[0].revision)
+  }
+  expect(()=>navigation([a],'../production/levels','lab@2')).toThrow('E_REF')
 })
 it.each([['other','1','id'],['lab','2','revision']])('A07.2 checks %s@%s against arbitrary --levels roots',async(id,rev,field)=>{
   const dir=join(tmp.path,'external')

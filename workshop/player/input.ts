@@ -70,13 +70,16 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     const r=viewport()
     return r.left!==basis.left||r.top!==basis.top||r.width!==basis.width||r.height!==basis.height
   }
+  let received=0
   const samples:{type:string,tick:number,time:number,x:number,y:number,hitId:string|null,capturedId:string|null,
+    seq:number,receivedAt:number,captured:ReturnType<NonNullable<typeof ui.center>>|null,
     gesture:'camera'|'drag'|'click'|Action['mode']|null,orbit:{yaw:number,pitch:number,zoom:number}|null,
     pointerId:number,pointerType:string}[]=[]
   function record(e:PointerEvent,item?:Item){
     if(import.meta.env.MODE==='observe'){
       const hit=e.type==='pointerdown'?item:ui.pick(e)
-      samples.push({type:e.type,tick:sim.tick,time:e.timeStamp,x:e.clientX,y:e.clientY,
+      samples.push({seq:++received,type:e.type,tick:sim.tick,time:e.timeStamp,receivedAt:performance.now(),x:e.clientX,y:e.clientY,
+        captured:item&&e.type!=='pointerdown'&&ui.center?ui.center(item):null,
         gesture:camera?.owns(e.pointerId)?'camera':item?.locked?null:press?.action?.mode??(item?.drag?'drag':item?.click?'click':null),
         orbit:ui.orbit?.read()??null,
         ...(hit&&ui.center?ui.center(hit):{center:null,visible:false}),
@@ -289,7 +292,9 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
       camera.cancel()
       return
     }
-    if(endHelper(e)||!press || e.pointerId!==press.id) return
+    if(endHelper(e))return
+    if(!press){if(!blocked())record(e);return}
+    if(e.pointerId!==press.id)return
     if(blocked()) return cancel(e)
     choose(press,e)
     if(!press)return
@@ -347,7 +352,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     const a=press?.action
     return a?.mode==='pending'?Math.min(1,(performance.now()-a.since)/waitMs):0
   }
-  return {cancel,sync,samples,get pressed(){return press?.item},
+  return {cancel,sync,samples,get received(){return received},get pressed(){return press?.item},
     get gesture(){return press?.action?.mode??'idle'},
     get carryPointer(){
       const a=press?.action

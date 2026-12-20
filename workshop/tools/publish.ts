@@ -6,6 +6,7 @@ import {parseArgs} from 'node:util'
 import type {Server} from 'node:http'
 import {options} from './replay-core'
 import {targets,evidenceRun} from './runs'
+import suites from './suites.json'
 import {production} from './production'
 
 // Follow the current Vite entry and lazy chunk graph. Copying every .js from
@@ -54,11 +55,18 @@ export function releaseFiles(root:string){
   return [...seen]
 }
 
-export function siteIndex(html:string,entries:{id:string,revision:number}[]){
-  const included=new Set(entries.map(e=>e.id+'@'+e.revision))
-  return html.replace(/<a href="\?id=([\w.-]+)&v=(\d+)">[^<]*<\/a>/g,
-    (link,id,rev)=>included.has(id+'@'+rev)?link:'')
+export function navigation(entries:{id:string,revision:number}[],levels:string,defaultKey?:string){
+  if(!entries.length)throw Error('E_SCOPE empty navigation')
+  const keys=new Set(entries.map(e=>e.id+'@'+e.revision))
+  if(keys.size!==entries.length||defaultKey&&!keys.has(defaultKey))throw Error('E_REF /navigation')
+  return {schemaVersion:1,defaultKey:defaultKey??[...keys][0],entries:entries.map(({id,revision})=>{
+    const level=JSON.parse(readFileSync(resolve(levels,id,String(revision),'level.json'),'utf8').replace(/^\uFEFF/,''))
+    return {id,revision,label:level.scene.title||id+' · '+revision}
+  })}
 }
+
+// Legacy callers may still pass an entry list. The original HTML must be kept.
+export function siteIndex(html:string,_entries:{id:string,revision:number}[]){return html}
 
 export function selection(command:string,args:string[],root:string){
   const str={type:'string'} as const
@@ -90,8 +98,11 @@ export async function publish(command:string,args:string[],root:string){
     if(v.revision!==e.revision)throw Error('E_REF /level.json/revision '+dir+' expected '+e.revision)
     return v
   }))
+  const nav=navigation(entries,levels)
   if(command==='build'){
-    // Validate the full navigation closure before copying any files. Data and
+    const legacy=new Set(Object.values(suites).flat())
+    if(entries.some(e=>!legacy.has(e.id+'@'+e.revision)))throw Error('E_SCOPE 未登记修订须先经集成批准')
+    // Project the selected scope into external navigation. Data and
     // runtime are separate, so solution/acceptance never enter the release.
     const assets=new Map<string,string>()
     function add(src:string,dest:string){
@@ -106,10 +117,6 @@ export async function publish(command:string,args:string[],root:string){
       if(!existsSync(dir+'/art.json'))continue
       add(dir+'/art.json',prefix+'art.json')
       const art=JSON.parse(readFileSync(dir+'/art.json','utf8').replace(/^\uFEFF/,''))
-      for(const link of art.navigation){
-        if(!entries.some(e=>e.id===(link.id??id)&&e.revision===link.revision))
-          throw Error('E_REF /art/navigation include '+(link.id??id)+'@'+link.revision+' in --scope')
-      }
       for(const item of art.assets){
         const name='models/'+item.sha256+'.glb'
         add(resolve(levels,'..',name),name)
@@ -118,19 +125,17 @@ export async function publish(command:string,args:string[],root:string){
     const run=evidenceRun(),out=run+'/site'
     for(const [name,src] of assets){
       mkdirSync(dirname(out+'/'+name),{recursive:true})
-      if(name==='index.html')writeFileSync(out+'/'+name,siteIndex(readFileSync(src,'utf8'),entries),{flag:'wx'})
-      else copyFileSync(src,out+'/'+name)
+      copyFileSync(src,out+'/'+name)
     }
+    writeFileSync(out+'/navigation.json',JSON.stringify(nav),{flag:'wx'})
     const hash=execFileSync(process.execPath,['tools/hash.mjs',out,run+'/site.tsv'],{
       encoding:'utf8',env:{...process.env,CHECK:'0'}}).split(' ')[0]
-    return {out,entry:'/'+query,hash,manifest:run+'/site.tsv',contents:validated.map(v=>v.hash)}
+    return {scope:'开发预览，正式交付须使用 release publish',out,entry:'/'+query,hash,manifest:run+'/site.tsv',contents:validated.map(v=>v.hash)}
   }
-  process.env.LEVELS=levels
   process.env.SHOWCASE='0'
   const serverPath='./serve.mjs'
   const {preview}=await import(serverPath)
-  const html=siteIndex(readFileSync('dist/index.html','utf8'),entries)
-  const server:Server=preview('dist',0,[id,String(revision)],html)
+  const server:Server=preview('dist',0,[id,String(revision)],undefined,nav,levels)
   try{
     await once(server,'listening')
     const address=server.address()

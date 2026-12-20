@@ -10,7 +10,7 @@ import {resource} from './resources'
 import './collection.css'
 const el=(s:string)=>document.querySelector<HTMLElement>(s)!
 type Placement={asset:string,position:[number,number,number],bind?:string,extent:number,yaw:number,pivot:string,stretch?:[number,number,number]}
-export async function gallery(sim:Sim,level:Level,canvas:HTMLCanvasElement,signal:AbortSignal){
+export async function gallery(sim:Sim,level:Level,canvas:HTMLCanvasElement,signal:AbortSignal,external=false){
  signal.throwIfAborted()
  const url=`/levels/${level.id}/${level.revision}/art.json`
  const response=await resource(url,signal);if(!response.ok)throw Error('美术清单不可用')
@@ -23,7 +23,7 @@ export async function gallery(sim:Sim,level:Level,canvas:HTMLCanvasElement,signa
  document.title=el('h1').textContent+' · 物境'
  el('main p').textContent=level.scene.task??(art.task+(level.winCondition.type==='hold'?'，松手保持 '+level.winCondition.seconds+' 秒':''))
  el('nav').replaceChildren()
- for(const {label,revision,id=level.id} of art.navigation){
+ if(!external)for(const {label,revision,id=level.id} of art.navigation){
   const a=document.createElement('a')
   a.href=`?id=${id}&v=${revision}`
   a.textContent=label
@@ -33,7 +33,7 @@ export async function gallery(sim:Sim,level:Level,canvas:HTMLCanvasElement,signa
  if(art.models){
   document.body.classList.add('collection')
   el('.brand').lastChild!.textContent=' 小小物境'
-  const n=art.navigation.findIndex((link:{id:string,revision:number})=>link.id===level.id&&link.revision===level.revision)
+  const n=external?-1:art.navigation.findIndex((link:{id:string,revision:number})=>link.id===level.id&&link.revision===level.revision)
   if(n>=0)el('small').textContent='第 '+String(n+1).padStart(2,'0')+' 关'
   else el('small').textContent=art.credit
  }

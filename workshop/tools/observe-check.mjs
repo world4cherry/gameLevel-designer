@@ -32,7 +32,7 @@ async function load(name,id,revision){
     const url=new URL(request.url())
     const path=url.pathname
     record.requests.push({name,id,revision,path})
-    if(url.origin!==origin||!(path==='/'||path==='/levels/'+id+'/'+revision+'/level.json'||
+    if(url.origin!==origin||!(path==='/'||path==='/navigation.json'||path==='/levels/'+id+'/'+revision+'/level.json'||
       path==='/levels/'+id+'/'+revision+'/art.json'||/^\/assets\/[\w.-]+\.(js|css)$/.test(path)||
       /^\/models\/[0-9a-f]{64}\.glb$/.test(path)))record.errors.push('Unexpected request '+path)
   })

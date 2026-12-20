@@ -1,6 +1,8 @@
 import type {Page} from 'playwright'
 import {setTimeout as delay} from 'node:timers/promises'
 import type {Trial} from './replay-core'
+import type {Level} from '../engine/types'
+import {verifyObservation} from './observe-r10'
 
 type Dispatch={step:number,type:string,x:number,y:number,ms:number,target?:string,visible?:boolean}
 
@@ -21,18 +23,26 @@ function project([x,y,z]:number[],{matrix:m,width,height,left=0,top=0}:{matrix:n
 }
 
 /** Only the public read-only snapshot crosses from the game into the driver. */
-export function recorder(page:Page){
+export function recorder(page:Page,level?:Level){
   const frames:any[]=[],input:Dispatch[]=[]
+  const draws:any[]=[],samples:any[]=[]
   let state:any=null,startedAt:number|undefined
-  async function capture(){
+  async function capture(checkpoint=false){
     // Transfer a single JSON string. Serializing each nested position as a
     // separate protocol value can stall touch delivery during long gestures.
-    const next=JSON.parse(await page.evaluate(from=>{
-      const data=(window as any).observe(from)
-      return JSON.stringify({...data,frames:data.frames.filter((f:any)=>f.tick>=from)})
-    },frames.length))
+    const next=JSON.parse(await page.evaluate(([from,rendered,received])=>{
+      const data=(window as any).observe(from,rendered,received)
+      return JSON.stringify(data)
+    },[frames.length,draws.length,samples.length]))
+    for(const key of ['frames','input','draws'])if(!Array.isArray(next[key])){
+      state=next
+      throw Error('E_TRACE /'+key+' missing')
+    }
     for(const frame of next.frames) frames.push(frame)
-    state={...next,frames}
+    for(const draw of next.draws)draws.push(draw)
+    for(const sample of next.input)samples.push(sample)
+    state={...next,frames,draws,input:samples}
+    if(level&&!checkpoint)verifyObservation(state,level,input)
     return state
   }
   return {capture,input,get state(){return state},start(){
@@ -48,7 +58,7 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
 }){
   const start=performance.now()
   if(shift||tap) await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
-  let data=(window as any).observe(-1)
+  let data=(window as any).observe(-1,-24)
   let moving=false,changed=false
   let aim:number[]|undefined
   let stable=0,last:[number,number]|undefined
@@ -84,9 +94,17 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
       }
       stable=gap===1?stable+1:0
       last=[dx,dy]
+      // The display and fixed physics clocks drift relative to each other.
+      // After a double step, sample early in the new sequence of single
+      // steps. Near the end of that sequence a two-draw touch can advance
+      // three ticks. Keep the ordinary path on displays with no such drift.
+      const recent=data.draws.slice(-22)
+      const correction=recent.findLastIndex((d:any,i:number)=>i>0&&d.tick-recent[i-1].tick>1)
+      const age=recent.length-1-correction
+      const inWindow=correction<0||age<=8
       // Select a fresh straight section first. Allow uniform motion when
       // no turn is observed, while keeping the entire step on its deadline.
-      if(stable>=4&&(changed||performance.now()-start>=500)&&performance.now()-data.draws.at(-1).time<6){
+      if(inWindow&&stable>=4&&(changed||performance.now()-start>=500)&&performance.now()-data.draws.at(-1).time<6){
         // Browser touch takes about two rendering intervals. Use displacement
         // over that exact interval to avoid amplifying per-step rounding.
         const prev=data.draws.findLast((d:any)=>d.tick===data.tick-2)
@@ -107,7 +125,7 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
     }else break
     if(performance.now()-start>=Math.min(moving?1200:600,budget))break
     await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
-    data=(window as any).observe(-1)
+    data=(window as any).observe(-1,-24)
   }
   const lastDown=data.input.filter((e:any)=>e.type==='pointerdown').at(-1)?.time
   return {xy:aim??data.screen[id]?.slice(),visible:data.visible[id],lastDown,moving}
@@ -126,7 +144,7 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
       await delay(Math.min(15000,Math.ceil(until-performance.now())))
       check()
       if(performance.now()-lastCapture>=15000){
-        await log.capture()
+        await log.capture(true)
         lastCapture=performance.now()
       }
     }
@@ -139,7 +157,7 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
     check()
     if(s.type==='wait'){await wait(s.durationMs);step++;continue}
     const target=s.target
-    const xy=s.world?await page.evaluate(()=>(window as any).observe(-1).projection):undefined
+    const xy=s.world?await page.evaluate(()=>(window as any).observe(-1,-1).projection):undefined
     const point=target===undefined ? {xy:s.repeat?lastPress:s.world?project(s.world,xy):[s.x!,s.y!],visible:undefined,lastDown:undefined,moving:false} :
       await page.evaluate(sampleTarget,{id:target,shift:offset,touch,
         tap:s.type==='click'&&s.durationMs===0,budget:end-performance.now()})
@@ -194,7 +212,7 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
       if(s.durationMs) await wait(s.durationMs)
       if(s.type!=='down'&&!quickTouch) await send('up',a,b)
       if(target&&(s.type==='down'||s.type==='click')){
-        const hit=await page.evaluate(()=>(window as any).observe(-1).input
+        const hit=await page.evaluate(()=>(window as any).observe(-1,-1).input
           .filter((e:any)=>e.type==='pointerdown').at(-1))
         if(hit&&hit.time===point.lastDown)
           throw Error('E_HIT '+path+'/target expected '+target+', no new pointerdown was recorded')
@@ -210,20 +228,20 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
     }
     step++
     if(performance.now()-lastCapture>=15000){
-      await log.capture()
+      await log.capture(true)
       lastCapture=performance.now()
     }
   }
   end=deadline
   path='/observeMs'
   const afterDispatch=test.kind==='author'&&log.input.length?
-    await page.evaluate(()=>(window as any).observe(-1).tick):undefined
+    await page.evaluate(()=>(window as any).observe(-1,-1).tick):undefined
   if(test.observeMs) await wait(test.observeMs)
   if(afterDispatch!==undefined){
     // Pointer samples carry the last completed tick. The transition caused by
     // that input first appears in the next frame, even for a 1 ms observation.
     while(!await page.evaluate(tick=>{
-      const state=(window as any).observe(-1)
+      const state=(window as any).observe(-1,-1)
       const last=state.input.at(-1),frame=state.frames.at(-1)
       return frame.events>0||frame.tick>Math.max(tick,last?.tick??0)
     },afterDispatch)) await wait(4)
@@ -234,7 +252,7 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
     path='/timeoutMs'
     // A final click may arrive between two physics ticks.
     while(!await page.evaluate(()=>{
-      const state=(window as any).observe(-1)
+      const state=(window as any).observe(-1,-1)
       // Keep the entire presentation when the observer exports a history.
       // Older lab builds only have the physical settlement event.
       const history=state.presentation?.history

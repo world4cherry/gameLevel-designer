@@ -1,5 +1,17 @@
 import type {Condition,Level,RuleObject} from '../engine/types'
 import type {Detail} from '../capabilities/rules'
+import type {bindView} from './stage'
+import type {Sim} from '../engine/world'
+
+type Item=Sim['items'][number]
+export function drawSample(ui:ReturnType<typeof bindView>,switches:Item[],pressed:Item|undefined,
+                           seq:number,tick:number,received:number){
+  const {screen,visible,visuals,projection}=ui.observe!()
+  const scales=Object.fromEntries(Object.entries(visuals).map(([id,v])=>[id,v.scale]))
+  const lamps=Object.fromEntries(switches.map(o=>[o.s.id,{...visuals[o.s.id],on:o.on,
+    highlighted:o.dragging||pressed===o}]))
+  return {seq,tick,time:performance.now(),received,lamps,projection,screen,visible,scales}
+}
 
 // Development diagnostics describe the engine's last evaluation. Independent
 // acceptance must recompute from raw frames, not trust these derived fields.

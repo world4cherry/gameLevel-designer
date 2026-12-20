@@ -251,13 +251,14 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
   function observe(){
     const screen:Record<string,number[]>=Object.create(null)
     const visible:Record<string,boolean>=Object.create(null)
-    const rendered:Record<string,{position:number[],emissive:number[],colors:number[]}>=Object.create(null)
+    const rendered:Record<string,{position:number[],emissive:number[],colors:number[],intensity:number[],scale:number[]}>=Object.create(null)
     bodies.forEach((body,i)=>{
       const o=sim.items[i],id=o.s.id
       const [x,y]=screen[id]=project(body)
       visible[id]=body.visible&&inView(x,y)&&pick({clientX:x,clientY:y})===o
       const materials=Array.from(lights[i].lamps.keys())
       rendered[id]={position:body.position.toArray(),emissive:materials.map(m=>m.emissive.getHex()),
+        intensity:materials.map(m=>m.emissiveIntensity),scale:body.scale.toArray(),
         colors:materials.map(m=>m.color.getHex())}
     })
     const matrix=new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).toArray()
