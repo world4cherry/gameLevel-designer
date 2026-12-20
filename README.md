@@ -1,6 +1,8 @@
 # gameLevel-designer · AI 互动游戏工坊
 
-**M1 成果已确认 · R10 实施 1–3 工程候选**　[团队复审及待确认项](reports/r10-plan-review.md) · [需求规格](11-R10游戏生产复用能力需求规格.md) · [验收标准](12-R10游戏生产复用能力验收标准.md) · [开发与分工](13-R10游戏生产复用能力开发计划.md)。[工程验收报告](reports/r10-acceptance.md) · [运行和恢复](workshop/R10.md) · [待确认提交清单](reports/r10-commits.md)。M0 收尾、P01 和新关卡继续暂缓。
+**M1 成果已确认 · R10 提交版复评与整改**　[团队复审及待确认项](reports/r10-plan-review.md) · [需求规格](11-R10游戏生产复用能力需求规格.md) · [验收标准](12-R10游戏生产复用能力验收标准.md) · [开发与分工](13-R10游戏生产复用能力开发计划.md)。[工程验收报告](reports/r10-acceptance.md) · [运行和恢复](workshop/R10.md) · [原九组提交](reports/r10-commits.md)。M0 收尾、P01 和新关卡继续暂缓。
+
+**R10 干净版 `06e943f` 与未提交修订版**　[本轮验收与结论](reports/r10-clean-review.md) · [证据登记](reports/r10-clean-06e943f.json) · [工作台及游戏体验](reports/r10-experience-review.md) · [正式生产准备度](reports/r10-production-readiness.md) · [待确认提交清单](reports/r10-clean-commits.md)。两份构建分别登记。暂不进入正式生产。
 
 **干净版 `fd7d8da`**　四套首轮 180/187，复测后 187/187，当前三关独立复核 41/41。负责人确认现有成果，保留正式阶段门槛。[原总复审](reports/m1-final-review.md) · [逐项矩阵](reports/m1-acceptance-matrix.md) · [L03 专项](reports/l03-touch-replay.md)。[本机干净版工作台](http://127.0.0.1:4196/desk/)仅对应服务运行时可用，使用独立演练库。下方默认入口与原档案保持不变。
 
