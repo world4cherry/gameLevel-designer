@@ -41,6 +41,78 @@ export function recorder(page:Page){
   },get actionMs(){return startedAt===undefined?undefined:performance.now()-startedAt}}
 }
 
+// Runs in the browser. Use only rendered, visible screen samples. In particular,
+// a turn may make the previous direction invalid before a touch arrives.
+export async function sampleTarget({id,shift,touch,tap,budget}:{
+  id:string,shift:number,touch:boolean,tap:boolean,budget:number
+}){
+  const start=performance.now()
+  if(shift||tap) await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
+  let data=(window as any).observe(-1)
+  let moving=false,changed=false
+  let aim:number[]|undefined
+  let stable=0,last:[number,number]|undefined
+  while(data.visible[id]&&(shift||tap)){
+    const [x,y]=data.screen[id]
+    const previous=data.draws?.findLast((d:any)=>d.tick<data.tick&&d.visible[id])
+    if(!previous)break
+    const gap=data.tick-previous.tick
+    const [px,py]=previous.screen[id]
+    const dx=(x-px)/gap,dy=(y-py)/gap
+    moving=Math.hypot(dx,dy)>.01
+    if(!shift){
+      // Normal taps need a small lead only. Longer extrapolation can put the
+      // aim beyond both hit regions when the object turns during delivery.
+      if(tap&&moving){
+        const scale=Math.min(1,4/Math.hypot(dx,dy))
+        aim=[x+dx*scale,y+dy*scale]
+      }
+      break
+    }
+    if(!moving){
+      // A resting object can still settle by a fraction of a pixel on load.
+      const earlier=data.draws.findLast((d:any)=>d.tick<=data.tick-5&&d.visible[id])
+      if(!earlier||x===earlier.screen[id][0]&&y===earlier.screen[id][1])break
+      last=undefined
+      stable=0
+    }else if(touch){
+      // A fresh turn gives a new line of travel. Otherwise take a longer
+      // sample of uninterrupted motion. Never wait through occlusion.
+      if(last&&Math.hypot(last[0]-dx,last[1]-dy)>.001){
+        stable=0
+        changed=true
+      }
+      stable=gap===1?stable+1:0
+      last=[dx,dy]
+      // Select a fresh straight section first. Allow uniform motion when
+      // no turn is observed, while keeping the entire step on its deadline.
+      if(stable>=4&&(changed||performance.now()-start>=500)&&performance.now()-data.draws.at(-1).time<6){
+        // Browser touch takes about two rendering intervals. Use displacement
+        // over that exact interval to avoid amplifying per-step rounding.
+        const prev=data.draws.findLast((d:any)=>d.tick===data.tick-2)
+        if(prev?.visible[id]){
+          const [u,v]=prev.screen[id],tx=2*x-u,ty=2*y-v
+          // Avoid extrapolation near the edge of a float rounding interval.
+          // The event-time equality check remains authoritative.
+          const safe=[tx+shift,ty].every(c=>{
+            const ulp=2**(Math.floor(Math.log2(Math.abs(c)))-23)
+            return Math.abs(c-Math.fround(c))<ulp*.33
+          })
+          if(safe){
+            aim=[tx,ty]
+            break
+          }
+        }
+      }
+    }else break
+    if(performance.now()-start>=Math.min(moving?1200:600,budget))break
+    await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
+    data=(window as any).observe(-1)
+  }
+  const lastDown=data.input.filter((e:any)=>e.type==='pointerdown').at(-1)?.time
+  return {xy:aim??data.screen[id]?.slice(),visible:data.visible[id],lastDown,moving}
+}
+
 export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log:ReturnType<typeof recorder>){
   const cdp=touch?await page.context().newCDPSession(page):null
   const start=log.start(),deadline=start+test.timeoutMs
@@ -68,54 +140,9 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
     if(s.type==='wait'){await wait(s.durationMs);step++;continue}
     const target=s.target
     const xy=s.world?await page.evaluate(()=>(window as any).observe(-1).projection):undefined
-    const point=target===undefined ? {xy:s.repeat?lastPress:s.world?project(s.world,xy):[s.x!,s.y!],visible:undefined,lastDown:undefined} :
-      await page.evaluate(async({id,align,predict,tapLead})=>{
-        if(align) await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
-        let data=(window as any).observe(-1)
-        // A resting object can still settle by a fraction of a pixel on load.
-        // Wait for a stable projection inside the existing step budget. Never
-        // stop the simulation or relax the event-time coordinate check.
-        const until=performance.now()+600
-        while(align&&data.visible[id]&&performance.now()<until){
-          const previous=data.draws?.findLast((d:any)=>d.tick<=data.tick-5&&d.visible[id])
-          if(!previous)break
-          const [x,y]=data.screen[id], [px,py]=previous.screen[id]
-          const drift=Math.hypot(x-px,y-py)
-          if(drift===0||drift>.05)break
-          await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
-          data=(window as any).observe(-1)
-        }
-        const lastDown=data.input.filter((e:any)=>e.type==='pointerdown').at(-1)?.time
-        const xy=data.screen[id]?.slice()
-        // Chromium may deliver touchStart after the compositor has advanced.
-        // Estimate travel solely from two consecutive visible samples. The event-time
-        // hit and offset below are authoritative, even when this estimate is wrong.
-        if((predict||tapLead)&&xy&&data.draws?.length>1){
-          // Lead by two rendering intervals. If a one-tick render already
-          // consumed over a quarter of its budget, allow the extra tick
-          // observed when the protocol round trip crosses the next frame.
-          const recent=data.draws.slice(-8)
-          const gaps=recent.slice(1).map((d:any,i:number)=>d.tick-recent[i].tick)
-            .sort((a:number,b:number)=>a-b)
-          const interval=Math.max(1,gaps[Math.floor(gaps.length/2)])
-          const frame=data.frames.at(-1)
-          const cost=recent.at(-1).time-frame.time
-          // A quick tap must still be inside the same target on release.
-          // Aim between press and release using only visible movement. Keep
-          // offset trials anchored to the predicted press, checked below.
-          const lead=tapLead||2*interval+(interval===1&&cost>data.dt*1000/4?1:0)
-          const prev=recent.findLast((d:any)=>d.tick<data.tick&&d.visible[id])
-          if(prev){
-            const delta=xy.map((v:number,i:number)=>(v-prev.screen[id][i])*lead/(data.tick-prev.tick))
-            // A foreground target may reverse before the gesture is delivered.
-            // Bound ordinary tap prediction to a small on-screen displacement.
-            const scale=tapLead?Math.min(1,8/Math.max(1,Math.hypot(...delta))):1
-            for(let i=0;i<2;i++)xy[i]+=delta[i]*scale
-          }
-        }
-        return {xy,visible:data.visible[id],lastDown}
-      },{id:target,align:!!offset,predict:!!offset&&touch,
-         tapLead:!offset&&s.type==='click'&&s.durationMs===0?(touch?4:3):0})
+    const point=target===undefined ? {xy:s.repeat?lastPress:s.world?project(s.world,xy):[s.x!,s.y!],visible:undefined,lastDown:undefined,moving:false} :
+      await page.evaluate(sampleTarget,{id:target,shift:offset,touch,
+        tap:s.type==='click'&&s.durationMs===0,budget:end-performance.now()})
     if(!point.xy?.every(Number.isFinite)||point.xy.length!==2) throw Error('E_INPUT '+path+'/target '+target)
     let [a,b]=point.xy as [number,number]
     const shift=offset
@@ -126,6 +153,7 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
     }
     async function send(type:'down'|'move'|'up',u:number,v:number){
       check()
+      log.input.push({step,type,x:u,y:v,ms:performance.now()-start,target,visible:point.visible})
       if(cdp){
         await cdp.send('Input.dispatchTouchEvent',{
           type:({down:'touchStart',move:'touchMove',up:'touchEnd'} as const)[type],
@@ -134,7 +162,6 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
       }else if(type==='move') await page.mouse.move(u,v)
       else await page.mouse[type]()
       x=u;y=v
-      log.input.push({step,type,x,y,ms:performance.now()-start,target,visible:point.visible})
       check()
     }
     if(s.type==='move'){
@@ -148,18 +175,24 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
         else await send('move',u+(a-u)*i/10,v+(b-v)*i/10)
       }
     }else{
+      const quickTouch=cdp&&point.moving&&s.type==='click'&&s.durationMs===0
       if(s.type!=='up'){
         lastPress=[a,b]
         pendingPush=false
         if(!cdp) await page.mouse.move(a,b)
-        await send('down',a,b)
+        if(quickTouch){
+          // Queue both real CDP events in order. Waiting for a down receipt
+          // before sending a zero-duration up adds an unintended hold.
+          const pair=await Promise.allSettled([send('down',a,b),send('up',a,b)])
+          for(const receipt of pair)if(receipt.status==='rejected')throw receipt.reason
+        }else await send('down',a,b)
         pressStart=performance.now()
       }else if(x!==a||y!==b){
         // CDP ends at the last touch point. Move explicitly for an up at a new point.
         await send('move',a,b)
       }
       if(s.durationMs) await wait(s.durationMs)
-      if(s.type!=='down') await send('up',a,b)
+      if(s.type!=='down'&&!quickTouch) await send('up',a,b)
       if(target&&(s.type==='down'||s.type==='click')){
         const hit=await page.evaluate(()=>(window as any).observe(-1).input
           .filter((e:any)=>e.type==='pointerdown').at(-1))
