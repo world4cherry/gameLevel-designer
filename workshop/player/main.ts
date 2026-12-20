@@ -4,6 +4,7 @@ import {validate} from '../contracts/validate'
 import {view} from './view'
 import {PlayClock} from './clock'
 import {placementGoals} from './placement'
+import {playerFeedback} from './feedback'
 import {buildEffects} from './effects'
 import {controls} from './input'
 import {initial,resource} from './resources'
@@ -41,11 +42,10 @@ function message(title:string,text:string,button:string,onAction:()=>void=restar
   dialog.showModal()
 }
 
-function showHeading(level:Level){
+function showHeading(level:Level,clearance:boolean){
   const {title,task}=level.scene
   const rule=level.winCondition
-  const legacy=!title&&!task&&rule.type==='hold'&&rule.child.type==='all'
-    &&rule.child.children.some(c=>c.type==='countInZone')
+  const legacy=clearance&&rule.type==='hold'&&rule.child.type==='all'
   document.title=title??(legacy?'浮岛实验室 · 物理工坊':'互动游戏工坊')
   $('h1').textContent=title??(legacy?'移出条纹区':'互动挑战')
   $('main p').textContent=task??(legacy?'将目标移出条纹区，松手后保持 '+rule.seconds+' 秒':'')
@@ -57,14 +57,12 @@ function showHeading(level:Level){
   }
 }
 
-function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,fail:(error:unknown)=>void,startedAt:number){
+function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,fail:(error:unknown)=>void,startedAt:number){
   const win=level.onWin[0]
   // Always allow the success particles (340 ms) and chime to finish before opening the dialog.
   const clock=new PlayClock(performance.now(),dt,Math.max(.35,win.motion?.seconds??0))
   const input=controls(canvas,signal,sim,ui,effects,()=>clock.paused||!!sim.hold.events)
-  const clearance=!!sim.targets.length && !level.scene.task
-  const total=sim.items.filter(o=>o.click?.action==='eliminate').length
-  const goals=placementGoals(level)
+  const {clearance}=goals
   const collection=document.body.classList.contains('collection')
   const pushLift=sim.items.some(o=>o.drag?.gesture==='pushLift')
   const rail=sim.items.some(o=>o.drag?.rail)
@@ -126,35 +124,13 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
       history.push({tick:sim.tick,time:performance.now(),elapsed:clock.elapsed,pageShown:false,...pose})
     }
     rendered++
-    const eliminated=total?sim.items.filter(o=>o.click?.action==='eliminate'&&!o.alive).length:0
-    const placed=goals.count(sim.hold.detail)
-    const progress=clock.presenting?1:total?eliminated/total:collection&&goals.total?placed/goals.total:
-      collection&&sim.targets.length?1-sim.count/sim.targets.length:sim.hold.elapsed/Math.max(1,sim.hold.ticks)
-    const guide=ui.guide
     if(undo)undo.disabled=!sim.moves||!!input.pressed||clock.presenting
-    const clearing=sim.targets.length>0&&!sim.count
-      ?input.pressed?.dragging?'请松手':'保持清空…'
-      :''
-    const hint=clock.presenting?(total?'已消灭　'+eliminated+' / '+total:'目标达成！'):
-      rail?'已移开 '+(sim.targets.length-sim.count)+' / '+sim.targets.length+'　·　'+sim.moves+' 步'+(clearing?'　'+clearing:''):
-      pushLift&&input.gesture==='pending'?'继续按住拿起':
-      pushLift&&input.gesture==='push'?'推动中　·　松手停止施力':
-      guide?.state==='snap'?'已对准　·　松手归位':
-      guide?.state==='blocked'?'移动受阻　·　请绕开或调高':
-      guide?.unstable?'重心偏离支撑　·　可能倾倒':
-      guide?'对准落点　·　滚轮或第二指调高':
-      pushLift&&input.gesture==='carry'?'已拿起　·　滚轮或第二指调高':
-      collection&&goals.total?'已归位　'+placed+' / '+goals.total:
-      collection&&sim.targets.length?(input.pressed?.dragging?'移到警戒线外再松手':'已移开　'+(sim.targets.length-sim.count)+' / '+sim.targets.length):
-      input.pressed?.dragging?'松开手指':
-      clearance?sim.count?'区内剩余　'+sim.count+' / '+sim.targets.length:'保持在区域外…':
-      total&&input.missed?'已消灭　'+eliminated+' / '+total+'　·　错过了，试试轻点':
-      total>1&&eliminated===total-1&&sim.items.some(o=>o.alive&&o.wander&&(o.wander.lastSpeed??0)>o.wander.speed)?
-        '已消灭　'+eliminated+' / '+total+'　·　最后一个加速了！':
-      total?'已消灭　'+eliminated+' / '+total:sim.hold.elapsed?'保持当前状态…':'挑战中'
+    const {hint,progress}=playerFeedback(goals,sim,{collection,rail,guide:ui.guide,gesture:input.gesture,missed:input.missed})
     if(status.textContent!==hint) status.textContent=hint
-    track.style.width=100*progress+'%'
+    track.parentElement!.style.visibility=progress===null?'hidden':''
+    track.style.width=100*(progress??0)+'%'
     if(import.meta.env.MODE==='observe'){
+      const eliminated=sim.items.filter(o=>o.click?.action==='eliminate'&&!o.alive).length
       const draw={...drawSample(ui,switches,input.pressed,rendered,sim.tick,input.received),
         eliminated,status:hint,
         particles:document.getElementById('particles')!.childElementCount}
@@ -195,7 +171,9 @@ function run(level:Level,sim:Sim,ui:ReturnType<typeof view>,signal:AbortSignal,f
   }
   function freeze(){
     if(clock.paused||pause.disabled) return
+    const pressed=input.pressed
     input.cancel()
+    if(pressed)render()
     clock.pause()
     metrics?.pause()
     if(import.meta.env.MODE==='observe') pauses.push({tick:sim.tick,time:performance.now(),paused:true})
@@ -278,6 +256,7 @@ async function restart(){
   delete canvas.dataset.ready
   performance.clearMarks('interactive')
   status.textContent='正在准备场景…'
+  track.parentElement!.style.visibility='hidden'
   track.style.width='0%'
   $('main').hidden=true
   try{
@@ -294,7 +273,8 @@ async function restart(){
     signal.throwIfAborted()
     validate('Level',level)
     if(level.id!==id||String(level.revision)!==v) throw Error('关卡版本不匹配')
-    showHeading(level)
+    const goals=placementGoals(level)
+    showHeading(level,goals.clearance)
     status.textContent='正在启动物理环境…'
     try{
       physicsReady??=R.init()
@@ -312,7 +292,7 @@ async function restart(){
     signal.throwIfAborted()
     if(group)$('small').textContent=showGroup(nav,group,id,v,q.has('nav'))
     $('main').hidden=false
-    run(level,sim,ui,signal,fail,startedAt)
+    run(level,goals,sim,ui,signal,fail,startedAt)
   }catch(error){fail(error)}
 }
 

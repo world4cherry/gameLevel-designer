@@ -1,7 +1,7 @@
 import R from '@dimforge/rapier3d-compat'
 import {Box3, Euler, MathUtils, Matrix4, Quaternion, Vector3} from 'three'
 import {interactions} from './interaction'
-import {RuleEngine} from '../capabilities/rules'
+import {RuleEngine,type Detail} from '../capabilities/rules'
 import {upright} from '../capabilities/row'
 import registry from '../contracts/registry.json'
 import {carryWithinBounds,liftWithinBounds,outside,recoveryPoint} from './bounds'
@@ -264,11 +264,13 @@ function session(world:R.World,level:Level) {
   const rule = level.winCondition
   const rows=rule.type==='hold'&&rule.child.type==='all'
     ? rule.child.children.filter(c=>c.type==='row').filter(c=>c.assist) : []
+  // Historical count / inZone witness only. Player feedback uses the entire rule tree.
   const query = rule.type==='hold' && rule.child.type==='all'
     ? rule.child.children.find(c=>c.type==='countInZone') : undefined
   const targets = query ? items.filter(o=>o.s.tags?.includes(query.tag)) : []
   const targetIds = new Set(targets.map(o=>o.s.id))
   const hold = new RuleEngine(level)
+  let feedback:{objects:RuleObject[],detail:Detail}|undefined
   const railMoves:{item:Item,from:XYZ}[]=[]
   let tick=0, disposed=false, held:Item|undefined
   let seed = level.seed>>>0
@@ -435,6 +437,7 @@ function session(world:R.World,level:Level) {
   }
   function grab(o:Item) {
     if(!canInteract(o) || !o.drag) return false
+    feedback=undefined
     hold.interrupt()
     held = o
     o.dragging = true
@@ -456,6 +459,7 @@ function session(world:R.World,level:Level) {
   function beginPush(o:Item,point:Vector3){
     if(!canInteract(o)||o.drag?.gesture!=='pushLift'||!o.drag.canPush||!o.body.isDynamic()||
        !point.toArray().every(Number.isFinite))return false
+    feedback=undefined
     hold.interrupt()
     held=o
     o.start=xyz(o.body.translation())
@@ -577,6 +581,7 @@ function session(world:R.World,level:Level) {
     if(!last||!canInteract(last.item))return false
     const {item,from}=last
     if(sweep(item,from,false)!==from)return false
+    feedback=undefined
     hold.interrupt()
     railMoves.pop()
     setRailPosition(item,from)
@@ -585,6 +590,7 @@ function session(world:R.World,level:Level) {
   }
   function release(o:Item,cancel=false) {
     if(disposed || held!==o) return
+    feedback=undefined
     held = undefined
     o.dragging = false
     if(!valid(o)) cancel = true
@@ -656,6 +662,7 @@ function session(world:R.World,level:Level) {
   }
   function click(o:Item) {
     if(!canInteract(o) || !o.click) return false
+    feedback=undefined
     const before=observe&&o.click.action==='toggle'?switches():undefined
     if(o.click.action==='eliminate') {
       o.alive = false
@@ -737,6 +744,15 @@ function session(world:R.World,level:Level) {
       })}
   }
   let inZone = count(sample())
+  function readFeedback(){
+    // Reuse the exact step witnesses unless input changed the visible pose or state.
+    if(!feedback){
+      const objects=sample()
+      for(const [i,item] of items.entries())if(item.escaped)objects[i].resetting=true
+      feedback={objects,detail:hold.preview(objects,hold.needsContacts?contacts():undefined)}
+    }
+    return feedback
+  }
   const frames = observe ? [snapshot()] : []
   function step() {
     if(disposed || hold.events) return
@@ -752,6 +768,7 @@ function session(world:R.World,level:Level) {
     const pairs=contacts()
     interaction.finish(pairs)
     const event = hold.step(objects,pairs)
+    feedback={objects,detail:hold.detail!}
     if(observe) {
       frames.push(snapshot(event,objects,pairs))
       inputs.length = 0
@@ -768,7 +785,7 @@ function session(world:R.World,level:Level) {
   }
   return {world,items,frames,step,grab,move,beginPush,push,release,canPlace,carryBlocked,click,hold,targets,contacts,snapshot,dispose,
     get impacts(){return interaction.impacts},get pushes(){return interaction.pushes},
-    undoRail,get moves(){return railMoves.length},
+    undoRail,readFeedback,get moves(){return railMoves.length},
     get count(){return inZone},get tick(){return tick}}
 }
 export type Sim = ReturnType<typeof simulate>

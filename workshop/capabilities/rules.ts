@@ -112,12 +112,6 @@ export class RuleEngine {
     this.detail = null
   }
 
-  private block(id:string, reason:string): 0 {
-    this.interrupt()
-    this.detail = {type:'invalid', ok:false, actual:id, expected:'有效且在世界内', reason}
-    return 0
-  }
-
   step(objects:RuleObject[], contacts?:readonly SupportContact[]): 0 | 1 {
     return this.evaluate(objects,true,contacts)
   }
@@ -129,19 +123,37 @@ export class RuleEngine {
 
   private evaluate(objects:RuleObject[], advance:boolean,contacts?:readonly SupportContact[]): 0 | 1 {
     if (this.events) return 0
-    if (this.needsContacts && !contacts) return this.block('stack','缺少接触快照')
+    const detail = this.inspect(objects,contacts,advance?'step':'recheck')
+    if (detail.type==='invalid') this.interrupt()
+    this.detail = detail
+    const root = detail.type==='release' ? detail.children![0] : detail
+    this.elapsed = this.timers.get('') ?? Number(root.ok)
+    if (!advance || !detail.ok) return 0
+    this.events = 1
+    return 1
+  }
+
+  /** For a render between inputs and the next fixed step. No changes to clocks or evidence. */
+  preview(objects:RuleObject[],contacts?:readonly SupportContact[]):Detail {
+    return this.inspect(objects,contacts,'preview')
+  }
+
+  private inspect(objects:RuleObject[], contacts:readonly SupportContact[]|undefined, mode:'step'|'recheck'|'preview'):Detail {
+    const block = (id:string,reason:string):Detail =>
+      ({type:'invalid', ok:false, actual:id, expected:'有效且在世界内', reason})
+    if (this.needsContacts && !contacts) return block('stack','缺少接触快照')
     const byId = new Map<string, RuleObject>()
     for (const o of objects) {
-      if (byId.has(o.id)) return this.block(o.id, '重复对象')
+      if (byId.has(o.id)) return block(o.id, '重复对象')
       byId.set(o.id, o)
       if (![o.position,o.rotation,o.velocity,o.angularVelocity].every(v => Array.isArray(v) && v.length === 3 &&
         Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2])))
-        return this.block(o.id, '物理状态异常')
-      if (this.targets.has(o.id) && outside(o.position)) return this.block(o.id, '目标越界')
+        return block(o.id, '物理状态异常')
+      if (this.targets.has(o.id) && outside(o.position)) return block(o.id, '目标越界')
       // Eliminated objects stay in the snapshot with alive=false. Merely disabling a body never counts.
-      if (o.resetting || (o.alive && !o.enabled)) return this.block(o.id, '目标禁用或复位中')
+      if (o.resetting || (o.alive && !o.enabled)) return block(o.id, '目标禁用或复位中')
     }
-    for (const id of this.ids) if (!byId.has(id)) return this.block(id, '缺少初始对象')
+    for (const id of this.ids) if (!byId.has(id)) return block(id, '缺少初始对象')
 
     const held = objects.filter(o => o.dragging)
     const inspect = (node:Condition, path:string): Detail => {
@@ -173,8 +185,8 @@ export class RuleEngine {
         case 'hold': {
           const child = inspect(node.child,path+'/0')
           const ticks = ticksFor(node.seconds)
-          const elapsed = child.ok && held.length === 0 ? Math.min(ticks, (this.timers.get(path) ?? 0) + Number(advance)) : 0
-          this.timers.set(path,elapsed)
+          const elapsed = child.ok && held.length === 0 ? Math.min(ticks, (this.timers.get(path) ?? 0) + Number(mode==='step')) : 0
+          if(mode!=='preview')this.timers.set(path,elapsed)
           return result(elapsed >= ticks, elapsed, ticks, child.ok ? '连续物理步数不足' : '条件中断，计时清零',[child])
         }
         case 'at': {
@@ -234,14 +246,9 @@ export class RuleEngine {
         }
       }
     }
-    this.detail = inspect(this.root,'')
-    this.elapsed = this.timers.get('') ?? Number(this.detail.ok)
-    if (held.length) {
-      this.detail = {type:'release',ok:false,actual:held.map(o=>o.id),expected:[],reason:'请松手',children:[this.detail]}
-      return 0
-    }
-    if (!advance || !this.detail.ok) return 0
-    this.events = 1
-    return 1
+    const detail = inspect(this.root,'')
+    return held.length
+      ? {type:'release',ok:false,actual:held.map(o=>o.id),expected:[],reason:'请松手',children:[detail]}
+      : detail
   }
 }

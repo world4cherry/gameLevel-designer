@@ -29,7 +29,7 @@ body.collection main{transition:opacity .16s}
 body.collection.close-view main{opacity:0}
 .collection.close-view #status{background:#fffdf5f2;border-radius:16px;box-shadow:0 0 0 5px #fffdf5f2}
 body.collection #track{height:7px;margin:10px auto clamp(17px,3vh,44px);border-radius:8px;overflow:hidden;background:#184c4117;width:162px}
-.collection #track div{background:var(--green);height:7px;transition:width .2s}
+.collection #track div{background:var(--green);height:7px}
 body.collection nav{width:max-content;display:flex;gap:4px;background:#fffef6dc;border-radius:23px;box-shadow:0 6px 24px #5b4d2612,0 1px 0 #6d5b3724;padding:6px}
 body.collection nav a{display:flex;align-items:center;gap:9px;justify-content:center;counter-increment:chapter;border-radius:17px;color:#52655c;padding:12px 22px;font-size:15px;letter-spacing:.03em}
 .collection nav a:before{content:counter(chapter,decimal-leading-zero);font-variant-numeric:tabular-nums;font-size:12px;opacity:.75}
