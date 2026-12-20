@@ -8,6 +8,9 @@ import {preview} from './serve.mjs'
 const dir='evidence/desk-drag-'+Date.now()
 const phase2=!process.argv.includes('--legacy')
 const vertical=phase2&&!process.argv.includes('--phase2')
+const highCarry=process.argv.includes('--v6')
+assert(!highCarry||vertical,'--v6 requires the vertical lift path')
+const revision=highCarry?6:vertical?4:phase2?3:2
 mkdirSync(dir,{recursive:true})
 console.log(dir)
 const server=preview('dist-test')
@@ -38,7 +41,7 @@ try{
   }
   const mode=touch?'touch':'mouse'
   for(const id of ['pen-gold','pen-plum']){
-    await page.goto('http://127.0.0.1:'+server.address().port+'/?id=L01&v='+(vertical?4:phase2?3:2))
+    await page.goto('http://127.0.0.1:'+server.address().port+'/?id=L01&v='+revision)
     await page.waitForSelector('canvas[data-ready]',{timeout:10000})
     const {screen,width,projection}=await read()
     const project=(x,y,z)=>{
@@ -82,15 +85,23 @@ try{
     }
     const gap=vertical?Math.hypot(track[0].pointer[0]-track[0].x,track[0].pointer[1]-track[0].y):
       Math.hypot(track[0].center[0]-cx,track[0].center[1]-cy)
-    if(vertical){
-      for(const i of [0,2])assert(Math.abs(track[0].position[i]-ready.objects[id].position[i])<.01)
-      assert(track.some(s=>s.state==='blocked'),'pen did not hit cup')
-    }
     const slide=(track[18].center[0]-track[26].center[0])/width
     const jump=Math.max(...track.slice(19).map(({center:[a,b]},i)=>
       Math.hypot(track[18+i].center[0]-a,track[18+i].center[1]-b)/width))
-    console.log(mode,id,{gap,slide,jump})
-    writeFileSync(dir+'/'+mode+'-'+id+'.json',JSON.stringify({width,gap,slide,jump,track}))
+    console.log(mode,id,{revision,gap,slide,jump})
+    writeFileSync(dir+'/'+mode+'-'+id+'.json',JSON.stringify({revision,width,gap,slide,jump,track}))
+    if(vertical){
+      for(const i of [0,2])assert(Math.abs(track[0].position[i]-ready.objects[id].position[i])<.01)
+      if(highCarry){
+        // Revision 6 lifts above the mug to enter the holder from the top.
+        // Keep the lower, blocked trajectory as a separate revision 4 check.
+        const [mx,my,mz]=ready.objects.mug.position
+        const over=track.filter(({position:[x,,z]})=>Math.hypot(x-mx,z-mz)<.4)
+        assert(over.length>0,'path missed the mug')
+        assert(over.every(s=>s.state==='clear'&&s.position[1]-.11>my+.47),'pen clipped the mug')
+        assert(track[18].position[2]<mz-.55,'pen stopped before clearing the mug')
+      }else assert(track.some(s=>s.state==='blocked'),'pen did not hit cup')
+    }
     assert(gap<1,'pickup must preserve the pressed point')
     assert(slide>.45,'slide left while the pointer is still past the mug')
     assert(jump<.19,'no catch-up jump on clearing or reversing')
@@ -102,8 +113,8 @@ try{
     for(let i=1;i<=14;i++)await dispatch('Move',lastX+(targetX-lastX)*i/14,targetY)
     await dispatch('End')
     const finish=await read()
-    assert(finish.objects[id].locked&&finish.objects.mug.locked,'detour did not finish')
     writeFileSync(dir+'/'+mode+'-'+id+'-finish.json',JSON.stringify(finish.objects))
+    assert(finish.objects[id].locked&&finish.objects.mug.locked,'detour did not finish')
   }
   assert.deepEqual(errors,[])
   await page.close()
