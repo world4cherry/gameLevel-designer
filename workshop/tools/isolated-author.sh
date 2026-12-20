@@ -7,7 +7,7 @@ check_root() {
   local path links
   path=$(realpath -e -- "$1") || { echo "E_PATH $1" >&2; return 1; }
   if [[ ! -d "$path" || "$path" == / || "$path" != "$(realpath -ms -- "$1")" ]] ||
-      ! links=$(find "$path" -type l -print -quit) || [[ -n "$links" ]]; then
+      ! links=$(find "$path" \( -type l -o \( -type f -links +1 \) -o \( ! -type d ! -type f \) \) -print -quit) || [[ -n "$links" ]]; then
     echo "E_PATH $1" >&2
     return 1
   fi
@@ -27,6 +27,23 @@ disjoint() {
 disjoint "$out" "$runtime"
 disjoint "$out" "$kit"
 disjoint "$runtime" "$kit"
+session=()
+runner=()
+if [[ -f "$kit/task.json" ]]; then
+  # Only the integrator can supply this digest. Do not resolve it from author input.
+  if [[ ! "${WORKSHOP_KIT_HASH:-}" =~ ^[a-f0-9]{64}$ ]] ||
+     [[ "$(sha256sum < "$kit/public.tsv" | cut -d' ' -f1)" != "$WORKSHOP_KIT_HASH" ]]; then
+    echo 'E_HASH expected externally issued WORKSHOP_KIT_HASH' >&2
+    exit 1
+  fi
+  if [[ -n "$(find "$out" -mindepth 1 -print -quit)" ]]; then
+    echo 'E_SCOPE a new task session requires an empty author root' >&2
+    exit 1
+  fi
+  probe=$(realpath -e -- "$(dirname -- "$0")/kit-session.mjs")
+  session=(--setenv WORKSHOP_KIT_HASH "$WORKSHOP_KIT_HASH" --ro-bind "$probe" /session.mjs)
+  runner=(node /session.mjs)
+fi
 # WSL distributions without CJK fonts may render Chinese labels as boxes.
 # Read one host font for the local rehearsal, never copy it into the kit.
 font=()
@@ -40,4 +57,4 @@ exec bwrap --unshare-all --die-with-parent --new-session --clearenv \
   --ro-bind "$runtime" /runtime --ro-bind "$kit" /public --bind "$out" /author \
   --setenv PATH /runtime/node_modules/node-linux-x64/bin:/usr/bin:/bin \
   --setenv LANG C.UTF-8 --setenv HOME /tmp/home --setenv LD_LIBRARY_PATH /runtime/lib:/runtime \
-  --setenv WORKSHOP_BROWSER_PATH /runtime/chromium --chdir /author -- "$@"
+  --setenv WORKSHOP_BROWSER_PATH /runtime/chromium --chdir /author "${session[@]}" -- "${runner[@]}" "$@"
