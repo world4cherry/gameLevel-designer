@@ -10,7 +10,7 @@ import {approve} from '../tools/release.ts'
 import {loadApproval,approvalRoot} from '../tools/approval.ts'
 import {sha} from '../workbench/catalog/manifest.ts'
 
-const [command,folder,id,stage,approval]=process.argv.slice(2)
+const [command,folder,id,stage,approval,collection]=process.argv.slice(2)
 assert(['new','repair'].includes(stage)&&['lab','gallery'].includes(id))
 const root=resolve(folder),registry=join(root,'registry')
 guardOutput(root)
@@ -23,7 +23,8 @@ const run=(...args)=>execFileSync(process.execPath,['--import','tsx',...args],{e
 const taskPath=at('task.json')
 const historyPath=at('record.json')
 const prior=repair?read(join(root,id+'-new','approval.json')).id:null
-const parentDir=prior?join(approvalRoot(prior),'production/levels',id,'101'):undefined
+const parentId=repair?(collection??prior):null
+const parentDir=prior?join(approvalRoot(parentId),'production/levels',id,'101'):undefined
 const parentArg=parentDir?[parentDir]:[]
 if(command==='issue'){
   mkdirSync(root,{recursive:true})
@@ -33,7 +34,7 @@ if(command==='issue'){
   const {seed}=get('level')
   const negative=get('acceptance').cases.map(c=>c.id)
   const parent=prior?{key:id+'@101',hash:verifyDelivery(parentDir).info.hash,
-    approval:prior,batch:'mock-review-'+id,event:'mock-return-'+id,
+    approval:parentId,batch:'mock-review-'+id,event:'mock-return-'+id,
     instruction:'在关卡标题标明复验用途，保持原有玩法与判定'}:null
   const record={history:parent?[parent.key]:[],parent}
   const task={schemaVersion:2,scope:'H10',purpose:'rehearsal',task:'rehearse-'+id+'-'+stage,

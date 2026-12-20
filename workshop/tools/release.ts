@@ -72,7 +72,10 @@ export function prepareRange(proposal:Proposal,policy:Policy,levels:string){
   const nav=navigation(members,levels,proposal.defaultKey)
   return {members,delivery,runtime,nav}
 }
-export function approve(proposal:Proposal,policy:Policy,levels:string){
+// The optional private review runs on the exact bytes selected for archiving.
+// A refused review must not publish an approval or reserve revision identities.
+export function approve(proposal:Proposal,policy:Policy,levels:string,
+  review?:(candidate:Approval)=>Buffer){
   const {members,delivery,runtime,nav}=prepareRange(proposal,policy,levels)
   const base=resolve('evidence/approved')
   const dist=new Map(releaseFiles('dist').map(name=>[name,file(resolve('dist',name))]))
@@ -107,6 +110,7 @@ export function approve(proposal:Proposal,policy:Policy,levels:string){
     }
     for(const [p,b] of delivery)if(p.startsWith('models/'))pkg.set('art-review/catalog/objects/'+p.slice(7),b)
   }
+  if(review)pkg.set('handoff.json',review(structuredClone(a)))
   const whole=manifest(pkg)
   const root=approvalRoot(whole.hash)
   mkdirSync(base,{recursive:true})
