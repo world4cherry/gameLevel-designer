@@ -1,0 +1,785 @@
+{
+  "date": "2026-12-19",
+  "scope": "M1 总复审。R10 仅评审。无正式签收或冻结。",
+  "source": "be37fdcb3f0e9f3da7647b1438d3435838f1de14",
+  "runtime": {
+    "node": "24.16.0",
+    "npm": "11.13.0",
+    "system": "Windows"
+  },
+  "groups": {
+    "A": {
+      "role": "干净检出",
+      "root": ".cache/m1-r10-be37fdc/workshop/",
+      "dirty": false,
+      "builds": {
+        "dist": "30d68b548d4c3cd5d6eb41c6565744038292c8ba5e39eacfbd12c525ade675c4",
+        "dist-test": "8ee95948cc911f5b9fa1290ded2278b0bab58fc1bd6a71c4a8830f00143e3ea7",
+        "dist-desk": "65d85bf53220a2faaac8aacb6787cc27b327f5992084ee82b0f073c3a3a56147",
+        "production": "37aed9db462b1c4da1b13cf47c1645024b5eb72cf3ca568fdb72ee20492c822c"
+      },
+      "site": "572d077dcfc9d04e2513e1576a51e34a67a2af4526f56790b96d5bc753346978",
+      "units": {
+        "normal": {
+          "log": "evidence/m1-unit-20261219-231348/normal.log",
+          "passed": 603
+        },
+        "observe": {
+          "log": "evidence/m1-unit-20261219-231348/observe.log",
+          "passed": 604
+        }
+      },
+      "runs": {
+        "current": {
+          "runDir": "evidence/suite-1797693211324-ZJGiFd",
+          "audit": "evidence/suite-1797693211324-ZJGiFd/audit-tVdCwu/",
+          "expected": 41,
+          "passed": 41,
+          "reportSHA256": "d9bd1693143e5f0ea73aea2019defc68814f12f7345f0bf157b18257582da79e",
+          "indexSHA256": "fab2dc8b4e695b1c50167598beb35fc72e8852dcc401074117bc9de85580921e",
+          "auditSHA256": "d9bd1693143e5f0ea73aea2019defc68814f12f7345f0bf157b18257582da79e"
+        },
+        "history": {
+          "runDir": "evidence/suite-1797693644981-qP0zqi",
+          "audit": "evidence/suite-1797693644981-qP0zqi/audit-vhzbs9/",
+          "expected": 104,
+          "passed": 104,
+          "reportSHA256": "e773f798b56aee93d476226129d6d461dbea7299589a986b81df8d39ed5cf668",
+          "indexSHA256": "ec7874a480c64517837641946bee470d8dea23f898d7a3602b68a33d4f10f370",
+          "auditSHA256": "e773f798b56aee93d476226129d6d461dbea7299589a986b81df8d39ed5cf668"
+        },
+        "lab": {
+          "runDir": "evidence/suite-1797694436612-Hs4Nsv",
+          "audit": "evidence/suite-1797694436612-Hs4Nsv/audit-asx9Cu/",
+          "expected": 18,
+          "passed": 18,
+          "reportSHA256": "76dc46c234b0364ec443e87fd383f48e6f331feb764dbeffed85630e1579a914",
+          "indexSHA256": "12f0ac610f5f0e6ff39355958eb23c5ae1a5b23258bdd1272ce8382b08a6d16d",
+          "auditSHA256": "76dc46c234b0364ec443e87fd383f48e6f331feb764dbeffed85630e1579a914"
+        },
+        "gallery": {
+          "runDir": "evidence/suite-1797694527294-veab85",
+          "audit": "evidence/suite-1797694527294-veab85/audit-pY6sKF/",
+          "expected": 24,
+          "passed": 24,
+          "reportSHA256": "1cbed1f91af043bc4f761892b3e7009ee866bf67ab21f9224132d729c5c5067c",
+          "indexSHA256": "98519a42450f4365ca48be98367d81cc3593397e4229a7e90ed4414d8e13632b",
+          "auditSHA256": "1cbed1f91af043bc4f761892b3e7009ee866bf67ab21f9224132d729c5c5067c"
+        }
+      },
+      "independent": {
+        "sha256": "8bb0de9590fa8c1550fe8da0a34f9db8c29916169e158af54bc188238afa9bb8",
+        "byKey": {
+          "L01@6": {
+            "run": "qa-v6-1797693211324-ZJGiFd",
+            "result": "通过",
+            "actual": 13
+          },
+          "L02@6": {
+            "run": "qa-v6-1797693211324-ZJGiFd",
+            "result": "通过",
+            "actual": 15
+          },
+          "L03@6": {
+            "run": "qa-v6-1797693211324-ZJGiFd",
+            "result": "通过",
+            "actual": 13
+          }
+        }
+      },
+      "passed": 187,
+      "workbench": {
+        "readBack": {
+          "current": 41,
+          "history": 104,
+          "lab": 18,
+          "gallery": 24
+        },
+        "registered": 23,
+        "independent": [
+          {
+            "key": "L01@6",
+            "independent": 13,
+            "status": "待验收"
+          },
+          {
+            "key": "L02@6",
+            "independent": 15,
+            "status": "待验收"
+          },
+          {
+            "key": "L03@6",
+            "independent": 13,
+            "status": "待验收"
+          }
+        ]
+      }
+    },
+    "B": {
+      "role": "中间修复，仅供对照",
+      "root": ".cache/m1-r10-candidate/workshop/",
+      "dirty": true,
+      "builds": {
+        "dist": "edf5ef72383e65793a458e40a488e0d10b163091fa451ae3e01e3ee939f65159",
+        "dist-test": "057ac365698f4eaa7e27b5f4d88a9420c9512a364cdab001923ded44aa69dbef",
+        "dist-desk": "65d85bf53220a2faaac8aacb6787cc27b327f5992084ee82b0f073c3a3a56147",
+        "production": "37aed9db462b1c4da1b13cf47c1645024b5eb72cf3ca568fdb72ee20492c822c"
+      },
+      "site": "c2706bb4077473a04df8c1e8e2389898bb2cfaac53f4a0899db6407b4df933a5",
+      "units": {
+        "normal": {
+          "log": "evidence/m1-unit-20261219-231706/normal.log",
+          "passed": 629
+        },
+        "observe": {
+          "log": "evidence/m1-unit-20261219-231706/observe.log",
+          "passed": 630
+        }
+      },
+      "runs": {
+        "current": {
+          "runDir": "evidence/suite-1797693400093-Yp2GNj",
+          "audit": "evidence/suite-1797693400093-Yp2GNj/audit-zVE3Xb/",
+          "expected": 41,
+          "passed": 41,
+          "reportSHA256": "8552a7637830eb3391e0c83815941cc66f4e3a3d1c602f5c9d0228916d6e26ea",
+          "indexSHA256": "1612f818a696aec33c33f50dd58c7325af730b00edc52cf994cd4dcd7ab18109",
+          "auditSHA256": "8552a7637830eb3391e0c83815941cc66f4e3a3d1c602f5c9d0228916d6e26ea"
+        },
+        "history": {
+          "runDir": "evidence/suite-1797693840592-WXLVZJ",
+          "audit": "evidence/suite-1797693840592-WXLVZJ/audit-cdy0vW/",
+          "expected": 104,
+          "passed": 104,
+          "reportSHA256": "4960e8fed62ff2b387521d359d69a2d5e19251349fc507efb36ac8b845d463f4",
+          "indexSHA256": "f104cef281db759655334f84cf56a5cbff4680403bd8997b7e40975d3317af7b",
+          "auditSHA256": "4960e8fed62ff2b387521d359d69a2d5e19251349fc507efb36ac8b845d463f4"
+        },
+        "lab": {
+          "runDir": "evidence/suite-1797694629098-vogSV5",
+          "audit": "evidence/suite-1797694629098-vogSV5/audit-TdDZw4/",
+          "expected": 18,
+          "passed": 18,
+          "reportSHA256": "aad1cbe243cde1f6dd2d8055ca1dd5590a745955130f8751af1e908a472c2f33",
+          "indexSHA256": "bd73a07e1f586912fdd3b1471c6e782f14e4f163015893dfc2373def3db6a36d",
+          "auditSHA256": "aad1cbe243cde1f6dd2d8055ca1dd5590a745955130f8751af1e908a472c2f33"
+        },
+        "gallery": {
+          "runDir": "evidence/suite-1797694714583-rfYDgz",
+          "audit": "evidence/suite-1797694714583-rfYDgz/audit-Casssp/",
+          "expected": 24,
+          "passed": 24,
+          "reportSHA256": "5e1a4d76c8c28fd740b6e44197199f1c909b33e6762a4ddf21af1494293bb282",
+          "indexSHA256": "8e6132fff4e0291b64dcd51e498feab0c3070ecfb492eb2fa6f17bffc139a952",
+          "auditSHA256": "5e1a4d76c8c28fd740b6e44197199f1c909b33e6762a4ddf21af1494293bb282"
+        }
+      },
+      "independent": {
+        "sha256": "4af1c4c954b61b5f4b902fadb392288c1a5122d66436f1a1e853b21a05de6a39",
+        "byKey": {
+          "L01@6": {
+            "run": "qa-v6-1797693400093-Yp2GNj",
+            "result": "通过",
+            "actual": 13
+          },
+          "L02@6": {
+            "run": "qa-v6-1797693400093-Yp2GNj",
+            "result": "通过",
+            "actual": 15
+          },
+          "L03@6": {
+            "run": "qa-v6-1797693400093-Yp2GNj",
+            "result": "通过",
+            "actual": 13
+          }
+        }
+      },
+      "passed": 187
+    },
+    "C": {
+      "role": "最终复测",
+      "root": ".cache/m1-r10-final/workshop/",
+      "dirty": true,
+      "builds": {
+        "dist": "0f2324d394417b898e0064185396872490a063f78ed5dd9658704ab5d3e12d3b",
+        "dist-test": "8d51ed8a057c3c0756f860350492fc34c6831f384664352c587c000a9a3abc63",
+        "dist-desk": "65d85bf53220a2faaac8aacb6787cc27b327f5992084ee82b0f073c3a3a56147",
+        "production": "37aed9db462b1c4da1b13cf47c1645024b5eb72cf3ca568fdb72ee20492c822c"
+      },
+      "site": "a5f9724c67168906da9d8009b49ffa59ecc08429c8b1110cfb98b15765a19786",
+      "units": {
+        "normal": {
+          "log": "evidence/m1-unit-20261219-232824/normal.log",
+          "passed": 631
+        },
+        "observe": {
+          "log": "evidence/m1-unit-20261219-232824/observe.log",
+          "passed": 632
+        }
+      },
+      "runs": {
+        "current": {
+          "runDir": "evidence/suite-1797694103024-FPWd2U",
+          "audit": "evidence/suite-1797694103024-FPWd2U/audit-tVuxNe/",
+          "expected": 41,
+          "passed": 41,
+          "reportSHA256": "211400bb41b7f84292022ab9cf58ce6fdf43aeab53aaab07299f5a639a8340d3",
+          "indexSHA256": "ed5763d1033d347ece5c6412b5166d6cdf0bcacdb69ac7d02383555ef2e7548d",
+          "auditSHA256": "211400bb41b7f84292022ab9cf58ce6fdf43aeab53aaab07299f5a639a8340d3"
+        },
+        "history": {
+          "runDir": "evidence/suite-1797694563078-eoWfQY",
+          "audit": "evidence/suite-1797694563078-eoWfQY/audit-yn4Eb8/",
+          "expected": 104,
+          "passed": 104,
+          "reportSHA256": "bfeb4df5971fde7963fe818991a02fa9cb7b6d079f237c4e6970e358a69e7f26",
+          "indexSHA256": "086941fcbc4773c0430c1eaedf20ecfb102dc5dd529713c970613f169e0ec6ae",
+          "auditSHA256": "bfeb4df5971fde7963fe818991a02fa9cb7b6d079f237c4e6970e358a69e7f26"
+        },
+        "lab": {
+          "runDir": "evidence/suite-1797695258295-czh86u",
+          "audit": "evidence/suite-1797695258295-czh86u/audit-QC44DP/",
+          "expected": 18,
+          "passed": 18,
+          "reportSHA256": "04b0bf1eed1e0d0fa2a3a6ab871a5be7799e23cd6acdb4935b3f9207550c2a57",
+          "indexSHA256": "ae88b1fae4213e03caa2bb42d8fc9c32c327e2736b87a62ac7e085270be2f35b",
+          "auditSHA256": "04b0bf1eed1e0d0fa2a3a6ab871a5be7799e23cd6acdb4935b3f9207550c2a57"
+        },
+        "gallery": {
+          "runDir": "evidence/suite-1797695334845-I3AVq1",
+          "audit": "evidence/suite-1797695334845-I3AVq1/audit-oRtUcE/",
+          "expected": 24,
+          "passed": 24,
+          "reportSHA256": "1814215f822abfd7d95b0bff8425bcac764f1e4de894a01d2100d4fc0dd19bf0",
+          "indexSHA256": "cb8751edaab6fc127bdf6a7e3783c7ab3efa76397b77be4d7dad83b6bffc4a82",
+          "auditSHA256": "1814215f822abfd7d95b0bff8425bcac764f1e4de894a01d2100d4fc0dd19bf0"
+        }
+      },
+      "independent": {
+        "sha256": "8107361a0ab560a3affc416e07eb45bb69f2f707d9b5c0dcef86c3cfb299f0fb",
+        "byKey": {
+          "L01@6": {
+            "run": "qa-v6-1797694103024-FPWd2U",
+            "result": "通过",
+            "actual": 13
+          },
+          "L02@6": {
+            "run": "qa-v6-1797694103024-FPWd2U",
+            "result": "通过",
+            "actual": 15
+          },
+          "L03@6": {
+            "run": "qa-v6-1797694103024-FPWd2U",
+            "result": "通过",
+            "actual": 13
+          }
+        }
+      },
+      "changedWorkshopFiles": {
+        "capabilities/geometry.ts": "40c6548b5f2603ab81a032492ee381f601cbc5ef1f24af489697d7d0d4885e8f",
+        "capabilities/row.ts": "c4cfd7884a0559707c6892e6a1ca6093d789ad251adae5d9d92b5bb42eb570ee",
+        "capabilities/rules.ts": "52a0b56eab9e8fd35220d41a32e20969d0ae8d1166decff16350cbee93bea622",
+        "capabilities/rules.test.ts": "27e1793df9411e41dacaa39954a32f9ee8be43d8f58273cc6a563651916a0db2",
+        "tools/m1-review.test.mjs": "cdaa16cc86aa724528d84686c875d6faeb55720bf8030473fff4d209dfe79194",
+        "tools/m1-boundaries.test.mjs": "37b2b9cd702586c7d1095218abfea2758f21f0a63d124a39411fb3cc9eae088b",
+        "tools/desk-drag.mjs": "d2bea252feda8cae54f8bc596b542f3cdd7bed49770d13dfd64914fdee377a15"
+      },
+      "passed": 187,
+      "workbench": {
+        "readBack": {
+          "current": 41,
+          "history": 104,
+          "lab": 18,
+          "gallery": 24
+        },
+        "registered": 23,
+        "independent": [
+          {
+            "key": "L01@6",
+            "independent": 13,
+            "status": "待验收"
+          },
+          {
+            "key": "L02@6",
+            "independent": 15,
+            "status": "待验收"
+          },
+          {
+            "key": "L03@6",
+            "independent": 13,
+            "status": "待验收"
+          }
+        ]
+      }
+    }
+  },
+  "revisions": {
+    "current": {
+      "devices": [
+        "Edge 159.0.4402.55 1280x720 mouse",
+        "Edge 159.0.4402.55 390x844 touch"
+      ],
+      "revisions": {
+        "L01@6": {
+          "modes": {
+            "mouse": 6,
+            "touch": 7
+          },
+          "seeds": [
+            61501
+          ]
+        },
+        "L02@6": {
+          "modes": {
+            "mouse": 7,
+            "touch": 8
+          },
+          "seeds": [
+            61502
+          ]
+        },
+        "L03@6": {
+          "modes": {
+            "mouse": 6,
+            "touch": 7
+          },
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      }
+    },
+    "history": {
+      "devices": [
+        "Edge 159.0.4402.55 1280x720 mouse",
+        "Edge 159.0.4402.55 390x844 touch"
+      ],
+      "revisions": {
+        "L01@1": {
+          "modes": {
+            "mouse": 4,
+            "touch": 4
+          },
+          "seeds": [
+            61501
+          ]
+        },
+        "L01@2": {
+          "modes": {
+            "mouse": 4,
+            "touch": 4
+          },
+          "seeds": [
+            61501
+          ]
+        },
+        "L01@3": {
+          "modes": {
+            "mouse": 4,
+            "touch": 4
+          },
+          "seeds": [
+            61501
+          ]
+        },
+        "L01@4": {
+          "modes": {
+            "mouse": 4,
+            "touch": 4
+          },
+          "seeds": [
+            61501
+          ]
+        },
+        "L02@1": {
+          "modes": {
+            "mouse": 5,
+            "touch": 5
+          },
+          "seeds": [
+            61502
+          ]
+        },
+        "L02@2": {
+          "modes": {
+            "mouse": 5,
+            "touch": 5
+          },
+          "seeds": [
+            61502
+          ]
+        },
+        "L02@3": {
+          "modes": {
+            "mouse": 5,
+            "touch": 5
+          },
+          "seeds": [
+            61502
+          ]
+        },
+        "L02@4": {
+          "modes": {
+            "mouse": 5,
+            "touch": 5
+          },
+          "seeds": [
+            61502
+          ]
+        },
+        "L03@1": {
+          "modes": {
+            "mouse": 4,
+            "touch": 4
+          },
+          "seeds": [
+            42
+          ]
+        },
+        "L03@2": {
+          "modes": {
+            "mouse": 4,
+            "touch": 4
+          },
+          "seeds": [
+            42
+          ]
+        },
+        "L03@3": {
+          "modes": {
+            "mouse": 4,
+            "touch": 4
+          },
+          "seeds": [
+            42
+          ]
+        },
+        "L03@4": {
+          "modes": {
+            "mouse": 4,
+            "touch": 4
+          },
+          "seeds": [
+            42
+          ]
+        }
+      }
+    },
+    "lab": {
+      "devices": [
+        "Edge 159.0.4402.55 390x844 mouse",
+        "Edge 159.0.4402.55 390x844 touch"
+      ],
+      "revisions": {
+        "lab@1": {
+          "modes": {
+            "mouse": 4,
+            "touch": 4
+          },
+          "seeds": [
+            42
+          ]
+        },
+        "lab@2": {
+          "modes": {
+            "mouse": 5,
+            "touch": 5
+          },
+          "seeds": [
+            42
+          ]
+        }
+      }
+    },
+    "gallery": {
+      "devices": [
+        "Edge 159.0.4402.55 390x844 mouse",
+        "Edge 159.0.4402.55 390x844 touch"
+      ],
+      "revisions": {
+        "gallery@1": {
+          "modes": {
+            "mouse": 2,
+            "touch": 2
+          },
+          "seeds": [
+            42
+          ]
+        },
+        "gallery@2": {
+          "modes": {
+            "mouse": 2,
+            "touch": 2
+          },
+          "seeds": [
+            42
+          ]
+        },
+        "gallery@3": {
+          "modes": {
+            "mouse": 2,
+            "touch": 2
+          },
+          "seeds": [
+            42
+          ]
+        },
+        "gallery@4": {
+          "modes": {
+            "mouse": 2,
+            "touch": 2
+          },
+          "seeds": [
+            42
+          ]
+        },
+        "gallery@5": {
+          "modes": {
+            "mouse": 2,
+            "touch": 2
+          },
+          "seeds": [
+            42
+          ]
+        },
+        "gallery@6": {
+          "modes": {
+            "mouse": 2,
+            "touch": 2
+          },
+          "seeds": [
+            42
+          ]
+        }
+      }
+    }
+  },
+  "candidateChecks": {
+    "commands": [
+      {
+        "cmd": "basics",
+        "exit": 0,
+        "log": "evidence/m1-games-20261219-232859/basics.log",
+        "sha256": "54ee98370a310887e7fc32d3a4bb979e31dbc00de361d43e66a2bcf6b61fdc30"
+      },
+      {
+        "cmd": "observe",
+        "exit": 0,
+        "log": "evidence/m1-games-20261219-232859/observe.log",
+        "sha256": "e81789d94a3591020bb3f82339d669c97fcb8acd307dbac01fef86a054d99c1c"
+      },
+      {
+        "cmd": "desk6",
+        "exit": 0,
+        "log": "evidence/m1-games-20261219-232859/desk6.log",
+        "sha256": "c27b9f38ae5690bc6fb7ddeba96832495a3bf8438f4b57d43e09bace21d5dd22"
+      },
+      {
+        "cmd": "handoff",
+        "exit": 0,
+        "log": "evidence/m1-games-20261219-232859/handoff.log",
+        "sha256": "68a964dda472987073f0b3218450588bb4f89c5b8dedf9a6aa514090860015d9"
+      },
+      {
+        "cmd": "operator",
+        "exit": 0,
+        "log": "evidence/m1-games-20261219-232859/operator.log",
+        "sha256": "d130b5074292912c882512048161c08392502e393441817c09837dffed8f9ace"
+      },
+      {
+        "cmd": "publish",
+        "exit": 0,
+        "log": "evidence/m1-games-20261219-232859/publish.log",
+        "sha256": "486bf06f39b06d1233e570c12fc85e167f552b0f7883db6f6afeb300d01cdcdb"
+      },
+      {
+        "cmd": "site",
+        "exit": 0,
+        "log": "evidence/m1-games-20261219-232859/site.log",
+        "sha256": "468afd0ea0e14f07d60c315c3fd5fd310bdcf20a0fef047270f35a06a2288962"
+      },
+      {
+        "cmd": "view-review",
+        "exit": 0,
+        "log": "evidence/m1-games-20261219-232859/view-review.log",
+        "sha256": "0452366175be1ed7d908fa840d1e33bf0d741d6f833bf84f6fe1efd59c93f41d"
+      },
+      {
+        "cmd": "oblique",
+        "exit": 0,
+        "log": "evidence/m1-games-20261219-232859/oblique.log",
+        "sha256": "dea884a90738e3cb60fdc2f4c8be0c49e9a12ce97ca43e56b5fb4c318da7d504"
+      },
+      {
+        "cmd": "desk-drag",
+        "exit": 0,
+        "log": "evidence/m1-games-20261219-232859/desk-drag.log",
+        "sha256": "0f79c3f6ec99ac8d2a607ac41f880b682127a1ccab4631b869a2b6ff5c169f37"
+      },
+      {
+        "cmd": "interaction",
+        "exit": 0,
+        "log": "evidence/m1-games-20261219-232859/interaction.log",
+        "sha256": "d476814298fc1898f230d34da12ca34dd85aa5120d212769eca83c775c28ab27"
+      },
+      {
+        "cmd": "interaction2",
+        "exit": 0,
+        "log": "evidence/m1-games-20261219-232859/interaction2.log",
+        "sha256": "6947adef34fc79cbcf8ec5d296a1ed792210929dd7ab4c64da95cf3410b2ed46"
+      },
+      {
+        "cmd": "desk2",
+        "exit": 0,
+        "log": "evidence/m1-games-20261219-232859/desk2.log",
+        "sha256": "18c086305682ceebae6fe85f27499d556ac355671ec5e097ae1b7338fd24e409"
+      },
+      {
+        "cmd": "restart",
+        "exit": 0,
+        "log": "evidence/m1-games-20261219-232859/restart.log",
+        "sha256": "32981789af24ade0c85458db45f07c870144d8d09d6ded19ab03b7ad6d81498b"
+      },
+      {
+        "cmd": "covers",
+        "exit": 0,
+        "log": "evidence/m1-games-20261219-232859/covers.log",
+        "sha256": "35f4d24ceb1da351039a051a4a51fd51104d1548e3de37036ef0051c60c3277c"
+      },
+      {
+        "cmd": "pack-exp",
+        "exit": 0,
+        "log": "evidence/m1-games-20261219-232859/pack-exp.log",
+        "sha256": "66052db305f3d437b64554b6a67ded228f85ba94630488d5e6cc0d6e322a6dee"
+      },
+      {
+        "cmd": "pack",
+        "exit": 0,
+        "log": "evidence/m1-games-20261219-232859/pack.log",
+        "sha256": "c4731e58c51c46d7f33b6ff44a73dbfd8d872994ac03d8a1aa0cd53bdb2f45f9"
+      },
+      {
+        "cmd": "offline",
+        "exit": 0,
+        "log": "evidence/m1-games-20261219-232859/offline.log",
+        "sha256": "d44616f464a3d05fe816f7826c01af81d731ee5f1cefae84e72684e39ff78502"
+      },
+      {
+        "cmd": "pack-yard",
+        "exit": 0,
+        "log": "evidence/m1-games-20261219-232859/pack-yard.log",
+        "sha256": "6feb34f78d8648af50d3f102c77a53221a959f7395d4044554bfa11ec951d5d7"
+      },
+      {
+        "cmd": "yard",
+        "exit": 0,
+        "log": "evidence/m1-games-20261219-232859/yard.log",
+        "sha256": "4553d1db0c3002d0fc5f76fded59180184403ac313751eb97a7e65572d855817"
+      }
+    ],
+    "desk": {
+      "path": "evidence/desk-browser-CYWrwJ/results.json",
+      "sha256": "577f298dd61ace6a5506f905c6e16216f91490caf0a590fd1f0e7f95f3991af1",
+      "checks": [
+        "catalog",
+        "stale-clipboard",
+        "diagnostics",
+        "delayed-response-mouse",
+        "settle-reset-mouse",
+        "viewports-navigation",
+        "report",
+        "rehearsal-return-sign-export",
+        "20-rounds",
+        "rehearsal-after-20",
+        "draft-isolation",
+        "delayed-response-touch",
+        "settle-reset-touch",
+        "touch",
+        "share-loopback-only"
+      ],
+      "rounds": 20,
+      "errors": []
+    },
+    "archivedDecisions": {
+      "path": "evidence/b09-2X2o5X/result.json",
+      "sha256": "e3eaaa05aa662d5d768eef39e5a4d0791870ea9ba9f0984321587c05e23d62d3",
+      "libraries": [
+        {
+          "originalFiles": 310,
+          "unchanged": true,
+          "opened": 3,
+          "pending": [
+            "L01@6",
+            "L02@6",
+            "L03@6"
+          ]
+        },
+        {
+          "originalFiles": 187,
+          "unchanged": true,
+          "opened": 2,
+          "pending": [
+            "L01@6",
+            "L02@6",
+            "L03@6"
+          ]
+        }
+      ]
+    },
+    "operator": {
+      "root": "../.cache/operator-HlFyMP/author/evidence/",
+      "protectedSHA256": "562e959faf5711063002ad7c736e10f4f87463cf8f3815785f439d38a5808a1f",
+      "log": "operator.jsonl",
+      "hash": "c77eadd1a57e12a73626dcfcf45622083d4fc1992e94c740e456e2fa53e5f4c6",
+      "sample": 8,
+      "restored": true
+    },
+    "reverse": [
+      {
+        "seed": 42,
+        "runDir": "evidence/replay-1797694669849-OSF6re",
+        "passed": 2
+      },
+      {
+        "seed": 43,
+        "runDir": "evidence/replay-1797694676564-wQl0g0",
+        "passed": 2
+      },
+      {
+        "seed": 44,
+        "runDir": "evidence/replay-1797694683489-JnDqlo",
+        "passed": 2
+      }
+    ],
+    "timeout": {
+      "expected": "E_TIMEOUT /steps/0",
+      "original": "evidence/replay-1797694485758-q0oaem",
+      "retest": "evidence/replay-1797694495675-XNuYno",
+      "result": "通过"
+    },
+    "qa": {
+      "cases": 41,
+      "rawFrames": 19501,
+      "input": 2532,
+      "visibleProgress": 10017,
+      "discrepancies": 0,
+      "solutions": 18,
+      "negative": 20,
+      "offset": 3,
+      "uniqueWins": 21,
+      "occlusion": 2,
+      "shortestDragMs": 581.2,
+      "minMoveSamples": 10,
+      "faultRuns": 9,
+      "faultsDetected": 3,
+      "detectedAtTicks": [
+        174,
+        389,
+        23
+      ],
+      "independentIndexSHA256": "cf278f7b7aa5d8448faad9368a63b75d62fb6b2abc533edaa92f46fe1cf087ab"
+    }
+  }
+}
