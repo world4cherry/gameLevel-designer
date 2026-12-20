@@ -89,5 +89,125 @@ export function summarize(tasks:Task[]){
     interventions:rows.reduce((n,t)=>n+t.interventions.length,0),rescues:rows.filter(t=>t.rescued).map(t=>t.id),
     elapsed:{submitted:n,pending:rows.length-n,medianMs:n?(times[Math.floor((n-1)/2)]+times[Math.floor(n/2)])/2:null}}
 }
-if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)
-  console.log(JSON.stringify(summarize(JSON.parse(readFileSync(process.argv[2],'utf8').replace(/^\uFEFF/,''))),null,2))
+type EvidenceEvent = Omit<Event,'type'> & {
+  type:Event['type']|'playable',proof:string,inputProof?:string,
+  actor?:string,action?:'clarify'|'feedback'|'edit',detail?:string
+}
+type Revision = Omit<Task,'events'|'costs'> & {
+  revision:number,events:EvidenceEvent[],
+  costs?:Task['costs'] & {proof?:string}
+}
+export type BatchLedger = {
+  schemaVersion:2,batch:string,scope:'P03'|'P05'|'rehearsal',
+  tasks:Revision[],fullAttempts:string[],isolationProof?:string
+}
+
+// One independently sourced inventory per batch. Never infer the first full
+// run from the last signed report. A submission is a cross-root intake receipt.
+export function summarizeBatch(batch:BatchLedger){
+  if(batch?.schemaVersion!==2||!nonempty(batch.batch)||!['P03','P05','rehearsal'].includes(batch.scope)||
+    !Array.isArray(batch.tasks)||!batch.tasks.length||!Array.isArray(batch.fullAttempts)||
+    !batch.fullAttempts.every(nonempty))throw Error('E_BATCH /tasks')
+  const groups=new Map<string,Revision[]>()
+  for(const task of batch.tasks){
+    if(!task||![task.id,task.author,task.task].every(nonempty)||!Array.isArray(task.events)||
+      !Number.isSafeInteger(task.revision)||task.revision<1)throw Error('E_TASK /revision')
+    const list=groups.get(task.id)??[]
+    list.push(task)
+    groups.set(task.id,list)
+  }
+  const attempts=new Set<string>(),fullAttempts=new Set<string>()
+  const totals=new Map<string,{model?:number,assets?:number}>()
+  const unknown={model:0,assets:0,tokens:0}
+  let tokens:number|undefined
+  const merged:Task[]=[],records=[]
+  for(const [id,versions] of groups){
+    const initial=versions[0],start=time(initial.received)
+    let latest=start,revision=0,waiting=false,accepted=false,submitted=false
+    let category:Task['category'],playableMs:number|undefined,returnAt:number|undefined
+    const repairs:number[]=[],events:Event[]=[],charges=[]
+    for(const v of versions){
+      if(v.revision<=revision||time(v.received)<latest||waiting||accepted)throw Error('E_REVISION /'+id)
+      latest=time(v.received)
+      revision=v.revision
+      submitted=false
+      if(v.category&&(!category||v.category>category))category=v.category
+      const local:Event[]=[]
+      for(const e of v.events){
+        if(!e||!nonempty(e.attempt)||attempts.has(e.attempt)||time(e.at)<latest)throw Error('E_ORDER /attempt')
+        if(!nonempty(e.proof))throw Error('E_PROOF /'+e.attempt)
+        latest=time(e.at)
+        attempts.add(e.attempt)
+        if(e.type==='playable'){
+          if(!nonempty(e.inputProof))throw Error('E_PROOF /input')
+          playableMs??=latest-start
+          continue
+        }
+        if(e.type==='intervention'){
+          if(!nonempty(e.actor)||!nonempty(e.detail)||!['clarify','feedback','edit'].includes(e.action!)||
+            (e.action==='edit'&&!e.rescue))throw Error('E_RESCUE /'+e.attempt)
+        }
+        if(e.type==='full')fullAttempts.add(e.attempt)
+        if(e.type==='submit'){
+          if(submitted)throw Error('E_REVISION /resubmit')
+          if(returnAt!==undefined)repairs.push(latest-returnAt)
+          returnAt=undefined
+          submitted=waiting=true
+        }
+        if(e.type==='accept'||e.type==='return'){
+          waiting=false
+          if(e.type==='return')returnAt=latest
+          else accepted=true
+        }
+        local.push(e as Event)
+      }
+      // Validate each revision on its own first. A successful check in an
+      // older revision can never satisfy a newer revision's submit event.
+      taskRow({...v,events:local})
+      events.push(...local)
+      const costs=v.costs
+      if(costs!==undefined&&(!costs||typeof costs!=='object'||Array.isArray(costs)))throw Error('E_COST /costs')
+      const withProof=nonempty(costs?.proof)?costs:undefined
+      const currency=withProof?.currency
+      for(const field of ['model','assets','tokens'] as const){
+        const value=withProof?.[field]
+        if(value===undefined){unknown[field]++;continue}
+        if(field==='tokens'){
+          tokens=(tokens??0)+value
+          if(!Number.isSafeInteger(tokens))throw Error('E_COST /tokens')
+        }else{
+          const group=totals.get(currency!)??{}
+          group[field]=(group[field]??0)+value
+          if(!Number.isFinite(group[field]))throw Error('E_COST /total')
+          totals.set(currency!,group)
+        }
+      }
+      charges.push({revision,proof:withProof?.proof,model:withProof?.model??'未知',assets:withProof?.assets??'未知',
+        tokens:withProof?.tokens??'未知',currency:currency??'未知'})
+    }
+    const checks=events.filter(e=>e.type==='full')
+    records.push({id,revisions:versions.map(v=>v.revision),playableMs:playableMs??null,repairs,
+      full:checks.length,passed:checks.filter(e=>!e.exit).length,charges})
+    merged.push({id,task:initial.task,received:initial.received,author:initial.author,category,events,
+      reused:[...new Set(versions.flatMap(v=>v.reused))],added:[...new Set(versions.flatMap(v=>v.added))]})
+  }
+  if(fullAttempts.size!==batch.fullAttempts.length||new Set(batch.fullAttempts).size!==batch.fullAttempts.length||
+    batch.fullAttempts.some(a=>!fullAttempts.has(a)))throw Error('E_INVENTORY /fullAttempts')
+  const summary=summarize(merged)
+  // Monetary values belong to revisions. Mixing currencies or replacing the
+  // merged row with the last revision's charge would misstate the total.
+  const rows=summary.rows.map(({model,assets,tokens,currency,...row})=>row)
+  const reviewed=summary.firstReview.evaluated
+  const times=records.flatMap(r=>r.playableMs===null?[]:[r.playableMs]).sort((a,b)=>a-b)
+  const n=times.length
+  return {batch:batch.batch,scope:batch.scope,...summary,rows,records,
+    playable:{measured:n,pending:records.length-n,medianMs:n?(times[Math.floor((n-1)/2)]+times[Math.floor(n/2)])/2:null},
+    averageReturns:reviewed?summary.rows.reduce((n,r)=>n+r.rounds,0)/reviewed:null,
+    independence:summary.rescues.length?'失败':!nonempty(batch.isolationProof)?'阻塞':'待独立核查',
+    knownCosts:Object.fromEntries(totals),knownTokens:tokens??'未知',unknown}
+}
+
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+  const value=JSON.parse(readFileSync(process.argv[2],'utf8').replace(/^\uFEFF/,''))
+  console.log(JSON.stringify(Array.isArray(value)?summarize(value):summarizeBatch(value),null,2))
+}
