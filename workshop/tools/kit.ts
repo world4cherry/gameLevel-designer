@@ -1,12 +1,13 @@
-import {spawnSync} from 'node:child_process'
-import {once} from 'node:events'
+import {execFileSync,spawnSync} from 'node:child_process'
 import {createServer,type Server} from 'node:http'
 import {copyFileSync,constants,mkdirSync,readFileSync,statfsSync,writeFileSync} from 'node:fs'
-import {join,resolve} from 'node:path'
+import {basename,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {chromium} from 'playwright'
 import {capabilityReferences} from '../contracts/author'
 import {deliveryUsage,verifyDelivery} from './production'
+import {assignment,authorContent,draftPath,draftStatus,initialize,proposal as issueProposal,readChanges} from './kit-task'
+import {refreshDraft} from './kit-refresh'
 import {auditCatalog,digest} from './intake-assets'
 
 const kit=fileURLToPath(new URL('../',import.meta.url))
@@ -14,6 +15,7 @@ const [op,...args]=process.argv.slice(2)
 const read=(file:string)=>JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''))
 const save=(file:string,value:unknown)=>writeFileSync(file,JSON.stringify(value,null,2)+'\n',{flag:'wx'})
 const meta=read(join(kit,'kit.json')),catalog=join(kit,'catalog')
+const issued=assignment(kit)
 const installationBytes=Number(process.env.KIT_BYTES),budget=meta.budget
 const attempt=process.env.ATTEMPT!
 const launch=()=>chromium.launch(process.env.WORKSHOP_BROWSER_PATH?
@@ -30,29 +32,33 @@ function selection(key:string){
 }
 type Choice=ReturnType<typeof selection>
 function verify(s:Choice,draft=false){
-  return verifyDelivery(s.dir,{draft,catalog,budget,installationBytes})
+  const doc=verifyDelivery(s.dir,{draft,catalog,budget,installationBytes})
+  if(issued&&(s.key!==issued.key||doc.info.id!==s.id||doc.info.revision!==s.revision||doc.info.seed!==issued.seed))
+    throw Error('E_HANDOFF /draft/identity check key and seed')
+  return doc
 }
 async function serverFor(s:Choice,build:string){
   const modulePath='./serve.mjs'
-  const {preview}=await import(modulePath)
+  const {preview,browserReady}=await import(modulePath)
   const server:Server=preview(join(kit,build),0,undefined,undefined,s.nav)
-  await once(server,'listening')
+  await browserReady(server)
   const address=server.address()
   if(!address||typeof address==='string')throw Error('E_SERVER no preview port')
   const base='http://127.0.0.1:'+address.port
   const url=base+'/?id='+s.id+'&v='+s.v+'&nav=1'
-  return {server,base,url}
+  return {server,base,url,browserReady}
 }
 async function previewDraft(s:Choice){
-  const {url,server}=await serverFor(s,'dist')
+  const {url,server,browserReady}=await serverFor(s,'dist')
   const frame=createServer((_req,res)=>{
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'})
     res.end('<meta name="viewport" content="width=device-width, initial-scale=1"><title>草稿预览</title>'+
       '<body style="margin:0;text-align:center;background:#fee1ac;line-height:30px">草稿 · '+s.key+
       '<iframe title="试玩" style="border:0;display:block;width:100%;height:calc(100dvh - 30px)" src="'+url+'"></iframe>')
   }).listen(0,'127.0.0.1')
+  try{await browserReady(frame)}
+  catch(error){server.close();throw error}
   frame.on('close',()=>server.close())
-  await once(frame,'listening')
   const address=frame.address()
   if(address&&typeof address!=='string')console.log('草稿 http://127.0.0.1:'+address.port+'/')
 }
@@ -107,6 +113,13 @@ async function capture(s:Choice,doc:Doc){
           const cdp=await page.context().newCDPSession(page)
           screenshot=Buffer.from((await cdp.send('Page.captureScreenshot',{format:'webp',quality:94})).data,'base64')
           writeFileSync(join(attempt,'release.webp'),screenshot,{flag:'wx'})
+          for(const layout of issued?.plan.layouts??[]){
+            const [width,height]=layout.split('x').map(Number)
+            await page.setViewportSize({width,height})
+            await page.waitForFunction(([w,h])=>innerWidth===w&&innerHeight===h,[width,height])
+            await page.waitForSelector('canvas[data-ready]')
+            await page.screenshot({path:join(attempt,'layout-'+layout+'.png')})
+          }
         }else{
           const state=await page.evaluate(()=>{
             const observed=Reflect.get(window,'observe')()
@@ -128,8 +141,9 @@ async function capture(s:Choice,doc:Doc){
   save(join(s.dir,'resources.json'),verify(s,true).resources)
   const result=verify(s)
   // This provenance is outside the delivery and cannot replace the integrator's rerun.
-  save(resolve('selfcheck',s.key+'.capture.json'),{kitHash:process.env.KIT_HASH,hash:result.info.hash,attempt})
-  return result.info
+  save(resolve('selfcheck',s.key+'.capture.json'),{kitHash:process.env.KIT_HASH,hash:result.info.hash,
+    attempt:issued?basename(attempt):attempt})
+  return issued?{...result.info,dir:draftPath(issued)}:result.info
 }
 
 function selfcheck(s:Choice,doc:Doc,task:string){
@@ -137,23 +151,57 @@ function selfcheck(s:Choice,doc:Doc,task:string){
   const capture=read(resolve('selfcheck',s.key+'.capture.json'))
   if(capture.kitHash!==process.env.KIT_HASH||capture.hash!==doc.info.hash)
     throw Error('E_STALE /preview.webp capture again in a new revision')
+  const work=process.cwd()
+  const changes=issued?readChanges(work):null
+  const before=issued?authorContent(kit,work,issued):null
+  if(issued){
+    if(task!==issued.task||!/^\d{13}-[a-zA-Z0-9]+$/.test(capture.attempt))
+      throw Error('E_SCOPE /task/capture')
+    const dir=resolve('selfcheck',capture.attempt)
+    const command=read(join(dir,'command.json')),result=read(join(dir,'result.json'))
+    if(!['cover','refresh'].includes(command.op)||command.args.length!==1||command.args[0]!==issued.key||
+      result.exitCode!==0||result.kitHash!==capture.kitHash||JSON.parse(result.stdout).hash!==capture.hash||
+      !readFileSync(join(dir,'release.webp')).equals(doc.data.get('preview.webp')!))
+      throw Error('E_STALE /capture')
+    for(const layout of issued.plan.layouts)readFileSync(join(dir,'layout-'+layout+'.png'))
+  }
   const child=spawnSync(process.execPath,[join(kit,'tools/replay.mjs'),'--id',s.id,'--revision',s.v,
-    '--levels',resolve('data/levels'),'--mode','both','--case','all','--viewport','390x844'],{
+    '--levels',issued?'data/levels':resolve('data/levels'),'--mode','both','--case','all',
+    ...(issued?[]:['--viewport','390x844'])],{
     encoding:'utf8',env:{...process.env,OPERATOR_TRIAL:'1'}})
   if(child.error)throw child.error
   save(join(attempt,'replay.json'),{stdout:child.stdout,stderr:child.stderr,exitCode:child.status})
   const run=child.stdout.split(/\r?\n/)[0]
   if(child.status!==0||!/^evidence[\\/]replay-[\w-]+$/.test(run))
     throw Error('E_REPLAY '+run+' '+child.stderr+' inspect selfcheck replay.json')
-  const path=join(run,'summary.json'),report=read(path)
+  const path=issued?run+'/summary.json':join(run,'summary.json'),report=read(path)
   const tests=read(join(s.dir,'acceptance.json')).cases.map((c:{id:string})=>'author/'+c.id)
   const want=['mouse','touch'].flatMap(mode=>[...tests,'solution/solve'].map(id=>mode+'/'+id)).sort()
   const seen=report.cases.map((c:any)=>{
     if(c.id!==s.id||c.revision!==s.revision||c.seed!==doc.info.seed||c.result!=='通过')throw Error('E_REPORT '+c.path)
+    if(issued){
+      const row=read(c.path)
+      if(!row.device.endsWith(' '+(c.mode==='mouse'?issued.plan.mouse:issued.plan.touch)+' '+c.mode)||
+        row.actual.observedSeed!==issued.seed||row.result!=='通过')throw Error('E_REPORT /device '+c.path)
+    }
     return c.mode+'/'+c.kind+'/'+c.caseId
   }).sort()
   if(report.buildHash!==meta.players.observe||report.errors.length||JSON.stringify(seen)!==JSON.stringify(want)||
     verify(s).info.hash!==doc.info.hash)throw Error('E_REPORT /cases check input, build and coverage')
+  if(issued&&changes){
+    const content=authorContent(kit,work,issued)
+    if(content.hash!==before?.hash||JSON.stringify(changes)!==JSON.stringify(readChanges(work)))
+      throw Error('E_CHANGED /draft changed during selfcheck')
+    const seal=(dir:string,name:string)=>execFileSync(process.execPath,
+      [join(kit,'tools/hash.mjs'),dir,join(attempt,name+'.tsv')],
+      {encoding:'utf8',env:{...process.env,CHECK:'0'}}).split(' ')[0]
+    save(join(attempt,'proof.json'),{runHash:seal(run,'run'),
+      captureHash:seal(resolve('selfcheck',capture.attempt),'capture')})
+    const submission=issueProposal(issued,process.env.KIT_HASH!,{...changes,
+      attempt:basename(attempt),content,capture,selfcheck:{path,sha256:digest(readFileSync(path)),cases:seen}})
+    save(join(attempt,'proposal.json'),submission)
+    return submission
+  }
   const proposal={schemaVersion:1,role:'author',task,scope:meta.scope,key:s.key,parent:null,
     seed:doc.info.seed,path:'data/levels/'+s.id+'/'+s.v,hash:doc.info.hash,
     files:doc.info.files,capabilities:capabilityReferences(doc.level),assets:doc.resources.externalAssets,
@@ -179,6 +227,15 @@ async function main(){
     }
     return {kitHash:process.env.KIT_HASH,usage,audit,available,browserVersion,players:meta.players}
   }
+  if(issued){
+    if(op==='init'&&!args.length)return initialize(kit,process.cwd(),issued)
+    if(op==='source'||args[0]!==issued.key||op==='usage'&&args.length!==1)throw Error('E_SCOPE /key')
+    if(op==='draft'&&args.length===1){
+      const status=draftStatus(issued,process.cwd())
+      save(join(attempt,'draft.json'),status)
+      if(status.missing.length)throw Error('E_MISSING /draft '+status.missing.join(', ')+' see DELIVERY.md')
+    }
+  }
   if(op==='usage'&&args.length&&new Set(args).size===args.length)
     return deliveryUsage(args.map(key=>verify(selection(key))),installationBytes,budget)
   if(args.length!==(op==='check'?2:1))throw Error('E_ARGS /'+op+' see DELIVERY.md')
@@ -191,12 +248,20 @@ async function main(){
     return {draft:true,dir:s.dir}
   }
   if(op==='check')return selfcheck(s,verify(s),args[1])
+  if(issued&&op==='refresh'){
+    return refreshDraft(process.cwd(),attempt,issued,process.env.KIT_HASH!,async compose=>{
+      if(compose)execFileSync(process.execPath,[join(kit,'tools/compose.mjs'),draftPath(issued)])
+      const doc=verify(s,true)
+      save(join(attempt,'draft-navigation.json'),s.nav)
+      return capture(s,doc)
+    })
+  }
   if(!['preview','cover','draft'].includes(op))throw Error('E_ARGS /'+op+' see DELIVERY.md')
   const doc=verify(s,true)
   save(join(attempt,'draft-navigation.json'),s.nav)
   if(op==='preview')return previewDraft(s)
   if(op==='cover')return capture(s,doc)
-  return {draft:true,info:doc.info,capabilities:capabilityReferences(doc.level),
+  return {draft:true,...(issued?draftStatus(issued,process.cwd()):{}),info:doc.info,capabilities:capabilityReferences(doc.level),
     usage:deliveryUsage([doc],installationBytes,budget)}
 }
 main().then(value=>{if(value)console.log(JSON.stringify(value,null,2))}).catch(error=>{

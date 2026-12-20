@@ -1,62 +1,47 @@
 // Author command boundary. These checks are useful guardrails; the host must
 // still confine the whole session (including Edge and child processes).
 import {spawnSync} from 'node:child_process'
-import {createHash} from 'node:crypto'
+import {inside,walk,inventory,checkCommand} from './kit-boundary.mjs'
 import {lstatSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,realpathSync,writeFileSync} from 'node:fs'
-import {isAbsolute,relative,resolve,sep} from 'node:path'
+import {resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
 const root=fileURLToPath(new URL('kit.json',import.meta.url))
 const kit=resolve(root,'..'),work=process.cwd()
-const digest=b=>createHash('sha256').update(b).digest('hex')
-const inside=(base,file)=>{
-  const path=relative(base,file)
-  return !isAbsolute(path)&&path!=='..'&&!path.startsWith('..'+sep)
-}
 const [op,...args]=process.argv.slice(2)
 const commands={author:'contracts/author.mjs',validate:'contracts/cli.mjs',compose:'tools/compose.mjs',choose:'catalog/choose.mjs'}
-const actions=['preflight','source','preview','draft','cover','check','usage']
+const actions=['init','preflight','source','preview','draft','cover','refresh','check','usage']
 if(!Object.hasOwn(commands,op)&&!actions.includes(op))throw Error('E_ARGS '+[...Object.keys(commands),...actions].join(' | '))
 if(inside(kit,work)||inside(work,kit)||realpathSync(work)!==work||realpathSync(kit)!==kit)
   throw Error('E_PATH use separate kit and working directories')
-function walk(path,inspect){
-  const entry=lstatSync(path)
-  if(entry.isSymbolicLink())throw Error('E_PATH '+path+' redirected')
-  if(entry.isDirectory())for(const name of readdirSync(path))walk(resolve(path,name),inspect)
-  else if(entry.isFile()&&entry.nlink===1)inspect(path)
-  else throw Error('E_PATH '+path+' only regular files permitted')
-}
-for(const name of ['data','selfcheck','evidence']){
+const dirs=['data','selfcheck','evidence']
+const fresh=readdirSync(work).every(name=>dirs.includes(name)&&lstatSync(name).isDirectory()&&!readdirSync(name).length)
+for(const name of dirs){
   if(!lstatSync(name,{throwIfNoEntry:false}))mkdirSync(name)
+  if(!lstatSync(name).isDirectory())throw Error('E_PATH /'+name)
   walk(resolve(name),()=>{})
 }
 const started=new Date().toISOString(),attempt=mkdtempSync(resolve('selfcheck',Date.now()+'-'))
 const save=(name,o)=>writeFileSync(resolve(attempt,name+'.json'),JSON.stringify(o,null,2)+'\n',{flag:'wx'})
-save('command',{started,op,args,node:process.version,platform:process.platform})
+const issued=process.env.WORKSHOP_KIT_HASH
+save('command',{started,op,args,node:process.version,platform:process.platform,issued})
 console.error(attempt)
 try{
-  const manifest=resolve(kit,'public.tsv'),rows=[]
-  walk(kit,file=>{
-    if(file===manifest)return
-    const name=relative(kit,file).split(sep).join('/')
-    if(/[\r\n\t]/.test(name))throw Error('E_PATH '+name)
-    rows.push(name)
-  })
-  const list=readFileSync(manifest)
-  let installation=list.length
-  const text=rows.sort((a,b)=>Buffer.compare(Buffer.from(a),Buffer.from(b))).map(name=>{
-    const b=readFileSync(resolve(kit,name))
-    installation+=b.length
-    return digest(b)+'\t'+b.length+'\t'+name+'\n'
-  }).join('')
-  if(!list.equals(Buffer.from(text))){
-    const old=list.toString().split('\n'),next=text.split('\n')
-    const i=next.findIndex((v,i)=>v!==old[i])
-    throw Error('E_HASH /public.tsv expected '+old[i]+' got '+next[i]+' replace kit from trusted copy')
+  const {hash,installation,task}=inventory(kit,issued)
+  if(task){
+    if(!fresh){
+      if(readdirSync(work).some(name=>!dirs.includes(name)))throw Error('E_PATH use dedicated author root')
+      const prior=readdirSync('selfcheck').filter(name=>resolve('selfcheck',name)!==attempt&&
+        lstatSync(resolve('selfcheck',name)).isDirectory())
+      if(!prior.length||prior.some(name=>{
+        const record=JSON.parse(readFileSync(resolve('selfcheck',name,'command.json')))
+        return record.issued!==issued
+      }))throw Error('E_SCOPE use a fresh working directory for this issued kit')
+    }
+    save('boundary',{scope:'H10',role:'author',session:task.session,key:task.key,
+      assurance:'tool-only',independence:'blocked',read:['public'],write:dirs})
   }
-  const hash=digest(list)
-  if(process.env.WORKSHOP_KIT_HASH&&process.env.WORKSHOP_KIT_HASH!==hash)
-    throw Error('E_HASH /public.tsv expected issued digest, got '+hash)
+  checkCommand(task,op,args)
   const env={...process.env,NODE_OPTIONS:'',NODE_PATH:'',SHOWCASE:'0',CATALOG:resolve(kit,'catalog'),
     KIT_HASH:hash,KIT_BYTES:String(installation),ATTEMPT:attempt,LEVELS:resolve('data/levels')}
   const direct=Object.hasOwn(commands,op)

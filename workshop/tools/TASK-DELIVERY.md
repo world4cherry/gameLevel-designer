@@ -1,0 +1,55 @@
+# 任务作者首读
+
+本包供 H10 受控演练。阅读 `task.json` 的任务要求、有效期、版本键、种子、允许材料、测试计划和预算，再阅读 [能力查询与设计单](AUTHOR.md)。新建从空白目录起步，返修仅可读取已授权父版。没有任务、材料不符、版本过期或需要改公共代码时暂停并交回集成者。工具记录不构成整场独立制关证明。
+
+## 工作环境
+
+使用 Node 24 和已安装的 Edge，或由环境负责人在 Linux 提供受信 Chromium。无需联网安装，浏览器访问本机回环。只读包必须和写区分离。作者只在本任务的 `data`、`selfcheck` 和 `evidence` 工作。命令从全新空写区运行，退出码 0 表示该步成功，非零时按本次报错位置和尝试记录排查，不可删除失败。仅预检不代表全检。
+
+以下 PowerShell 示例假定只读包挂载在相邻的 kit，集成者已从独立签发记录设置 `WORKSHOP_KIT_HASH`。Linux 隔离环境中对应的入口为 `node /public/author-run.mjs`，任务文件为 `/public/task.json`。所有作者指令都从此入口执行。
+
+~~~powershell
+$kit = (Resolve-Path ../kit).Path
+$run = Join-Path $kit 'author-run.mjs'
+$assignment = Get-Content -Raw (Join-Path $kit 'task.json') | ConvertFrom-Json
+$key = $assignment.key
+$taskId = $assignment.task
+$dir = 'data/levels/' + $key.Replace('@','/')
+node $run preflight
+node $run init
+~~~
+
+`preflight` 核实清单、目录、许可、安装量和浏览器。排障时可用 `preflight --static`，它不会验证浏览器。摘要、权限、版本或依赖异常时请集成者重发。每次命令都会核对全包文件。首次初始化只执行一次。返修检查父交付和获准指令，原版保持只读。
+
+## 从设计到草稿
+
+按设计单和 `contracts` 下的 Schema 编制 `level.json`、`solution.json`、`acceptance.json`，保持任务要求的 ID、修订、种子和正反例。新建时在初始化所得目录编写，返修时修改由工具复制并更新版本的源文件。父版封面、测试及派生结果不会复制。另在写区新建 `data/changes.json`，仅含两个非空文本字段，例如 `{"changes":"填写逐项变更和保留原因","cost":"未知"}`。将示例说明换成实际内容。
+
+只从 `catalog/assets.json` 选择已授权素材，核对尺寸、枢轴、许可及内容摘要。仅对已编写 `layout.json` 的模型任务运行以下组合检查，成功会生成并验证派生美术和所需模型。
+
+~~~powershell
+node $run compose $dir
+node $run compose $dir --check
+~~~
+
+在材料齐备后执行以下命令。成功会显示引用、验证结果和草稿信息。要手动试玩，另执行 `preview` 加版本键，在浏览器打开控制台显示的本机草稿地址，结束时按 Ctrl+C。草稿不可充当交件。
+
+~~~powershell
+node $run author refs "$dir/level.json"
+node $run validate Level "$dir/level.json"
+node $run draft $key
+~~~
+
+## 完整自检和交付
+
+~~~powershell
+node $run cover $key
+node $run check $key $taskId
+node $run usage $key
+~~~
+
+封面和清单须由本版重新生成。核对碰撞图、画面、模型、可操控性和窄屏布局。按任务计划核查鼠标和触摸的正向、反例、请求及真实输入记录。首次全检缺件也要保留。错误时查看 `selfcheck` 中命令、输出及退出码，逐局证据位于 `evidence`。任务或父版有误请申请重新签发，不得自行换父或沿用旧截图。
+
+仅在 **未送交** 的本任务草稿完成封面且已尝试过全检、随后修改了源文件时，先更新变更说明，再用 `node $run refresh $key`。该命令保留所有旧尝试，将原封面、清单、派生美术、模型和采集引用移至本次 `selfcheck/<尝试号>/archived/`，按需自动组合并重新采集，失败时还原原派生文件。请勿提前手工删除派生文件或另跑组合。完成后重跑上面的完整 `check` 和 `usage`。未改动源文件时可直接重跑全检。已经送交的版本须按签发流程另领版本键，离线作者工具不能判断接收端是否已受理。
+
+全检通过后查阅用量及 `selfcheck/<尝试号>/proposal.json` 中的逐文件增删改、保留项、字段差异和自检引用。`proof.json` 记录本次封面与轨迹清单摘要。向接收方原样移交三个工作目录，另记录工时、尝试、干预和实际成本，未知费用保留未知。接收方在另一根目录独立核对。作者自检不产生批准、签收或独立 QA 结论。
