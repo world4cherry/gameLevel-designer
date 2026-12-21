@@ -11,7 +11,7 @@ import {approve} from '../tools/release.ts'
 import {tree,manifest,json,file} from '../workbench/catalog/manifest.ts'
 
 const [folder,stage,base]=process.argv.slice(2)
-assert(['new','repair'].includes(stage))
+assert(['new','repair','again'].includes(stage))
 const root=resolve(folder),registry=resolve(root,'registry'),out=resolve(root,'decision-'+stage)
 guardOutput(out)
 assert(!existsSync(out))
@@ -19,13 +19,13 @@ mkdirSync(out)
 const read=p=>json(file(p))
 const save=(p,x)=>writeFileSync(resolve(out,p+'.json'),JSON.stringify(x,null,2)+'\n',{flag:'wx'})
 const hash=dir=>manifest(tree(dir)).hash
-const first=resolve(root,'decision-new')
+const first=resolve(root,stage==='again'?'decision-repair':'decision-new')
 const previous=stage==='new'?null:read(resolve(first,'result.json')).id
 const dirs=[resolve(root,'lab-new'),resolve(root,'gallery-'+stage)]
 const kits=dirs.map(dir=>resolve(dir,'kit'))
 const collection=stage==='new'?79358:79387
 const members=dirs.map((dir,i)=>{
-  const key=['lab@101',stage==='new'?'gallery@101':'gallery@102'][i]
+  const key=['lab@101',stage==='new'?'gallery@101':stage==='repair'?'gallery@102':'gallery@103'][i]
   const proof=read(resolve(dir,'intake.json')).first.proof
   return {key,proof,classification:'A',reason:'原基座双包复用，隔离样例无扩展',
     random:false,negative:i?['held']:['idle','edge','held'],limits:{}}
@@ -59,7 +59,7 @@ if(previous){
 const id=approveIntake(registry,plan,kits)
 const {review,chain}=verifyReview(id)
 assert.equal(approveIntake(registry,plan,kits),id)
-assert.equal(chain.length,previous?2:1)
+assert.equal(chain.length,stage==='again'?3:previous?2:1)
 const a=loadApproval(id)
 assert.deepEqual(a.members.map(m=>m.key),members.map(m=>m.key))
 const meter=measureApproved(id,{source:plan.source,approval:id,defaultKey:plan.defaultKey,collection,
@@ -94,7 +94,7 @@ try{
     // Same retired key, different byte stream. Even an approval started
     // without an explicit predecessor must not be allowed to reuse it.
     const clone=resolve(out,'conflict'),levels=resolve(clone,'levels')
-    const src=resolve(approvalRoot(previous),'production')
+    const src=resolve(approvalRoot(read(resolve(root,'decision-new/result.json')).id),'production')
     for(const [path,b] of tree(src)){
       if(path.endsWith('/resources.json'))continue
       const dest=resolve(clone,path)

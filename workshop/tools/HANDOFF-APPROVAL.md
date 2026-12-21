@@ -36,4 +36,4 @@ node --import tsx tools/handoff-approval.ts restore <批准号> <全新的恢复
 
 ## 两版合集演练
 
-在 [H10 操作流程](../H10.md) 的两个初版 receive 后运行 `node --import tsx experiments/h10-approval.mjs <演练根> new <基座批准号>`。将 decision-new/result.json 的 id 作为两个返修 issue 和 receive 命令末尾的附加参数。两次返修接收后运行同一演练命令，把 new 改为 repair。验证 lab@101 沿用、gallery@101 变为 @102、拒绝路径、复原旧版站点、修订冲突与已受理资料不变。示例限额只针对这两组固定材料，不能套用到其他任务。原 3.7 单版复演仍可单独执行。
+按 [H10 第五节](../H10.md) 使用隔离库执行。初版先批准和复测，再退回，后两次交件分别沿用上一轮批准、退回批次和事件。三轮批准验证拒绝路径、复原旧站、修订冲突与已受理资料不变。示例限额仅针对这些固定材料。

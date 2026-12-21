@@ -11,20 +11,21 @@ import {loadApproval,approvalRoot} from '../tools/approval.ts'
 import {sha} from '../workbench/catalog/manifest.ts'
 
 const [command,folder,id,stage,approval,collection]=process.argv.slice(2)
-assert(['new','repair'].includes(stage)&&['lab','gallery'].includes(id))
+assert((['new','repair'].includes(stage)||stage==='again'&&id==='gallery')&&['lab','gallery'].includes(id))
 const root=resolve(folder),registry=join(root,'registry')
 guardOutput(root)
-const repair=stage==='repair',revision=repair?102:101
+const repair=stage!=='new',revision={new:101,repair:102,again:103}[stage]
+const previous=stage==='again'?'repair':'new'
 const key=id+'@'+revision,dir=join(root,id+'-'+stage)
 const at=name=>join(dir,name)
 const read=p=>JSON.parse(readFileSync(p,'utf8'))
 const save=(p,o)=>writeFileSync(p,JSON.stringify(o,null,2)+'\n',{flag:'wx'})
-const run=(...args)=>execFileSync(process.execPath,['--import','tsx',...args],{encoding:'utf8'})
+const run=(...args)=>execFileSync(process.execPath,['--import','tsx',...args],{encoding:'utf8',stdio:'pipe'})
 const taskPath=at('task.json')
 const historyPath=at('record.json')
-const prior=repair?read(join(root,id+'-new','approval.json')).id:null
-const parentId=repair?(collection??prior):null
-const parentDir=prior?join(approvalRoot(parentId),'production/levels',id,'101'):undefined
+const prior=repair?read(join(root,id+'-'+previous,'approval.json')).id:null
+const parentId=repair?collection:null
+const parentDir=prior?join(approvalRoot(parentId),'production/levels',id,String(revision-1)):undefined
 const parentArg=parentDir?[parentDir]:[]
 if(command==='issue'){
   mkdirSync(root,{recursive:true})
@@ -33,10 +34,13 @@ if(command==='issue'){
   const get=name=>read(join(original,name+'.json'))
   const {seed}=get('level')
   const negative=get('acceptance').cases.map(c=>c.id)
-  const parent=prior?{key:id+'@101',hash:verifyDelivery(parentDir).info.hash,
-    approval:parentId,batch:'mock-review-'+id,event:'mock-return-'+id,
-    instruction:'在关卡标题标明复验用途，保持原有玩法与判定'}:null
-  const record={history:parent?[parent.key]:[],parent}
+  const parent=repair?read(join(root,id+'-'+previous,'authorized.json')):null
+  if(parent){
+    assert.equal(parent.approval,parentId)
+    assert.equal(parent.key,id+'@'+(revision-1))
+    assert.equal(parent.hash,verifyDelivery(parentDir).info.hash)
+  }
+  const record={history:parent?Array.from({length:revision-101},(_,i)=>id+'@'+(101+i)):[],parent}
   const task={schemaVersion:2,scope:'H10',purpose:'rehearsal',task:'rehearse-'+id+'-'+stage,
     version:1,key,seed,session:'session-'+id+'-'+stage,issuedAt:new Date().toISOString(),
     expiresAt:new Date(Date.now()+24*3600*1000).toISOString(),
@@ -44,7 +48,12 @@ if(command==='issue'){
     parent,budget:{},retry:null,plan:{negative,mouse:'1280x720',touch:'390x844',layouts:['360x800','430x932']}}
   save(taskPath,task)
   save(historyPath,record)
-  save(at('issued.json'),JSON.parse(run('tools/handoff-cli.ts','issue',registry,taskPath,historyPath)))
+  const issue=['tools/handoff-cli.ts','issue',registry,taskPath,historyPath]
+  if(parent){
+    assert.throws(()=>run(...issue),e=>String(e.stderr).includes('--return-home'))
+    issue.push('--return-home',join(root,'review-home'))
+  }
+  save(at('issued.json'),JSON.parse(run(...issue)))
   const meta=JSON.parse(run('tools/kit-pack.mjs',at('kit'),'--task',registry,taskPath,...parentArg))
   save(at('pack.json'),meta)
   assert(!existsSync(at('kit/sources')))

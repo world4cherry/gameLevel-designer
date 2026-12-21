@@ -40,6 +40,9 @@ bash tools/isolated-author.sh "$runtime" "$tmp/kit" "$tmp/out" bash -ceu '
     fs.writeFileSync(\"selfcheck/design.json\",JSON.stringify(design),{flag:\"wx\"})
   "
   run author assess selfcheck/design.json
+  if [[ "$key" != *@101 ]]; then
+    node /public/author-run.mjs diagnose "$key" </dev/null > selfcheck/diagnosis.json
+  fi
   node -e "
     const fs=require(\"node:fs\"),task=require(\"/public/task.json\")
     const dir=process.argv[1]
@@ -52,10 +55,18 @@ bash tools/isolated-author.sh "$runtime" "$tmp/kit" "$tmp/out" bash -ceu '
       }
     }else{
       const path=dir+\"/level.json\",level=JSON.parse(fs.readFileSync(path))
-      level.scene.title=\"样例复验\"
+      const {order,template}=require(\"./selfcheck/diagnosis.json\")
+      const item=order.items[0]
+      if(item.paths[0]!==\"/scene/title\"||order.items.length!==1)throw Error(\"scope\")
+      level.scene.title=item.expected
+      Object.assign(template.items[0],{
+        reproduction:\"读取授权父版标题，核对样例开场\",
+        cause:\"原题名未区分本轮交付\",confidence:\"父版场景字段与公开意见核对\",
+        change:\"场景标题改为\"+item.expected,verification:\"复查标题并以原种子做局部与双端全检\"})
+      save(\"data/repair.json\",template)
       save(path,level,\"w\")
     }
-    save(\"data/changes.json\",{changes:task.parent?task.parent.instruction:\"旧样例跨视口复验，拖动终点改为世界坐标\",cost:\"未知\"})
+    save(\"data/changes.json\",{changes:task.parent?\"按复验轮次更新开场标题，保持玩法和判定\":\"旧样例跨视口复验，拖动终点改为世界坐标\",cost:\"未知\"})
   " "$dir"
   if [[ -e "$dir/layout.json" ]]; then
     run compose "$dir"
@@ -78,10 +89,14 @@ bash tools/isolated-author.sh "$runtime" "$tmp/kit" "$tmp/out" bash -ceu '
     " "$solution" "$dir/acceptance.json"
     run cover "$key"
     if run check "$key" "$task"; then echo "unexpected success" >&2; exit 1; fi
+    run diagnose "$key"
     printf "%s\\n" "$original" > "$solution"
     run refresh "$key"
   else
     run cover "$key"
+  fi
+  if [[ "$key" != *@101 ]]; then
+    run recheck "$key" "$task"
   fi
   run check "$key" "$task"
   run usage "$key"
