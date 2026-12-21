@@ -1,5 +1,7 @@
 // Integration side only. Never bundled with the offline author entry.
 import {resolve} from 'node:path'
+import {authorizeReturn} from '../workbench/authorize'
+import {repairOrder} from './kit-repair'
 import {isDeepStrictEqual} from 'node:util'
 import {pathToFileURL} from 'node:url'
 import {file,json,sha} from '../workbench/catalog/manifest'
@@ -29,7 +31,7 @@ export function requireLive(task:HandoffTask){
 function run(args:string[]){
   const [op,root,taskFile,document,...extra]=args
   if(op==='base'&&root&&!taskFile)return baseFor(root)
-  if(!root||!taskFile||extra.length)throw Error('E_ARGS 见 H10.md')
+  if(!root||!taskFile||extra.length&&!(op==='issue'&&extra.length===2&&extra[0]==='--return-home'))throw Error('E_ARGS 见 H10.md')
   guardOutput(resolve(root))
   const task=readTask(json(file(taskFile)))
   const identity={task:task.task,key:task.key,taskHash:taskHash(task)}
@@ -41,6 +43,11 @@ function run(args:string[]){
     if(!record||!Array.isArray(record.history)||!Object.hasOwn(record,'parent')||
       Object.keys(record).length!==2||new Set(record.history).size!==record.history.length)
       throw Error('E_HANDOFF /issuer 需要受控历史键和独立的父版记录')
+    if(task.parent){
+      const order=repairOrder(task),p=task.parent
+      if(!extra[1]||!order||!isDeepStrictEqual(p,authorizeReturn(extra[1],p.approval,p.key,p.batch,p.event,order,task)))
+        throw Error('E_HANDOFF /parent 返修签发须提供 --return-home 与授权的结构化退回意见')
+    }else if(extra.length)throw Error('E_HANDOFF /parent 初版无退回事件')
     const approved=loadApproval(task.base.approval).members.map(m=>m.key)
     issueTask(root,task,record.parent??undefined,[...new Set<string>([...approved,...record.history])])
     return {...identity,status:'issued'}
