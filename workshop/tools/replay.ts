@@ -160,13 +160,15 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
     code??='E_SCREENSHOT'
     failures.push(String(e))
   }
+  // Keep clock probes outside the verdict, observation and screenshot.
+  const dispatchClock=await log.calibrate()
   await page.close()
   if(errors.length){
     code??='E_BROWSER'
     failures.push(...errors)
   }
   if(code&&!failureCapture)failureCapture=await checkpoint(code)
-  writeFileSync(evidence[0],JSON.stringify({...trace(),failureCapture}))
+  writeFileSync(evidence[0],JSON.stringify({...trace(),failureCapture,dispatchClock}))
   const report={
     schemaVersion:1,levelId:level.id,revision:level.revision,seed:level.seed,
     runtimeVersion:summary.runtimeVersion,commit:summary.commit,buildHash:summary.buildHash,

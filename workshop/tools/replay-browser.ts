@@ -8,6 +8,16 @@ export {motionSample} from './input-proof'
 
 type Dispatch={step:number,type:string,x:number,y:number,ms:number,target?:string,visible?:boolean}
 
+type Probe={before:number,page:number,after:number}
+// Map driver action time to page time using round-trip bounds, without
+// assuming equal one-way delays. Allow for reduced browser clock precision.
+export function clockBounds(probes:Probe[]){
+  if(!probes.length||probes.some(p=>![p.before,p.page,p.after].every(Number.isFinite)||p.before>p.after))return
+  const low=Math.max(...probes.map(p=>p.page-p.after))-.1
+  const high=Math.min(...probes.map(p=>p.page-p.before))+.1
+  if(low<=high)return {low,high}
+}
+
 /** Only the public read-only snapshot crosses from the game into the driver. */
 export function recorder(page:Page,level?:Level){
   const frames:any[]=[],input:Dispatch[]=[]
@@ -33,7 +43,19 @@ export function recorder(page:Page,level?:Level){
   }
   const timing:Record<string,unknown>[]=[]
   const timeline:Interval[]=[]
-  return {capture,input,timing,timeline,get state(){return state},start(){
+  async function calibrate(){
+    if(startedAt===undefined||!timing.some(t=>t.dispatchProbe))return
+    const probes:Probe[]=[]
+    try{
+      for(let i=0;i<5;i++){
+        const before=performance.now()-startedAt
+        const stamp=await page.evaluate(()=>performance.now())
+        probes.push({before,page:stamp,after:performance.now()-startedAt})
+      }
+      return {probes,bounds:clockBounds(probes)}
+    }catch{return {probes,unavailable:true}}
+  }
+  return {capture,calibrate,input,timing,timeline,get state(){return state},start(){
     startedAt=performance.now()
     return startedAt
   },get actionMs(){return startedAt===undefined?undefined:performance.now()-startedAt}}
@@ -48,11 +70,15 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
   if(shift||tap) await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
   let data=(window as any).observe(-1,-24)
   let moving=false,turnedAt:number|undefined,lastRun:number|undefined
+  let turnPadding=0,beforePair:[number,number]|undefined
+  const stepMs=1000/60
+  let previousSeq:number|undefined,debtUpper:number|undefined,reserve:number|undefined
   let aim:number[]|undefined,lead=0
   const costs:number[]=[]
   const intervals:number[]=[]
   let lastFrame:number|undefined,phaseAge:number|undefined,phaseSupport:number|undefined
   let reason='direct'
+  let windowSkips=0,costSkips=0,lateSkips=0,otherSkips=0
   let stable=0,last:[number,number]|undefined,lastTick:number|undefined
   while(data.visible[id]&&(shift||tap)){
     const [x,y]=data.screen[id]
@@ -62,6 +88,7 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
       costs.push(latest.time-frame.time)
       if(costs.length>8)costs.shift()
     }
+    const priorFrame=lastFrame
     if(typeof document!=='undefined'){
       const now=Number(document.timeline?.currentTime)
       if(lastFrame!==undefined&&now>lastFrame)intervals.push(now-lastFrame)
@@ -91,6 +118,7 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
       if(!earlier||x===earlier.screen[id][0]&&y===earlier.screen[id][1])break
       last=undefined
       stable=0
+      previousSeq=debtUpper=undefined
     }else if(touch){
       // A fresh turn gives a new line of travel. Otherwise take a longer
       // sample of uninterrupted motion. Never wait through occlusion.
@@ -98,9 +126,31 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
         // A turn can include a shortened step followed by a new direction.
         // Count only a completed straight run, not the transition itself.
         if(turnedAt!==undefined&&stable>=4)lastRun=data.tick-gap-turnedAt
+        // A double can show two steps on the new line, or hide the first
+        // one inside the preceding transition. In the latter case, removing
+        // one new step leaves a displacement parallel to the old line.
+        const mixed=beforePair&&stable===1&&lastTick===previous.tick&&
+          Math.abs(beforePair[0]*(2*last[1]-dy)-beforePair[1]*(2*last[0]-dx))<=
+            .001*Math.hypot(...beforePair)
+        turnPadding=(gap===2?1:0)+(mixed?1:0)
+        beforePair=gap===2?last:undefined
         stable=0
         turnedAt=data.tick
       }
+      // PlayClock enters a draw with strictly less than one step due.
+      // After an observed two-step draw the remainder is therefore below
+      // elapsed - stepMs. Carry that bound only over distinct, consecutive
+      // single-step draws measured on the same animation-frame clock.
+      const elapsed=lastFrame!==undefined&&priorFrame!==undefined?lastFrame-priorFrame:NaN
+      if(previousSeq!==undefined&&latest?.seq===previousSeq+1&&latest.tick===data.tick&&
+        lastTick===previous.tick&&elapsed>=stepMs*.8&&elapsed<=stepMs*1.2){
+        if(gap===2&&elapsed>stepMs)debtUpper=elapsed-stepMs
+        else if(gap===1&&debtUpper!==undefined){
+          debtUpper+=elapsed-stepMs
+          if(debtUpper<=0||debtUpper>=stepMs)debtUpper=undefined
+        }else debtUpper=undefined
+      }else debtUpper=undefined
+      previousSeq=latest?.seq
       // dx and dy are already normalized per tick. A two-tick draw
       // with unchanged velocity is still a sample on the same line.
       if(data.tick!==lastTick)stable=gap===1||gap===2?stable+1:0
@@ -117,15 +167,23 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
       // itself a complete measurement over the projection interval, but
       // only trust it after three measured intervals on a fresh line.
       const sinceTurn=turnedAt===undefined?Infinity:data.tick-turnedAt
+      const oldest=sinceTurn+turnPadding
       const freshTicks=10
-      const measuredPair=gap===2&&sinceTurn>=6&&sinceTurn<=freshTicks
+      const measuredPair=gap===2&&sinceTurn>=6&&oldest<=freshTicks
       const singles=recent.at(-2)?.tick===data.tick-1&&recent.at(-3)?.tick===data.tick-2
       // A long stall is capped by the physics clock and does not establish
       // the phase of the next step. Only use measured two-step corrections.
       const corrected=correction>0&&recent[correction].tick-recent[correction-1].tick===2
       const cadence=intervals.length>=4?[...intervals].sort((a,b)=>a-b)[Math.floor(intervals.length/2)]:undefined
-      const drifting=cadence!==undefined&&cadence>1000/60+.25
+      const drifting=cadence!==undefined&&cadence>stepMs+.25
       const anchored=corrected&&age<=8
+      // A later slot needs two more single draws. Reserve at least a
+      // quarter-step and cover twice the largest recent measured overrun.
+      // Do not extend short runs near a previously measured turn.
+      const later=drifting&&corrected&&age>8&&debtUpper!==undefined&&turnedAt!==undefined&&
+        (lastRun===undefined?oldest<=freshTicks:sinceTurn>lastRun+2)
+      reserve=later?Math.max(stepMs/4,2*(Math.max(...intervals)-stepMs)):undefined
+      const headroom=reserve!==undefined&&debtUpper!==undefined&&debtUpper+reserve<stepMs
       phaseAge=corrected?age:undefined
       // A duplicate draw can cancel a double step on a near-60 Hz display.
       // Deduplicating first would hide that oscillation. Compare the current
@@ -142,17 +200,19 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
       // The first observed turn gives a direction but no measured period.
       // A single-step render has the same prediction horizon as a double.
       // On a steady display, wait for a fresh line or sustained uniform
-      // motion. Drifting displays have only short, measured opportunities
-      // after a correction. Preserve that clock gate when no period is known.
+      // motion. Even on a drifting display, avoid spanning the two steps
+      // immediately beyond a fresh line of unknown duration.
       const early=lastRun===undefined?
-        turnedAt===undefined||drifting&&anchored||sinceTurn<=freshTicks||
+        turnedAt===undefined||(drifting?oldest:sinceTurn)<=freshTicks||
+          drifting&&anchored&&sinceTurn>freshTicks+2||
           sinceTurn>=Math.ceil(.75*Math.min(1200,budget)/(1000/60)):
-        sinceTurn+2<=lastRun-2||sinceTurn>lastRun+2
-      const inWindow=early&&aligned&&(measuredPair||singles&&(anchored&&age>=2||!drifting&&correction<0))
+        oldest+2<=lastRun-2||sinceTurn>lastRun+2
+      const inWindow=early&&aligned&&(measuredPair||singles&&(anchored&&age>=2||headroom||!drifting&&correction<0))
       // Measure recent render cost rather than relying on one fast outlier.
       const typical=costs.length>=5?[...costs].sort((a,b)=>a-b)[Math.floor(costs.length/2)]:0
       const interval=cadence??1000/60
-      const congested=(typical>interval/3&&costs.at(-1)!>interval/4)||
+      const costly=typical>interval/3&&costs.at(-1)!>interval/4
+      const congested=costly||
         (lastFrame!==undefined&&lastFrame>0&&performance.now()-lastFrame>interval/2)
       // Prefer a measured turn. Extrapolating a long initial segment just
       // before a waypoint can miss the exact offset even on a valid hit.
@@ -173,14 +233,34 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
           if(safe){
             aim=[tx,ty]
             lead=2
-            reason=measuredPair?'measured-pair':anchored?'post-correction':'steady'
+            reason=measuredPair?'measured-pair':anchored||headroom?'post-correction':'steady'
             break
           }
         }
       }
+      // First failed gate per moving sample. No extra clock reads or
+      // per-frame trace objects on the input dispatch path.
+      if(!inWindow)windowSkips++
+      else if(costly)costSkips++
+      else if(congested)lateSkips++
+      else otherSkips++
     }else break
     if(performance.now()-start>=Math.min(moving?1200:600,budget))break
     await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
+    // A draw sequence advances even on a repeated physics tick. Preserve
+    // all raw draws, including multiple renders since the preceding poll.
+    // A missing cursor, gap, reset or stale tail requires a complete read.
+    const cursor=latest?.seq
+    if(shift&&touch&&moving&&Number.isSafeInteger(cursor)&&cursor>0&&cursor===data.rendered){
+      const next=(window as any).observe(-1,cursor)
+      const delta=next.draws
+      if(Array.isArray(delta)&&delta.length&&next.rendered===cursor+delta.length&&
+        delta.every((d:any,i:number)=>d?.seq===cursor+i+1)&&delta.at(-1).tick===next.tick){
+        next.draws=data.draws.concat(delta).slice(-24)
+        data=next
+        continue
+      }
+    }
     data=(window as any).observe(-1,-24)
   }
   // No suitable render interval was observed. Sending the unprojected
@@ -189,8 +269,25 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
   const lastDown=data.input.filter((e:any)=>e.type==='pointerdown').at(-1)?.time
   const sample={tick:data.tick,seq:data.draws?.at(-1)?.seq,drawMs:data.draws?.at(-1)?.time,
     selectedMs:performance.now(),frameMs:lastFrame,lead,reason,phaseAge,phaseSupport,costs,intervals,
-    center:data.screen[id]?.slice(),viewport:typeof innerWidth==='number'?[innerWidth,innerHeight]:undefined}
-  return {xy:aim??data.screen[id]?.slice(),visible:data.visible[id],lastDown,moving,sample}
+    ...(reserve!==undefined?{debtUpperMs:debtUpper,reserveMs:reserve}:{}),
+    center:data.screen[id]?.slice(),viewport:typeof innerWidth==='number'?[innerWidth,innerHeight]:undefined,
+    ...(reason==='no-window'?{skips:{window:windowSkips,cost:costSkips,late:lateSkips,other:otherSkips}}:{})}
+  return {xy:aim??data.screen[id]?.slice(),visible:data.visible[id],lastDown,moving,sample,
+    ...(touch&&tap&&shift?{returnedMs:performance.now()}:{})}
+}
+
+// Return the visible sampling result by value on the input session. The
+// browser only observes. No DOM handler, synthetic event or game write.
+async function sampleTouch(cdp:import('playwright').CDPSession,args:Parameters<typeof sampleTarget>[0]){
+  const reply=await cdp.send('Runtime.evaluate',{
+    expression:'('+sampleTarget.toString()+')('+JSON.stringify(args)+')',
+    awaitPromise:true,returnByValue:true
+  })
+  const point=reply?.result?.value
+  if(reply?.exceptionDetails||reply?.result?.type!=='object'||!point||
+    typeof point.visible!=='boolean'||typeof point.moving!=='boolean'||!Array.isArray(point.xy))
+    throw Error('E_INPUT /target invalid sampling response')
+  return point as Awaited<ReturnType<typeof sampleTarget>>
 }
 
 export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log:ReturnType<typeof recorder>){
@@ -230,9 +327,11 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
       return {projection:draw?.projection,seq:draw?.seq,selectedMs:performance.now()}
     }):undefined
     if(view)Object.assign(span,{draw:view.seq,selectedMs:view.selectedMs})
+    const tap=s.type==='click'&&s.durationMs===0
+    const args={id:target!,shift:offset,touch,tap,budget:end-performance.now()}
     const point=target===undefined ? {xy:s.repeat?lastPress:s.world?project(s.world,view?.projection):[s.x!,s.y!],visible:undefined,lastDown:undefined,moving:false} :
-      await page.evaluate(sampleTarget,{id:target,shift:offset,touch,
-        tap:s.type==='click'&&s.durationMs===0,budget:end-performance.now()})
+      cdp&&offset&&tap?await sampleTouch(cdp,args):await page.evaluate(sampleTarget,args)
+    const driverGotMs=performance.now()-start
     if(!point.xy?.every(Number.isFinite)||point.xy.length!==2) throw Error('E_INPUT '+path+'/target '+target)
     let [a,b]=point.xy as [number,number]
     const timing:Record<string,unknown>={step,target,touch,offset,sample:'sample' in point?point.sample:undefined}
@@ -251,10 +350,17 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
       if(type==='down')timing.dispatchActionMs=performance.now()-start
       log.input.push({step,type,x:u,y:v,ms:performance.now()-start,target,visible:point.visible})
       if(cdp){
-        await cdp.send('Input.dispatchTouchEvent',{
+        const invokeMs=performance.now()-start
+        const receipt=cdp.send('Input.dispatchTouchEvent',{
           type:({down:'touchStart',move:'touchMove',up:'touchEnd'} as const)[type],
           touchPoints:type==='up'?[]:[{x:u,y:v,id:1}]
         })
+        if(type==='down'&&'returnedMs' in point&&point.returnedMs!==undefined){
+          const enqueuedMs=performance.now()-start
+          timing.dispatchProbe={route:'cdp',returnedMs:point.returnedMs,driverGotMs,invokeMs,enqueuedMs}
+        }
+        await receipt
+        if(type==='down'&&timing.dispatchProbe)Object.assign(timing.dispatchProbe,{ackMs:performance.now()-start})
       }else if(type==='move') await page.mouse.move(u,v)
       else await page.mouse[type]()
       x=u;y=v

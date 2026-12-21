@@ -1,6 +1,6 @@
 import type {Page} from 'playwright'
 import {afterEach,expect,it,vi} from 'vitest'
-import {drive,recorder,sampleTarget} from './replay-browser'
+import {clockBounds,drive,recorder,sampleTarget} from './replay-browser'
 import type {Trial} from './replay-core'
 
 afterEach(()=>vi.unstubAllGlobals())
@@ -108,10 +108,18 @@ const trial:Trial={
   expected:{raw:{},tolerance:0,settlements:1},id:'tap',timeoutMs:2000,observeMs:0
 }
 
-function browser({error=false,x=104,moving=true,noWindow=false}={}){
+function browser({error=false,x=104,moving=true,noWindow=false,target='target'}={},reply?:()=>unknown){
   const events:string[]=[]
+  const evaluations:{expression:string,awaitPromise:boolean,returnByValue:boolean}[]=[]
+  const point={xy:[100,200],visible:true,moving,sample:noWindow?{reason:'no-window'}:undefined}
   let downPending=false,queued=false
-  const cdp={async send(_:string,e:{type:string}){
+  const cdp={async send(method:string,e:any){
+    if(method==='Runtime.evaluate'){
+      evaluations.push(e)
+      return reply?reply():{result:{type:'object',value:{...point,returnedMs:7}}}
+    }
+    expect(method).toBe('Input.dispatchTouchEvent')
+    expect(e).not.toHaveProperty('timestamp')
     events.push(e.type)
     if(e.type==='touchStart'){
       downPending=true
@@ -120,11 +128,11 @@ function browser({error=false,x=104,moving=true,noWindow=false}={}){
       if(error)throw Error('receipt failed')
     }else queued=downPending
   }}
-  const results=[{xy:[100,200],visible:true,moving,sample:noWindow?{reason:'no-window'}:undefined},
-    {time:10,hitId:'target',center:[100,200],x,y:200,visible:true},true]
-  const page={context:()=>({newCDPSession:async()=>cdp}),evaluate:async()=>results.shift()} as unknown as Page
+  const results=[{time:10,receivedAt:30,hitId:target,center:[100,200],x,y:200,visible:true},true]
+  const evaluate=vi.fn(async(fn:unknown)=>fn===sampleTarget?point:results.shift())
+  const page={context:()=>({newCDPSession:async()=>cdp}),evaluate} as unknown as Page
   const log=recorder(page)
-  return {log,events,queued:()=>queued,run:(test=trial)=>drive(page,true,test,4,log)}
+  return {log,events,evaluations,evaluate,queued:()=>queued,run:(test=trial,offset=4)=>drive(page,true,test,offset,log)}
 }
 
 it('queues a zero-duration moving touch in dispatch order even if up acknowledges first',async()=>{
@@ -133,6 +141,13 @@ it('queues a zero-duration moving touch in dispatch order even if up acknowledge
   expect(b.queued()).toBe(true)
   expect(b.events).toEqual(['touchStart','touchEnd'])
   expect(b.log.input.map(e=>[e.type,e.x,e.y])).toEqual([['down',104,200],['up',104,200]])
+  expect(b.evaluations).toHaveLength(1)
+  expect(b.log.timing[0]).toMatchObject({eventMs:10,receivedMs:30,dispatchProbe:{route:'cdp',returnedMs:7}})
+  const probe=b.log.timing[0].dispatchProbe as Record<string,number>
+  // Driver and browser clocks cannot be compared until calibrated.
+  expect(probe.driverGotMs).toBeLessThanOrEqual(probe.invokeMs)
+  expect(probe.invokeMs).toBeLessThanOrEqual(probe.enqueuedMs)
+  expect(probe.enqueuedMs).toBeLessThanOrEqual(probe.ackMs)
 })
 
 it('keeps nonzero holds and stationary taps sequential',async()=>{
@@ -141,6 +156,73 @@ it('keeps nonzero holds and stationary taps sequential',async()=>{
   await stationary.run()
   expect(hold.queued()).toBe(false)
   expect(stationary.queued()).toBe(false)
+  expect(hold.evaluations).toHaveLength(0)
+  expect(stationary.evaluations).toHaveLength(1)
+})
+
+it('leaves unshifted taps on the ordinary reader',async()=>{
+  const b=browser({x:100})
+  await b.run(trial,0)
+  expect(b.evaluations).toHaveLength(0)
+  expect(b.evaluate.mock.calls[0][0]).toBe(sampleTarget)
+  expect(b.events).toEqual(['touchStart','touchEnd'])
+  expect(b.log.timing[0]).not.toHaveProperty('dispatchProbe')
+})
+
+it('passes quoted target text only as JSON data to the sampling function',async()=>{
+  const target='quoted " \\ \n }]); unexpectedCall() //'
+  const b=browser({target})
+  await b.run({...trial,steps:[{...trial.steps[0],target}]})
+  const [params]=b.evaluations
+  expect(params).toMatchObject({awaitPromise:true,returnByValue:true})
+  const prefix='('+sampleTarget.toString()+')('
+  expect(params.expression.startsWith(prefix)).toBe(true)
+  const args=JSON.parse(params.expression.slice(prefix.length,-1))
+  expect(params.expression).toBe(prefix+JSON.stringify(args)+')')
+  expect(args).toMatchObject({id:target,touch:true,tap:true,shift:4})
+  expect(args.budget).toBeGreaterThan(0)
+  expect(args.budget).toBeLessThanOrEqual(trial.steps[0].timeoutMs)
+})
+
+const value={xy:[100,200],visible:true,moving:true,returnedMs:7}
+it.each([
+  {name:'no reply',reply:undefined},
+  {name:'no result',reply:{}},
+  {name:'no value',reply:{result:{type:'object'}}},
+  {name:'wrong protocol type',reply:{result:{type:'string',value}}},
+  {name:'exception with value',reply:{exceptionDetails:{text:'failed'},result:{type:'object',value}}},
+  {name:'missing motion',reply:{result:{type:'object',value:{...value,moving:undefined}}}},
+  {name:'invalid visibility',reply:{result:{type:'object',value:{...value,visible:1}}}},
+  {name:'invalid coordinates',reply:{result:{type:'object',value:{...value,xy:[NaN,200]}}}}
+])('rejects a malformed CDP sample without dispatch or a second reader: $name',async({reply})=>{
+  const b=browser({},()=>reply)
+  await expect(b.run()).rejects.toThrow('E_INPUT')
+  expect(b.evaluations).toHaveLength(1)
+  expect(b.evaluate).not.toHaveBeenCalled()
+  expect(b.events).toEqual([])
+  expect(b.log.input).toEqual([])
+})
+
+it('intersects clock bounds including timestamp precision and rejects inconsistent measurements',()=>{
+  const first={before:10,page:113,after:15},second={before:20,page:124,after:23}
+  expect(clockBounds([first,second])).toEqual({low:100.9,high:103.1})
+  expect(clockBounds([])).toBeUndefined()
+  expect(clockBounds([first,{...second,page:150}])).toBeUndefined()
+  expect(clockBounds([{...first,before:16}])).toBeUndefined()
+  expect(clockBounds([{...first,page:NaN}])).toBeUndefined()
+})
+
+it('skips irrelevant clock probes and keeps calibration failure distinct from a verdict',async()=>{
+  const evaluate=vi.fn().mockResolvedValueOnce(101).mockRejectedValueOnce(Error('closed'))
+  const log=recorder({evaluate} as unknown as Page)
+  log.start()
+  expect(await log.calibrate()).toBeUndefined()
+  expect(evaluate).not.toHaveBeenCalled()
+  log.timing.push({dispatchProbe:{route:'cdp'}})
+  const result=await log.calibrate()
+  expect(result).toMatchObject({unavailable:true,probes:[{page:101}]})
+  expect(result).not.toHaveProperty('bounds')
+  expect(evaluate).toHaveBeenCalledTimes(2)
 })
 
 it('preserves receipt failures and strict event-time offset checks',async()=>{
