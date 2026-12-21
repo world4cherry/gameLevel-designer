@@ -1,0 +1,3684 @@
+{
+  "root": ".cache/s47c",
+  "timeline": {
+    "base": "52429e23aacef0035504912a25ad67f985f4ca4810599a6e543e1b940aeea1e7",
+    "flow": [
+      {
+        "key": "gallery@201",
+        "task": "rehearse-gallery-new",
+        "version": 1,
+        "taskHash": "4d2f15faad40f67e631fd2c80d25950d27628bc250444292d91c5a7d9d428cb8",
+        "proof": "44d788ea4547647cbd1bfb234d4ba15909cf980c8d32c95e9a8549e44690aea1",
+        "files": 116,
+        "parent": null,
+        "issued": "2026-12-21T04:44:06.558Z",
+        "received": "2026-12-21T04:44:53.635Z",
+        "kit": "f36d3f1edcea9abb57602e04487cc2c2ca469cc169861b82489dc8ee45082b99",
+        "refusal": "822a5bf2165d155650639cc6cf0fa938a3f6585a76c1bb6747d201ee5f5af3f4",
+        "issue": "issue-HoibRg",
+        "omitted": "selfcheck/1797828299028-vuHMkf/release.webp"
+      },
+      {
+        "key": "gallery@202",
+        "task": "rehearse-gallery-new",
+        "version": 2,
+        "taskHash": "45ace43a5a326876caf97cabd82dab946bd69cb379a7454e4bd627c5e2da31b6",
+        "proof": "22aeb7e620442552d6f640d6aa27fa87c595ceb41d5856ba98c1939b263154ae",
+        "files": 116,
+        "parent": null,
+        "issued": "2026-12-21T04:45:50.450Z",
+        "received": "2026-12-21T04:46:29.867Z",
+        "kit": "91ffde258ba8253ddfc06be8bd7834681fd0aa46493ef0ba40c5bfb8449b4005",
+        "accepted": "2026-12-21T04:47:20.181Z",
+        "approved": "2026-12-21T04:47:26.721Z",
+        "id": "291c2a7f702c847536b7701132d149bf76763d8355d6f197b30de35dddb0a3d5",
+        "run": "evidence/suite-1797828484124-Pvi9FM",
+        "qaRun": "gallery-review-20261221T045039.094597Z",
+        "batch": "525e71eb-49da-4b59-aafd-881982d3feb5",
+        "action": "退回"
+      },
+      {
+        "key": "gallery@203",
+        "task": "rehearse-gallery-repair",
+        "version": 1,
+        "taskHash": "024293913cb6884d4bd8e5c9860098686f5bfd6c9eee2db775ab7f0ef7f10d34",
+        "proof": "2173b6aa5d3ddd07f719f3dc786ecb92cf174f8eefed0d49e13cef19262e47df",
+        "files": 145,
+        "parent": "gallery@202",
+        "issued": "2026-12-21T04:57:40.413Z",
+        "received": "2026-12-21T04:58:14.407Z",
+        "kit": "b508ee806bb6a07c67bbc83dcfeb4972fa7952b3b7fcecc636e972fe7f739236",
+        "refusal": "37593d4561955dc0b64fb660db6140d141ecea9da9d6e56228b574e39453de28",
+        "issue": "issue-FHWLi2",
+        "omitted": "selfcheck/1797829117504-xodIou/proof.json"
+      },
+      {
+        "key": "gallery@204",
+        "task": "rehearse-gallery-repair",
+        "version": 2,
+        "taskHash": "dc253ebc51bfb8053e2a6f5b97af534bb9d6cf1e2c46b2e8b7fc24acb3a64a6b",
+        "proof": "21558b751fbf4f670abb2245e03d4d6675418d614c1f26d46c79d2b4faca87ae",
+        "files": 145,
+        "parent": "gallery@202",
+        "issued": "2026-12-21T04:59:11.753Z",
+        "received": "2026-12-21T04:59:44.721Z",
+        "kit": "61db1dfcb690ae22a4e5714fcc8880847092ffbf2865a2e2fcef28875ba434e7",
+        "accepted": "2026-12-21T05:00:43.635Z",
+        "approved": "2026-12-21T05:00:46.896Z",
+        "id": "bb3f9a0d32df88bbf0468c1920b7b870220154241feabb97b48b68320d39e90a",
+        "run": "evidence/suite-1797829273058-D52YgQ",
+        "qaRun": "gallery-review-20261221T050232.304656Z",
+        "batch": "eb9473fa-9385-403b-85f1-18383bf0746c",
+        "action": "签收"
+      }
+    ],
+    "batch": {
+      "schemaVersion": 2,
+      "batch": "隔离整链",
+      "scope": "rehearsal",
+      "tasks": [
+        {
+          "id": "gallery",
+          "revision": 201,
+          "task": "rehearse-gallery-new",
+          "author": "已知答案脚本",
+          "received": "2026-12-21T04:44:53.635Z",
+          "events": [
+            {
+              "type": "intervention",
+              "attempt": "fixture-201",
+              "action": "edit",
+              "rescue": true,
+              "actor": "隔离演练脚本",
+              "reason": "使用旧样例或已知改法",
+              "detail": "提供既有样例数据并按脚本修改标题",
+              "proof": "674fa11879eba62c198598cbfcb59bdb6ea9ec42ea0df9e8f5b8e348c0477d91",
+              "at": "2026-12-21T04:44:53.635Z"
+            },
+            {
+              "type": "draft",
+              "attempt": "1797828298043-nW5gFZ",
+              "at": "2026-12-21T04:44:58.497Z",
+              "exit": 0,
+              "proof": "e2160832d2daea929e8a1cad6636416c1764d838984c1a5eac41a432feadc0e4"
+            },
+            {
+              "type": "full",
+              "attempt": "1797828316954-1EBt0l",
+              "at": "2026-12-21T04:45:37.860Z",
+              "exit": 0,
+              "proof": "9a55d347693bc85b7670f10985e2f05669e31317616c4a6adce26ffdf373c96a"
+            },
+            {
+              "type": "reject",
+              "attempt": "refusal-gallery@201",
+              "at": "2026-12-21T04:45:47.244Z",
+              "reason": "传输副本缺件 selfcheck/1797828299028-vuHMkf/release.webp",
+              "proof": "822a5bf2165d155650639cc6cf0fa938a3f6585a76c1bb6747d201ee5f5af3f4"
+            }
+          ],
+          "category": "A",
+          "reused": [
+            "studio@1"
+          ],
+          "added": []
+        },
+        {
+          "id": "gallery",
+          "revision": 202,
+          "task": "rehearse-gallery-new",
+          "author": "已知答案脚本",
+          "received": "2026-12-21T04:46:29.867Z",
+          "events": [
+            {
+              "type": "intervention",
+              "attempt": "fixture-202",
+              "action": "edit",
+              "rescue": true,
+              "actor": "隔离演练脚本",
+              "reason": "使用旧样例或已知改法",
+              "detail": "提供既有样例数据并按脚本修改标题",
+              "proof": "f357fe066caa55ec1f8d95f0395d5f96bae7318e59d549da8a10c96d1f40934d",
+              "at": "2026-12-21T04:46:29.867Z"
+            },
+            {
+              "type": "draft",
+              "attempt": "1797828393822-yW4Vut",
+              "at": "2026-12-21T04:46:34.282Z",
+              "exit": 0,
+              "proof": "866bb482e397b3fd7f7e2c629e1a36dbc332ace08a33a8c3283c5cb4071de4f9"
+            },
+            {
+              "type": "full",
+              "attempt": "1797828412342-pSDlGv",
+              "at": "2026-12-21T04:47:13.241Z",
+              "exit": 0,
+              "proof": "63dcc26f15a4811af7af6732a213c021853a3d96fa88a1bf741a22d81da1d683"
+            },
+            {
+              "type": "submit",
+              "attempt": "accepted-202",
+              "at": "2026-12-21T04:47:20.181Z",
+              "proof": "22aeb7e620442552d6f640d6aa27fa87c595ceb41d5856ba98c1939b263154ae"
+            },
+            {
+              "type": "independent",
+              "attempt": "gallery-review-20261221T045039.094597Z",
+              "at": "2026-12-21T04:57:34.990Z",
+              "proof": "3cedcd452fef34844fc47f0db6a5c3b7edb8e8c878d180bb64bb8765198f38c9"
+            },
+            {
+              "type": "manual",
+              "attempt": "queue-202",
+              "at": "2026-12-21T04:57:35.654Z",
+              "proof": "525e71eb-49da-4b59-aafd-881982d3feb5"
+            },
+            {
+              "type": "return",
+              "attempt": "simulated-202",
+              "at": "2026-12-21T04:57:35.814Z",
+              "proof": "5fd49d8a6130036eb9b07f93a1ee2f173ee7d3a56fa6ccdc79009a31bccd79da",
+              "reason": "合成决定，仅核查流程"
+            }
+          ],
+          "retryOf": "refusal-gallery@201",
+          "category": "A",
+          "reused": [
+            "studio@1"
+          ],
+          "added": []
+        },
+        {
+          "id": "gallery",
+          "revision": 203,
+          "task": "rehearse-gallery-repair",
+          "author": "已知答案脚本",
+          "received": "2026-12-21T04:58:14.407Z",
+          "events": [
+            {
+              "type": "intervention",
+              "attempt": "fixture-203",
+              "action": "edit",
+              "rescue": true,
+              "actor": "隔离演练脚本",
+              "reason": "使用旧样例或已知改法",
+              "detail": "提供既有样例数据并按脚本修改标题",
+              "proof": "1681eb425ecb09112bd5b27cb5487171001752818436f93841e2c4388991352f",
+              "at": "2026-12-21T04:58:14.407Z"
+            },
+            {
+              "type": "draft",
+              "attempt": "1797829098779-BUdlj1",
+              "at": "2026-12-21T04:58:19.210Z",
+              "exit": 0,
+              "proof": "938a1e07437e24a6e4f40701b94d944d310332033475f9d45149c5571bd4c43f"
+            },
+            {
+              "type": "partial",
+              "attempt": "1797829117504-xodIou",
+              "at": "2026-12-21T04:58:44.216Z",
+              "exit": 0,
+              "proof": "d13a813938958012d031b6cbbeca247a84990b957cdff35f48191cd267d6615c"
+            },
+            {
+              "type": "full",
+              "attempt": "1797829124292-CJqoQk",
+              "at": "2026-12-21T04:59:05.631Z",
+              "exit": 0,
+              "proof": "ad60788f3a3f3a60ccf89bdf55d8fbd052e492447427a39a6c7628d9daca40e7"
+            },
+            {
+              "type": "reject",
+              "attempt": "refusal-gallery@203",
+              "at": "2026-12-21T04:59:10.544Z",
+              "reason": "传输副本缺件 selfcheck/1797829117504-xodIou/proof.json",
+              "proof": "37593d4561955dc0b64fb660db6140d141ecea9da9d6e56228b574e39453de28"
+            }
+          ],
+          "category": "A",
+          "reused": [
+            "studio@1"
+          ],
+          "added": []
+        },
+        {
+          "id": "gallery",
+          "revision": 204,
+          "task": "rehearse-gallery-repair",
+          "author": "已知答案脚本",
+          "received": "2026-12-21T04:59:44.721Z",
+          "events": [
+            {
+              "type": "intervention",
+              "attempt": "fixture-204",
+              "action": "edit",
+              "rescue": true,
+              "actor": "隔离演练脚本",
+              "reason": "使用旧样例或已知改法",
+              "detail": "提供既有样例数据并按脚本修改标题",
+              "proof": "e8687ef169c34452e4d225228259baa698abb166f3e4b873a96ac69e7b6d81bc",
+              "at": "2026-12-21T04:59:44.721Z"
+            },
+            {
+              "type": "draft",
+              "attempt": "1797829189249-9ufszd",
+              "at": "2026-12-21T04:59:49.661Z",
+              "exit": 0,
+              "proof": "41dc4a57872cd4d22d2359dd5a8050ed03f45697b8df3c3d416132ba9944095c"
+            },
+            {
+              "type": "partial",
+              "attempt": "1797829208133-nv4GwV",
+              "at": "2026-12-21T05:00:14.822Z",
+              "exit": 0,
+              "proof": "ed348661cd54d08f29c416a3ec9f47ba29b27151001be1b38532ab4b49f3655f"
+            },
+            {
+              "type": "full",
+              "attempt": "1797829214885-gsghFr",
+              "at": "2026-12-21T05:00:36.004Z",
+              "exit": 0,
+              "proof": "28ae39683623f4caa5586b4c65a4cc1e62bfd1c77d2891428d689af48b7b8a40"
+            },
+            {
+              "type": "submit",
+              "attempt": "accepted-204",
+              "at": "2026-12-21T05:00:43.635Z",
+              "proof": "21558b751fbf4f670abb2245e03d4d6675418d614c1f26d46c79d2b4faca87ae"
+            },
+            {
+              "type": "independent",
+              "attempt": "gallery-review-20261221T050232.304656Z",
+              "at": "2026-12-21T05:02:56.289Z",
+              "proof": "c5fa52d4c1c3a92bc6f54d11902ad40531a3791a4961a11925f83c3262e97787"
+            },
+            {
+              "type": "manual",
+              "attempt": "queue-204",
+              "at": "2026-12-21T05:03:00.716Z",
+              "proof": "eb9473fa-9385-403b-85f1-18383bf0746c"
+            },
+            {
+              "type": "accept",
+              "attempt": "simulated-204",
+              "at": "2026-12-21T05:03:02.152Z",
+              "proof": "34e27e1eb2e652c96aaf8a7e6bd123c1df818c992fbc3fd219547bffcc66adc0",
+              "reason": "合成决定，仅核查流程"
+            }
+          ],
+          "retryOf": "refusal-gallery@203",
+          "category": "A",
+          "reused": [
+            "studio@1"
+          ],
+          "added": []
+        }
+      ],
+      "fullAttempts": [
+        "1797828316954-1EBt0l",
+        "1797828412342-pSDlGv",
+        "1797829124292-CJqoQk",
+        "1797829214885-gsghFr"
+      ]
+    },
+    "result": {
+      "batch": "隔离整链",
+      "scope": "rehearsal",
+      "rows": [
+        {
+          "id": "gallery",
+          "task": "rehearse-gallery-new",
+          "author": "已知答案脚本",
+          "category": "A",
+          "reused": [
+            "studio@1"
+          ],
+          "added": [],
+          "firstCheck": true,
+          "firstReview": false,
+          "rounds": 1,
+          "interventions": [
+            "使用旧样例或已知改法",
+            "使用旧样例或已知改法",
+            "使用旧样例或已知改法",
+            "使用旧样例或已知改法"
+          ],
+          "rescued": true,
+          "wallMs": 146546
+        }
+      ],
+      "firstCheck": {
+        "assigned": 1,
+        "evaluated": 1,
+        "passed": 1,
+        "pending": 0,
+        "rate": 1
+      },
+      "firstReview": {
+        "assigned": 1,
+        "evaluated": 1,
+        "passed": 0,
+        "pending": 0,
+        "rate": 0
+      },
+      "pureData": {
+        "assigned": 1,
+        "evaluated": 1,
+        "passed": 1,
+        "pending": 0,
+        "rate": 1
+      },
+      "interventions": 4,
+      "rescues": [
+        "gallery"
+      ],
+      "elapsed": {
+        "submitted": 1,
+        "pending": 0,
+        "medianMs": 146546
+      },
+      "records": [
+        {
+          "id": "gallery",
+          "repairChecks": {
+            "autonomous": 0,
+            "passed": 0,
+            "assisted": 3,
+            "unknown": 0,
+            "attempts": [
+              {
+                "revision": 202,
+                "attempt": "1797828412342-pSDlGv",
+                "after": "refusal-gallery@201",
+                "status": "人工介入",
+                "passed": true
+              },
+              {
+                "revision": 203,
+                "attempt": "1797829124292-CJqoQk",
+                "after": "simulated-202",
+                "status": "人工介入",
+                "passed": true
+              },
+              {
+                "revision": 204,
+                "attempt": "1797829214885-gsghFr",
+                "after": "refusal-gallery@203",
+                "status": "人工介入",
+                "passed": true
+              }
+            ]
+          },
+          "refusals": [
+            {
+              "revision": 201,
+              "task": "rehearse-gallery-new",
+              "attempt": "refusal-gallery@201",
+              "proof": "822a5bf2165d155650639cc6cf0fa938a3f6585a76c1bb6747d201ee5f5af3f4",
+              "at": "2026-12-21T04:45:47.244Z",
+              "reason": "传输副本缺件 selfcheck/1797828299028-vuHMkf/release.webp"
+            },
+            {
+              "revision": 203,
+              "task": "rehearse-gallery-repair",
+              "attempt": "refusal-gallery@203",
+              "proof": "37593d4561955dc0b64fb660db6140d141ecea9da9d6e56228b574e39453de28",
+              "at": "2026-12-21T04:59:10.544Z",
+              "reason": "传输副本缺件 selfcheck/1797829117504-xodIou/proof.json"
+            }
+          ],
+          "pendingRetry": null,
+          "revisions": [
+            201,
+            202,
+            203,
+            204
+          ],
+          "playableMs": null,
+          "repairs": [
+            187821
+          ],
+          "milestones": [
+            {
+              "revision": 201,
+              "task": "rehearse-gallery-new",
+              "received": "2026-12-21T04:44:53.635Z",
+              "timeline": [
+                {
+                  "type": "intervention",
+                  "attempt": "fixture-201",
+                  "action": "edit",
+                  "rescue": true,
+                  "actor": "隔离演练脚本",
+                  "reason": "使用旧样例或已知改法",
+                  "detail": "提供既有样例数据并按脚本修改标题",
+                  "proof": "674fa11879eba62c198598cbfcb59bdb6ea9ec42ea0df9e8f5b8e348c0477d91",
+                  "at": "2026-12-21T04:44:53.635Z",
+                  "elapsedMs": 0
+                },
+                {
+                  "type": "draft",
+                  "attempt": "1797828298043-nW5gFZ",
+                  "at": "2026-12-21T04:44:58.497Z",
+                  "exit": 0,
+                  "proof": "e2160832d2daea929e8a1cad6636416c1764d838984c1a5eac41a432feadc0e4",
+                  "elapsedMs": 4862
+                },
+                {
+                  "type": "full",
+                  "attempt": "1797828316954-1EBt0l",
+                  "at": "2026-12-21T04:45:37.860Z",
+                  "exit": 0,
+                  "proof": "9a55d347693bc85b7670f10985e2f05669e31317616c4a6adce26ffdf373c96a",
+                  "elapsedMs": 44225
+                },
+                {
+                  "type": "reject",
+                  "attempt": "refusal-gallery@201",
+                  "at": "2026-12-21T04:45:47.244Z",
+                  "reason": "传输副本缺件 selfcheck/1797828299028-vuHMkf/release.webp",
+                  "proof": "822a5bf2165d155650639cc6cf0fa938a3f6585a76c1bb6747d201ee5f5af3f4",
+                  "elapsedMs": 53609
+                }
+              ]
+            },
+            {
+              "revision": 202,
+              "task": "rehearse-gallery-new",
+              "retryOf": "refusal-gallery@201",
+              "received": "2026-12-21T04:46:29.867Z",
+              "timeline": [
+                {
+                  "type": "intervention",
+                  "attempt": "fixture-202",
+                  "action": "edit",
+                  "rescue": true,
+                  "actor": "隔离演练脚本",
+                  "reason": "使用旧样例或已知改法",
+                  "detail": "提供既有样例数据并按脚本修改标题",
+                  "proof": "f357fe066caa55ec1f8d95f0395d5f96bae7318e59d549da8a10c96d1f40934d",
+                  "at": "2026-12-21T04:46:29.867Z",
+                  "elapsedMs": 96232
+                },
+                {
+                  "type": "draft",
+                  "attempt": "1797828393822-yW4Vut",
+                  "at": "2026-12-21T04:46:34.282Z",
+                  "exit": 0,
+                  "proof": "866bb482e397b3fd7f7e2c629e1a36dbc332ace08a33a8c3283c5cb4071de4f9",
+                  "elapsedMs": 100647
+                },
+                {
+                  "type": "full",
+                  "attempt": "1797828412342-pSDlGv",
+                  "at": "2026-12-21T04:47:13.241Z",
+                  "exit": 0,
+                  "proof": "63dcc26f15a4811af7af6732a213c021853a3d96fa88a1bf741a22d81da1d683",
+                  "elapsedMs": 139606
+                },
+                {
+                  "type": "submit",
+                  "attempt": "accepted-202",
+                  "at": "2026-12-21T04:47:20.181Z",
+                  "proof": "22aeb7e620442552d6f640d6aa27fa87c595ceb41d5856ba98c1939b263154ae",
+                  "elapsedMs": 146546
+                },
+                {
+                  "type": "independent",
+                  "attempt": "gallery-review-20261221T045039.094597Z",
+                  "at": "2026-12-21T04:57:34.990Z",
+                  "proof": "3cedcd452fef34844fc47f0db6a5c3b7edb8e8c878d180bb64bb8765198f38c9",
+                  "elapsedMs": 761355
+                },
+                {
+                  "type": "manual",
+                  "attempt": "queue-202",
+                  "at": "2026-12-21T04:57:35.654Z",
+                  "proof": "525e71eb-49da-4b59-aafd-881982d3feb5",
+                  "elapsedMs": 762019
+                },
+                {
+                  "type": "return",
+                  "attempt": "simulated-202",
+                  "at": "2026-12-21T04:57:35.814Z",
+                  "proof": "5fd49d8a6130036eb9b07f93a1ee2f173ee7d3a56fa6ccdc79009a31bccd79da",
+                  "reason": "合成决定，仅核查流程",
+                  "elapsedMs": 762179
+                }
+              ]
+            },
+            {
+              "revision": 203,
+              "task": "rehearse-gallery-repair",
+              "received": "2026-12-21T04:58:14.407Z",
+              "timeline": [
+                {
+                  "type": "intervention",
+                  "attempt": "fixture-203",
+                  "action": "edit",
+                  "rescue": true,
+                  "actor": "隔离演练脚本",
+                  "reason": "使用旧样例或已知改法",
+                  "detail": "提供既有样例数据并按脚本修改标题",
+                  "proof": "1681eb425ecb09112bd5b27cb5487171001752818436f93841e2c4388991352f",
+                  "at": "2026-12-21T04:58:14.407Z",
+                  "elapsedMs": 800772
+                },
+                {
+                  "type": "draft",
+                  "attempt": "1797829098779-BUdlj1",
+                  "at": "2026-12-21T04:58:19.210Z",
+                  "exit": 0,
+                  "proof": "938a1e07437e24a6e4f40701b94d944d310332033475f9d45149c5571bd4c43f",
+                  "elapsedMs": 805575
+                },
+                {
+                  "type": "partial",
+                  "attempt": "1797829117504-xodIou",
+                  "at": "2026-12-21T04:58:44.216Z",
+                  "exit": 0,
+                  "proof": "d13a813938958012d031b6cbbeca247a84990b957cdff35f48191cd267d6615c",
+                  "elapsedMs": 830581
+                },
+                {
+                  "type": "full",
+                  "attempt": "1797829124292-CJqoQk",
+                  "at": "2026-12-21T04:59:05.631Z",
+                  "exit": 0,
+                  "proof": "ad60788f3a3f3a60ccf89bdf55d8fbd052e492447427a39a6c7628d9daca40e7",
+                  "elapsedMs": 851996
+                },
+                {
+                  "type": "reject",
+                  "attempt": "refusal-gallery@203",
+                  "at": "2026-12-21T04:59:10.544Z",
+                  "reason": "传输副本缺件 selfcheck/1797829117504-xodIou/proof.json",
+                  "proof": "37593d4561955dc0b64fb660db6140d141ecea9da9d6e56228b574e39453de28",
+                  "elapsedMs": 856909
+                }
+              ]
+            },
+            {
+              "revision": 204,
+              "task": "rehearse-gallery-repair",
+              "retryOf": "refusal-gallery@203",
+              "received": "2026-12-21T04:59:44.721Z",
+              "timeline": [
+                {
+                  "type": "intervention",
+                  "attempt": "fixture-204",
+                  "action": "edit",
+                  "rescue": true,
+                  "actor": "隔离演练脚本",
+                  "reason": "使用旧样例或已知改法",
+                  "detail": "提供既有样例数据并按脚本修改标题",
+                  "proof": "e8687ef169c34452e4d225228259baa698abb166f3e4b873a96ac69e7b6d81bc",
+                  "at": "2026-12-21T04:59:44.721Z",
+                  "elapsedMs": 891086
+                },
+                {
+                  "type": "draft",
+                  "attempt": "1797829189249-9ufszd",
+                  "at": "2026-12-21T04:59:49.661Z",
+                  "exit": 0,
+                  "proof": "41dc4a57872cd4d22d2359dd5a8050ed03f45697b8df3c3d416132ba9944095c",
+                  "elapsedMs": 896026
+                },
+                {
+                  "type": "partial",
+                  "attempt": "1797829208133-nv4GwV",
+                  "at": "2026-12-21T05:00:14.822Z",
+                  "exit": 0,
+                  "proof": "ed348661cd54d08f29c416a3ec9f47ba29b27151001be1b38532ab4b49f3655f",
+                  "elapsedMs": 921187
+                },
+                {
+                  "type": "full",
+                  "attempt": "1797829214885-gsghFr",
+                  "at": "2026-12-21T05:00:36.004Z",
+                  "exit": 0,
+                  "proof": "28ae39683623f4caa5586b4c65a4cc1e62bfd1c77d2891428d689af48b7b8a40",
+                  "elapsedMs": 942369
+                },
+                {
+                  "type": "submit",
+                  "attempt": "accepted-204",
+                  "at": "2026-12-21T05:00:43.635Z",
+                  "proof": "21558b751fbf4f670abb2245e03d4d6675418d614c1f26d46c79d2b4faca87ae",
+                  "elapsedMs": 950000
+                },
+                {
+                  "type": "independent",
+                  "attempt": "gallery-review-20261221T050232.304656Z",
+                  "at": "2026-12-21T05:02:56.289Z",
+                  "proof": "c5fa52d4c1c3a92bc6f54d11902ad40531a3791a4961a11925f83c3262e97787",
+                  "elapsedMs": 1082654
+                },
+                {
+                  "type": "manual",
+                  "attempt": "queue-204",
+                  "at": "2026-12-21T05:03:00.716Z",
+                  "proof": "eb9473fa-9385-403b-85f1-18383bf0746c",
+                  "elapsedMs": 1087081
+                },
+                {
+                  "type": "accept",
+                  "attempt": "simulated-204",
+                  "at": "2026-12-21T05:03:02.152Z",
+                  "proof": "34e27e1eb2e652c96aaf8a7e6bd123c1df818c992fbc3fd219547bffcc66adc0",
+                  "reason": "合成决定，仅核查流程",
+                  "elapsedMs": 1088517
+                }
+              ]
+            }
+          ],
+          "full": 4,
+          "passed": 4,
+          "charges": [
+            {
+              "revision": 201,
+              "model": "未知",
+              "assets": "未知",
+              "tokens": "未知",
+              "currency": "未知"
+            },
+            {
+              "revision": 202,
+              "model": "未知",
+              "assets": "未知",
+              "tokens": "未知",
+              "currency": "未知"
+            },
+            {
+              "revision": 203,
+              "model": "未知",
+              "assets": "未知",
+              "tokens": "未知",
+              "currency": "未知"
+            },
+            {
+              "revision": 204,
+              "model": "未知",
+              "assets": "未知",
+              "tokens": "未知",
+              "currency": "未知"
+            }
+          ]
+        }
+      ],
+      "playable": {
+        "measured": 0,
+        "pending": 1,
+        "medianMs": null
+      },
+      "averageReturns": 1,
+      "independence": "失败",
+      "knownCosts": {},
+      "knownTokens": "未知",
+      "unknown": {
+        "model": 4,
+        "assets": 4,
+        "tokens": 4
+      }
+    },
+    "release": "da1127a6e02effb4f7f6334a6441b497dac43b40e44e87c9b2f093e96ea817c7"
+  },
+  "release": {
+    "mode": "隔离工程演练，合成决定",
+    "published": {
+      "key": "gallery@204",
+      "id": "bb3f9a0d32df88bbf0468c1920b7b870220154241feabb97b48b68320d39e90a",
+      "run": "evidence/suite-1797829273058-D52YgQ",
+      "indexHash": "aadd93682ccce3311effcbbf85454a9c85fd5d56332a079d0b378029bc53091a",
+      "reportHash": "90f53bc868c6177fb5dc3878c134f4572575207ac96c599fbe561c6b273a0f56",
+      "qaRun": "gallery-review-20261221T050232.304656Z",
+      "receipt": "c5fa52d4c1c3a92bc6f54d11902ad40531a3791a4961a11925f83c3262e97787",
+      "seal": "b621b8d482c3a5f7e319b00d5281e26efddfd4d4cc284d2f598896bb8b232f02",
+      "batch": "eb9473fa-9385-403b-85f1-18383bf0746c",
+      "requestId": "simulated-204",
+      "action": "签收",
+      "decisionHash": "3fb3d2ff04f2ca6ff457f3e3fb10212709901c9b1e05aad45c2702bf595c7ae0",
+      "siteHash": "bfaf7d9217fc7b0dd190ab1f0a7ed973c9cf883db6114570a70b613cdcb56c0f",
+      "player": "4adb17095cff021a463210ea47c22c340b3f7187375f19707d04494599584977",
+      "observe": "c6f8808000cc3065dfb2a64712a793755592ea12101b52721002563ce5258de2",
+      "matrix": "f6538588e36a84ab2ee5f61ed4be9837ce25bdccf0a964e590876ff1d8aafae8",
+      "delivery": "1b8dae967643710907f7261c39777037d7b344446529af5f1c5789ea24295d19",
+      "source": {
+        "commit": "c0a0898fcc30a8421047599743bec96dcd3916d8",
+        "dirty": true,
+        "lock": "74bc04b895e0b3f9360680c17685c97a4ccd8b5d6985dc93d829cb305443a197",
+        "capabilities": "4cd34976011fdc1b62fe6ec85a10220bc6a93738e70a25acfdbf71f93b76c4d6",
+        "tools": "40cb11d326daf66b9f67b85775e15b6196e94c5b2b27929ed8e27e16b0a6ea6f"
+      }
+    },
+    "history": {
+      "key": "gallery@202",
+      "id": "291c2a7f702c847536b7701132d149bf76763d8355d6f197b30de35dddb0a3d5",
+      "run": "evidence/suite-1797828484124-Pvi9FM",
+      "indexHash": "c4fb1b27ce8a593fb628a2d5ec32f2713ed9a5b781dd44a35d49aba60c66599b",
+      "reportHash": "f4e1c3f599312e4a814bfda13b726f1e1b5ef3ac4a16df5dc1d82ae3eabfa816",
+      "qaRun": "gallery-review-20261221T045039.094597Z",
+      "receipt": "3cedcd452fef34844fc47f0db6a5c3b7edb8e8c878d180bb64bb8765198f38c9",
+      "seal": "28f3fe8eb935384465b838c5d4e30a8433f2062abb17ac393f23548e3c1417bf",
+      "batch": "525e71eb-49da-4b59-aafd-881982d3feb5",
+      "requestId": "simulated-202",
+      "action": "退回",
+      "decisionHash": "d456b74d7538de5072fdf41b2c7e3bdd33e2a2224a20a1b6a9232dd3554f5683",
+      "siteHash": "69440c674e13e4d82a3c4b71dbd199004b71c97ff68580b17100b632783b352c",
+      "player": "4adb17095cff021a463210ea47c22c340b3f7187375f19707d04494599584977",
+      "observe": "c6f8808000cc3065dfb2a64712a793755592ea12101b52721002563ce5258de2",
+      "matrix": "bc0e99e8bcf303ef4493d6cb7914fa4be226093eeeee60490199dcf631d7c4d6",
+      "delivery": "a2840461561c8527b31d896b4be192bf27ffac5a4d2501f44f2383e186126364",
+      "source": {
+        "commit": "c0a0898fcc30a8421047599743bec96dcd3916d8",
+        "dirty": true,
+        "lock": "74bc04b895e0b3f9360680c17685c97a4ccd8b5d6985dc93d829cb305443a197",
+        "capabilities": "4cd34976011fdc1b62fe6ec85a10220bc6a93738e70a25acfdbf71f93b76c4d6",
+        "tools": "40cb11d326daf66b9f67b85775e15b6196e94c5b2b27929ed8e27e16b0a6ea6f"
+      }
+    },
+    "rollback": {
+      "siteHash": "69440c674e13e4d82a3c4b71dbd199004b71c97ff68580b17100b632783b352c",
+      "published": false
+    },
+    "restored": [
+      {
+        "id": "291c2a7f702c847536b7701132d149bf76763d8355d6f197b30de35dddb0a3d5",
+        "key": "gallery@202",
+        "folder": "r202",
+        "run": "evidence/suite-1797829428806-Y9VYTk",
+        "lock": "74bc04b895e0b3f9360680c17685c97a4ccd8b5d6985dc93d829cb305443a197",
+        "contents": {
+          "production": "778eb62ecf3f95781d9ba619c00f6f900d06f581307c77c418dbded0c4306b65",
+          "art-review": "427517bb9c5efc6a51c62df670d507cf95735e115f955a752fe1e86e4b3d1266",
+          "observe": "c6f8808000cc3065dfb2a64712a793755592ea12101b52721002563ce5258de2",
+          "site": "69440c674e13e4d82a3c4b71dbd199004b71c97ff68580b17100b632783b352c"
+        },
+        "cases": [
+          {
+            "group": "negative",
+            "mode": "mouse",
+            "caseId": "held",
+            "seed": 42,
+            "result": "通过",
+            "initial": "b5d0e07fbf6314d6d92e11788e0cf200e5dfcfea1b488f9bd5f9f9e7a5d0aff1"
+          },
+          {
+            "group": "negative",
+            "mode": "touch",
+            "caseId": "held",
+            "seed": 42,
+            "result": "通过",
+            "initial": "b5d0e07fbf6314d6d92e11788e0cf200e5dfcfea1b488f9bd5f9f9e7a5d0aff1"
+          },
+          {
+            "group": "normal-1",
+            "mode": "mouse",
+            "caseId": "solve",
+            "seed": 42,
+            "result": "通过",
+            "initial": "b5d0e07fbf6314d6d92e11788e0cf200e5dfcfea1b488f9bd5f9f9e7a5d0aff1"
+          },
+          {
+            "group": "normal-1",
+            "mode": "touch",
+            "caseId": "solve",
+            "seed": 42,
+            "result": "通过",
+            "initial": "b5d0e07fbf6314d6d92e11788e0cf200e5dfcfea1b488f9bd5f9f9e7a5d0aff1"
+          },
+          {
+            "group": "normal-2",
+            "mode": "mouse",
+            "caseId": "solve",
+            "seed": 42,
+            "result": "通过",
+            "initial": "b5d0e07fbf6314d6d92e11788e0cf200e5dfcfea1b488f9bd5f9f9e7a5d0aff1"
+          },
+          {
+            "group": "normal-2",
+            "mode": "touch",
+            "caseId": "solve",
+            "seed": 42,
+            "result": "通过",
+            "initial": "b5d0e07fbf6314d6d92e11788e0cf200e5dfcfea1b488f9bd5f9f9e7a5d0aff1"
+          },
+          {
+            "group": "normal-3",
+            "mode": "mouse",
+            "caseId": "solve",
+            "seed": 42,
+            "result": "通过",
+            "initial": "b5d0e07fbf6314d6d92e11788e0cf200e5dfcfea1b488f9bd5f9f9e7a5d0aff1"
+          },
+          {
+            "group": "normal-3",
+            "mode": "touch",
+            "caseId": "solve",
+            "seed": 42,
+            "result": "通过",
+            "initial": "b5d0e07fbf6314d6d92e11788e0cf200e5dfcfea1b488f9bd5f9f9e7a5d0aff1"
+          },
+          {
+            "group": "offset",
+            "mode": "touch",
+            "caseId": "solve",
+            "seed": 42,
+            "result": "通过",
+            "initial": "b5d0e07fbf6314d6d92e11788e0cf200e5dfcfea1b488f9bd5f9f9e7a5d0aff1"
+          }
+        ],
+        "indexHash": "8a1ce5191b10dbf19369946316f21479df41b3bd931d04105ca4c11abd6c438d",
+        "reportHash": "f7a030e2e13f638c34add596b5a9abf4bac12f6744b63707bd497e00d6d65317",
+        "chain": [
+          "291c2a7f702c847536b7701132d149bf76763d8355d6f197b30de35dddb0a3d5"
+        ],
+        "archiveHash": "291c2a7f702c847536b7701132d149bf76763d8355d6f197b30de35dddb0a3d5"
+      },
+      {
+        "id": "bb3f9a0d32df88bbf0468c1920b7b870220154241feabb97b48b68320d39e90a",
+        "key": "gallery@204",
+        "folder": "r204",
+        "run": "evidence/suite-1797829511545-qogBTZ",
+        "lock": "74bc04b895e0b3f9360680c17685c97a4ccd8b5d6985dc93d829cb305443a197",
+        "contents": {
+          "production": "17f37173e3b4f453af9bbadd6de82f810d77932434bb3e5a78998366055827e5",
+          "art-review": "427517bb9c5efc6a51c62df670d507cf95735e115f955a752fe1e86e4b3d1266",
+          "observe": "c6f8808000cc3065dfb2a64712a793755592ea12101b52721002563ce5258de2",
+          "site": "bfaf7d9217fc7b0dd190ab1f0a7ed973c9cf883db6114570a70b613cdcb56c0f"
+        },
+        "cases": [
+          {
+            "group": "negative",
+            "mode": "mouse",
+            "caseId": "held",
+            "seed": 42,
+            "result": "通过",
+            "initial": "b5d0e07fbf6314d6d92e11788e0cf200e5dfcfea1b488f9bd5f9f9e7a5d0aff1"
+          },
+          {
+            "group": "negative",
+            "mode": "touch",
+            "caseId": "held",
+            "seed": 42,
+            "result": "通过",
+            "initial": "b5d0e07fbf6314d6d92e11788e0cf200e5dfcfea1b488f9bd5f9f9e7a5d0aff1"
+          },
+          {
+            "group": "normal-1",
+            "mode": "mouse",
+            "caseId": "solve",
+            "seed": 42,
+            "result": "通过",
+            "initial": "b5d0e07fbf6314d6d92e11788e0cf200e5dfcfea1b488f9bd5f9f9e7a5d0aff1"
+          },
+          {
+            "group": "normal-1",
+            "mode": "touch",
+            "caseId": "solve",
+            "seed": 42,
+            "result": "通过",
+            "initial": "b5d0e07fbf6314d6d92e11788e0cf200e5dfcfea1b488f9bd5f9f9e7a5d0aff1"
+          },
+          {
+            "group": "normal-2",
+            "mode": "mouse",
+            "caseId": "solve",
+            "seed": 42,
+            "result": "通过",
+            "initial": "b5d0e07fbf6314d6d92e11788e0cf200e5dfcfea1b488f9bd5f9f9e7a5d0aff1"
+          },
+          {
+            "group": "normal-2",
+            "mode": "touch",
+            "caseId": "solve",
+            "seed": 42,
+            "result": "通过",
+            "initial": "b5d0e07fbf6314d6d92e11788e0cf200e5dfcfea1b488f9bd5f9f9e7a5d0aff1"
+          },
+          {
+            "group": "normal-3",
+            "mode": "mouse",
+            "caseId": "solve",
+            "seed": 42,
+            "result": "通过",
+            "initial": "b5d0e07fbf6314d6d92e11788e0cf200e5dfcfea1b488f9bd5f9f9e7a5d0aff1"
+          },
+          {
+            "group": "normal-3",
+            "mode": "touch",
+            "caseId": "solve",
+            "seed": 42,
+            "result": "通过",
+            "initial": "b5d0e07fbf6314d6d92e11788e0cf200e5dfcfea1b488f9bd5f9f9e7a5d0aff1"
+          },
+          {
+            "group": "offset",
+            "mode": "touch",
+            "caseId": "solve",
+            "seed": 42,
+            "result": "通过",
+            "initial": "b5d0e07fbf6314d6d92e11788e0cf200e5dfcfea1b488f9bd5f9f9e7a5d0aff1"
+          }
+        ],
+        "indexHash": "f6ab24908956e33190d6de7d7063e66af2af9a8cc90a530d50deeccef1f10da4",
+        "reportHash": "ff1986e16ff1f0ae7aed5e5cafc8ab54af3766c5747145f9f31653ba7751e1d9",
+        "chain": [
+          "bb3f9a0d32df88bbf0468c1920b7b870220154241feabb97b48b68320d39e90a",
+          "291c2a7f702c847536b7701132d149bf76763d8355d6f197b30de35dddb0a3d5"
+        ],
+        "archiveHash": "bb3f9a0d32df88bbf0468c1920b7b870220154241feabb97b48b68320d39e90a"
+      }
+    ],
+    "failures": [
+      {
+        "test": "退回版申请发布",
+        "message": "Error: E_SIGNATURE"
+      },
+      {
+        "test": "旧版回执混入",
+        "message": "Error: E_RECEIPT 独立回执与本次运行不符"
+      },
+      {
+        "test": "入口改一字节",
+        "message": "Error: E_BYTES index.html"
+      },
+      {
+        "test": "错用观测播放器",
+        "message": "Error: E_BYTES index.html"
+      },
+      {
+        "test": "混入管理材料",
+        "message": "Error: E_EXTRA task.json"
+      },
+      {
+        "test": "旧站覆盖",
+        "message": "Error: E_REVIEW /output-exists"
+      },
+      {
+        "test": "旧模型缺失 production/models/1ba93d6ba6f049750853b4652b92f286f2898e527695a0705b75cc7615897fed.glb",
+        "message": "Error: E_HASH /approved"
+      },
+      {
+        "test": "误取当前播放器",
+        "message": "Error: E_PLAYER_SOURCE"
+      }
+    ],
+    "before": {
+      "decisions": "1623f73e7e1a277710f7bfbb8fd9385bb58789482e6274e73738633cde2333d9",
+      "archive": "fb9f5e0d62baee0978bbaacb057742459c3984b541173471f34713e6e54571cb",
+      "index": "11a61ea766d4a02ff790422e4a58b8ef80bfa57eeaa5cbbd80f654701690f489",
+      "inbox": "373de32b881ea7a28266218315ec19355228c9b957a552eee66dd2ca1a8be4ba",
+      "identities": "460cc2b9dab7a4b35436ce9cdbf62fbdb55192943404cec72647c3564e2a7e65"
+    },
+    "after": {
+      "decisions": "1623f73e7e1a277710f7bfbb8fd9385bb58789482e6274e73738633cde2333d9",
+      "archive": "fb9f5e0d62baee0978bbaacb057742459c3984b541173471f34713e6e54571cb",
+      "index": "11a61ea766d4a02ff790422e4a58b8ef80bfa57eeaa5cbbd80f654701690f489",
+      "inbox": "373de32b881ea7a28266218315ec19355228c9b957a552eee66dd2ca1a8be4ba",
+      "identities": "460cc2b9dab7a4b35436ce9cdbf62fbdb55192943404cec72647c3564e2a7e65"
+    },
+    "requests": 175,
+    "environment": {
+      "node": "v24.16.0",
+      "platform": "win32",
+      "arch": "x64"
+    }
+  },
+  "checks": [
+    {
+      "key": "gallery@202",
+      "decision": {
+        "id": "291c2a7f702c847536b7701132d149bf76763d8355d6f197b30de35dddb0a3d5",
+        "plan": {
+          "label": "chain-202",
+          "actor": "隔离演练集成者",
+          "source": "既有样例单成员回归，上限 80,000 逻辑字节",
+          "base": "52429e23aacef0035504912a25ad67f985f4ca4810599a6e543e1b940aeea1e7",
+          "previous": null,
+          "defaultKey": "gallery@202",
+          "collection": 80000,
+          "members": [
+            {
+              "key": "gallery@202",
+              "proof": "22aeb7e620442552d6f640d6aa27fa87c595ceb41d5856ba98c1939b263154ae",
+              "classification": "A",
+              "reason": "复用既有组件与基座",
+              "random": false,
+              "negative": [
+                "held"
+              ],
+              "limits": {}
+            }
+          ]
+        },
+        "chain": [
+          "291c2a7f702c847536b7701132d149bf76763d8355d6f197b30de35dddb0a3d5"
+        ],
+        "at": "2026-12-21T04:47:26.721Z",
+        "usage": {
+          "installation": null,
+          "levels": [
+            {
+              "key": "gallery@202",
+              "runtime": 5317,
+              "modelBytes": 72332,
+              "bytes": 77649
+            }
+          ],
+          "models": 7,
+          "collection": 77649,
+          "budget": {
+            "collection": 80000
+          }
+        },
+        "player": "4adb17095cff021a463210ea47c22c340b3f7187375f19707d04494599584977",
+        "observe": "c6f8808000cc3065dfb2a64712a793755592ea12101b52721002563ce5258de2",
+        "matrix": "bc0e99e8bcf303ef4493d6cb7914fa4be226093eeeee60490199dcf631d7c4d6"
+      },
+      "review": {
+        "key": "gallery@202",
+        "batch": "525e71eb-49da-4b59-aafd-881982d3feb5",
+        "requestId": "simulated-202",
+        "action": "退回",
+        "approval": "291c2a7f702c847536b7701132d149bf76763d8355d6f197b30de35dddb0a3d5",
+        "run": "evidence/suite-1797828484124-Pvi9FM",
+        "receiptCheckedAt": "2026-12-21T04:57:34.990Z",
+        "queuedAt": "2026-12-21T04:57:35.654Z",
+        "at": "2026-12-21T04:57:35.814Z",
+        "roles": {
+          "selfcheck": "通过",
+          "integration": "通过",
+          "independent": "通过"
+        },
+        "qaRun": "gallery-review-20261221T045039.094597Z",
+        "receipt": "3cedcd452fef34844fc47f0db6a5c3b7edb8e8c878d180bb64bb8765198f38c9",
+        "simulation": true,
+        "experience": null
+      },
+      "lock": {
+        "id": "291c2a7f702c847536b7701132d149bf76763d8355d6f197b30de35dddb0a3d5",
+        "seal": "28f3fe8eb935384465b838c5d4e30a8433f2062abb17ac393f23548e3c1417bf",
+        "at": "2026-12-21T04:48:03.017Z"
+      },
+      "seal": "2026-12-21T04:47:46.735Z",
+      "qa": {
+        "crossDraws": 1,
+        "key": "gallery@202",
+        "beforeHash": "319772eed6902b55277b170353c60925f5fdb54a3d96e51d8c6666b77d9e3a0e",
+        "approval": "291c2a7f702c847536b7701132d149bf76763d8355d6f197b30de35dddb0a3d5",
+        "qaRun": "gallery-review-20261221T045039.094597Z",
+        "planHash": "b6592ed679e37bc842b50d0cc547de716f5fcfa6af051ac78774cadc95f1463f",
+        "run": "suite-1797828484124-Pvi9FM",
+        "indexHash": "c4fb1b27ce8a593fb628a2d5ec32f2713ed9a5b781dd44a35d49aba60c66599b",
+        "reportHash": "f4e1c3f599312e4a814bfda13b726f1e1b5ef3ac4a16df5dc1d82ae3eabfa816",
+        "receiptHash": "3cedcd452fef34844fc47f0db6a5c3b7edb8e8c878d180bb64bb8765198f38c9",
+        "source": {
+          "commit": "c0a0898fcc30a8421047599743bec96dcd3916d8",
+          "dirty": true,
+          "lock": "74bc04b895e0b3f9360680c17685c97a4ccd8b5d6985dc93d829cb305443a197",
+          "capabilities": "4cd34976011fdc1b62fe6ec85a10220bc6a93738e70a25acfdbf71f93b76c4d6",
+          "tools": "40cb11d326daf66b9f67b85775e15b6196e94c5b2b27929ed8e27e16b0a6ea6f"
+        },
+        "groups": 5,
+        "checked": 9,
+        "positive": 6,
+        "negative": 2,
+        "offset": 1,
+        "distinctTraces": 9,
+        "models": 7,
+        "inputs": 106,
+        "frames": 1945,
+        "draws": 1961,
+        "maxSettlementDelay": 0,
+        "supplementalControls": 6,
+        "additionalBrowserExecutions": 0,
+        "verified": "2026-12-21T04:50:41.266136+00:00",
+        "result": "通过",
+        "note": "按绘制时已接收的可见释放事件复核松手提示，物理判定从真实释放步起算，未改变几何、时间或次数标准。边界对照在内存中全批核验，不计入 9 局，不替代人工决定。"
+      }
+    },
+    {
+      "key": "gallery@204",
+      "decision": {
+        "id": "bb3f9a0d32df88bbf0468c1920b7b870220154241feabb97b48b68320d39e90a",
+        "plan": {
+          "label": "chain-204",
+          "actor": "隔离演练集成者",
+          "source": "既有样例单成员回归，上限 80,000 逻辑字节",
+          "base": "52429e23aacef0035504912a25ad67f985f4ca4810599a6e543e1b940aeea1e7",
+          "previous": "291c2a7f702c847536b7701132d149bf76763d8355d6f197b30de35dddb0a3d5",
+          "defaultKey": "gallery@204",
+          "collection": 80000,
+          "members": [
+            {
+              "key": "gallery@204",
+              "proof": "21558b751fbf4f670abb2245e03d4d6675418d614c1f26d46c79d2b4faca87ae",
+              "classification": "A",
+              "reason": "复用既有组件与基座",
+              "random": false,
+              "negative": [
+                "held"
+              ],
+              "limits": {}
+            }
+          ]
+        },
+        "chain": [
+          "bb3f9a0d32df88bbf0468c1920b7b870220154241feabb97b48b68320d39e90a",
+          "291c2a7f702c847536b7701132d149bf76763d8355d6f197b30de35dddb0a3d5"
+        ],
+        "at": "2026-12-21T05:00:46.896Z",
+        "usage": {
+          "installation": null,
+          "levels": [
+            {
+              "key": "gallery@204",
+              "runtime": 5317,
+              "modelBytes": 72332,
+              "bytes": 77649
+            }
+          ],
+          "models": 7,
+          "collection": 77649,
+          "budget": {
+            "collection": 80000
+          }
+        },
+        "player": "4adb17095cff021a463210ea47c22c340b3f7187375f19707d04494599584977",
+        "observe": "c6f8808000cc3065dfb2a64712a793755592ea12101b52721002563ce5258de2",
+        "matrix": "f6538588e36a84ab2ee5f61ed4be9837ce25bdccf0a964e590876ff1d8aafae8"
+      },
+      "review": {
+        "key": "gallery@204",
+        "batch": "eb9473fa-9385-403b-85f1-18383bf0746c",
+        "requestId": "simulated-204",
+        "previous": "525e71eb-49da-4b59-aafd-881982d3feb5",
+        "action": "签收",
+        "approval": "bb3f9a0d32df88bbf0468c1920b7b870220154241feabb97b48b68320d39e90a",
+        "run": "evidence/suite-1797829273058-D52YgQ",
+        "receiptCheckedAt": "2026-12-21T05:02:56.289Z",
+        "queuedAt": "2026-12-21T05:03:00.716Z",
+        "at": "2026-12-21T05:03:02.152Z",
+        "roles": {
+          "selfcheck": "通过",
+          "integration": "通过",
+          "independent": "通过"
+        },
+        "qaRun": "gallery-review-20261221T050232.304656Z",
+        "receipt": "c5fa52d4c1c3a92bc6f54d11902ad40531a3791a4961a11925f83c3262e97787",
+        "simulation": true,
+        "experience": null
+      },
+      "lock": {
+        "id": "bb3f9a0d32df88bbf0468c1920b7b870220154241feabb97b48b68320d39e90a",
+        "seal": "b621b8d482c3a5f7e319b00d5281e26efddfd4d4cc284d2f598896bb8b232f02",
+        "at": "2026-12-21T05:01:12.673Z"
+      },
+      "seal": "2026-12-21T05:01:00.342Z",
+      "qa": {
+        "crossDraws": 0,
+        "key": "gallery@204",
+        "beforeHash": "319772eed6902b55277b170353c60925f5fdb54a3d96e51d8c6666b77d9e3a0e",
+        "approval": "bb3f9a0d32df88bbf0468c1920b7b870220154241feabb97b48b68320d39e90a",
+        "qaRun": "gallery-review-20261221T050232.304656Z",
+        "planHash": "9904b4f8e78f69716266476878ab39d627c338f004e9dc919b6b0c79bb8b3629",
+        "run": "suite-1797829273058-D52YgQ",
+        "indexHash": "aadd93682ccce3311effcbbf85454a9c85fd5d56332a079d0b378029bc53091a",
+        "reportHash": "90f53bc868c6177fb5dc3878c134f4572575207ac96c599fbe561c6b273a0f56",
+        "receiptHash": "c5fa52d4c1c3a92bc6f54d11902ad40531a3791a4961a11925f83c3262e97787",
+        "source": {
+          "commit": "c0a0898fcc30a8421047599743bec96dcd3916d8",
+          "dirty": true,
+          "lock": "74bc04b895e0b3f9360680c17685c97a4ccd8b5d6985dc93d829cb305443a197",
+          "capabilities": "4cd34976011fdc1b62fe6ec85a10220bc6a93738e70a25acfdbf71f93b76c4d6",
+          "tools": "40cb11d326daf66b9f67b85775e15b6196e94c5b2b27929ed8e27e16b0a6ea6f"
+        },
+        "groups": 5,
+        "checked": 9,
+        "positive": 6,
+        "negative": 2,
+        "offset": 1,
+        "distinctTraces": 9,
+        "models": 7,
+        "inputs": 106,
+        "frames": 1817,
+        "draws": 1925,
+        "maxSettlementDelay": 0,
+        "supplementalControls": 6,
+        "additionalBrowserExecutions": 0,
+        "verified": "2026-12-21T05:02:35.219205+00:00",
+        "result": "通过",
+        "note": "按绘制时已接收的可见释放事件复核松手提示，物理判定从真实释放步起算，未改变几何、时间或次数标准。边界对照在内存中全批核验，不计入 9 局，不替代人工决定。"
+      }
+    }
+  ],
+  "refusals": {
+    "201/fabricated-refusal.json": "Error: E_AUTH",
+    "201/old-authorization.json": "Error: E_AUTH",
+    "201/receive-error.json": "Error: E_INBOX 交件校验失败",
+    "202/cross-task.json": "Error: E_AUTH",
+    "202/missing-chain.json": "Error: E_AUTH",
+    "202/scope-change.json": "Error: E_AUTH",
+    "202/wrong-proof.json": "Error: E_AUTH",
+    "203/fabricated-refusal.json": "Error: E_AUTH",
+    "203/old-authorization.json": "Error: E_AUTH",
+    "203/receive-error.json": "Error: E_INBOX 文件缺失或 JSON 错误",
+    "203/replayed-refusal.json": "Error: E_AUTH",
+    "204/cross-task.json": "Error: E_AUTH",
+    "204/missing-chain.json": "Error: E_AUTH",
+    "204/rejected-as-parent.json": "Error: E_HANDOFF",
+    "204/scope-change.json": "Error: E_AUTH",
+    "204/wrong-attempt-reject.json": "Error: E_AUTH",
+    "204/wrong-attempt.json": "Error: E_INBOX",
+    "204/wrong-parent-reject.json": "Error: E_AUTH",
+    "204/wrong-parent.json": "Error: E_HANDOFF",
+    "204/wrong-proof.json": "Error: E_AUTH",
+    "204/wrong-task-reject.json": "Error: E_AUTH",
+    "204/wrong-task.json": "Error: E_INBOX"
+  },
+  "http": {
+    "200": 80,
+    "404": 95
+  },
+  "hashes": {
+    "chain/gallery-201/fabricated-refusal.json": "3b6f6c15f8049ebfe61e35ebf6ba6a12f81b8abdb7e5c422dbfa7a200961899f",
+    "chain/gallery-201/fixture.json": "963d0a46c023c85e7a4b80f084607303df643f0e6f45bc9b2f583805eceeb214",
+    "chain/gallery-201/intake.json": "b1cbe0643d923488da960311b389654976f0deb19df1c88eecb276bc838dcae8",
+    "chain/gallery-201/issued.json": "7b37bad3aee5e26831310c5f35db879c1818d5b49e29a10ee0fa31dbbeff03b8",
+    "chain/gallery-201/old-authorization.json": "87250921901809ee703313cebe4c8ebd1eac8245d0f1663ccb4e9a5453a23116",
+    "chain/gallery-201/pack.json": "28a061524dc891b3fe5820a06419f0c78b921c5a4d11981d968440681218babf",
+    "chain/gallery-201/receive-error.json": "b3bc4c085cc641f1f5df37370770543468cb903e76e6da8318e4c7750a117ef9",
+    "chain/gallery-201/record.json": "779b6a36ae6c4262a0c5b208d978cfd02fa06665a35e9cd6a4001128d204ecfa",
+    "chain/gallery-201/refusal.json": "1bbd7c45f1d5a2fb5a7acfa14d7f50eee17734ce4164815e686cf2c79f3919c6",
+    "chain/gallery-201/source-audit.json": "cc93b3c32f46b6321aceca9657de90dda9824b99feaeb78e81d0ce4ce560de45",
+    "chain/gallery-201/task.json": "6730601844534caa7a1762765cb12a0ee23f2a7ba6c0040219ac34aa45ad09fa",
+    "chain/gallery-202/authorized.json": "7201027f0ed32bece661f8bbd05fcec50fbf654a371c08fa461ec9742abe8c98",
+    "chain/gallery-202/cross-task-task.json": "ba598cbc0311af1ea2bd34bb52e26da36957bbe263a0812f2d17d9e3644448ac",
+    "chain/gallery-202/cross-task.json": "5252d83fa576c8561b88203c545df9b1d0c3cc0f714bc915625776b6c3dfb998",
+    "chain/gallery-202/decision.json": "02277702b0b6700a1302fa5bacce055ec27217d7822543717f8395b41c066237",
+    "chain/gallery-202/fixture.json": "651d73ae6e02f39dbcc4138451fed2d00f5158166236c63c44689f57616cc20e",
+    "chain/gallery-202/intake.json": "9f205035ac74079a74cb90aa1ecf2ee6eb46d645e875e27b3c263ca5304c8fc3",
+    "chain/gallery-202/issued.json": "b31a87750739e84cb4b5c5117b32d94ca4ac990bf44c896fb7a00ac50d006f19",
+    "chain/gallery-202/locked.json": "5077db584103d5d5b1be3d02c94e7534258ff0a21ed8ecc93a85edd150837e0b",
+    "chain/gallery-202/missing-chain-task.json": "c00ca4fccb6b92066934769e699568422de89a4fe6485487e14c34f44db73e0f",
+    "chain/gallery-202/missing-chain.json": "cdc107d92b10ea35e7f68bfd19ddc75242d6e65b30e843d8cee534671346425d",
+    "chain/gallery-202/pack.json": "5ca6651aa1c82381706481ffd3028e7327a655fe5152a1c3944b975d25da77b7",
+    "chain/gallery-202/record.json": "779b6a36ae6c4262a0c5b208d978cfd02fa06665a35e9cd6a4001128d204ecfa",
+    "chain/gallery-202/review.json": "5fd49d8a6130036eb9b07f93a1ee2f173ee7d3a56fa6ccdc79009a31bccd79da",
+    "chain/gallery-202/scope-change-task.json": "f4868ee29e587505700659afc684e583f56201b0833a5d1bb35a5902385f4337",
+    "chain/gallery-202/scope-change.json": "5da74fc8e9361ecc6933fc16323bb79844f2d11ee6fb8bcbae7e64000c96e941",
+    "chain/gallery-202/source-audit.json": "50fbbef80b714717d2bcaef2ded1241ef26a1b8347217d3b71ecdeb15921b10b",
+    "chain/gallery-202/task.json": "996b2b2e21f3eaf092951053a9e049eef7e1584bbf9c97fc0bce3a90032c77aa",
+    "chain/gallery-202/wrong-proof-task.json": "d079986fd96c9d9d5398960222b989ce265587adaaa6b72a71369fb44ec32ef5",
+    "chain/gallery-202/wrong-proof.json": "c6feb4d6db9f2998811e1b315248858699d53cd549964efeaa3505971bddfccd",
+    "chain/gallery-203/fabricated-refusal.json": "cbbf697f7c030b8032de689aa160c777d037967f3ca5462df20370080e6ffd2f",
+    "chain/gallery-203/fixture.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "chain/gallery-203/intake.json": "818afa132f8a7c8c6866ad8dc5a15703ad90485f5a0da61f666d4a5a10004f57",
+    "chain/gallery-203/issued.json": "2685232f28c8b43a4bd6e8605b43aa2694f01dc3e2d5a92bbc7211a13432aafa",
+    "chain/gallery-203/old-authorization.json": "2f6a2b97b3dfab846c4fa8a8f5518e96b9596ef608afca4cc81b9573a848a860",
+    "chain/gallery-203/pack.json": "bb28b700d13e1c4673837c6f4270ac4283c6cec82ee36bbf9c97eeaf1a422a77",
+    "chain/gallery-203/receive-error.json": "b2060637ae16f7b3cb9097c95f5dd9271d78daef7b43204256e3a535d8e4503b",
+    "chain/gallery-203/record.json": "f20d6f88b951c12b9f55fa6d5f788a583310015e9550e35d67771d7cd744f431",
+    "chain/gallery-203/refusal.json": "a13a8e9b5f9dd5431cdf27791b182866274cbd6e91e8a77d15fdd0e5f0ffa1d7",
+    "chain/gallery-203/replayed-refusal.json": "447ae35732461db87c2f068b69224343444224bb029e4b37a99dc928e3933930",
+    "chain/gallery-203/source-audit.json": "e2dda0b0b0aedf7e45ea51de8ec25259cb4190183a762b802719b95b11dada4a",
+    "chain/gallery-203/task.json": "44869131e78d2dc8d15a22d46ddfdbf8b9510f9b3643cb5d45fbbaab4e53bd0d",
+    "chain/gallery-204/cross-task-task.json": "b2501760bfa54efb018d77c124c67b2c8f08189460ef188760c42cae9a0f1112",
+    "chain/gallery-204/cross-task.json": "2b172b80fba9cfe6b6bf1a5afb041edab593c050d5f52a5b1ae3ebb5e333c7e8",
+    "chain/gallery-204/decision.json": "50fe23e8cd4b9ae89dab2d9b054e84937ad68c6821b08b680b2f926d155e2e3c",
+    "chain/gallery-204/fixture.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "chain/gallery-204/intake.json": "15cc8ca7354e13bddc9c3c1776ff27817b8e960c6441786a8d4013a2774c4079",
+    "chain/gallery-204/issued.json": "0779eda088350337ffcd9b1ee16736b263887ac57bddad0fa68263c14a20672a",
+    "chain/gallery-204/locked.json": "56ee808c11c135d960e24ba1a1d08e632036a882619e2dd1381bd56239c7a729",
+    "chain/gallery-204/missing-chain-task.json": "08bb536bb01d47416f2ed0693516c9887ce39afa077b468b2665ca58bca53bd9",
+    "chain/gallery-204/missing-chain.json": "c6424a9af0ef3464f0f555888d81befe3628e3485b8dd23538d5436a62ab25ff",
+    "chain/gallery-204/pack.json": "b7503cdc37c5c3f16357a87b39c75eebe8d5251b2b85ad87d2ba90630a27cb18",
+    "chain/gallery-204/record.json": "f20d6f88b951c12b9f55fa6d5f788a583310015e9550e35d67771d7cd744f431",
+    "chain/gallery-204/rejected-as-parent-task.json": "bfc2d42f25d92be58d9dce069f9c06384994286dcdd2b87bcdb587895fc31b99",
+    "chain/gallery-204/rejected-as-parent.json": "105abdaa12ca431ce57e2500a180841be7d202f744aad48afc624b032b5e806a",
+    "chain/gallery-204/review.json": "34e27e1eb2e652c96aaf8a7e6bd123c1df818c992fbc3fd219547bffcc66adc0",
+    "chain/gallery-204/scope-change-task.json": "8e332ccd9e93813084b5cfa75d1afb8173652cde185974dbadd5a65093d20ccb",
+    "chain/gallery-204/scope-change.json": "de603a3c8e1e48d8082f82a4be7354291268cac88cd51a906e57238ec284890b",
+    "chain/gallery-204/source-audit.json": "7516c1f67e2687615b17e8862a7ed8840014c0c569c92322eeacfa82f32fe055",
+    "chain/gallery-204/task.json": "5a343fff0d6c679e32f59da816084f4b82a638955ad150d8402d973e801d494b",
+    "chain/gallery-204/wrong-attempt-reject.json": "a348d1a070120b545d9b975f5c150c9d753211daec8d2f54860b1af56f558c0b",
+    "chain/gallery-204/wrong-attempt.json": "854a1de054da91038726b35bd379ef35e2f7931d2e4267cfbde9854af1abd9d2",
+    "chain/gallery-204/wrong-parent-reject.json": "ba3664d899b76e3b05259b3433b0acea9100432b89122710926ad35f264045f3",
+    "chain/gallery-204/wrong-parent.json": "18e396a72f35b037f6974e3b51e8378cda5a37764c268d61305ee28efc4421ab",
+    "chain/gallery-204/wrong-proof-task.json": "8a3c58eaadb8c3f2a5973f81b532b2b3718fedc1e9de921e37dec62c7d9bf7b4",
+    "chain/gallery-204/wrong-proof.json": "8ea8fb21f0af7233e88f884eb318f8ed4e73a022f083f351f22a0ef874fe82a6",
+    "chain/gallery-204/wrong-task-reject.json": "b7628696d6a80c15640e620026dee5305b54fff911736a1d928f56d7101a82de",
+    "chain/gallery-204/wrong-task.json": "1f2f8b4b626e62674c04ad44ee636c35e2840d46ea48cf961589f7af8846e517",
+    "chain/gallery-202/qa-public/cross-draw.json": "8ce98a0163fd70aff72cc18875bd4e7fc8f86cbb27b96f4db3145650c4a5d60c",
+    "chain/gallery-202/qa-public/receipt.json": "3cedcd452fef34844fc47f0db6a5c3b7edb8e8c878d180bb64bb8765198f38c9",
+    "chain/gallery-202/qa-public/review.json": "344692f950273f103aa3be4d5247077bbbd813117d7c6f856478f3f191852c4b",
+    "chain/gallery-202/qa-public/seal.json": "28f3fe8eb935384465b838c5d4e30a8433f2062abb17ac393f23548e3c1417bf",
+    "chain/gallery-204/qa-public/receipt.json": "c5fa52d4c1c3a92bc6f54d11902ad40531a3791a4961a11925f83c3262e97787",
+    "chain/gallery-204/qa-public/review.json": "3b853ea3be97ade84d35b042ab286342a2072f144650af7d45984b16fa2c6274",
+    "chain/gallery-204/qa-public/seal.json": "b621b8d482c3a5f7e319b00d5281e26efddfd4d4cc284d2f598896bb8b232f02",
+    "chain/gallery-201/author.log": "73b0664630205e4347f1d3dd0bd4b6856d13f9a129f0b3f9222d782dce5d0e8f",
+    "chain/gallery-201/session.log": "674fa11879eba62c198598cbfcb59bdb6ea9ec42ea0df9e8f5b8e348c0477d91",
+    "chain/gallery-202/author.log": "2ae588d9f48c340e1f2bd8959593bb5f29badca4ce90f96367bf5658b1178256",
+    "chain/gallery-202/matrix.log": "c7d0645bf454df9a250e22870a3756cb5e732ae4c211e58a2508442986502858",
+    "chain/gallery-202/session.log": "f357fe066caa55ec1f8d95f0395d5f96bae7318e59d549da8a10c96d1f40934d",
+    "chain/gallery-203/author.log": "97f1d6dd5627bc0ba27957b3b8b67683adfba952485dc45b6e00b728b4fa286b",
+    "chain/gallery-203/session.log": "1681eb425ecb09112bd5b27cb5487171001752818436f93841e2c4388991352f",
+    "chain/gallery-204/author.log": "94362dc213bb5cec8ecadd7393207a3b48c38377e94e801f1ccdf13cb8706f21",
+    "chain/gallery-204/matrix.log": "0d9cfdaf9fa5b6b2659debe72533ad1f5e0e71b4212182a06a8c5c0674aa7d48",
+    "chain/gallery-204/session.log": "e8687ef169c34452e4d225228259baa698abb166f3e4b873a96ac69e7b6d81bc",
+    "chain/baseline.json": "837cb62172732a4c5f839766cabd8cba1e7c5bec2614bdf2fc3bd5698354dae1",
+    "chain/timeline.json": "d607f219a8a57b03e1ad00d326b071574bfe396ddd70dba9643a304d2d39ba4b",
+    "chain/release/before.json": "e5f9c139c777e87f9f572cfe92f524d0301dbdc894c3f6c16793db199b5b7e0a",
+    "chain/release/http.json": "ba9d7c38a8e9c10a54037961e39c9cbd96714d43f402507dc3dde01401e39a17",
+    "chain/release/r202-cache-exit.json": "17139b5e236b2736c01071c232bbd1d8cde95792aafecff61713ad930e9c400d",
+    "chain/release/r202-install-exit.json": "1f3d79945e96f1fa181eeb4ef13af8c380f8fa18558731aabb05cf634952d460",
+    "chain/release/r202-matrix-exit.json": "e19737c74e4ed9c8a85adb464fee35cb1269d2af3055dfb7c6b45ba904b9d448",
+    "chain/release/r202-verify-exit.json": "f6d4a075be72b4ca970276f6403553eb47822d06af4f6246eca3d1f268d7b8f9",
+    "chain/release/r204-cache-exit.json": "17139b5e236b2736c01071c232bbd1d8cde95792aafecff61713ad930e9c400d",
+    "chain/release/r204-install-exit.json": "1f3d79945e96f1fa181eeb4ef13af8c380f8fa18558731aabb05cf634952d460",
+    "chain/release/r204-matrix-exit.json": "1ba1bfc8242a8a68c8e675e54094399535c4bf3345266c93b0131f0d514145b4",
+    "chain/release/r204-verify-exit.json": "f5c0138ed738f71ba9fc052aa2d8b49910c70999d052d3c0d0754e88c2d1e0bc",
+    "chain/release/refusals.json": "de8787ab36d5a5688fb15ef8c3f5fd56aa3e30219ad80c4b491087f5687ef0dc",
+    "chain/release/result.json": "da1127a6e02effb4f7f6334a6441b497dac43b40e44e87c9b2f093e96ea817c7",
+    "chain/release/history.tsv": "69440c674e13e4d82a3c4b71dbd199004b71c97ff68580b17100b632783b352c",
+    "chain/release/r202-art-review.tsv": "427517bb9c5efc6a51c62df670d507cf95735e115f955a752fe1e86e4b3d1266",
+    "chain/release/r202-observe.tsv": "c6f8808000cc3065dfb2a64712a793755592ea12101b52721002563ce5258de2",
+    "chain/release/r202-production.tsv": "778eb62ecf3f95781d9ba619c00f6f900d06f581307c77c418dbded0c4306b65",
+    "chain/release/r202-site.tsv": "69440c674e13e4d82a3c4b71dbd199004b71c97ff68580b17100b632783b352c",
+    "chain/release/r204-art-review.tsv": "427517bb9c5efc6a51c62df670d507cf95735e115f955a752fe1e86e4b3d1266",
+    "chain/release/r204-observe.tsv": "c6f8808000cc3065dfb2a64712a793755592ea12101b52721002563ce5258de2",
+    "chain/release/r204-production.tsv": "17f37173e3b4f453af9bbadd6de82f810d77932434bb3e5a78998366055827e5",
+    "chain/release/r204-site.tsv": "bfaf7d9217fc7b0dd190ab1f0a7ed973c9cf883db6114570a70b613cdcb56c0f",
+    "chain/release/site.tsv": "bfaf7d9217fc7b0dd190ab1f0a7ed973c9cf883db6114570a70b613cdcb56c0f",
+    "chain/release/r202-cache.log": "14a09494c62f372d3b189209ff9b22b0c9603609b857d1eb1b8fec4ff69823aa",
+    "chain/release/r202-install.log": "d2d551459487d684907789a07bd7c86fc6f31e70f82999a6caba115e3ad3eb51",
+    "chain/release/r202-matrix.log": "d28050c349765706c29271fa7156f17291592fb4fe495e1f70218e29a9124d05",
+    "chain/release/r202-verify.log": "d6e744fe5af199fc62eb83767ebb2ffe661acbf657b7f7bb5ec9bf0997600ed2",
+    "chain/release/r204-cache.log": "14a09494c62f372d3b189209ff9b22b0c9603609b857d1eb1b8fec4ff69823aa",
+    "chain/release/r204-install.log": "8b90d5f72669ce72f1caf10efd98e71046c585623f6b238274ada3d17982eb32",
+    "chain/release/r204-matrix.log": "15401df03dc0cb283ce1c8ddc10517b09a556ffd3fc071d92e3171aa2b03b84d",
+    "chain/release/r204-verify.log": "1608e94bb17c0d6015c368552c7251b751aae2e589ad942e54f10919b7ca4a2c",
+    "qa-before.json": "319772eed6902b55277b170353c60925f5fdb54a3d96e51d8c6666b77d9e3a0e",
+    "guard.log": "121f30ed9311779c5d1450a1e62c7928eebb1c34c49b09a3c31102aa488dcb17",
+    "guard-result.log": "52223fb344630b9a03c574dc28d9844eee025d1336f3af47b48688ff3b8ddb6b",
+    "after.txt": "831c6fd188224d4cd3883f4ff8a78564e89bb337f2cb521060e04bda19fe1e59",
+    "initial.txt": "6ee93e49b4d0ca50a3edfcfa5840ebdc8a3f14af770f3fbc50994b1786bb8e90",
+    "versions.txt": "f40fb84b7d3798672b9aba34d60e113f5f3b4c528b4bd4334136d7ed8b179c44",
+    "approval.log": "67fc8e9db4820b99f63f9cb6c67c94fa5f8a18ad795f893d6035ba90d09d070f",
+    "build.log": "bfccb73e3f78e83795d74359985bfee7c0a618f128d641ebca191a19e934e107",
+    "chain-accept-130250.log": "de6781eaa1fbd8a055d963b4ad9fe737c9b26c5f5b39d75064dbf28824215420",
+    "chain-prepare-124403.log": "990a49b1ed348362db74f0cf6c7240686b68b39bd2cc983f9d0c17215c8eeb4f",
+    "chain-release-130305.log": "6626b497d64ea1fae6cff7b2040dd34cc78c52997daf650761b6264e61d8e5ed",
+    "chain-repair-125739.log": "522977871ae61b7e99c1c3884c5a2316abafe370fcdcb6b425f97c2eb19b501f",
+    "chain-replay-124759.log": "ea224cbc67aea7847ee3d337ea64e81bc558f4a7bc1f151b8abf1f1f86a84a02",
+    "chain-replay-130111.log": "9417d198d20898734a60adf073f35c0aea0145f36c5526ec17a96d4cf251fdbd",
+    "chain-return-125734.log": "d282f7d2e50c5f264d7f25ec10ac1b7129d5530d68e05be08b5f99ada2126b61",
+    "check.log": "9863df359032236c131a294cce8099dd606934bcc5961e72bcefe3abf7d8f2d7",
+    "ci.log": "5d14c00117b551090d463642d663d57e62c72ac72c8213a60077d5c384d98f66",
+    "desk-build.log": "a17309389b44d809f9fcda947ac5aab5127a741b81b21126e4e079c76a322e45",
+    "kit.log": "49cfd44a9eccf5004f79b6d1875dc66d3a397eac2cad32ffa902934155c119c6",
+    "ledger-intact.log": "2eb84ffbc6c97439e39c1c3c5ad2cc67e73f80dc9c084dcd40148eca42e4f16e",
+    "ledger-refusal.log": "b42b2b5563861557db2887975aa13774e3c93102776e09ad6357415ea4c7fa48",
+    "ledger-time.log": "687299da6880322eef717abf87c1e35fa560c69e0b0b9e47edec977a23fcb6a7",
+    "ledger-transfer.log": "64e76fd4cde4b0023deb3de0f092fa7915e8bc716b6e21d7f73bde86dd80df53",
+    "observe.log": "e0529b3c973392e8110a1c48e05fbb6c5199372d46cb1cd87cb7f5be0c41630a",
+    "ordinary.log": "292fa971c595a843492106f10657419576795a05a6ba21dd818ce283e81b85d1",
+    "publish.log": "04161c8cf490a9ee0a59916410bea86eeda9f6807054f04f43d0d797d537ba2a",
+    "reg-approved.log": "690d494c57d3af93be8bc6debf86bcf5263997aa63d8a7143cafe356cf497f54",
+    "reg-basics.log": "141858ca392b6ae29836de641a2819eed193c4c1413e926032fa79807000d9b8",
+    "reg-desk.log": "baa8828e219a1c21bcce02fa1a049cd54cad549bb6e4611c86777eeb627cc216",
+    "reg-drag.log": "ce1891f78a8d7bfd8ff51c4cbd83fc95dc08ed6054d14dc967c6e07cc639808b",
+    "reg-gallery.log": "71f16d139d65412a085506ca8a3949d4f6cea0203779f0314b41bb3f05aada3f",
+    "reg-history.log": "a1a9bd76e8d8c2ad7182f5d52ba9d488f3f642828c1a553377d012504525c675",
+    "reg-lab.log": "b95e143a2a5f23591236087fcfbaf5ac6639b05dbe9753e7b0074c4ddf0699cf",
+    "reg-observe.log": "17a9e1cf9991e1f259086d97cc03c1c23ddd75c3ca3490f1bd7d4247f37eaa66",
+    "reg-restart.log": "d88458336812395566544f5a81ecf37a142c992ca445031379343baa677e866d",
+    "reg-site.log": "4a6e767ee685ec22c1a4a7ba723deb7af3441e99d66dca690d0771b38e8ea834",
+    "reg-ux.log": "2efe58391eec96640705c6cffa2db85f6c275fcb5e51effeb79fabecbbf39226",
+    "ledger-checks.json": "47e388b83dd404cc1c7fe0c139934db288ccca1ee6a353f8440e59766ac194ba",
+    "overlay.json": "511887ad4e4de6003159f964bf70107578e89e0f986515ed54652d53496f29e7",
+    "verified-src.json": "b2ab0604f2be2ee324192c0db5099f61f44ccc12dce6211f0a4f3ab71dc57854",
+    "run-history.jsonl": "a5fb29ddc2d7912a778b867e2677e9313d5dd5df452dbe6142b863ba001d2335",
+    "qa-public/binding.json": "d89a0d1090cb5155e731994d93b64d14ed5ddefa33e383d3251a1cbdb6c2e764",
+    "qa-public/encoding.json": "aa07d38a9826cb1a8a36a752ccd312dfa2e996a3d9ad283f72e3b9db0159fa89",
+    "qa-public/fault-reference.json": "dba7bfb5d55eced218b91731112f889377548862e38de6f224d937c6a8d320a9",
+    "qa-public/progress-plan.json": "b9450c0aa121dd518fbca2a11a0cc3ee434dcd6d1c72956b7373bace1cd3680f",
+    "qa-public/receipt.json": "91da6dda313ed002b2ee3c8597ac999263f4a833468815531a064b49dde42f2f",
+    "qa-public/renewal-plan.json": "f8d1aa2f3f8d08b95b8c26b5b2787c5c6555c1f24386cfbee1085bca406ccfd2",
+    "qa-public/review.json": "5b52fe332ea521042e0d904a63176f740a6565171942b882d9c441345f220e93",
+    "qa-public/seal.json": "0e02d14f067136f8c130a3b9186eb7dd515c0f739d652f00bb47d0cce5e26adb",
+    "qa-public/timing-summary.json": "50c7f0cbb41186ef5b6d59226a1c7f7ade675593b7a338a317976ced0969c333",
+    "qa-public/touch-extension.json": "bdcef08bb1b0797ef79d88eedc473657e624a313debe40ff448cebcd4aa22caa",
+    "qa-public/touch-queue.json": "e07bf66646d79aa7f1b3a23f397bd0090792774ae6e43432640a2bcd52f24846",
+    "touch-baseline/mask.log": "4a8d7c1bf1f70fd24d4a1e6f8a2905d291a66cd91d65153c6c376c4e65bb9a24",
+    "touch-baseline/reg-touch-1.log": "ff9ff68da46efb2783cddf2fa8bf9d1ff242db3df83e73dc3afff2d0049ffb35",
+    "touch-baseline/reg-touch-2.log": "174f4d34251ebef05a50f6c0af7465005cdd3290def961a304fe13ae59595c19",
+    "touch-baseline/reg-touch-3.log": "19358a17b6ef1e66604b671c2704e900f122a43843bbecf82e8e4ba1b3b414b9",
+    "touch-baseline/reg-touch-4.log": "e761e55e7ae22bfa8a585777a1da6602fe1fe8bea291d2caf0207e0ba6856788",
+    "touch-baseline/reg-touch-5.log": "fb79c013e1c2b1725d073f5c15a93b3ea17bca02a309f8c774ba3e1589914d65",
+    "touch-controlled/mask.log": "b8997df37637318db800bbd2b504d64bb3996b99fcd7f234fcdd34de5ca9a7ff",
+    "touch-controlled/reg-touch-1.log": "6b0714ef45333d5b22d4b7d8c35964716330e9cb3c6fa1bbdc0ffd63980d395c",
+    "touch-controlled/reg-touch-2.log": "8f5e973eb01e4587d8a7f403a0c55b3c67f2edce0c3c4e473cee267d98746427",
+    "touch-controlled/reg-touch-3.log": "2d95f1fbc7b3b46cfdd9855bd57ac2171aa237f95d88f897bf9877a07a5b689f",
+    "touch-controlled/reg-touch-4.log": "8522a90a4e42c37897a65f9e486d82673a5d98a6b0f79486dc8b16d0e1d1be3b",
+    "touch-controlled/reg-touch-5.log": "2fc316f01e4142735417c9392f6cff9337014c401fe0e05597eb6f88cbd1debb",
+    "touch-dispatch/mask.log": "4a8d7c1bf1f70fd24d4a1e6f8a2905d291a66cd91d65153c6c376c4e65bb9a24",
+    "touch-dispatch/reg-touch-1.log": "497e050251e1f6ebffd0cc6b46add2e8abf7b67b48941c753a72305d8f561803",
+    "touch-dispatch/reg-touch-2.log": "46b9dcef20672ab863a2c13b2af7c2a74d4f7763fb0ffbdb4b1fa235175e4361",
+    "touch-dispatch/reg-touch-3.log": "119613e1a9d3420b864eccaabbfe3dd15305b4fbd15016cba2d213bc0ca00569",
+    "touch-dispatch/reg-touch-4.log": "6b07b3ea195180d0aaa5e3e55cf07523f8f61110925d9c19cd5634aa2920df56",
+    "touch-dispatch/reg-touch-5.log": "6c51405f883a9ec15ccffa98eb2ed5f10b15612aeb9cc0570230ddc115c3e2ff",
+    "touch-probe-1048575/mask.log": "38cee845f29551bd833e843dbb72edacade55c751db9d774b3c45a75fa3e3909",
+    "touch-probe-1048575/probe-only.log": "c8a365944f5f17317f06d9376f09929b6794fc274fec6aeea7b27466d7bdab0d",
+    "touch-probe-1365/mask.log": "b8997df37637318db800bbd2b504d64bb3996b99fcd7f234fcdd34de5ca9a7ff",
+    "touch-probe-1365/probe-only.log": "c8a365944f5f17317f06d9376f09929b6794fc274fec6aeea7b27466d7bdab0d",
+    "touch-probe-4095/mask.log": "4a8d7c1bf1f70fd24d4a1e6f8a2905d291a66cd91d65153c6c376c4e65bb9a24",
+    "touch-probe-4095/probe-only.log": "c8a365944f5f17317f06d9376f09929b6794fc274fec6aeea7b27466d7bdab0d",
+    "touch-baseline/extension.json": "3aaca1b49414b7ecade3bf7ac0a287f8e7ffb562727621373e3b720be634cb77",
+    "touch-baseline/preflight.json": "233563482aa966bd67a0622c35ff2ba183268c48b44e13ca146f811e70f23af3",
+    "touch-baseline/run-history.jsonl": "6c35867d81721487b5edaaca6399e2f8d154c058471128fe96963b88c1da7e4c",
+    "touch-controlled/extension.json": "53ebea404100833f0dc49e309848ad701ec00bd0c6c3e945e7cd233d59700354",
+    "touch-controlled/preflight.json": "7e32d67813a4b0211c2ea6819051cf0a8a16d8c7b6430a22a8bfea38eb960a08",
+    "touch-controlled/run-history.jsonl": "c3ff7fba169cdba0298ea5cadc12d826c6aead5f49fd8e56243842ee9371a9da",
+    "touch-dispatch/controllers.jsonl": "1d2cd47695fa382ea8de5d5c74477bea9c3ac09e96a244fc86c64d0a778a3718",
+    "touch-dispatch/extension.json": "4448e09602806b18078853c533a79d6fb6cec7830649b5dd49f22938e609dc37",
+    "touch-dispatch/preflight.json": "699f7085dc6f5bc2ecbb52e170013a79c09654e98f8b8523c541f2a2a4b0356f",
+    "touch-dispatch/run-history.jsonl": "3f32a861600aade856262a449179912b6ce45711b9b68051697e1048da308048",
+    "touch-probe-1048575/preflight.json": "abcd63b04313a13fa8817c6dd7d7f7dce4d5096401652952ce253efce115fb72",
+    "touch-probe-1365/preflight.json": "7c271b68706ad189cfb2f9729e47de87839d577f3dd79f755172e76589be820d",
+    "touch-probe-4095/preflight.json": "9fdc79e29b99cb291e885ef4f6763bf6608f878a24d389528a40a82c16768b8a",
+    "desk-after.tsv": "47e41f0df373539905b9bf1695c4c858ff9a844697a907032d2ab5b6631e7333",
+    "desk.tsv": "47e41f0df373539905b9bf1695c4c858ff9a844697a907032d2ab5b6631e7333",
+    "public/public.tsv": "7a896d49be870f2fb520dfbca9b4ef2baee7a72c1a04d9f22eeebf0ac0fc1124",
+    "playable/site.tsv": "a9cdc7d5e8700837f1af3f65905c4a0668a55482dcef0ab90a99b2c5c61e7aea"
+  },
+  "source": {
+    "commit": "c0a0898fcc30a8421047599743bec96dcd3916d8",
+    "dirty": true,
+    "lock": "74bc04b895e0b3f9360680c17685c97a4ccd8b5d6985dc93d829cb305443a197",
+    "capabilities": "4cd34976011fdc1b62fe6ec85a10220bc6a93738e70a25acfdbf71f93b76c4d6",
+    "tools": "40cb11d326daf66b9f67b85775e15b6196e94c5b2b27929ed8e27e16b0a6ea6f"
+  },
+  "approval": "52429e23aacef0035504912a25ad67f985f4ca4810599a6e543e1b940aeea1e7",
+  "overlay": {
+    "workshop/H10.md": "b9f577bab5cc6d45f84acab37386a45d5469a3431414a827865e5dae66da3396",
+    "workshop/experiments/h10-author.sh": "c9f79fb8583265b0d234d14cca222df948c7cde2fdce3de689cac66175f13b3e",
+    "workshop/experiments/h10-chain-ledger.mjs": "15c7e2b245afc610275ed5f58485d51a5569e608fac47f2ea1a2d32c7bad8fca",
+    "workshop/experiments/h10-chain-root.mjs": "7913bdd5441d32d954dc9bc76ca184230dc62e548a8dc14f664e63cb4951cbb6",
+    "workshop/experiments/h10-chain.mjs": "8f9e3b2bd8f63a4bc6e1ca23a64bae46046a0d1be004c1a96a06a020b6d1fd72",
+    "workshop/experiments/h10-chain.ps1": "377f501c04d74cecb060f286f041f46b0703935552cba349bee0f8e8e06b0c3b",
+    "workshop/experiments/h10-release.mjs": "19671dc786887988e6b93230a193d06b6eb8c70725c3df67999f70a3864988ba",
+    "workshop/experiments/h10-retry.mjs": "b73b461eff480a7eb36c98f3fc64104e559d736f75bbb4811070df989c2ff981",
+    "workshop/experiments/touch-window.ps1": "f2e414e8925db62d1199aa22c0ceeeadaf0a16f4cce44973fc75aec895427e0b",
+    "workshop/tools/BATCH-METERING.md": "2f8daac4babfc6de13a2d37159d3da9228a8c60083c82910c67552ccd1fad119",
+    "workshop/tools/HANDOFF.md": "2e1ad34832d591496d186a50fcfcb66b59f446a3887788a467f0baba2aa89ef3",
+    "workshop/tools/handoff-register.ts": "48760558c0084e66fd0a491662d583c4e97acd2a0c2f692ec86ee11d9a770413",
+    "workshop/tools/handoff.test.ts": "966d2bc8228de9ca5b53117e325af0f085426537e8b2ba19553ad4752f95498a",
+    "workshop/tools/ledger-batch.test.ts": "a631b22c2a9920e5613becd5934b08d12937985190e2b8a259548fca8b6d64fe",
+    "workshop/tools/ledger.ts": "e6fdf856e10cd000321582ae9364a7b33dff4b87cd676f877c7404a9416f1341",
+    "workshop/tools/replay-browser.ts": "df87a47d2de6446ffade97242b878f7d70f5de7246e6d1f62f2fcc92bd27f625",
+    "workshop/tools/replay-cadence.test.ts": "1bb3c4730dd4e3a06eaf0cd882b3033626619146aece8f21aed44d4e9f48039f",
+    "workshop/workbench/handoff.test.ts": "729c5246b2144cc980d3eb55caef28f56e5848dc8dbb1cff1646a51fe53e1d5b",
+    "workshop/workbench/handoff.ts": "f4ec3f5a5c4695cf84ca3695054526ebb03b311a5a4e22ca50106721711a6d6b"
+  },
+  "priorFormal": "376e33800e380a3bfa8c9e4453a763f3b3c747c6a2211a7f6542b2fb4e4aab11",
+  "environment": [
+    "v24.16.0",
+    "11.13.0"
+  ],
+  "player": "4adb17095cff021a463210ea47c22c340b3f7187375f19707d04494599584977",
+  "observe": "c6f8808000cc3065dfb2a64712a793755592ea12101b52721002563ce5258de2",
+  "desk": "47e41f0df373539905b9bf1695c4c858ff9a844697a907032d2ab5b6631e7333",
+  "site": "a9cdc7d5e8700837f1af3f65905c4a0668a55482dcef0ab90a99b2c5c61e7aea",
+  "kit": "7a896d49be870f2fb520dfbca9b4ef2baee7a72c1a04d9f22eeebf0ac0fc1124",
+  "units": {
+    "ordinary": "Tests  882 passed | 5 skipped (887)",
+    "observe": "Tests  888 passed (888)"
+  },
+  "negativeLedger": [
+    {
+      "test": "transfer",
+      "exit": 1,
+      "log": "64e76fd4cde4b0023deb3de0f092fa7915e8bc716b6e21d7f73bde86dd80df53"
+    },
+    {
+      "test": "time",
+      "exit": 1,
+      "log": "687299da6880322eef717abf87c1e35fa560c69e0b0b9e47edec977a23fcb6a7"
+    },
+    {
+      "test": "refusal",
+      "exit": 1,
+      "log": "b42b2b5563861557db2887975aa13774e3c93102776e09ad6357415ea4c7fa48"
+    },
+    {
+      "test": "intact",
+      "exit": 0,
+      "log": "2eb84ffbc6c97439e39c1c3c5ad2cc67e73f80dc9c084dcd40148eca42e4f16e"
+    }
+  ],
+  "touch": {
+    "approval": "52429e23aacef0035504912a25ad67f985f4ca4810599a6e543e1b940aeea1e7",
+    "planHash": "b3458e47320334530737c9f3c11e71a5c9b5fee2c7a23bea3d2c0c35a473f9a3",
+    "groups": 15,
+    "total": 270,
+    "distinctPaths": 270,
+    "distinctTraceHashes": 270,
+    "distinctWithoutExecutionOrFiles": 270,
+    "fingerprintFields": [
+      "frames",
+      "draws",
+      "input",
+      "dispatch",
+      "timeline",
+      "seed"
+    ],
+    "batches": [
+      {
+        "batch": "touch-controlled",
+        "qaRun": "extension-20261221T044437.471715Z",
+        "extensionHash": "53ebea404100833f0dc49e309848ad701ec00bd0c6c3e945e7cd233d59700354",
+        "passed": 88,
+        "failed": 2,
+        "offsetPassed": 43,
+        "ordinaryPassed": 45,
+        "inputsCovered": 356,
+        "cpuMask": 1365,
+        "groups": [
+          {
+            "group": 1,
+            "series": "m1-touch-7VdyBR",
+            "logHash": "6b0714ef45333d5b22d4b7d8c35964716330e9cb3c6fa1bbdc0ffd63980d395c",
+            "indexHash": "551339a48f086c4805ccb017a30c89565d7d303c8b8385635c3e67609528120d",
+            "total": 18,
+            "passed": 18
+          },
+          {
+            "group": 2,
+            "series": "m1-touch-5K2NKF",
+            "logHash": "8f5e973eb01e4587d8a7f403a0c55b3c67f2edce0c3c4e473cee267d98746427",
+            "indexHash": "9dc2c9bfd023547fedcd44206c65e7cdfedbdb4882f17976def7417f82a68fd2",
+            "total": 18,
+            "passed": 18
+          },
+          {
+            "group": 3,
+            "series": "m1-touch-UshlX1",
+            "logHash": "2d95f1fbc7b3b46cfdd9855bd57ac2171aa237f95d88f897bf9877a07a5b689f",
+            "indexHash": "db86af2ce5602e2bab8a4ebfbd03f6e4e132118617933786b1820e9a978cce85",
+            "total": 18,
+            "passed": 16
+          },
+          {
+            "group": 4,
+            "series": "m1-touch-dPknPW",
+            "logHash": "8522a90a4e42c37897a65f9e486d82673a5d98a6b0f79486dc8b16d0e1d1be3b",
+            "indexHash": "cc9a0f2224ef4668aabe8044d7fe0c8e4601cf1daa16aff2bb3667b5e03aef7e",
+            "total": 18,
+            "passed": 18
+          },
+          {
+            "group": 5,
+            "series": "m1-touch-b5rovC",
+            "logHash": "2fc316f01e4142735417c9392f6cff9337014c401fe0e05597eb6f88cbd1debb",
+            "indexHash": "a1934e12fd1f907443ca449a8556b29ed7219398efd3c4982253b56b9e77dad7",
+            "total": 18,
+            "passed": 18
+          }
+        ],
+        "runHistory": [
+          {
+            "group": 1,
+            "start": "2026-12-21T12:26:49.6679076+08:00",
+            "finish": "2026-12-21T12:28:11.4291986+08:00",
+            "status": 0
+          },
+          {
+            "group": 2,
+            "start": "2026-12-21T12:28:26.4614174+08:00",
+            "finish": "2026-12-21T12:29:48.7354999+08:00",
+            "status": 0
+          },
+          {
+            "group": 3,
+            "start": "2026-12-21T12:30:03.7522584+08:00",
+            "finish": "2026-12-21T12:31:23.0781782+08:00",
+            "status": 1
+          },
+          {
+            "group": 4,
+            "start": "2026-12-21T12:31:38.0971512+08:00",
+            "finish": "2026-12-21T12:33:00.0592818+08:00",
+            "status": 0
+          },
+          {
+            "group": 5,
+            "start": "2026-12-21T12:33:15.0801205+08:00",
+            "finish": "2026-12-21T12:34:18.5210335+08:00",
+            "status": 0
+          }
+        ],
+        "mask": 1365,
+        "raw": [
+          "8da049884bb7a240d2088093899b591b21c995914a8fabac8ff5211a63746e66",
+          "f1124c1a7b2e5c32d0b362110c21eddcfb9400f22e85e9597839543af4749fdb",
+          "e83a288d0a5c58489968d363465102f2055d05497256ebb0b2b5bd3100cb07cd",
+          "315df14793600722e67193680e43904fbd2552db29f14ffa86c155ee9c88adc5",
+          "dff2350a6a4eeafb2f90f68cefc89bf7b1ecafd6a11937a971f4b092d31bad82"
+        ]
+      },
+      {
+        "batch": "touch-baseline",
+        "qaRun": "extension-20261221T044447.164736Z",
+        "extensionHash": "3aaca1b49414b7ecade3bf7ac0a287f8e7ffb562727621373e3b720be634cb77",
+        "passed": 89,
+        "failed": 1,
+        "offsetPassed": 44,
+        "ordinaryPassed": 45,
+        "inputsCovered": 358,
+        "cpuMask": 4095,
+        "groups": [
+          {
+            "group": 1,
+            "series": "m1-touch-BeHCML",
+            "logHash": "ff9ff68da46efb2783cddf2fa8bf9d1ff242db3df83e73dc3afff2d0049ffb35",
+            "indexHash": "4c8bd3a06f28545a37fcfe69374d91d95f7b2af076937a3a18e9ebee2f51440d",
+            "total": 18,
+            "passed": 18
+          },
+          {
+            "group": 2,
+            "series": "m1-touch-mjSWom",
+            "logHash": "174f4d34251ebef05a50f6c0af7465005cdd3290def961a304fe13ae59595c19",
+            "indexHash": "e81e211199ab83afc2b9fcbf00906df48c85c1306e628c46e2e6ad9b86d5df15",
+            "total": 18,
+            "passed": 17
+          },
+          {
+            "group": 3,
+            "series": "m1-touch-WO7NCX",
+            "logHash": "19358a17b6ef1e66604b671c2704e900f122a43843bbecf82e8e4ba1b3b414b9",
+            "indexHash": "2ca1aead6d4bcb1ab79cb4a1c0d7166b6e604cfa745115bcdc206200d8ad76ee",
+            "total": 18,
+            "passed": 18
+          },
+          {
+            "group": 4,
+            "series": "m1-touch-EPmbjR",
+            "logHash": "e761e55e7ae22bfa8a585777a1da6602fe1fe8bea291d2caf0207e0ba6856788",
+            "indexHash": "c9e328b738d0951551a89a4ae720bd87f538f3da30c1004370e495f7db933d83",
+            "total": 18,
+            "passed": 18
+          },
+          {
+            "group": 5,
+            "series": "m1-touch-GyQBVx",
+            "logHash": "fb79c013e1c2b1725d073f5c15a93b3ea17bca02a309f8c774ba3e1589914d65",
+            "indexHash": "86bd00fdf8ee450ad571c36252bc4d36ef249dc74da5d5b74f77e86bf234cbb8",
+            "total": 18,
+            "passed": 18
+          }
+        ],
+        "runHistory": [
+          {
+            "group": 1,
+            "start": "2026-12-21T12:35:25.8201495+08:00",
+            "finish": "2026-12-21T12:36:46.8272539+08:00",
+            "status": 0
+          },
+          {
+            "group": 2,
+            "start": "2026-12-21T12:37:01.8427372+08:00",
+            "finish": "2026-12-21T12:38:21.5512043+08:00",
+            "status": 1
+          },
+          {
+            "group": 3,
+            "start": "2026-12-21T12:38:36.5833021+08:00",
+            "finish": "2026-12-21T12:39:56.5084721+08:00",
+            "status": 0
+          },
+          {
+            "group": 4,
+            "start": "2026-12-21T12:40:11.5211249+08:00",
+            "finish": "2026-12-21T12:41:32.9244631+08:00",
+            "status": 0
+          },
+          {
+            "group": 5,
+            "start": "2026-12-21T12:41:47.9541135+08:00",
+            "finish": "2026-12-21T12:43:09.3736431+08:00",
+            "status": 0
+          }
+        ],
+        "mask": 4095,
+        "raw": [
+          "7856e68c8fd5cb9dbb72aaaed0507c4268e0a9fe40e73b8e10d5ccdeba192a7b",
+          "3e269e98e81a13d95861e935d7ec1f307fb8e7f00e62457807c47fe552ce9545",
+          "e11f2882d40b69e807bf0ec48fe8527bfc2a1c8e09c5d86f72650fa52fcabe7c",
+          "2dcc21b8f491804c8047f7245076f8d319b1a1f938f32e538007a8e411fbd447",
+          "3453ba4256441c737346717383290cbb6ab99f9a99589e82a1bd44fb54824808"
+        ]
+      },
+      {
+        "batch": "touch-dispatch",
+        "qaRun": "extension-20261221T045908.510439Z",
+        "extensionHash": "4448e09602806b18078853c533a79d6fb6cec7830649b5dd49f22938e609dc37",
+        "passed": 89,
+        "failed": 1,
+        "offsetPassed": 44,
+        "ordinaryPassed": 45,
+        "inputsCovered": 358,
+        "cpuMask": 4095,
+        "groups": [
+          {
+            "group": 1,
+            "series": "m1-touch-MwwMP2",
+            "logHash": "497e050251e1f6ebffd0cc6b46add2e8abf7b67b48941c753a72305d8f561803",
+            "indexHash": "4e9f7a3dc71abbc88776f234f706cacec2e50b09c59fe8dbd92be4b8b50b736c",
+            "total": 18,
+            "passed": 18
+          },
+          {
+            "group": 2,
+            "series": "m1-touch-RtjUve",
+            "logHash": "46b9dcef20672ab863a2c13b2af7c2a74d4f7763fb0ffbdb4b1fa235175e4361",
+            "indexHash": "24ab7c55a713485564b518171541a367f94f1d2c6aabebf378259600b6ac64db",
+            "total": 18,
+            "passed": 18
+          },
+          {
+            "group": 3,
+            "series": "m1-touch-tyXFNe",
+            "logHash": "119613e1a9d3420b864eccaabbfe3dd15305b4fbd15016cba2d213bc0ca00569",
+            "indexHash": "6f450e62371315ba427877e96280eb8b091b812e59e41d0545e7e6f67207006d",
+            "total": 18,
+            "passed": 17
+          },
+          {
+            "group": 4,
+            "series": "m1-touch-ruQHZZ",
+            "logHash": "6b07b3ea195180d0aaa5e3e55cf07523f8f61110925d9c19cd5634aa2920df56",
+            "indexHash": "1b1fe7726e3193e6d44bdb5c59a3649d97a9a73aa26a49e41305c3756731facc",
+            "total": 18,
+            "passed": 18
+          },
+          {
+            "group": 5,
+            "series": "m1-touch-qP13I6",
+            "logHash": "6c51405f883a9ec15ccffa98eb2ed5f10b15612aeb9cc0570230ddc115c3e2ff",
+            "indexHash": "8639f8075f454821ba3800a972571ba5d0e46b3c8217c25d297f8ecbd4e0e7fa",
+            "total": 18,
+            "passed": 18
+          }
+        ],
+        "runHistory": [
+          {
+            "group": 1,
+            "start": "2026-12-21T12:50:14.0370875+08:00",
+            "finish": "2026-12-21T12:51:34.4015710+08:00",
+            "status": 0
+          },
+          {
+            "group": 2,
+            "start": "2026-12-21T12:51:49.4339224+08:00",
+            "finish": "2026-12-21T12:53:12.2682252+08:00",
+            "status": 0
+          },
+          {
+            "group": 3,
+            "start": "2026-12-21T12:53:27.2934308+08:00",
+            "finish": "2026-12-21T12:54:37.9373870+08:00",
+            "status": 1
+          },
+          {
+            "group": 4,
+            "start": "2026-12-21T12:54:52.9644621+08:00",
+            "finish": "2026-12-21T12:56:01.3146362+08:00",
+            "status": 0
+          },
+          {
+            "group": 5,
+            "start": "2026-12-21T12:56:16.3301298+08:00",
+            "finish": "2026-12-21T12:57:20.7226279+08:00",
+            "status": 0
+          }
+        ],
+        "mask": 4095,
+        "raw": [
+          "32d94b25b361785d8ebd7d8cdc0bfe9bac327f73067a45ab898ca5d26b4f973b",
+          "2eb6a62f59004cc7465fd4a84a1e8a52e380887665dcbe95d5011ef33f8f4642",
+          "39f56a3b6e474462dcd1d9954509b3ee144e786bca24cc0f5756c9e4407763dd",
+          "a1ed826d723dd74be3bcb70579da94daa003bffc92cba7b86a3fa75f9ba49dd6",
+          "7820dbbeed2232ff569d40e282d3ff811334f6ae3b53b48e50a1027720f1f82a"
+        ]
+      }
+    ],
+    "inputsCovered": 1072,
+    "passed": 266,
+    "failed": 4,
+    "ordinaryPassed": 135,
+    "offsetPassed": 131,
+    "offsetTotal": 135,
+    "offsetElapsedTicks": {
+      "2": 131,
+      "3": 3,
+      "4": 1
+    },
+    "details": [
+      {
+        "batch": "touch-controlled",
+        "group": 3,
+        "round": 1,
+        "seed": 44,
+        "sampleTick": 57,
+        "receivedTick": 60,
+        "actualOffset": [
+          5.965462,
+          1.202148
+        ],
+        "sampleToEventMs": 8.4,
+        "eventToReceiptMs": 38.2,
+        "selectedToReceiptMs": 46.6,
+        "capture": "covered"
+      },
+      {
+        "batch": "touch-controlled",
+        "group": 3,
+        "round": 3,
+        "seed": 43,
+        "sampleTick": 58,
+        "receivedTick": 62,
+        "actualOffset": [
+          6.565613,
+          -2.271667
+        ],
+        "sampleToEventMs": 32.0,
+        "eventToReceiptMs": 35.7,
+        "selectedToReceiptMs": 67.7,
+        "capture": "covered"
+      },
+      {
+        "batch": "touch-baseline",
+        "group": 2,
+        "round": 2,
+        "seed": 44,
+        "sampleTick": 57,
+        "receivedTick": 60,
+        "actualOffset": [
+          5.965462,
+          1.202148
+        ],
+        "sampleToEventMs": 22.4,
+        "eventToReceiptMs": 25.1,
+        "selectedToReceiptMs": 47.5,
+        "capture": "covered"
+      },
+      {
+        "batch": "touch-dispatch",
+        "group": 3,
+        "round": 3,
+        "seed": 42,
+        "sampleTick": 54,
+        "receivedTick": 57,
+        "actualOffset": [
+          2.026306,
+          1.082153
+        ],
+        "sampleToEventMs": 21.1,
+        "eventToReceiptMs": 29.2,
+        "selectedToReceiptMs": 50.3,
+        "capture": "appended"
+      }
+    ],
+    "verified": "2026-12-21T04:59:32.379729+00:00",
+    "result": "未通过",
+    "note": "三个条件批次各自保留。总数仅为独立性和覆盖统计，未跨批拼接，不抵扣主矩阵。四次实际送达均晚于预期两步。"
+  },
+  "probes": {
+    "touch-baseline": {
+      "pass": true,
+      "rows": [
+        {
+          "at": "2026-12-21T04:35:17.767Z",
+          "browser": "159.0.4402.55",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "ready": 788.3000000119209,
+          "inputs": 0,
+          "interval": 16.599999994039536,
+          "lag": 2.2999999970197678,
+          "hz": [
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918
+          ]
+        },
+        {
+          "at": "2026-12-21T04:35:21.672Z",
+          "browser": "159.0.4402.55",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "ready": 848.4000000059605,
+          "inputs": 0,
+          "interval": 16.599999994039536,
+          "lag": 4.0999999940395355,
+          "hz": [
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918
+          ]
+        },
+        {
+          "at": "2026-12-21T04:35:25.594Z",
+          "browser": "159.0.4402.55",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "ready": 883.8000000119209,
+          "inputs": 0,
+          "interval": 16.69999998807907,
+          "lag": 3.9000000059604645,
+          "hz": [
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918
+          ]
+        }
+      ]
+    },
+    "touch-controlled": {
+      "pass": true,
+      "rows": [
+        {
+          "at": "2026-12-21T04:26:41.338Z",
+          "browser": "159.0.4402.55",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "ready": 811.2000000029802,
+          "inputs": 0,
+          "interval": 16.599999994039536,
+          "lag": 2.199999988079071,
+          "hz": [
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918
+          ]
+        },
+        {
+          "at": "2026-12-21T04:26:45.399Z",
+          "browser": "159.0.4402.55",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "ready": 914.4000000059605,
+          "inputs": 0,
+          "interval": 16.599999994039536,
+          "lag": 3.7999999970197678,
+          "hz": [
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918
+          ]
+        },
+        {
+          "at": "2026-12-21T04:26:49.405Z",
+          "browser": "159.0.4402.55",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "ready": 868.3999999910593,
+          "inputs": 0,
+          "interval": 16.599999994039536,
+          "lag": 4,
+          "hz": [
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918
+          ]
+        }
+      ]
+    },
+    "touch-dispatch": {
+      "pass": true,
+      "rows": [
+        {
+          "at": "2026-12-21T04:50:06.083Z",
+          "browser": "159.0.4402.55",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "ready": 752.5999999940395,
+          "inputs": 0,
+          "interval": 16.600000008940697,
+          "lag": 2.2000000029802322,
+          "hz": [
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918
+          ]
+        },
+        {
+          "at": "2026-12-21T04:50:09.876Z",
+          "browser": "159.0.4402.55",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "ready": 765.7000000029802,
+          "inputs": 0,
+          "interval": 16.599999994039536,
+          "lag": 4.100000008940697,
+          "hz": [
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918
+          ]
+        },
+        {
+          "at": "2026-12-21T04:50:13.774Z",
+          "browser": "159.0.4402.55",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "ready": 861.4000000059605,
+          "inputs": 0,
+          "interval": 16.5,
+          "lag": 3.300000011920929,
+          "hz": [
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918
+          ]
+        }
+      ]
+    },
+    "touch-probe-1048575": {
+      "pass": false,
+      "rows": [
+        {
+          "at": "2026-12-21T04:25:40.272Z",
+          "browser": "159.0.4402.55",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "ready": 1752.2999999970198,
+          "inputs": 0,
+          "interval": 16.299999997019768,
+          "lag": 9.200000002980232,
+          "hz": [
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918
+          ]
+        },
+        {
+          "at": "2026-12-21T04:25:46.309Z",
+          "browser": "159.0.4402.55",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "ready": 1816.2000000029802,
+          "inputs": 0,
+          "interval": 16.5,
+          "lag": 7.9000000059604645,
+          "hz": [
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918
+          ]
+        },
+        {
+          "at": "2026-12-21T04:25:52.278Z",
+          "browser": "159.0.4402.55",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "ready": 1821.7000000029802,
+          "inputs": 0,
+          "interval": 16.400000005960464,
+          "lag": 6.799999997019768,
+          "hz": [
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918
+          ]
+        }
+      ]
+    },
+    "touch-probe-1365": {
+      "pass": true,
+      "rows": [
+        {
+          "at": "2026-12-21T04:24:11.002Z",
+          "browser": "159.0.4402.55",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "ready": 747.0999999940395,
+          "inputs": 0,
+          "interval": 16.69999998807907,
+          "lag": 2.1000000089406967,
+          "hz": [
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918
+          ]
+        },
+        {
+          "at": "2026-12-21T04:24:15.008Z",
+          "browser": "159.0.4402.55",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "ready": 861.4000000059605,
+          "inputs": 0,
+          "interval": 16.599999994039536,
+          "lag": 3.0999999940395355,
+          "hz": [
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918
+          ]
+        },
+        {
+          "at": "2026-12-21T04:24:19.062Z",
+          "browser": "159.0.4402.55",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "ready": 911.0999999940395,
+          "inputs": 0,
+          "interval": 16.600000008940697,
+          "lag": 2.4000000059604645,
+          "hz": [
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918
+          ]
+        }
+      ]
+    },
+    "touch-probe-4095": {
+      "pass": true,
+      "rows": [
+        {
+          "at": "2026-12-21T04:24:54.393Z",
+          "browser": "159.0.4402.55",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "ready": 748.5,
+          "inputs": 0,
+          "interval": 16.700000002980232,
+          "lag": 2.1000000089406967,
+          "hz": [
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918
+          ]
+        },
+        {
+          "at": "2026-12-21T04:24:58.302Z",
+          "browser": "159.0.4402.55",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "ready": 814.1000000089407,
+          "inputs": 0,
+          "interval": 16.5,
+          "lag": 3.1000000089406967,
+          "hz": [
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918
+          ]
+        },
+        {
+          "at": "2026-12-21T04:25:02.495Z",
+          "browser": "159.0.4402.55",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "ready": 993.2999999970198,
+          "inputs": 0,
+          "interval": 16.69999998807907,
+          "lag": 4.600000008940697,
+          "hz": [
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918,
+            2918
+          ]
+        }
+      ]
+    }
+  },
+  "faultReference": {
+    "approval": "52429e23aacef0035504912a25ad67f985f4ca4810599a6e543e1b940aeea1e7",
+    "source": {
+      "commit": "c0a0898fcc30a8421047599743bec96dcd3916d8",
+      "dirty": true,
+      "lock": "74bc04b895e0b3f9360680c17685c97a4ccd8b5d6985dc93d829cb305443a197",
+      "capabilities": "4cd34976011fdc1b62fe6ec85a10220bc6a93738e70a25acfdbf71f93b76c4d6",
+      "tools": "40cb11d326daf66b9f67b85775e15b6196e94c5b2b27929ed8e27e16b0a6ea6f"
+    },
+    "priorApproval": "7b0b5c8313f56b3fe52cc0ff023a51ada8cc90f62b3681e5e947d19fd1fcf9ee",
+    "priorSource": {
+      "commit": "c0a0898fcc30a8421047599743bec96dcd3916d8",
+      "dirty": false,
+      "lock": "74bc04b895e0b3f9360680c17685c97a4ccd8b5d6985dc93d829cb305443a197",
+      "capabilities": "4cd34976011fdc1b62fe6ec85a10220bc6a93738e70a25acfdbf71f93b76c4d6",
+      "tools": "369889d46a3840a650c54415c3b91862f1411b59481c7eb1e3981dfb273c1596"
+    },
+    "priorFaultQaRun": "review-20261221T024919.041467Z",
+    "priorFaultHash": "d307980986a8e361c8fb3cf0ccfdc79abbfd84447091bc4cfb0ed6f3f1be839c",
+    "priorReviewHash": "434dfa314ad368719a3279f36771bfb6c7d7da18729dc55f4f1207f50089231f",
+    "priorReceiptHash": "1d0db9845b9489fec42b2d649ad069a9c044b0310ab5e76814dd24f88ed49e3f",
+    "referencedChecks": 9,
+    "newExecutions": 0,
+    "detected": 3,
+    "controls": 6,
+    "changedFiles": [
+      "approval.json",
+      "workshop/tools/handoff-register.ts",
+      "workshop/tools/ledger.ts",
+      "workshop/tools/replay-browser.ts",
+      "workshop/workbench/handoff.ts"
+    ],
+    "priorDriver": "20415549186d8e223a502ef209b67bb366822dd2565f23729ab03ec7131481ed",
+    "driver": "df87a47d2de6446ffade97242b878f7d70f5de7246e6d1f62f2fcc92bd27f625",
+    "dualUnchanged": true,
+    "geometryAndMatrixUnchanged": true,
+    "mouseOnly": 9,
+    "zeroOffsetDirectPresses": 21,
+    "reason": "引用正式提交 c0a0898 的独立故障对照。逐个复验原轨迹及首错，九项均为鼠标直接取点且无偏移。移动目标触摸偏移的增量读取、转向余量、帧时钟余量及拒绝计数均不参与九项直接取点。派发代码一致。交接、台账与工作台改动不参与故障运行。玩家包、观测包、数据、矩阵、依赖锁及实际故障路径一致。未新增故障执行，不能抵扣主矩阵和触摸扩展。",
+    "verified": "2026-12-21T04:24:46.965253+00:00"
+  },
+  "early": {
+    "root": ".cache/s47b",
+    "approval": "b004bf3b1c5415e9e4b43daf4632b830d4c0b2219db34c8717fc52262c96aa41",
+    "overlay": {
+      "workshop/H10.md": "b9f577bab5cc6d45f84acab37386a45d5469a3431414a827865e5dae66da3396",
+      "workshop/experiments/h10-author.sh": "c9f79fb8583265b0d234d14cca222df948c7cde2fdce3de689cac66175f13b3e",
+      "workshop/experiments/h10-chain-ledger.mjs": "15c7e2b245afc610275ed5f58485d51a5569e608fac47f2ea1a2d32c7bad8fca",
+      "workshop/experiments/h10-chain-root.mjs": "7913bdd5441d32d954dc9bc76ca184230dc62e548a8dc14f664e63cb4951cbb6",
+      "workshop/experiments/h10-chain.mjs": "8f9e3b2bd8f63a4bc6e1ca23a64bae46046a0d1be004c1a96a06a020b6d1fd72",
+      "workshop/experiments/h10-chain.ps1": "377f501c04d74cecb060f286f041f46b0703935552cba349bee0f8e8e06b0c3b",
+      "workshop/experiments/h10-release.mjs": "1cbb55a43020bd592f7fab7538aaee35bbd521c40d74c43bc9d6a7bf49af233f",
+      "workshop/experiments/h10-retry.mjs": "b73b461eff480a7eb36c98f3fc64104e559d736f75bbb4811070df989c2ff981",
+      "workshop/experiments/touch-window.ps1": "1e703bac5a6de0a60b1fc31c34b67057e647c472328d98d9121dd7196e50a974",
+      "workshop/tools/BATCH-METERING.md": "2f8daac4babfc6de13a2d37159d3da9228a8c60083c82910c67552ccd1fad119",
+      "workshop/tools/HANDOFF.md": "2e1ad34832d591496d186a50fcfcb66b59f446a3887788a467f0baba2aa89ef3",
+      "workshop/tools/handoff-register.ts": "48760558c0084e66fd0a491662d583c4e97acd2a0c2f692ec86ee11d9a770413",
+      "workshop/tools/handoff.test.ts": "966d2bc8228de9ca5b53117e325af0f085426537e8b2ba19553ad4752f95498a",
+      "workshop/tools/ledger-batch.test.ts": "a631b22c2a9920e5613becd5934b08d12937985190e2b8a259548fca8b6d64fe",
+      "workshop/tools/ledger.ts": "e6fdf856e10cd000321582ae9364a7b33dff4b87cd676f877c7404a9416f1341",
+      "workshop/tools/replay-browser.ts": "42479d28c0b696666d2cb61bbd47096dc46daba486c4ea6dd25ae6166013f24c",
+      "workshop/tools/replay-cadence.test.ts": "1507a3db240e2c98d2277f5f7ecefce1e6057665436b29e8e027600dee6d0698",
+      "workshop/workbench/handoff.test.ts": "729c5246b2144cc980d3eb55caef28f56e5848dc8dbb1cff1646a51fe53e1d5b",
+      "workshop/workbench/handoff.ts": "f4ec3f5a5c4695cf84ca3695054526ebb03b311a5a4e22ca50106721711a6d6b"
+    },
+    "controllers": "38e38fdd0c41ed468882a7e13bccf105691ca864825f1520fabf49f2f2cd75cf",
+    "touch": {
+      "approval": "b004bf3b1c5415e9e4b43daf4632b830d4c0b2219db34c8717fc52262c96aa41",
+      "commit": "c0a0898fcc30a8421047599743bec96dcd3916d8",
+      "dirty": true,
+      "observe": "c6f8808000cc3065dfb2a64712a793755592ea12101b52721002563ce5258de2",
+      "qaRun": "extension-20261221T041711.777892Z",
+      "verified": "2026-12-21T04:17:11.777892+00:00",
+      "scope": "s47b 演练候选 L03 触摸稳定性附加 5 × 18 局。独立离线逐条核验原件，不计入批准 41 局。",
+      "result": "未通过",
+      "groups": [
+        {
+          "group": 1,
+          "series": "m1-touch-lX4wj6",
+          "logHash": "1bb0dd1fef48b0d01854f05a563a82c0d24af6a2598ac1d7379bd13eea5d50a0",
+          "indexHash": "74894aaf897fe44713d51be84155fd74d3cf4df21536ef26440ff228e2236dee",
+          "total": 18,
+          "passed": 17
+        },
+        {
+          "group": 2,
+          "series": "m1-touch-ZSNjuu",
+          "logHash": "38b0e365a743aa6b332cf0db82f08958e88d67a47596b33c1089745de686adb8",
+          "indexHash": "9e2d6ab11a5997a6fb5f9a87c35a5ed030bb76950ceca3eb844826fce69109eb",
+          "total": 18,
+          "passed": 18
+        },
+        {
+          "group": 3,
+          "series": "m1-touch-2tv37f",
+          "logHash": "710e6e3387c587d21ca52c417c7df158655108f5dd19fbcd4c1baf73be9592bc",
+          "indexHash": "ce057231658bf7f3237d5b7ab6742538ba6327a68e6bf55a268f8fd0cbcad8ff",
+          "total": 18,
+          "passed": 17
+        },
+        {
+          "group": 4,
+          "series": "m1-touch-jfTlE0",
+          "logHash": "9953582316d924c96d0fd266552f08a46c6987cc45b8e983e07642570afd7c2a",
+          "indexHash": "2fc15487bbc86ff3904b4dd320f108837aef827fc3ef5ac13095fd8282b0d383",
+          "total": 18,
+          "passed": 16
+        },
+        {
+          "group": 5,
+          "series": "m1-touch-esbOLr",
+          "logHash": "fb838f7ba7749b5c639a1f81d6df56e36e68e5e91f49251cde80d5350145c0b4",
+          "indexHash": "2280f4c41cdc108f344daa4c8955efdb88e327c599a94de80dfab26eff4ece80",
+          "total": 18,
+          "passed": 17
+        }
+      ],
+      "total": 90,
+      "passed": 85,
+      "failed": 5,
+      "basePassed": 17,
+      "extraPassed": 68,
+      "ordinary": 45,
+      "ordinaryPassed": 45,
+      "offsetPassed": 40,
+      "offset": 45,
+      "inputsCovered": 342,
+      "distinctTraces": 90,
+      "failureCount": 5,
+      "failures": [
+        {
+          "group": 1,
+          "round": 1,
+          "seed": 44,
+          "offset": 4,
+          "replay": "replay-1797825809632-0guFSr",
+          "traceHash": "b98b8dd41b295f2507c681d048ffa86304621ee6f734cc5ef8c625911a7694b9",
+          "inputs": 0,
+          "sampleTick": null,
+          "receivedTick": null,
+          "method": "no-window",
+          "lead": 0,
+          "selectedToReceiptMs": null,
+          "eventToReceiptMs": null,
+          "firstVisibleHit": null,
+          "actualOffset": null,
+          "finalInputCoveredAt": null,
+          "settlements": 0,
+          "result": "失败",
+          "firstError": "E_OFFSET",
+          "firstHash": "b1ad65180bd284b165c93ab008d52f41dec2b10771b62c4243cc11e095ca0626",
+          "capture": "no-input",
+          "skips": {
+            "window": 44,
+            "cost": 3,
+            "late": 19,
+            "other": 3
+          },
+          "lastDraw": 88,
+          "lastTick": 106,
+          "visibleDrawsSinceReady": 86,
+          "hiddenDrawsSinceReady": 0,
+          "drawStepGaps": {
+            "8": 1,
+            "1": 79,
+            "2": 5
+          },
+          "msSinceReady": 1481.7,
+          "lastSampleDrawAgeMs": 3.5,
+          "frameAgeMs": 7.7,
+          "recentIntervalMs": 17.6,
+          "recentTypicalMs": 3.7,
+          "lastFrameCostMs": 3.8,
+          "lastTypicalCostGate": false
+        },
+        {
+          "group": 3,
+          "round": 3,
+          "seed": 44,
+          "offset": 4,
+          "replay": "replay-1797826073471-qyIN4y",
+          "traceHash": "585323564b74906cc8a8d1277d8d3042298ae614e13be742266b46dd2b81c205",
+          "inputs": 2,
+          "sampleTick": 71,
+          "receivedTick": 73,
+          "method": "post-correction",
+          "lead": 2,
+          "selectedToReceiptMs": 37.4,
+          "eventToReceiptMs": 34.2,
+          "firstVisibleHit": true,
+          "actualOffset": [
+            -0.255829,
+            2.404968
+          ],
+          "finalInputCoveredAt": 64,
+          "settlements": 0,
+          "result": "失败",
+          "firstError": "E_OFFSET",
+          "firstHash": "13e8b771cc6445182335cd52750c9d9392d9c16477b8b1ef66d35c8f6351ba7d",
+          "capture": "covered",
+          "phaseAge": 8,
+          "recentCadenceMs": 17.8,
+          "firstDraw": 61,
+          "projectedSteps": [
+            [
+              -1.494679,
+              1.665011
+            ],
+            [
+              -1.494679,
+              1.665012
+            ],
+            [
+              -1.027135,
+              1.144194
+            ],
+            [
+              2.293606,
+              -0.219138
+            ]
+          ],
+          "predictedCenter": [
+            68.507865,
+            471.857968
+          ],
+          "receivedCenter": [
+            72.763694,
+            469.453001
+          ],
+          "point": [
+            72.507866,
+            471.857971
+          ],
+          "drawsAtAndAfterSample": [
+            71,
+            72,
+            73,
+            74
+          ],
+          "stepChange": true,
+          "actualTicks": 2,
+          "matchedProjectedTick": false,
+          "sampleToEventMs": 3.2
+        },
+        {
+          "group": 4,
+          "round": 2,
+          "seed": 44,
+          "offset": 4,
+          "replay": "replay-1797826146302-AdZF4M",
+          "traceHash": "78981ab47910d01cba1580e1320b47023774d8db4a98d877d8708a36593fbd7b",
+          "inputs": 0,
+          "sampleTick": null,
+          "receivedTick": null,
+          "method": "no-window",
+          "lead": 0,
+          "selectedToReceiptMs": null,
+          "eventToReceiptMs": null,
+          "firstVisibleHit": null,
+          "actualOffset": null,
+          "finalInputCoveredAt": null,
+          "settlements": 0,
+          "result": "失败",
+          "firstError": "E_OFFSET",
+          "firstHash": "0900ac39e961c2749ef2a11d4e5fbe1eb6d1a5560924e11231ec097c7cf065ce",
+          "capture": "no-input",
+          "skips": {
+            "window": 35,
+            "cost": 11,
+            "late": 11,
+            "other": 9
+          },
+          "lastDraw": 86,
+          "lastTick": 102,
+          "visibleDrawsSinceReady": 84,
+          "hiddenDrawsSinceReady": 0,
+          "drawStepGaps": {
+            "5": 1,
+            "1": 74,
+            "0": 1,
+            "2": 6,
+            "3": 1
+          },
+          "msSinceReady": 1477.7,
+          "lastSampleDrawAgeMs": 6.2,
+          "frameAgeMs": 13.7,
+          "recentIntervalMs": 18,
+          "recentTypicalMs": 6.7,
+          "lastFrameCostMs": 6.7,
+          "lastTypicalCostGate": true
+        },
+        {
+          "group": 4,
+          "round": 3,
+          "seed": 44,
+          "offset": 4,
+          "replay": "replay-1797826174972-xjwYkK",
+          "traceHash": "599d17c8065dc693fc68e7ae611ca036ad75b3d0ac55df393e474fde91169d05",
+          "inputs": 0,
+          "sampleTick": null,
+          "receivedTick": null,
+          "method": "no-window",
+          "lead": 0,
+          "selectedToReceiptMs": null,
+          "eventToReceiptMs": null,
+          "firstVisibleHit": null,
+          "actualOffset": null,
+          "finalInputCoveredAt": null,
+          "settlements": 0,
+          "result": "失败",
+          "firstError": "E_OFFSET",
+          "firstHash": "e426a618f24627f1a39e59067f6bfe575837b078d91a3c26bea2d265788f9de4",
+          "capture": "no-input",
+          "skips": {
+            "window": 42,
+            "cost": 3,
+            "late": 10,
+            "other": 14
+          },
+          "lastDraw": 89,
+          "lastTick": 101,
+          "visibleDrawsSinceReady": 87,
+          "hiddenDrawsSinceReady": 0,
+          "drawStepGaps": {
+            "5": 1,
+            "1": 80,
+            "2": 5
+          },
+          "msSinceReady": 1507.7,
+          "lastSampleDrawAgeMs": 4.8,
+          "frameAgeMs": 12.1,
+          "recentIntervalMs": 17.6,
+          "recentTypicalMs": 5.2,
+          "lastFrameCostMs": 6.4,
+          "lastTypicalCostGate": false
+        },
+        {
+          "group": 5,
+          "round": 2,
+          "seed": 44,
+          "offset": 4,
+          "replay": "replay-1797826249484-WLv166",
+          "traceHash": "7b5454e3de9c2dd6e796b23b8d72c02fe8d10d21c2b8585af3e0234a289225c0",
+          "inputs": 0,
+          "sampleTick": null,
+          "receivedTick": null,
+          "method": "no-window",
+          "lead": 0,
+          "selectedToReceiptMs": null,
+          "eventToReceiptMs": null,
+          "firstVisibleHit": null,
+          "actualOffset": null,
+          "finalInputCoveredAt": null,
+          "settlements": 0,
+          "result": "失败",
+          "firstError": "E_OFFSET",
+          "firstHash": "b507b2bc606d2b75ffa9aa5e071d6be614ed19b7c8e5fc5e1cd3f96a74e8cf93",
+          "capture": "no-input",
+          "skips": {
+            "window": 41,
+            "cost": 2,
+            "late": 16,
+            "other": 9
+          },
+          "lastDraw": 87,
+          "lastTick": 100,
+          "visibleDrawsSinceReady": 85,
+          "hiddenDrawsSinceReady": 0,
+          "drawStepGaps": {
+            "5": 1,
+            "1": 77,
+            "2": 6
+          },
+          "msSinceReady": 1481.6,
+          "lastSampleDrawAgeMs": 5.0,
+          "frameAgeMs": 14.0,
+          "recentIntervalMs": 18,
+          "recentTypicalMs": 7.3,
+          "lastFrameCostMs": 7.7,
+          "lastTypicalCostGate": true
+        }
+      ],
+      "seed44Plus4": {
+        "total": 15,
+        "received": 11,
+        "noWindow": 4,
+        "passed": 10,
+        "sampleTicks": [
+          57,
+          58,
+          69,
+          71,
+          78,
+          87
+        ],
+        "reversals": 1,
+        "stepChanges": 1,
+        "elapsedTicks": {
+          "2": 11
+        },
+        "cases": [
+          {
+            "group": 1,
+            "round": 2,
+            "replay": "replay-1797825842307-u4VR3O",
+            "sampleTick": 69,
+            "receivedTick": 71,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.494679,
+                1.665011
+              ],
+              [
+                -1.494679,
+                1.665012
+              ],
+              [
+                -1.494679,
+                1.665011
+              ],
+              [
+                -1.494679,
+                1.665012
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 1,
+            "round": 3,
+            "replay": "replay-1797825873079-1LGVBa",
+            "sampleTick": 57,
+            "receivedTick": 59,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 2,
+            "round": 1,
+            "replay": "replay-1797825915532-ddVkW9",
+            "sampleTick": 78,
+            "receivedTick": 80,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                2.293606,
+                -0.219138
+              ],
+              [
+                2.293606,
+                -0.219138
+              ],
+              [
+                2.293606,
+                -0.219138
+              ],
+              [
+                2.293606,
+                -0.219138
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 2,
+            "round": 2,
+            "replay": "replay-1797825943890-CCPP8H",
+            "sampleTick": 58,
+            "receivedTick": 60,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 2,
+            "round": 3,
+            "replay": "replay-1797825971235-OaTYjV",
+            "sampleTick": 87,
+            "receivedTick": 89,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                2.293606,
+                -0.219142
+              ],
+              [
+                2.293606,
+                -0.21914
+              ],
+              [
+                2.293606,
+                -0.219142
+              ],
+              [
+                2.293606,
+                -0.21914
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 3,
+            "round": 1,
+            "replay": "replay-1797826015759-D1hBRU",
+            "sampleTick": 57,
+            "receivedTick": 59,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 3,
+            "round": 2,
+            "replay": "replay-1797826044617-KtIrek",
+            "sampleTick": 57,
+            "receivedTick": 59,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 3,
+            "round": 3,
+            "replay": "replay-1797826073471-qyIN4y",
+            "sampleTick": 71,
+            "receivedTick": 73,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              -0.255829,
+              2.404968
+            ],
+            "validOffset": false,
+            "projectedSteps": [
+              [
+                -1.494679,
+                1.665011
+              ],
+              [
+                -1.494679,
+                1.665012
+              ],
+              [
+                -1.027135,
+                1.144194
+              ],
+              [
+                2.293606,
+                -0.219138
+              ]
+            ],
+            "directionReversal": true,
+            "velocityChange": true,
+            "sampledAt60": false
+          },
+          {
+            "group": 4,
+            "round": 1,
+            "replay": "replay-1797826116601-5xHqq8",
+            "sampleTick": 58,
+            "receivedTick": 60,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 5,
+            "round": 1,
+            "replay": "replay-1797826219797-HfIFDo",
+            "sampleTick": 58,
+            "receivedTick": 60,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 5,
+            "round": 3,
+            "replay": "replay-1797826279044-kwNnO4",
+            "sampleTick": 69,
+            "receivedTick": 71,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.494679,
+                1.665011
+              ],
+              [
+                -1.494679,
+                1.665012
+              ],
+              [
+                -1.494679,
+                1.665011
+              ],
+              [
+                -1.494679,
+                1.665012
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          }
+        ]
+      },
+      "explanation": "未找到窗口而无实收的局均按失败计入总数，偏移记为空。种子 44 已实收的偏移局逐条核验采样前两步至首按实收时的投影位移，并按两步外推重建发出坐标。相邻位移向量点积小于零记录为反向，向量差长度超过 0.0001 CSS px 记录为步幅或方向变化。这两项只用于说明轨迹，验收仍按实收时偏移判定。",
+      "precision": "偏移判据按实收时中心加指定偏移后以 IEEE 754 binary32 精确比较。actualOffset 为实收坐标减单精度中心，公开值保留六位小数。普通局仅记录实际偏移，不要求精确为零。",
+      "planHash": "311751660a45dc71b933a0abe668e5901115f6d50ba33c87ea209d79956e3ce1",
+      "sourceMethod": "6b94b2bb0e0a7fe9dae38c71bb7ebc267cafd0f5549a64a9c1ef886a282395b3",
+      "methodHash": "b5a2775ee796afd52406d6738c0d9db3c4c704db064edb9d42071c8045f6d9c1",
+      "newBrowserExecutions": 0,
+      "receivedCases": 86,
+      "noWindow": 4,
+      "receiptMismatch": 1,
+      "offsetBySeed": {
+        "42": {
+          "total": 15,
+          "passed": 15,
+          "noWindow": 0,
+          "receiptMismatch": 0
+        },
+        "43": {
+          "total": 15,
+          "passed": 15,
+          "noWindow": 0,
+          "receiptMismatch": 0
+        },
+        "44": {
+          "total": 15,
+          "passed": 10,
+          "noWindow": 4,
+          "receiptMismatch": 1
+        }
+      },
+      "offsetReceivedTicks": {
+        "2": 41
+      },
+      "skipTotals": {
+        "window": 162,
+        "cost": 19,
+        "late": 56,
+        "other": 35
+      },
+      "interpretation": "所有未投递局目标在就绪至最后取样间的每次已记录绘制均可见。skips 为驱动记录的每个移动候选点首个失败门槛，独立核对字段及计数范围并汇总。记录没有逐个候选的内部时钟，不能将计数解释为 CPU 因果。对已投递但偏移不符的局，核验采样前两步、发出坐标、送达时刻和首错覆盖。"
+    },
+    "failure": "ECONNRESET",
+    "hashes": {
+      "chain-accept-121834.log": "7107993015781a524ff77650fb1206fe9ad1171ac646e14326e67b3779365b2d",
+      "chain-prepare-115509.log": "34844897f2531df0a1033f681c9f9d3b3e56952114ace283539e82e139a5b437",
+      "chain-release-121852.log": "640cb0cbe810ea206a32a9766edd2b6f6fad305f5d8f650e9265f9717264b96b",
+      "chain-repair-121201.log": "b92d288a83f147bc19845375fa7437ac7333fa7458587fe554240edfcc9bd366",
+      "chain-replay-120040.log": "cff38ec364e6eea30376b1ebeeb1402bcaa75e38e227fb260988951befd57bd8",
+      "chain-replay-121636.log": "ec0a32dd6458ea3000a5a60d83fbd9e173363e0b3949193dda7cd299f4b5cae9",
+      "chain-return-121137.log": "9dd9a9c9167430e26682a8e67ad4b30c4a87ff34e50af099b4502098943e1ff6",
+      "chain/release/r202-matrix.log": "1087b61abd0726ec0a5a1e15e2edc9cba626dc6d6b55d3c83aa1e0f8baa9263f",
+      "chain/release/r204-matrix.log": "44543c688772365ecf896c3e971743293c960be19373d46c61399beb28a84216",
+      "chain/release/http.json": "bec6fc227202a2e1752af4ccc88b8a2e59c61ce5d31fbc6a4cbeac39783c418c",
+      "touch-controlled/extension.json": "de2fa88a1f72d804fc63b92dc214b28e3e1f71e080da6fc1a87b0dcef670ec08",
+      "chain/gallery-202/qa-public/receipt.json": "76c5da551b585e72e7cce1e1630abbccf7d11acfd0106b7bf057c964d4557b7f",
+      "chain/gallery-204/qa-public/receipt.json": "33d44ce5f1de4626462413753534c231493dd5ef1af8e2715a15d2ec54cc46d9"
+    }
+  },
+  "rawChain": "各组按 index 顺序拼接数组，每项为回放目录名、summary.json、case-1.json、case-1.frames.json 三份文件的 SHA-256，以紧凑 JSON 编码后取 SHA-256。",
+  "jobs": [
+    {
+      "job": "approved",
+      "start": "2026-12-21T13:06:43.7541514+08:00",
+      "finish": "2026-12-21T13:14:41.6338247+08:00",
+      "status": 0,
+      "args": [
+        "--import",
+        "tsx",
+        "tools/workshop.ts",
+        "test",
+        "--all",
+        "--approved",
+        "52429e23aacef0035504912a25ad67f985f4ca4810599a6e543e1b940aeea1e7"
+      ]
+    },
+    {
+      "job": "history",
+      "start": "2026-12-21T13:14:41.6683046+08:00",
+      "finish": "2026-12-21T13:28:14.7316943+08:00",
+      "status": 0,
+      "args": [
+        "--import",
+        "tsx",
+        "tools/workshop.ts",
+        "test",
+        "--all",
+        "--scope",
+        "history"
+      ]
+    },
+    {
+      "job": "lab",
+      "start": "2026-12-21T13:28:14.7441141+08:00",
+      "finish": "2026-12-21T13:29:45.1009533+08:00",
+      "status": 0,
+      "args": [
+        "--import",
+        "tsx",
+        "tools/workshop.ts",
+        "test",
+        "--all",
+        "--scope",
+        "lab"
+      ]
+    },
+    {
+      "job": "gallery",
+      "start": "2026-12-21T13:29:45.1101858+08:00",
+      "finish": "2026-12-21T13:32:02.9841801+08:00",
+      "status": 0,
+      "args": [
+        "--import",
+        "tsx",
+        "tools/workshop.ts",
+        "test",
+        "--all",
+        "--scope",
+        "gallery"
+      ]
+    },
+    {
+      "job": "basics",
+      "start": "2026-12-21T13:32:03.0306030+08:00",
+      "finish": "2026-12-21T13:33:40.5549547+08:00",
+      "status": 0,
+      "args": [
+        "tools/basics.mjs"
+      ]
+    },
+    {
+      "job": "observe",
+      "start": "2026-12-21T13:33:40.5801039+08:00",
+      "finish": "2026-12-21T13:33:55.6798657+08:00",
+      "status": 0,
+      "args": [
+        "tools/observe-check.mjs"
+      ]
+    },
+    {
+      "job": "drag",
+      "start": "2026-12-21T13:33:55.7096982+08:00",
+      "finish": "2026-12-21T13:35:08.6658260+08:00",
+      "status": 0,
+      "args": [
+        "tools/desk-drag.mjs",
+        "--v6"
+      ]
+    },
+    {
+      "job": "restart",
+      "start": "2026-12-21T13:35:08.6782811+08:00",
+      "finish": "2026-12-21T13:35:46.9143247+08:00",
+      "status": 0,
+      "args": [
+        "--import",
+        "tsx",
+        "tools/restart.mjs",
+        "L01@6",
+        "L02@6",
+        "L03@6"
+      ]
+    },
+    {
+      "job": "desk",
+      "start": "2026-12-21T13:35:46.9317584+08:00",
+      "finish": "2026-12-21T13:37:35.4969351+08:00",
+      "status": 0,
+      "args": [
+        "--import",
+        "tsx",
+        "workbench/browser.mjs"
+      ]
+    },
+    {
+      "job": "site",
+      "start": "2026-12-21T13:37:35.5154331+08:00",
+      "finish": "2026-12-21T13:37:39.8422101+08:00",
+      "status": 0,
+      "args": [
+        "tools/site-check.mjs",
+        "../../playable"
+      ]
+    },
+    {
+      "job": "ux",
+      "start": "2026-12-21T13:37:39.8610387+08:00",
+      "finish": "2026-12-21T13:38:18.2488539+08:00",
+      "status": 0,
+      "args": [
+        "experiments/r10-input.mjs"
+      ]
+    }
+  ],
+  "suites": {
+    "approved": {
+      "run": "suite-1797829604281-yvfB6Q",
+      "result": "通过",
+      "count": 41,
+      "passed": 41,
+      "groups": 15,
+      "rawFiles": 213,
+      "byInput": {
+        "mouse": 19,
+        "touch": 22
+      },
+      "byId": {
+        "L01": 13,
+        "L02": 15,
+        "L03": 13
+      },
+      "hashes": {
+        "index.json": "ff5699ef33c72e11a46dd75a2339d4d8e7dba06f4edc68c98290c7e963ab7fd8",
+        "plan.json": "6412a1ebdffdedb6f735b1464e99e8f631362573ec9964d5cd9527c7d303981b",
+        "report.json": "fe4033cbe965f0f7e0b43b1d747585eb3712ec1f7e186eeab9398e5b845fd4fa",
+        "report.md": "b25148d65c1918979be579a2173580ea56133e438ed90c5386e05d5ab6955e9c",
+        "run.tsv": "5387e0a431522d520c8828502cd0ef828a31051f443f5509b3de3fc598309815"
+      }
+    },
+    "history": {
+      "run": "suite-1797830082186-9Z9eMw",
+      "result": "通过",
+      "count": 104,
+      "passed": 104,
+      "groups": 12,
+      "rawFiles": 396,
+      "byInput": {
+        "mouse": 52,
+        "touch": 52
+      },
+      "byId": {
+        "L01": 32,
+        "L02": 40,
+        "L03": 32
+      },
+      "hashes": {
+        "index.json": "63764ad537dc69455ce3682570503d3d01d2722feb343808c75064cb8b6d752f",
+        "plan.json": "5d530671dac86e4840e0e3603cbdd97263654dbdc8dcc16b8b44b67d141ec73b",
+        "report.json": "c4050f792be31d30fdf9f951f0484cc420c8e1d4e34d616479ed3abbad260d7c",
+        "report.md": "b986e6026d341133f9bcf784a10d8b6e3e561cebffbfaf108af9d3b0b3383ecd",
+        "run.tsv": "5e6569d07d3794c46a9ae09d610481774cd6d42251daad473b61ca821d2b27f9"
+      }
+    },
+    "lab": {
+      "run": "suite-1797830895302-NzJjJd",
+      "result": "通过",
+      "count": 18,
+      "passed": 18,
+      "groups": 2,
+      "rawFiles": 66,
+      "byInput": {
+        "mouse": 9,
+        "touch": 9
+      },
+      "byId": {
+        "lab": 18
+      },
+      "hashes": {
+        "index.json": "e7899e5fcd7fd4224d8a0f43068a2dddf8aa61db5b2e2ff698410fa190d63cea",
+        "plan.json": "dec71c3daa639dfef20d361a2e38083beafa39f8efb380789f94d4aa226e8b29",
+        "report.json": "8a1c524c62b2f22e255b6cd0367f3db766271eaf09e7080b40d81152ee4ceebb",
+        "report.md": "b93fbee41b9228bcfd7dbbeaf801192955d0f75bac3a79a9473cd030249c1bce",
+        "run.tsv": "097aef9420ef73eb48fd6026fb75f2efecdf872182295e87dd79f66ec7592218"
+      }
+    },
+    "gallery": {
+      "run": "suite-1797830985631-ouXj1A",
+      "result": "通过",
+      "count": 24,
+      "passed": 24,
+      "groups": 6,
+      "rawFiles": 162,
+      "byInput": {
+        "mouse": 12,
+        "touch": 12
+      },
+      "byId": {
+        "gallery": 24
+      },
+      "hashes": {
+        "index.json": "d576fa33f49e2f607f849a931a3eaf2c125c611c7ff3516d1fe8a910a6f46ffb",
+        "plan.json": "546c9e3797c861ad9bcbe7b453eaef1c1b80ec155b55cafcb31af8a9f95cac70",
+        "report.json": "8fdbfcb2dd2e1788119b3143b02befa72b2863f289f6b2869e9c088aea3c71fc",
+        "report.md": "02593646cbc308feffe8d1d25600e0eacc55862f5e1d16cd8270c834ee964527",
+        "run.tsv": "4dd56cf56d213dc09c3662d6eb4a3c3a399cab715921f183a48fd9e6bad974ed"
+      }
+    }
+  },
+  "qa": {
+    "approval": "52429e23aacef0035504912a25ad67f985f4ca4810599a6e543e1b940aeea1e7",
+    "qaRun": "review-20261221T051839.804656Z",
+    "run": "suite-1797829604281-yvfB6Q",
+    "indexHash": "ff5699ef33c72e11a46dd75a2339d4d8e7dba06f4edc68c98290c7e963ab7fd8",
+    "jobs": 15,
+    "distinctTracesExcludingExecution": 41,
+    "guard": "4f6bcc0a7f0e6632760dfd035f20f60844571cc1885a72c53f3d1d2b285f123a",
+    "receiptHash": "91da6dda313ed002b2ee3c8597ac999263f4a833468815531a064b49dde42f2f",
+    "checks": 41,
+    "positive": 18,
+    "negative": 20,
+    "offset": 3,
+    "maxSettlementDelay": 0,
+    "extra": 9,
+    "extraSource": "fault-reference.json",
+    "faultQaRun": "review-20261221T024919.041467Z",
+    "extraNewExecutions": 0,
+    "extraReferenced": 9,
+    "extraHash": "dba7bfb5d55eced218b91731112f889377548862e38de6f224d937c6a8d320a9",
+    "verified": "2026-12-21T05:21:14.885415+00:00",
+    "planPrepared": "2026-12-21T04:24:48.721037+00:00",
+    "sealed": "2026-12-21T04:24:52.032829+00:00",
+    "runStarted": "2026-12-21T05:06:44.281000+00:00",
+    "encodingNotice": "2026-12-21T04:24:55.820764+00:00",
+    "encodingPinnedBeforeRun": true,
+    "encodingNote": "预封存计划已包含适配代码摘要，单独编码说明亦于本次开跑前生成。",
+    "draws": {
+      "frames": 20247,
+      "draws": 18744,
+      "allDraws": 20324,
+      "crossDraws": 0
+    },
+    "timing": {
+      "checked": 41,
+      "inputs": 2536,
+      "inputsCovered": 2536,
+      "pointerdowns": 230,
+      "withTimedTarget": 226,
+      "l03TimedTouchElapsedTicks": {
+        "2": 8,
+        "3": 2
+      },
+      "selectedToReceiptMedianMs": 36.6000000089407
+    }
+  },
+  "independentReview": {
+    "date": "2026-12-21",
+    "chain": "通过",
+    "overall": "未通过",
+    "blocker": "L03 动态触摸实收迟到，末版偏移 131/135",
+    "gitBlobs": 1313,
+    "primary": [
+      187,
+      187
+    ],
+    "extensions": [
+      82,
+      85,
+      88,
+      89,
+      89
+    ],
+    "extensionTotal": 450,
+    "registeredHashes": [
+      130,
+      13,
+      210
+    ],
+    "authorityEvents": 14,
+    "sourceOverlay": 19,
+    "proposedFiles": 35,
+    "dispatchSetupSha256": "38e38fdd0c41ed468882a7e13bccf105691ca864825f1520fabf49f2f2cd75cf"
+  }
+}
