@@ -117,7 +117,8 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
       // itself a complete measurement over the projection interval, but
       // only trust it after three measured intervals on a fresh line.
       const sinceTurn=turnedAt===undefined?Infinity:data.tick-turnedAt
-      const measuredPair=gap===2&&sinceTurn>=6&&sinceTurn<=10
+      const freshTicks=10
+      const measuredPair=gap===2&&sinceTurn>=6&&sinceTurn<=freshTicks
       const singles=recent.at(-2)?.tick===data.tick-1&&recent.at(-3)?.tick===data.tick-2
       // A long stall is capped by the physics clock and does not establish
       // the phase of the next step. Only use measured two-step corrections.
@@ -138,7 +139,15 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
       // Keep a two-tick safety margin before the end of the last
       // measured run. On a short zigzag a perfect two-frame delivery can
       // otherwise straddle the next turn. No waypoint or seed is consulted.
-      const early=lastRun===undefined||sinceTurn+2<=lastRun-2||sinceTurn>lastRun+2
+      // The first observed turn gives a direction but no measured period.
+      // A single-step render has the same prediction horizon as a double.
+      // On a steady display, wait for a fresh line or sustained uniform
+      // motion. Drifting displays have only short, measured opportunities
+      // after a correction. Preserve that clock gate when no period is known.
+      const early=lastRun===undefined?
+        turnedAt===undefined||drifting&&anchored||sinceTurn<=freshTicks||
+          sinceTurn>=Math.ceil(.75*Math.min(1200,budget)/(1000/60)):
+        sinceTurn+2<=lastRun-2||sinceTurn>lastRun+2
       const inWindow=early&&aligned&&(measuredPair||singles&&(anchored&&age>=2||!drifting&&correction<0))
       // Measure recent render cost rather than relying on one fast outlier.
       const typical=costs.length>=5?[...costs].sort((a,b)=>a-b)[Math.floor(costs.length/2)]:0

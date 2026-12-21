@@ -63,6 +63,21 @@ it('uses a full two-tick interval on an established new line before the next tur
   expect(tick()).toBe(9)
 })
 
+it('does not extrapolate across a second turn when the first usable single draw is late',async()=>{
+  // The first fresh line starts at tick 3. The renderer is congested
+  // until tick 15, one tick before the next turn. No period is known.
+  const tick=render(Array.from({length:24},(_,i)=>i<3?30-i:i<16?26+i:56-i),-1,-1,false,15)
+  const p=await sampleTarget(request)
+  expect(tick()).toBe(19)
+  expect(p.xy).toEqual([35,200])
+})
+it('still acquires sustained straight motion following a single early turn',async()=>{
+  const tick=render(Array.from({length:60},(_,i)=>i<3?30-i:26+i),-1,-1,false,16)
+  const p=await sampleTarget(request)
+  expect(tick()).toBe(48)
+  expect(p.xy).toEqual([76,200])
+})
+
 it('discards the old direction when a two-step draw contains a turn',async()=>{
   const tick=render([60,62,64,63,62,61,62,63,64,65,66,67],-1,6)
   expect((await sampleTarget(request)).xy).toEqual([68,200])
