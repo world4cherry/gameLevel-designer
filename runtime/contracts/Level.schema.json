@@ -1,0 +1,474 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://workshop.invalid/v1/Level.schema.json",
+  "title": "Level",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion","id","revision","seed","scene","objects","zones","winCondition","onWin"],
+  "properties": {
+    "schemaVersion": {"const":1,"default":1},
+    "id": {"$ref":"Solution.schema.json#/definitions/id"},
+    "revision": {"$ref":"Solution.schema.json#/properties/revision"},
+    "seed": {"$ref":"Solution.schema.json#/properties/seed"},
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["template","gravity"],
+      "properties": {
+        "art": {"const":"art@1"},
+        "template": {"enum":["studio@1","railway@1"]},
+        "gravity": {"$ref":"#/definitions/vector"},
+        "title": {"$ref":"#/definitions/short"},
+        "task": {"$ref":"#/definitions/short"},
+        "camera": {"enum":["perspective","orthographic"]},
+        "orbit": {
+          "type":"object","additionalProperties":false,
+          "properties":{
+            "center":{"$ref":"#/definitions/playArea"},
+            "minPitch":{"type":"number","minimum":5,"maximum":89,"default":25},
+            "maxPitch":{"type":"number","minimum":5,"maximum":89,"default":85},
+            "minZoom":{"type":"number","minimum":0.1,"maximum":5,"default":0.75},
+            "maxZoom":{"type":"number","minimum":0.1,"maximum":5,"default":1.8},
+            "yawLimit":{"type":"number","minimum":0,"maximum":180,"default":180}
+          }
+        }
+      }
+    },
+    "objects": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 512,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id","prefab","position","physics"],
+        "if": {"properties":{"physics":{"type":"object","properties":{"type":{"enum":["dynamic","kinematic"]}}}}},
+        "then": {"properties":{"position":{"$ref":"#/definitions/playArea"}}},
+        "properties": {
+          "id": {"$ref":"Solution.schema.json#/definitions/id"},
+          "prefab": {"enum":["ball@1","box@1","rock@1","book@1"]},
+          "tags": {"type":"array","uniqueItems":true,"default":[],"items":{"$ref":"Solution.schema.json#/definitions/id"}},
+          "position": {"$ref":"#/definitions/vector"},
+          "size": {"$ref":"#/definitions/size"},
+          "color": {"type":"string","pattern":"^#[0-9a-fA-F]{6}$","default":"#ff784e"},
+          "physics": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type"],
+            "if": {"required":["collider"]},
+            "then": {"properties":{"parts":false}},
+            "properties": {
+              "type": {"enum":["dynamic","fixed","kinematic"]},
+              "pushable":{"type":"boolean","default":false},
+              "stackSurface":{"type":"boolean","default":false},
+              "material":{"enum":["wood","paper","ceramic","metal","plastic","stone","rubber"]},
+              "mass": {"type":"number","minimum":0.0001,"maximum":1000000,"default":1},
+              "friction": {"type":"number","minimum":0,"maximum":100,"default":0.6},
+              "restitution": {"type":"number","minimum":0,"maximum":1,"default":0.2},
+              "damping": {"type":"number","minimum":0,"maximum":1000,"default":1},
+              "angularDamping": {"type":"number","minimum":0,"maximum":1000},
+              "lockRotation": {"type":"boolean","description":"Defaults to false for pushLift and true for legacy controls."},
+              "translations": {"$ref":"#/definitions/axes"},
+              "rotations": {"$ref":"#/definitions/axes"},
+              "collider": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["shape","size"],
+                "properties": {"shape":{"enum":["box","ball","cylinder"]},"size":{"$ref":"#/definitions/size"}}
+              },
+              "parts": {
+                "type":"array","minItems":1,"maxItems":16,
+                "items":{
+                  "type":"object","additionalProperties":false,"required":["shape","size","offset"],
+                  "properties":{
+                    "shape":{"enum":["box","ball","cylinder"]},
+                    "size":{"$ref":"#/definitions/size"},
+                    "offset":{"$ref":"#/definitions/vector"}
+                  }
+                }
+              }
+            }
+          },
+          "behaviors": {"type":"array","minItems":0,"maxItems":4,"items":{"$ref":"#/definitions/behavior"},"default":[]},
+          "rotation": {"$ref":"#/definitions/vector"}
+        }
+      }
+    },
+    "zones": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id","shape","center","size"],
+        "properties": {
+          "id": {"$ref":"Solution.schema.json#/definitions/id"},
+          "shape": {"const":"box"},
+          "center": {"$ref":"#/definitions/vector"},
+          "size": {"$ref":"#/definitions/size"}
+        }
+      }
+    },
+    "winCondition": {"$ref":"#/definitions/condition"},
+    "onWin": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type"],
+        "properties": {
+          "type": {"const":"showSuccess"},
+          "version": {"$ref":"#/definitions/v"},
+          "message": {"$ref":"#/definitions/short"},
+          "motion": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["target","to","seconds"],
+            "properties": {
+              "target": {"$ref":"#/definitions/id"},
+              "to": {"$ref":"#/definitions/vector"},
+              "finish": {
+                "type":"object","additionalProperties":false,"required":["axis","direction","line"],
+                "properties":{
+                  "axis":{"enum":["x","y","z"]},
+                  "direction":{"enum":[-1,1]},
+                  "line":{"type":"number","minimum":-100,"maximum":100}
+                }
+              },
+              "seconds": {"type":"number","minimum":0.001,"maximum":5}
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "v": {"const":1,"default":1},
+    "vector": {"type":"array","minItems":3,"maxItems":3,"items":{"type":"number","minimum":-10000,"maximum":10000}},
+    "size": {"type":"array","minItems":3,"maxItems":3,"items":{"type":"number","minimum":0.001,"maximum":10000}},
+    "playArea": {
+      "type":"array","minItems":3,"maxItems":3,"additionalItems":false,
+      "items":[
+        {"type":"number","minimum":-4,"maximum":4},
+        {"type":"number","minimum":-3,"maximum":10},
+        {"type":"number","minimum":-3.5,"maximum":3.5}
+      ]
+    },
+    "id": {"$ref":"Solution.schema.json#/definitions/id"},
+    "short": {"type":"string","minLength":1,"maxLength":80,"pattern":"^[^<>\\u0000-\\u001F]+$"},
+    "axes": {"type":"array","minItems":3,"maxItems":3,"items":{"type":"boolean"}},
+    "behavior": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {"type":{"enum":["drag","snap","click","wander"]}},
+      "allOf": [
+        {
+          "if": {"properties":{"type":{"const":"drag"}}},
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type","plane"],
+            "properties": {
+              "type": {},
+              "version": {"$ref":"#/definitions/v"},
+              "plane": {"const":"XZ"},
+              "rail":{"type":"array","minItems":3,"maxItems":3,"additionalItems":false,
+                "items":[{"type":"number","minimum":-4,"maximum":4},{"type":"number","minimum":-4,"maximum":4},{"type":"number","minimum":0.05,"maximum":8}]},
+              "gesture":{"const":"pushLift"},
+              "carryHeight":{"type":"number","minimum":0.05,"maximum":6},
+              "releaseSpeed":{"type":"number","minimum":0,"maximum":5,"default":0},
+              "canPush":{"type":"boolean","default":false},
+              "maxPushForce":{"type":"number","exclusiveMinimum":0,"maximum":500,"default":15},
+              "liftMode":{"enum":["fixed","adaptive","vertical"],"default":"fixed"},
+              "lift": {"type":"number","minimum":0,"maximum":10000}
+            }
+          }
+        },
+        {
+          "if": {"properties":{"type":{"const":"snap"}}},
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type","position","radius"],
+            "properties": {
+              "type": {},
+              "version": {"$ref":"#/definitions/v"},
+              "position": {"$ref":"#/definitions/playArea"},
+              "radius": {"type":"number","minimum":0.001,"maximum":10000},
+              "heightTolerance":{"type":"number","minimum":0,"maximum":13},
+              "aimHeight":{"type":"number","minimum":-3,"maximum":10},
+              "viaTop":{"type":"boolean"},
+              "rotation": {"$ref":"#/definitions/vector"},
+              "lock": {"type":"boolean"}
+            }
+          }
+        },
+        {
+          "if": {"properties":{"type":{"const":"click"}}},
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type","action"],
+            "properties": {"type":{},"version":{"$ref":"#/definitions/v"},"action":{"enum":["toggle","eliminate"]},"initial":{"type":"boolean"}}
+          }
+        },
+        {
+          "if": {"properties":{"type":{"const":"wander"}}},
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type","min","max","speed"],
+            "properties": {
+              "type": {},
+              "version": {"$ref":"#/definitions/v"},
+              "min": {"$ref":"#/definitions/playArea"},
+              "max": {"$ref":"#/definitions/playArea"},
+              "speed": {"type":"number","minimum":0.001,"maximum":100},
+              "lastSpeed": {"type":"number","minimum":0.001,"maximum":100}
+            }
+          }
+        }
+      ]
+    },
+    "comparison": {
+      "type": "object",
+      "required": ["op","value"],
+      "properties": {"op":{"enum":["==","!=","<","<=",">",">=","between","approx"]}},
+      "allOf": [
+        {
+          "if": {"properties":{"op":{"const":"between"}}},
+          "then": {"properties":{"value":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"number"}}}},
+          "else": {"properties":{"value":{"type":"number"}}}
+        },
+        {"if":{"properties":{"op":{"const":"approx"}}},"then":{"required":["tolerance"]},"else":{"properties":{"tolerance":false}}}
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {"enum":["all","any","not","hold","targetsValid","allReleased","still","stack","row","at","angle","compare","eliminated","countInZone","predicate"]}
+      },
+      "allOf": [
+        {
+          "if": {"properties":{"type":{"const":"predicate"}}},
+          "then": {
+            "type":"object","additionalProperties":false,
+            "required":["id","version","target","params"],
+            "properties":{
+              "type":{},"id":{"$ref":"#/definitions/id"},"target":{"$ref":"#/definitions/id"},
+              "version":{"type":"integer","minimum":1,"maximum":2147483647},
+              "params":{"type":"object","propertyNames":{"$ref":"#/definitions/id"},
+                "additionalProperties":{"anyOf":[{"type":"number"},{"type":"boolean"}]}}
+            }
+          }
+        },
+        {
+          "if": {"properties":{"type":{"const":"all"}}},
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type","children"],
+            "properties": {
+              "type": {},
+              "version": {"$ref":"#/definitions/v"},
+              "children": {"type":"array","minItems":1,"maxItems":256,"items":{"$ref":"#/definitions/condition"}}
+            }
+          }
+        },
+        {
+          "if": {"properties":{"type":{"const":"any"}}},
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type","children"],
+            "properties": {
+              "type": {},
+              "version": {"$ref":"#/definitions/v"},
+              "children": {"type":"array","minItems":1,"maxItems":256,"items":{"$ref":"#/definitions/condition"}}
+            }
+          }
+        },
+        {
+          "if": {"properties":{"type":{"const":"not"}}},
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type","child"],
+            "properties": {"type":{},"version":{"$ref":"#/definitions/v"},"child":{"$ref":"#/definitions/condition"}}
+          }
+        },
+        {
+          "if": {"properties":{"type":{"const":"hold"}}},
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type","seconds","child"],
+            "properties": {
+              "type": {},
+              "version": {"$ref":"#/definitions/v"},
+              "seconds": {"type":"number","minimum":0.001,"maximum":3600},
+              "child": {"$ref":"#/definitions/condition"}
+            }
+          }
+        },
+        {
+          "if": {"properties":{"type":{"const":"targetsValid"}}},
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type","tag","requirePresent"],
+            "properties": {"type":{},"version":{"$ref":"#/definitions/v"},"tag":{"$ref":"#/definitions/id"},"requirePresent":{"const":true}}
+          }
+        },
+        {
+          "if": {"properties":{"type":{"const":"allReleased"}}},
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type","tag"],
+            "properties": {"type":{},"version":{"$ref":"#/definitions/v"},"tag":{"$ref":"#/definitions/id"}}
+          }
+        },
+        {
+          "if": {"properties":{"type":{"const":"row"}}},
+          "then": {
+            "additionalProperties":false,
+            "required":["type","tag","centerY","tolerance","angle","maxGap"],
+            "properties":{
+              "type":{}, "version":{"$ref":"#/definitions/v"},
+              "tag":{"$ref":"Solution.schema.json#/definitions/id"},
+              "centerY":{"type":"number","minimum":-3,"maximum":10},
+              "tolerance":{"type":"number","minimum":0,"maximum":1},
+              "angle":{"type":"number","minimum":0,"maximum":45},
+              "maxGap":{"type":"number","minimum":0,"maximum":8},
+              "assist":{"type":"number","minimum":0,"maximum":1}
+            }
+          }
+        },
+        {
+          "if": {"properties":{"type":{"const":"stack"}}},
+          "then": {
+            "type":"object","additionalProperties":false,"required":["type","tag","floor"],
+            "properties":{"type":{},"version":{"$ref":"#/definitions/v"},"tag":{"$ref":"#/definitions/id"},"floor":{"$ref":"#/definitions/id"}}
+          }
+        },
+        {
+          "if": {"properties":{"type":{"const":"still"}}},
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type","tag"],
+            "properties": {
+              "type": {},
+              "version": {"$ref":"#/definitions/v"},
+              "tag": {"$ref":"#/definitions/id"},
+              "linear": {"type":"number","minimum":0,"maximum":10000,"default":0.05},
+              "angular": {"type":"number","minimum":0,"maximum":10000,"default":0.1}
+            }
+          }
+        },
+        {
+          "if": {"properties":{"type":{"const":"at"}}},
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type","target","position","tolerance"],
+            "properties": {
+              "type": {},
+              "version": {"$ref":"#/definitions/v"},
+              "target": {"$ref":"#/definitions/id"},
+              "position": {"$ref":"#/definitions/vector"},
+              "tolerance": {"type":"number","minimum":0,"maximum":10000}
+            }
+          }
+        },
+        {
+          "if": {"properties":{"type":{"const":"angle"}}},
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type","target","axis","value","tolerance"],
+            "properties": {
+              "type": {},
+              "version": {"$ref":"#/definitions/v"},
+              "target": {"$ref":"#/definitions/id"},
+              "axis": {"enum":["x","y","z","up"]},
+              "value": {"type":"number","minimum":-10000,"maximum":10000},
+              "tolerance": {"type":"number","minimum":0,"maximum":180}
+            }
+          }
+        },
+        {
+          "if": {"properties":{"type":{"const":"compare"}}},
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type","target","property","op","value"],
+            "properties": {
+              "type": {},
+              "version": {"$ref":"#/definitions/v"},
+              "target": {"$ref":"#/definitions/id"},
+              "property": {"enum":["x","y","z","speed","angularSpeed","on","alive","locked","dragging"]},
+              "op": {},
+              "value": {},
+              "tolerance": {"type":"number","minimum":0,"maximum":10000}
+            },
+            "allOf": [
+              {
+                "if": {"properties":{"property":{"enum":["x","y","z","speed","angularSpeed"]}}},
+                "then": {"$ref":"#/definitions/comparison"}
+              },
+              {
+                "if": {"properties":{"property":{"enum":["x","y","z"]}}},
+                "then": {"properties":{"op":{"enum":["<","<=",">",">=","between","approx"]}}}
+              },
+              {
+                "if": {"properties":{"property":{"enum":["on","alive","locked","dragging"]}}},
+                "then": {"properties":{"op":{"enum":["==","!="]},"value":{"type":"boolean"},"tolerance":false}}
+              }
+            ]
+          }
+        },
+        {
+          "if": {"properties":{"type":{"const":"eliminated"}}},
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type","tag","op","value"],
+            "properties": {
+              "type": {},
+              "version": {"$ref":"#/definitions/v"},
+              "tag": {"$ref":"#/definitions/id"},
+              "op": {},
+              "value": {},
+              "tolerance": {"type":"number","minimum":0,"maximum":10000}
+            },
+            "allOf": [{"$ref":"#/definitions/comparison"}]
+          }
+        },
+        {
+          "if": {"properties":{"type":{"const":"countInZone"}}},
+          "then": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type","tag","zone","op","value"],
+            "properties": {
+              "type": {},
+              "version": {"$ref":"#/definitions/v"},
+              "tag": {"$ref":"#/definitions/id"},
+              "zone": {"$ref":"#/definitions/id"},
+              "op": {},
+              "value": {},
+              "tolerance": {"type":"number","minimum":0,"maximum":10000}
+            },
+            "allOf": [{"$ref":"#/definitions/comparison"}]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "$id":"https://workshop.invalid/v1/Capability.schema.json",
+  "title":"Capability",
+  "type":"object","additionalProperties":false,
+  "required":["schemaVersion","id","version","category","description","requires","conflicts","parameters","states","events","source","license"],
+  "properties":{
+    "schemaVersion":{"const":1,"default":1},
+    "id":{"$ref":"Solution.schema.json#/definitions/id"},
+    "version":{"type":"integer","minimum":1,"maximum":2147483647,"default":1},
+    "category":{"enum":["scene","object","material","behavior","interaction","rule","feedback"]},
+    "description":{"$ref":"#/definitions/text"},
+    "requires":{"$ref":"#/definitions/refs"},"conflicts":{"$ref":"#/definitions/refs"},
+    "parameters":{"type":"object","propertyNames":{"$ref":"Solution.schema.json#/definitions/id"},"additionalProperties":{
+      "type":"object","additionalProperties":false,"required":["type","unit","default","range"],
+      "properties":{
+        "type":{"enum":["number","boolean","string","vec3","id","tag","condition","conditions","axes","collider","colliders","motion","comparisonValue","orbit"]},
+        "unit":{"type":"string"},"default":{},"range":{"$ref":"#/definitions/text"}
+      }
+    }},
+    "states":{"$ref":"#/definitions/names"},"events":{"$ref":"#/definitions/names"},
+    "source":{"$ref":"#/definitions/text"},"license":{"$ref":"#/definitions/text"},
+    "geometry":{
+      "type":"object","additionalProperties":false,"required":["size","origin","collider"],
+      "properties":{"size":{"$ref":"Level.schema.json#/definitions/size"},"origin":{"const":"center"},"collider":{"enum":["ball","box"]}}
+    }
+  },
+  "if":{"properties":{"category":{"const":"object"}}},"then":{"required":["geometry"]},
+  "definitions":{
+    "text":{"type":"string","pattern":"\\S"},
+    "refs":{"type":"array","uniqueItems":true,"items":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}@[1-9][0-9]*$"}},
+    "names":{"type":"array","uniqueItems":true,"items":{"$ref":"Solution.schema.json#/definitions/id"}}
+  }
+}

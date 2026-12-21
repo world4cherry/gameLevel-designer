@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "scope": "local",
+  "players": {
+    "release": "96ecc169c08d02b85bcfbc72e274f08ff4315c8ce4e4f97d773d4d48cde0e87e",
+    "observe": "ff3f1a3e11971b1f0472ac2f5cac8ab4af4d8764e21edc8f69f6b87da8a7d0e4"
+  },
+  "budget": {}
+}
