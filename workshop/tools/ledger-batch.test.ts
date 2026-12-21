@@ -111,3 +111,30 @@ it('requires a new revision for checks after a return or acceptance',()=>{
     expect(()=>summarizeBatch(data)).toThrow('E_REVISION /closed')
   }
 })
+
+it('keeps technical refusals out of human returns and measures from initial assignment',()=>{
+  const data=sample(),first=data.tasks[0]
+  const refusal={type:'reject' as const,attempt:'reject-a',at:first.events[2].at,proof:'受理凭据',reason:'证据缺项'}
+  data.tasks=[{...first,events:[first.events[0],first.events[1],refusal]}]
+  data.fullAttempts=data.fullAttempts.slice(0,2)
+  const pending=summarizeBatch(data)
+  expect(pending.records[0].milestones[0].timeline.at(-1)).toMatchObject({type:'reject',elapsedMs:360000})
+  expect(pending.records[0].pendingRetry).toBe('reject-a')
+  expect(pending.firstReview.evaluated).toBe(0)
+  expect(pending.elapsed.submitted).toBe(0)
+  const next={...first,received:first.events[3].at,revision:2,retryOf:refusal.attempt,
+    events:[{...first.events[1],at:'2026-12-20T01:08:00Z',attempt:'repeat',repairOf:'reject-a'},
+      {...first.events[2],at:'2026-12-20T01:09:00Z'}]}
+  data.tasks.push(next)
+  data.fullAttempts.push('repeat')
+  expect(summarizeBatch(data)).toMatchObject({averageReturns:null,elapsed:{medianMs:540000},
+    records:[{pendingRetry:null,refusals:[{revision:1,attempt:'reject-a'}]}]})
+  for(const patch of [{task:'其他任务'},{retryOf:undefined},{retryOf:'other'}]){
+    data.tasks[1]={...next,...patch}
+    expect(()=>summarizeBatch(data)).toThrow('E_RETRY')
+  }
+  data.tasks[1]={...next,events:next.events.slice(1)}
+  expect(()=>summarizeBatch(data)).toThrow('E_FULL')
+  data.tasks[1]={...next,events:[...next.events,{...refusal,attempt:'late',at:next.events[1].at}]}
+  expect(()=>summarizeBatch(data)).toThrow('E_REFUSAL')
+})

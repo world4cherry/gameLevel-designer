@@ -90,13 +90,13 @@ export function summarize(tasks:Task[]){
     elapsed:{submitted:n,pending:rows.length-n,medianMs:n?(times[Math.floor((n-1)/2)]+times[Math.floor(n/2)])/2:null}}
 }
 type EvidenceEvent = Omit<Event,'type'> & {
-  type:Event['type']|'playable'|'independent'|'manual',proof:string,inputProof?:string,
+  type:Event['type']|'playable'|'independent'|'manual'|'reject',proof:string,inputProof?:string,
   repairOf?:string,independenceProof?:string,
   draftHash?:string,visibleAt?:string,readyAt?:string,inputAt?:string,
   actor?:string,action?:'clarify'|'feedback'|'edit',detail?:string
 }
 type Revision = Omit<Task,'events'|'costs'> & {
-  revision:number,events:EvidenceEvent[],
+  revision:number,events:EvidenceEvent[],retryOf?:string,
   costs?:Task['costs'] & {proof?:string}
 }
 export type BatchLedger = {
@@ -129,10 +129,16 @@ export function summarizeBatch(batch:BatchLedger){
     let category:Task['category'],playableMs:number|undefined,returnAt:number|undefined
     const repairs:number[]=[],events:Event[]=[],charges=[]
     const milestones=[]
+    // A technical refusal closes an attempt before the first accepted
+    // delivery. Its successor continues the same task, never a human round.
+    const refusals:{revision:number,task:string,attempt:string,proof:string,at:string,reason:string}[]=[]
+    let retry:typeof refusals[number]|undefined
     const corrections=[]
     let trigger:string|undefined,assisted=false
     for(const v of versions){
       if(v.revision<=revision||time(v.received)<latest||waiting||accepted)throw Error('E_REVISION /'+id)
+      if(v.retryOf!==retry?.attempt||retry&&v.task!==retry.task)throw Error('E_RETRY /'+id)
+      retry=undefined
       latest=time(v.received)
       revision=v.revision
       submitted=false
@@ -149,6 +155,15 @@ export function summarizeBatch(batch:BatchLedger){
         if(e.type==='intervention'&&e.rescue)assisted=true
         if(e.type!=='full'&&(e.repairOf!==undefined||e.independenceProof!==undefined))
           throw Error('E_REPAIR /full')
+        timeline.push({...e,elapsedMs:latest-start})
+        if(e.type==='reject'){
+          if(waiting||submitted||!nonempty(e.reason))throw Error('E_REFUSAL /'+e.attempt)
+          retry={revision,task:v.task,attempt:e.attempt,proof:e.proof,at:e.at,reason:e.reason!}
+          refusals.push(retry)
+          trigger=e.attempt
+          closed=true
+          continue
+        }
         if(e.type==='return')trigger=e.attempt
         if(e.type==='full'){
           if(e.repairOf!==undefined&&(!nonempty(e.repairOf)||trigger!==e.repairOf))
@@ -161,7 +176,6 @@ export function summarizeBatch(batch:BatchLedger){
             passed:e.exit===0,independenceProof:e.independenceProof})
           trigger=e.exit===0?undefined:e.attempt
         }
-        timeline.push({...e,elapsedMs:latest-start})
         if(e.type==='draft')activeDraft=e.exit===0?e.draftHash:undefined
         if(e.type==='independent'||e.type==='manual'){
           if(!submitted||!waiting||manual)throw Error('E_MILESTONE /'+e.attempt)
@@ -212,7 +226,7 @@ export function summarizeBatch(batch:BatchLedger){
       // older revision can never satisfy a newer revision's submit event.
       taskRow({...v,events:local})
       events.push(...local)
-      milestones.push({revision,task:v.task,received:v.received,timeline})
+      milestones.push({revision,task:v.task,retryOf:v.retryOf,received:v.received,timeline})
       const costs=v.costs
       if(costs!==undefined&&(!costs||typeof costs!=='object'||Array.isArray(costs)))throw Error('E_COST /costs')
       const withProof=nonempty(costs?.proof)?costs:undefined
@@ -238,7 +252,7 @@ export function summarizeBatch(batch:BatchLedger){
     const repairChecks={autonomous:autonomous.length,passed:autonomous.filter(c=>c.passed).length,
       assisted:corrections.filter(c=>c.status==='人工介入').length,
       unknown:corrections.filter(c=>c.status==='未知').length,attempts:corrections}
-    records.push({id,repairChecks,revisions:versions.map(v=>v.revision),playableMs:playableMs??null,repairs,milestones,
+    records.push({id,repairChecks,refusals,pendingRetry:retry?.attempt??null,revisions:versions.map(v=>v.revision),playableMs:playableMs??null,repairs,milestones,
       full:checks.length,passed:checks.filter(e=>!e.exit).length,charges})
     merged.push({id,task:initial.task,received:initial.received,author:initial.author,category,events,
       reused:[...new Set(versions.flatMap(v=>v.reused))],added:[...new Set(versions.flatMap(v=>v.added))]})
