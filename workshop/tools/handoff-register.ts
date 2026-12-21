@@ -14,7 +14,7 @@ type Change=
   |{type:'reject',refusal:string}
   |{type:'receive',receipt:Receipt}
 type Event=Change&{taskHash:string,previous:string|null,at:string}
-type RecordState={task:HandoffTask,kitHash?:string,revoked?:boolean,refusal?:string,receipt?:Receipt,failures:Failure[]}
+type RecordState={task:HandoffTask,kitHash?:string,boundAt?:string,revoked?:boolean,refusal?:string,receipt?:Receipt,failures:Failure[]}
 
 function check(valid:unknown,path:string):asserts valid{
   if(!valid)throw Error('E_AUTH /'+path)
@@ -83,6 +83,7 @@ function register(root:string,create=false){
         case 'bind':
           check(!current.kitHash&&digest(e.kitHash),'register/kit')
           current.kitHash=e.kitHash
+          current.boundAt=e.at
           break
         case 'revoke':current.revoked=true;break
         case 'failure':
@@ -193,6 +194,14 @@ export function issueTask(root:string,task:HandoffTask,parentProof?:ParentProof|
 export function authorizeTask(root:string,task:HandoffTask,kitHash?:string){
   register(root).active(task,kitHash)
   return taskHash(task)
+}
+// Intake deliberately permits idempotent retransmission. A pre-author review
+// must instead precede *every* intake attempt for this exact assignment.
+export function beforeAuthor(root:string,task:HandoffTask,kitHash:string){
+  const state=register(root).active(task,kitHash)
+  check(state.boundAt&&Number.isFinite(Date.parse(state.boundAt)),'unbound')
+  check(!state.receipt&&!state.failures.length,'already-attempted')
+  return state.boundAt
 }
 export function bindKit(root:string,task:HandoffTask,kitHash:string){
   check(digest(kitHash),'kit')
