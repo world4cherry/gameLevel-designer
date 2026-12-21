@@ -1,6 +1,5 @@
 // Explicit destination selects the offline R10 rehearsal. Never copy a source
 // tree, a generated example, editable outputs or local browser profiles.
-import {buildSync} from 'esbuild'
 import {execFileSync} from 'node:child_process'
 import {cpSync,lstatSync,mkdirSync,readFileSync,realpathSync,readdirSync,renameSync,writeFileSync} from 'node:fs'
 import {dirname,resolve} from 'node:path'
@@ -15,6 +14,7 @@ assert(target&&(isTask?(extra.length===2||extra.length===3):!extra.length),
 const root=resolve(target)
 assert(realpathSync(dirname(root))===dirname(root),'E_PATH /destination parent')
 const read=file=>JSON.parse(regular(resolve(file)).toString('utf8').replace(/^\uFEFF/,''))
+const {compileTools,schemas,verifyAuthorMaterials}=await tsImport('./kit-materials.ts',import.meta.url)
 const protocol=isTask?await tsImport('./handoff.ts',import.meta.url):null
 const authority=isTask?await tsImport('./handoff-register.ts',import.meta.url):null
 const [registry,taskFile,parentDir]=extra
@@ -64,10 +64,11 @@ else{
   writeFileSync(resolve(root,'DELIVERY.md'),
     section('#','签发任务包另有')+'\n\n'+section('## 操作员','## 兼容旧版')+section('## 每次提交'),{flag:'wx'})
 }
-for(const name of ['registry.json',...readdirSync('contracts').filter(x=>x.endsWith('.schema.json'))])
+for(const name of ['registry.json',...(task?schemas:readdirSync('contracts').filter(x=>x.endsWith('.schema.json')))])
   copy('contracts/'+name,'contracts/'+name)
 const pins=JSON.parse(readFileSync('tools/intake-pins.json'))
-for(const name of [...Object.keys(pins),'plan.json','choose.mjs'])
+// The E03 example plan contains sample-specific bindings and positions.
+for(const name of [...Object.keys(pins),...(task?[]:['plan.json']),'choose.mjs'])
   copy(catalog+'/'+name,'catalog/'+name)
 const assets=JSON.parse(readFileSync(catalog+'/assets.json')).assets
 for(const hash of new Set(assets.map(row=>row.sha256)))
@@ -93,9 +94,7 @@ const origin={commit:git('rev-parse','HEAD'),dirty:!!git('status','--porcelain',
   !git('ls-files','index.html')}
 save('public/origin.json',origin)
 save('package.json',{name:'workshop-operator',version:JSON.parse(readFileSync('package.json')).version,type:'module',private:true})
-buildSync({entryPoints:['contracts/author.ts','contracts/cli.ts','tools/compose.ts','tools/kit.ts','tools/replay.ts'],
-  outbase:'.',outdir:root,bundle:true,platform:'node',format:'esm',target:'node24',external:['playwright'],
-  outExtension:{'.js':'.mjs'},banner:{js:"import {createRequire} from 'node:module';const require=createRequire(import.meta.url)"}})
+for(const [name,data] of compileTools(root))writeFileSync(resolve(root,name),data,{flag:'wx'})
 function manifest(directory,out){
   return execFileSync(process.execPath,['tools/hash.mjs',directory,resolve(root,out)],
     {env:{...process.env,CHECK:'0'},encoding:'utf8'}).split(' ')[0]
@@ -113,6 +112,9 @@ const digest=manifest(root,pending)
 const list=readFileSync(resolve(root,pending))
 const installation=list.length+list.toString().trimEnd().split('\n').reduce((n,row)=>n+Number(row.split('\t')[1]),0)
 deliveryUsage([],installation,budget)
-if(task)authority.bindKit(registry,task,digest)
+if(task){
+  verifyAuthorMaterials(root,task,digest,'public.tsv.pending')
+  authority.bindKit(registry,task,digest)
+}
 renameSync(resolve(root,pending),resolve(root,'public.tsv'))
 console.log(JSON.stringify({root,digest,origin,players,audit,installation,budget},null,2))

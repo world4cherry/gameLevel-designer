@@ -56,7 +56,7 @@ export function inventory(kit,issued){
   const time=Date.now()
   if(!(Date.parse(task.issuedAt)<=time&&time<Date.parse(task.expiresAt)))
     throw Error('E_EXPIRED /task.json request a current assignment')
-  if(rows.some(n=>n.startsWith('sources/')||(!task.parent&&n.startsWith('parent/'))))
+  if(rows.some(n=>n==='catalog/plan.json'||n.startsWith('sources/')||(!task.parent&&n.startsWith('parent/'))))
     throw Error('E_SCOPE unexpected source material')
   return {hash,installation,scope:meta.scope,task}
 }

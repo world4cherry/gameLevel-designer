@@ -10,7 +10,7 @@ const sha=(b:string|Buffer)=>createHash('sha256').update(b).digest('hex')
 afterEach(()=>{for(const root of roots.splice(0))rmSync(root,{recursive:true,force:true})})
 
 // Tiny fake command handler for testing the shipped entry in isolation.
-function fixture(opts:{version?:number,role?:string,expired?:boolean,scope?:string,leak?:boolean}={}){
+function fixture(opts:{version?:number,role?:string,expired?:boolean,scope?:string,leak?:boolean,plan?:boolean}={}){
   const root=mkdtempSync(resolve(tmpdir(),'交付 3.2-'))
   roots.push(root)
   const kit=resolve(root,'只读 目录'),cwd=resolve(root,'工作 区')
@@ -31,9 +31,13 @@ function fixture(opts:{version?:number,role?:string,expired?:boolean,scope?:stri
     mkdirSync(resolve(kit,'sources'))
     writeFileSync(resolve(kit,'sources/test'),'sample')
   }
+  if(opts.plan){
+    mkdirSync(resolve(kit,'catalog'))
+    writeFileSync(resolve(kit,'catalog/plan.json'),'{}')
+  }
   writeFileSync(resolve(kit,'tools/kit.mjs'),"console.log('handler')\n")
   const names=readdirSync(kit,{recursive:true,encoding:'utf8'})
-    .map(n=>n.replaceAll('\\','/')).filter(n=>!['tools','sources'].includes(n)).sort()
+    .map(n=>n.replaceAll('\\','/')).filter(n=>!['tools','sources','catalog'].includes(n)).sort()
   const list=names.map(n=>{
     const file=readFileSync(resolve(kit,n))
     return [sha(file),file.length,n].join('\t')+'\n'
@@ -69,7 +73,7 @@ it('admits a fresh root with spaces and captures only tool assurance',()=>{
     .toMatchObject({assurance:'tool-only',independence:'blocked'})
 })
 it('admits E03 samples only under the matching profile',()=>{
-  const legacy=fixture({scope:'E03',leak:true})
+  const legacy=fixture({scope:'E03',leak:true,plan:true})
   expect(legacy.run(['source','lab@1']).status).toBe(0)
   expect(legacy.run(['init']).status).not.toBe(0)
   expect(legacy.run(['diagnose','lab@1']).stderr).toContain('E_SCOPE')
@@ -84,6 +88,7 @@ it('rejects expired assignments, unsupported versions, role confusion and leaked
   expect(fixture({version:3}).launch('init').stderr).toContain('E_VERSION')
   expect(fixture({role:'QA'}).launch('init').stderr).toContain('E_VERSION')
   expect(fixture({leak:true}).launch('init').stderr).toContain('E_SCOPE')
+  expect(fixture({plan:true}).launch('init').stderr).toContain('E_SCOPE')
 })
 it('rejects missing, changed and unrelated inputs before starting the handler',()=>{
   const kit=fixture()
