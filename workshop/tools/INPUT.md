@@ -1,37 +1,23 @@
 # 编写解法、反例和核对实收输入
 
-在任务目录的 `level.json` 旁放置 `solution.json` 和 `acceptance.json`，两者的 `schemaVersion` 为 1，`levelId`、`revision`、`seed` 与 `level.json` 一致。字段约束见作者包的 `contracts/Solution.schema.json` 和 `contracts/Acceptance.schema.json`。下面只演示语法，示例 ID、坐标及原始值须按自己的场景填写。
+在任务目录的 `level.json` 旁放置 `solution.json` 和 `acceptance.json`，两者的 `schemaVersion` 为 1，`levelId`、`revision`、`seed` 与 `level.json` 一致。字段约束见作者包的 `contracts/Solution.schema.json` 和 `contracts/Acceptance.schema.json`。作者独立选择操作、取点、时间和反例条件。下文只说明数据类型及核对方法。
 
 ## 先选定位方式
 
 | 同一步只能选一种 | 适用情况与核对方法 |
 |---|---|
-| `"target":"piece"` | 取当前渲染的对象中心。按下时必须可见且真实命中该 ID，前景遮挡会导致失败。移动目标每次重新取样，轻点可能根据近期位移提前瞄准，仍看按下和松手时实际命中的对象。 |
-| `"x":120,"y":240` | 按屏幕左上角为原点，向右、向下为正，单位为 CSS px。用于点空白、误触或指定遮挡位置。双端不自动换算，所以要分别核对。 |
-| `"world":[1,0.5,-1]` | 依次为场景 X、Y、Z，Y 为高度。用该步当前绘制的相机投影，转过镜头后重新计算。XZ 平面拖动应考虑物体中心及搬运高度。深度超出裁剪范围、相机后方、无效数值和视口外点会失败。投影点不能证明命中或到位。 |
-| `"repeat":true` | 只给 `click` 使用。按最近一次 `click` 或 `down` 的按下位置再点一次，保留当时的偏移，不追随物体、镜头或松手点。不能作为首次按下，也不能用于拖动步骤。 |
+| `target` 对象 ID | 取当前渲染的对象中心。按下时必须可见且真实命中该 ID，前景遮挡会导致失败。移动目标每次重新取样，轻点可能根据近期位移提前瞄准，仍看按下和松手时实际命中的对象。 |
+| `x`、`y` 两个数值 | 按屏幕左上角为原点，向右、向下为正，单位为 CSS px。用于点空白、误触或指定遮挡位置。双端不自动换算，所以要分别核对。 |
+| `world` 三元数值数组，每轴 −30 至 30 米 | 依次为场景 X、Y、Z，Y 为高度。用该步当前绘制的相机投影，转过镜头后重新计算。XZ 平面拖动应考虑物体中心及搬运高度。深度超出裁剪范围、相机后方、无效数值和视口外点会失败。投影点不能证明命中或到位。 |
+| `repeat` 布尔值 true | 只给 `click` 使用。按最近一次 `click` 或 `down` 的按下位置再点一次，保留当时的偏移，不追随物体、镜头或松手点。不能作为首次按下，也不能用于拖动步骤。 |
 
 屏幕点必须满足 `0 ≤ x < 宽度`、`0 ≤ y < 高度`。瞄准中心没有扩大热区的效果。独立偏移局首个按下须指定对象，按实收时可见中心横向 +4、纵向 +0 CSS px 做单精度精确比较。普通命中不能抵作偏移通过。
 
 ## 让动作完整发生
 
-每步显式写 `type`、`durationMs` 和 `timeoutMs`，时间为整数毫秒。解法在顶层另写整局 `timeoutMs` 与 `steps`。单步预算要计入取样、派发和浏览器回执，整局还包括等待及最后的成功呈现。超时即失败。一次轻点可写成
+每步显式写 `type`、`durationMs` 和 `timeoutMs`，时间为整数毫秒。解法在顶层另写整局 `timeoutMs` 与 `steps`。单步预算要计入取样、派发和浏览器回执，整局还包括等待及最后的成功呈现。超时即失败。`durationMs` 范围 0–3,600,000，`timeoutMs` 范围 1–3,600,000。正解的 `steps` 为 1–4,096 项。
 
-```json
-{"type":"click","target":"piece","durationMs":0,"timeoutMs":1800}
-```
-
-`click` 在同一点按下、保持、松手。拖动从 `down` 开始，可连续写多段 `move`，最后写 `up`。下面的数组演示长按后搬运，终点需要按自己场景的高度和镜头确定。
-
-```json
-[
-  {"type":"down","target":"piece","durationMs":760,"timeoutMs":2200},
-  {"type":"move","world":[0,0.5,0],"durationMs":450,"timeoutMs":1800},
-  {"type":"move","world":[1,0.5,-1],"durationMs":450,"timeoutMs":1800},
-  {"type":"up","world":[1,0.5,-1],"durationMs":0,"timeoutMs":1200},
-  {"type":"wait","durationMs":200,"timeoutMs":800}
-]
-```
+`click` 在同一点按下、保持、松手。一次拖动由 `down` 开始，按需要使用 `move`，以 `up` 结束。每个非等待动作选择上表一种定位方法。
 
 对启用了 `pushLift` 的物件，立即推动用 `down` 持续 0 ms 后紧接移动。长按拿起要给 500 ms 长按和 150 ms 提起留时间，检查实际手势、物理步和松手后的惯性。每段移动派发十次插值。整次拖动实收须有至少 5 个不同的中间点且持续至少 250 ms，起终点不计入中间点。请留出调度余量。若松手位置不同，驱动会先移动到新点。鼠标通过浏览器鼠标接口输入，触摸每次只用一指，连续手势之间的指针编号可变。
 
@@ -39,22 +25,9 @@
 
 ## 为每种禁止结果写反例
 
-在 `acceptance.json` 的 `cases` 中逐项列出任务指定的唯一 ID，使用 `source: "author"` 和 `initial: "reset"`。例如下列单个用例检查重复点击同一点后，指定开关应恢复关闭，整局禁止结算。只有目标确实在原处且两次操作均生效时，这一反例才支持该解释，需对照两次实收和物理事件。
+在 `acceptance.json` 的 `cases` 中逐项列出任务指定的唯一 ID，使用 `source: "author"` 和 `initial: "reset"`。每项还要填 `steps`（0–4,096 步）、`observeMs`（1–3,600,000 毫秒）、`expected`（含 `raw`、`tolerance`、`settlements` 三项）。计划中的 ID 仅作索引。作者自行确定要防止的结果，并选择能够复现风险的输入、证据和观察窗口。
 
-```json
-{
-  "id":"same-position",
-  "source":"author",
-  "initial":"reset",
-  "steps":[
-    {"type":"click","target":"switch","durationMs":30,"timeoutMs":1400},
-    {"type":"click","repeat":true,"durationMs":30,"timeoutMs":1400}
-  ],
-  "observeMs":600,
-  "expected":{"settlements":0,"raw":{"objects/switch/on":false},"tolerance":0}
-}
-```
-
+- `raw` 是非空对象。键为末个物理帧上的标量路径，不加开头斜杠。例如 `objects/<ID>/position/<轴下标>`、`objects/<ID>/alive`、`objects/<ID>/velocity/<轴下标>`。值填有限数或布尔值。`tolerance` 为非负数。
 - 在用例 ID、动作和 `expected.raw` 中明确涉及对象及判据。对象路径按 ID 取值，点号属于 ID，数组从 0 编号。数值用绝对误差 `tolerance`，布尔值精确比较。缺值、类型不符、引用错误或超差均失败。选择能区分预期错误和完全没操作的量。
 - `settlements: 0` 禁止整条轨迹发生结算。`observeMs` 从全部步骤完成后开始，至少 1 ms，末帧核对原始值，最后输入须进入后续物理步。末帧断言本身不保证中间每一帧都符合。纯等待可用空数组，验证未松手可以故意结束在按住状态。计划内的动作不得省略，输入失败或等待超时不能抵作反例通过。
 
@@ -62,7 +35,7 @@
 
 按交付说明在写区执行 `node $run check $key $taskId`。先 1280×720 鼠标，再 390×844 单指触摸，每端按冻结的 `cases` 数组顺序跑全部反例，再跑一轮标准解法，每局重开页面。任务负例清单核对成员，排序后的清单只用于盘点。360×800、430×932 另看布局。集成者按批准范围另跑完整矩阵，独立 QA 单独执行。E03 旧演练专用的双端 390×844 不适用于本任务。
 
-失败先查 `selfcheck/<尝试号>/replay.json` 的首行目录，再查 `summary.json` 对应序号。对照 `case-N.json` 的设备、种子、预期和实测，以及 `case-N.frames.json` 的 `dispatch` 派发、`input` 实收、`draws` 绘制、`timing` 瞄准记录、`frames` 物理事件。新轨迹的 `timeline` 每步一项，最后一项为观察或等待成功的时段。`draw` 指向世界点取样的绘制序号。驱动时间与浏览器时间分别比较。保留首次失败及全部重跑证据，不拼接不同运行。
+失败先查 `selfcheck/<尝试号>/replay.json` 中 `stdout` 第一行的目录，再查 `summary.json` 对应序号。对照 `case-N.json` 的设备、种子、预期和实测，以及 `case-N.frames.json` 的 `dispatch` 派发、`input` 实收、`draws` 绘制、`timing` 瞄准记录、`frames` 物理事件。新轨迹的 `timeline` 每步一项，最后一项为观察或等待成功的时段。`draw` 指向世界点取样的绘制序号。驱动时间与浏览器时间分别比较。保留首次失败及全部重跑证据，不拼接不同运行。
 
 即使没有任何输入，反例也在观察窗起点记录物理步。结束时物理步必须前进，仅宿主等待计时完成不足以证明反例。正解需要成功页末条记录与首个结算步一致。
 

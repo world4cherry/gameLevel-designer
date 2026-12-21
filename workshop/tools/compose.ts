@@ -3,6 +3,7 @@ import {join,resolve} from 'node:path'
 import {createHash} from 'node:crypto'
 import {validate} from '../contracts/validate'
 import {validateArt} from '../contracts/art'
+import {composeDraft} from './kit-compose'
 const json=(p:string)=>JSON.parse(readFileSync(p,'utf8').replace(/^\uFEFF/,''))
 const [dir,mode,...extra]=process.argv.slice(2)
 if(!dir||mode && mode!=='--check'||extra.length)throw Error('tsx tools/compose.ts <level directory> [--check]')
@@ -35,7 +36,12 @@ function save(file:string,bytes:Buffer){
  else if(mode==='--check')throw Error('E_MISSING '+file)
  else writeFileSync(file,bytes,{flag:'wx'})
 }
-if(mode!=='--check')mkdirSync(storage,{recursive:true})
-for(const [hash,b] of files)save(`${storage}/${hash}.glb`,b)
-save(out,Buffer.from(JSON.stringify(art,null,2)+'\n'))
+const data=Buffer.from(JSON.stringify(art,null,2)+'\n')
+if(process.env.H10_COMPOSE&&mode!=='--check'){
+ composeDraft(process.cwd(),dir,level,json(process.env.H10_COMPOSE),process.env.ATTEMPT!,process.env.KIT_HASH!,data,files)
+}else{
+ if(mode!=='--check')mkdirSync(storage,{recursive:true})
+ for(const [hash,b] of files)save(`${storage}/${hash}.glb`,b)
+ save(out,data)
+}
 console.log(dir,assets.length,'assets',Array.from(files.values()).reduce((n,b)=>n+b.length,0),'bytes')

@@ -1,24 +1,50 @@
 # 布局求解与画面对照
 
-本页供签发任务包的作者使用。先按 [任务说明](DELIVERY.md) 完成初始化、草稿和必要的美术组合。保留原始数据与失败记录。布局指令读取已校验草稿，不写回关卡。
+本页供签发任务包的作者使用。按 [任务说明](DELIVERY.md) 完成初始化，再依下文处理美术和草稿。保留原始数据与失败记录。布局指令读取已校验草稿，不写回关卡。
+
+## 模型任务的源文件
+
+先检查 `level.json` 的 `scene.art`。未启用该字段时，使用关卡自身的预制体，不提供布局和美术清单。启用 `art@1` 后，作者在 `level.json` 同目录写 `layout.json`，并按 [交付说明](DELIVERY.md) 用 `compose` 生成 `art.json`。以下是完整字段约束，所有对象只写列出字段，不接受附加属性。没有标“可选”的字段都必须写出。
+
+- 文本长度 1–80，不能含尖括号及 U+0000–U+001F 控制符。颜色为井号接六位十六进制数。ID 用 1–96 个 ASCII 字母、数字、下划线、点或短横线，首字符为字母或数字。位置和尺寸均为 XYZ 三元数值数组，按米计。角度用度。
+- `layout.json` 顶层必填 `schemaVersion`（整数 1）、`title`、`task`、`credit`（各为文本）、`palette`（含 `sky`、`base`、`accent` 三个颜色）、`navigation` 和 `placements`，可选 `models`。严禁自行加入 `assets`。
+- `navigation` 是最多 12 项的数组。每项填 `label`（文本）、`revision`（正整数）和可选 `id`（ID）。只列获准条目。外部发布的导航由集成者另行批准。未提供 `models` 时，`navigation` 和 `placements` 均不可为空。
+- `placements` 是最多 80 项的数组。每项引用一个目录模型，字段见下表。只用程序化几何时保留空数组并填写 `models`。
+
+| 字段 | 约束 |
+|---|---|
+| `asset` | 原样使用目录 ID，格式为包名/模型名@正整数版本，名称仅含小写字母、数字和短横线，版本无前导零 |
+| `position` | 三轴分量各在 −30 至 30。无绑定时用世界坐标，绑定时用刚体局部坐标 |
+| `extent` | 等比缩放后、附加拉伸前的最长边，0.01 至 20 |
+| `yaw` | 绕 Y 轴转角，−360 至 360 |
+| `pivot` | `base`、`center` 或 `top`，分别取底面中心、包围盒中心或顶面中心 |
+| `bind`（可选） | 当前关卡已有对象的 ID。省略表示独立场景装饰 |
+| `stretch`（可选） | XYZ 三个无量纲倍率，各 0.01 至 20。不拉伸时省略 |
+
+**程序化几何**　`models` 若提供，长度为 1–100。每项填写 `parts` 和可选的 `bind`，参照上表的绑定规则。每组至少一个部件，全关总计最多 600 个。每个部件含以下字段。
+
+| 字段 | 约束 |
+|---|---|
+| `shape` | `box`、`ball`、`cylinder`、`cone`、`ring`、`torus`、`capsule` 之一 |
+| `at`、`size`、`color` | 部件位置各轴 −30 至 30，全尺寸各轴 0.001 至 24，颜色按上述格式 |
+| `rotation`（可选） | 三轴欧拉角各 −720 至 720 |
+| `radius`、`tube`、`flutter`（均可选） | 箱体圆角 0 至 4 米，环管参数大于 0 且不超过 4 米，摆动幅度 −90 至 90 度 |
+
+`placements` 和 `models` 共用绑定集合，每个对象最多绑定一次。带非空 `behaviors` 的对象以及首项 `onWin` 的 `motion.target` 必须绑定。绑定只是视觉跟随，碰撞分件和行为仍在 Level 中单独定义。
+
+## 合法素材与组合检查
+
+1. 用 `author assets` 加关键词查包内 `catalog/assets.json`，核对 ID、来源、许可、尺寸、原点、碰撞建议、字节和摘要。目录可用不等于本次任务授权。许可或来源不明时停止并申请核定。
+2. 可选的 `choose` 只筛选候选，不会写入布局。自行在 `selfcheck/choose.json` 写对象，含正安全整数 `maxBytes`（仅模型字节）、1–32 项的数组 `slots`，可选 `style`、`pack` 精确过滤。每个槽位写非空字符串数组 `keywords`、`position`、`extent`，可选 `bind`、`pivot`、`yaw`、`stretch`。约束同上表，省略 `pivot` 和 `yaw` 时选择器默认底部与零转角。所有词都要命中 ID、标签或角色之一。运行 `node $run choose selfcheck/choose.json`，查看 `items`、按摘要去重的 `bytes` 和候选 `placements`，只把自行确认的放置项写入布局。无匹配时查词与授权，超预算不得自行加上限。
+3. `compose` 从放置项按 ID 去重，核对许可和内容，生成 `art.json`，并把模型存入 `data/models/<sha256>.glb`。派生美术仅比源布局多一个 `assets` 数组，最多 80 项，每项含唯一的 `id`、64 位小写十六进制 `sha256`、1–12,000,000 的整数字节数 `bytes`、`license`（CC0-1.0）。缺引用、重复绑定、未使用资产或源与派生不一致均不可交件。
+4. `compose` 加 `--check` 仅复核现有产物，缺件时不生成。若复核提示 `E_IMMUTABLE`，先核对是否修改了本任务的源布局。H10 未交件且尚未成功采集的模型草稿可再次执行 `compose`（不带 `--check`）。每次组合在 `selfcheck/<尝试号>/composition.json` 记录来源和摘要。重建前核对上次成功结果，将旧美术和模型移到本次 `archived/`，写入失败时隔离新产物并还原旧派生件。保留每次尝试，重新复核并检查实际布局。
+5. 已成功采集的草稿只按 [交付说明](DELIVERY.md) 的 `refresh` 条件处理。遇到身份、历史记录或派生物不符时请移交集成者，禁止手改或删除派生文件、采集引用及历史尝试。使用 `usage` 对照安装量、单关运行量与合集预算，不得只算模型文件。
 
 ## 先看位置，再采集画面
 
 在任务写区运行 `node /public/author-run.mjs layout <任务键>`，PowerShell 可沿用任务说明中的 `node $run layout $key`。命令读取可选的 `selfcheck/layout-plan.json`，每次输出到自己的 `selfcheck/<尝试号>/layout-result.json`。没有计划时直接看草稿初态。计划和结果均留在自检目录，不能放入关卡目录或替代美术文件 `layout.json`。
 
-下面的示例演示如何让已有对象贴在台面正中。将示意 ID 换成任务内现有 ID。计划按标准 JSON 书写。
-
-~~~json
-{
-  "constraints": [
-    {"type":"rest","id":"item","ref":"table"},
-    {"type":"align","id":"item","ref":"table","axis":"x","edge":"center"},
-    {"type":"align","id":"item","ref":"table","axis":"z","edge":"center"}
-  ],
-  "contacts":[["item","table"]],
-  "tolerance":0.00001
-}
-~~~
+可选计划使用 JSON 对象。`constraints` 是约束数组，按下表独立选取条目，替换其中的占位 ID 和尺寸。可选 `contacts` 为有意接触的对象 ID 对数组，`tolerance` 为米制数值。作者自行决定对象、依赖与目标位置。
 
 1. 先查 `order` 和 `steps`。依赖对象先算，每个对象按计划顺序求解。每步列出对象、原约束及下标、该对象原始位姿 `before`、截至此步的位姿 `after` 和实算间隔 `gaps`。无约束轴保留原值。同轴有多个相容答案时取第一条，其余要求用容差核对。默认容差为工具选取的 0.00001 m，显式值范围为 0 至 0.01 m，来源见 `toleranceSource`。浮点比较另留 10⁻¹² m 舍入余量。
 2. `level` 是通过 Level 校验的完整建议副本。只修改相关对象的 `position`，保留旋转、质量、局部重心分布、碰撞、锁定、相机、行为、检测区和判胜条件。质量中心的世界坐标会随刚体移动。检查 `initial` 和 `issues` 后，手工选择允许采用的位置，更新草稿并重新验证关卡、解法、反例及任务范围。布局指令不会生成解法或修改吸附。

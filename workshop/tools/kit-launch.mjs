@@ -43,6 +43,7 @@ try{
   }
   checkCommand(task,op,args)
   const env={...process.env,NODE_OPTIONS:'',NODE_PATH:'',SHOWCASE:'0',CATALOG:resolve(kit,'catalog'),
+    H10_COMPOSE:task&&op==='compose'?resolve(kit,'task.json'):'',
     KIT_HASH:hash,KIT_BYTES:String(installation),ATTEMPT:attempt,LEVELS:resolve('data/levels')}
   const direct=Object.hasOwn(commands,op)
   const entry=resolve(kit,direct?commands[op]:'tools/kit.mjs')
