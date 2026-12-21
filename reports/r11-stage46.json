@@ -1,0 +1,4795 @@
+{
+  "source": {
+    "commit": "f574e2dfbacf763deefed26371657f5a66b3efbc",
+    "dirty": true,
+    "lock": "74bc04b895e0b3f9360680c17685c97a4ccd8b5d6985dc93d829cb305443a197",
+    "capabilities": "4cd34976011fdc1b62fe6ec85a10220bc6a93738e70a25acfdbf71f93b76c4d6",
+    "tools": "369889d46a3840a650c54415c3b91862f1411b59481c7eb1e3981dfb273c1596"
+  },
+  "rangeHash": "f3f22c345aba34e1a0e980f8da8d3cd94e646730d1c92d42db9f406c9433033c",
+  "matrixHash": "f3c11947ca13aa8fd4314289b4955f47f499c149532301cc2c06eef7a90771b0",
+  "playerHash": "4adb17095cff021a463210ea47c22c340b3f7187375f19707d04494599584977",
+  "observeHash": "c6f8808000cc3065dfb2a64712a793755592ea12101b52721002563ce5258de2",
+  "navigationHash": "75933c2ebbc1f5be86fcd95ae6e1ad393f8c13fcbe7ddb67fdc88ef7c03211b1",
+  "approval": "0fe98e1f7e40d3e8d268a266e68b9f143c35eccd4d5c2ca9840aa2c5ab48a129",
+  "kit": "ebe11e854408dc6932ff18504ec912578c26d70ab3f332ddd428b5349a89f9fe",
+  "site": "a9cdc7d5e8700837f1af3f65905c4a0668a55482dcef0ab90a99b2c5c61e7aea",
+  "desk": "47e41f0df373539905b9bf1695c4c858ff9a844697a907032d2ab5b6631e7333",
+  "units": {
+    "ordinary": "Tests  860 passed | 5 skipped (865)",
+    "observe": "Tests  866 passed (866)"
+  },
+  "jobs": [
+    {
+      "job": "approved",
+      "start": "2026-12-21T09:28:10.0742828+08:00",
+      "finish": "2026-12-21T09:35:20.8866184+08:00",
+      "status": 0,
+      "args": [
+        "--import",
+        "tsx",
+        "tools/workshop.ts",
+        "test",
+        "--all",
+        "--approved",
+        "0fe98e1f7e40d3e8d268a266e68b9f143c35eccd4d5c2ca9840aa2c5ab48a129"
+      ]
+    },
+    {
+      "job": "history",
+      "start": "2026-12-21T09:35:20.9161314+08:00",
+      "finish": "2026-12-21T09:46:57.2148824+08:00",
+      "status": 0,
+      "args": [
+        "--import",
+        "tsx",
+        "tools/workshop.ts",
+        "test",
+        "--all",
+        "--scope",
+        "history"
+      ]
+    },
+    {
+      "job": "lab",
+      "start": "2026-12-21T09:46:57.2301617+08:00",
+      "finish": "2026-12-21T09:48:15.7417528+08:00",
+      "status": 0,
+      "args": [
+        "--import",
+        "tsx",
+        "tools/workshop.ts",
+        "test",
+        "--all",
+        "--scope",
+        "lab"
+      ]
+    },
+    {
+      "job": "gallery",
+      "start": "2026-12-21T09:48:15.7507657+08:00",
+      "finish": "2026-12-21T09:50:17.6776083+08:00",
+      "status": 0,
+      "args": [
+        "--import",
+        "tsx",
+        "tools/workshop.ts",
+        "test",
+        "--all",
+        "--scope",
+        "gallery"
+      ]
+    },
+    {
+      "job": "basics",
+      "start": "2026-12-21T09:50:17.6969388+08:00",
+      "finish": "2026-12-21T09:51:33.5219729+08:00",
+      "status": 0,
+      "args": [
+        "tools/basics.mjs"
+      ]
+    },
+    {
+      "job": "observe",
+      "start": "2026-12-21T09:51:33.5428454+08:00",
+      "finish": "2026-12-21T09:51:43.3493674+08:00",
+      "status": 0,
+      "args": [
+        "tools/observe-check.mjs"
+      ]
+    },
+    {
+      "job": "drag",
+      "start": "2026-12-21T09:51:43.3757175+08:00",
+      "finish": "2026-12-21T09:52:24.4659550+08:00",
+      "status": 0,
+      "args": [
+        "tools/desk-drag.mjs",
+        "--v6"
+      ]
+    },
+    {
+      "job": "restart",
+      "start": "2026-12-21T09:52:24.4797166+08:00",
+      "finish": "2026-12-21T09:52:56.9887481+08:00",
+      "status": 0,
+      "args": [
+        "--import",
+        "tsx",
+        "tools/restart.mjs",
+        "L01@6",
+        "L02@6",
+        "L03@6"
+      ]
+    },
+    {
+      "job": "desk",
+      "start": "2026-12-21T09:52:57.0066545+08:00",
+      "finish": "2026-12-21T09:54:04.6206483+08:00",
+      "status": 0,
+      "args": [
+        "--import",
+        "tsx",
+        "workbench/browser.mjs"
+      ]
+    },
+    {
+      "job": "site",
+      "start": "2026-12-21T09:54:04.6366144+08:00",
+      "finish": "2026-12-21T09:54:07.3041815+08:00",
+      "status": 0,
+      "args": [
+        "tools/site-check.mjs",
+        "../../playable"
+      ]
+    },
+    {
+      "job": "ux",
+      "start": "2026-12-21T09:54:07.3288473+08:00",
+      "finish": "2026-12-21T09:54:40.0669526+08:00",
+      "status": 0,
+      "args": [
+        "experiments/r10-input.mjs"
+      ]
+    },
+    {
+      "job": "touch-1",
+      "start": "2026-12-21T09:54:40.0894750+08:00",
+      "finish": "2026-12-21T09:55:43.8464413+08:00",
+      "status": 0,
+      "args": [
+        "tools/m1-touch-series.mjs"
+      ]
+    },
+    {
+      "job": "touch-2",
+      "start": "2026-12-21T09:55:43.8653767+08:00",
+      "finish": "2026-12-21T09:56:47.5757374+08:00",
+      "status": 0,
+      "args": [
+        "tools/m1-touch-series.mjs"
+      ]
+    },
+    {
+      "job": "touch-3",
+      "start": "2026-12-21T09:56:47.5995077+08:00",
+      "finish": "2026-12-21T09:57:51.8170477+08:00",
+      "status": 0,
+      "args": [
+        "tools/m1-touch-series.mjs"
+      ]
+    },
+    {
+      "job": "touch-4",
+      "start": "2026-12-21T09:57:51.8291879+08:00",
+      "finish": "2026-12-21T09:58:55.3012764+08:00",
+      "status": 0,
+      "args": [
+        "tools/m1-touch-series.mjs"
+      ]
+    },
+    {
+      "job": "touch-5",
+      "start": "2026-12-21T09:58:55.3211703+08:00",
+      "finish": "2026-12-21T09:59:59.7668493+08:00",
+      "status": 0,
+      "args": [
+        "tools/m1-touch-series.mjs"
+      ]
+    }
+  ],
+  "suites": {
+    "approved": {
+      "run": "suite-1797816490969-19aa7G",
+      "result": "通过",
+      "count": 41,
+      "passed": 41,
+      "groups": 15,
+      "rawFiles": 213,
+      "byInput": {
+        "mouse": 19,
+        "touch": 22
+      },
+      "byId": {
+        "L01": 13,
+        "L02": 15,
+        "L03": 13
+      },
+      "hashes": {
+        "index.json": "dcf1384e9b906c00ac38c12a4ac92893a93daeab68545638ab53d4aa630748b6",
+        "plan.json": "315560d5754d5f3c55d79b9c1ea45bc2ce0ff65b2ae603dc2281f69d3cdd5f9f",
+        "report.json": "9fce9c1482955d63e56976f12563b64923a2b78493a0932078988f509c5ed4c5",
+        "report.md": "ea6bf20ef2b97178c2c2f592c010005254d3d93b7f884fad8ea07526cb0011d8",
+        "run.tsv": "968dd0820d4e7d03fa66696dc14f6081d2b76d1502152a17e3458e82a0c9d811"
+      }
+    },
+    "history": {
+      "run": "suite-1797816921554-9Sucux",
+      "result": "通过",
+      "count": 104,
+      "passed": 104,
+      "groups": 12,
+      "rawFiles": 396,
+      "byInput": {
+        "mouse": 52,
+        "touch": 52
+      },
+      "byId": {
+        "L01": 32,
+        "L02": 40,
+        "L03": 32
+      },
+      "hashes": {
+        "index.json": "561a384afff3ed798a14ddd8083167df5d542363a1db5ff705037eefdeab1e3b",
+        "plan.json": "5d530671dac86e4840e0e3603cbdd97263654dbdc8dcc16b8b44b67d141ec73b",
+        "report.json": "930633fc7be0934a10086b85f4407a2ca698b8977df5ff36caa1e01a288f2198",
+        "report.md": "c7086198ac795413769233336f6322f8c45558d8e8ece792cb0dbaf310340b1b",
+        "run.tsv": "f887694eb9f5ce92593fbb53c8cbcbc18e480047622c166fe80e2dcb41096f41"
+      }
+    },
+    "lab": {
+      "run": "suite-1797817617686-ScNvMe",
+      "result": "通过",
+      "count": 18,
+      "passed": 18,
+      "groups": 2,
+      "rawFiles": 66,
+      "byInput": {
+        "mouse": 9,
+        "touch": 9
+      },
+      "byId": {
+        "lab": 18
+      },
+      "hashes": {
+        "index.json": "9e3233df1e7bd27b3d2fa5a89d98b8846f4a924a7f211fb5c84d4cef5c7a1a28",
+        "plan.json": "dec71c3daa639dfef20d361a2e38083beafa39f8efb380789f94d4aa226e8b29",
+        "report.json": "44a716a907ab63620fe3e3a02ac41af5e54451647db9512811c901605814c2ea",
+        "report.md": "39a3d491b47708b04eb97797c92cc7b757be6c62847b56b08f40eddea6c1fe44",
+        "run.tsv": "50faae9cd791e72f31244d00606d089ad406ae4ca2e299be56d94d756525c6c1"
+      }
+    },
+    "gallery": {
+      "run": "suite-1797817696135-Fau01T",
+      "result": "通过",
+      "count": 24,
+      "passed": 24,
+      "groups": 6,
+      "rawFiles": 162,
+      "byInput": {
+        "mouse": 12,
+        "touch": 12
+      },
+      "byId": {
+        "gallery": 24
+      },
+      "hashes": {
+        "index.json": "a8cfb91a56a44f11e45cedfd13060dc4afffc6771793657dcc8c57d145cfe60c",
+        "plan.json": "546c9e3797c861ad9bcbe7b453eaef1c1b80ec155b55cafcb31af8a9f95cac70",
+        "report.json": "8468dec97ed3b9a826646b1265809f2bf68eab2df35346bb222938ea108f3250",
+        "report.md": "d086eb1b45fdfc257c22a7f65a882f57c4ebc4142b23b855dc70edaf7f3d2099",
+        "run.tsv": "5afe542e6923bd1ffd30325ee82086eb07519daaf2b4f00c4344f7de373fa25b"
+      }
+    }
+  },
+  "touch": [
+    {
+      "run": "m1-touch-npbvZi",
+      "index": "f79fd5b30ca6571bb83fcb88594e19465085ab44803728f07933a8b5df5c4616",
+      "passed": 18,
+      "offsetSteps": {
+        "2": 9
+      },
+      "rawChain": "2221f0eb2526faf2442ef564d0f8e9317c90b0ec258adb9939e7c7d7067a7c7d"
+    },
+    {
+      "run": "m1-touch-q44hDf",
+      "index": "637ba5866890b8108dbee7408ee022b7e323cf5791eea1e166cb682ca770bc60",
+      "passed": 18,
+      "offsetSteps": {
+        "2": 9
+      },
+      "rawChain": "f9e2f8e30db8b6866eb0d192dce700cc81b3faf647230ea46958d9d32cbb6390"
+    },
+    {
+      "run": "m1-touch-Qh239M",
+      "index": "05f476a31634851908c42312e6ae8c16507edbc21ca1262f8748d4abbecc0c2b",
+      "passed": 18,
+      "offsetSteps": {
+        "2": 9
+      },
+      "rawChain": "d5d79b26823c4d9f1ed8101408de9da22e31c1f5593196f6bd8835c074c0f434"
+    },
+    {
+      "run": "m1-touch-3LA1Mt",
+      "index": "c867e7b2cdcde901925d7e6e6c81c24529629d8b9b331215991d2202e2a5f172",
+      "passed": 18,
+      "offsetSteps": {
+        "2": 9
+      },
+      "rawChain": "8bcf6420ca9147a905fa874e9a9769726cf8e05273582ddb70e164cae692097f"
+    },
+    {
+      "run": "m1-touch-DyeZhR",
+      "index": "d8f9672b634037ced92c8ac48d43500571da4cacad25e9e285e121a8928bc9c9",
+      "passed": 18,
+      "offsetSteps": {
+        "2": 9
+      },
+      "rawChain": "33aa52f6218e6daa433d57728d509c95292ff087d36dfadb666b59afce3a2552"
+    }
+  ],
+  "qa": {
+    "run": "suite-1797816490969-19aa7G",
+    "qaRun": "review-20261221T013824.126109Z",
+    "receiptHash": "2e403553e9e250c16ca6541345ba57206ff5c2f848f5b99ac7c20c0c3e00e113",
+    "positive": 18,
+    "negative": 20,
+    "offset": 3,
+    "checks": 41,
+    "maxSettlementDelay": 0,
+    "extra": 9,
+    "planHash": "03269750ca57e1b2fea51208b68ab4208f7a7aa3129d0a8902ba20a33584d61d",
+    "created": "2026-12-21T01:16:08.839807+00:00",
+    "extraNewExecutions": 9,
+    "distinctTracesExcludingExecution": 41,
+    "jobs": 15,
+    "sealed": "2026-12-21T01:16:08.839807+00:00",
+    "runStarted": "2026-12-21T01:28:10.969000+00:00",
+    "draws": {
+      "frames": 18888,
+      "draws": 18760,
+      "allDraws": 20437,
+      "crossDraws": 0
+    },
+    "timing": {
+      "inputs": 2536,
+      "inputsCovered": 2536,
+      "pointerdowns": 230,
+      "withTimedTarget": 226,
+      "l03TimedTouchElapsedTicks": {
+        "2": 9,
+        "3": 1
+      },
+      "selectedToReceiptMedianMs": 27.19999998807907
+    },
+    "progress-plan": {
+      "approval": "0fe98e1f7e40d3e8d268a266e68b9f143c35eccd4d5c2ca9840aa2c5ab48a129",
+      "created": "2026-12-21T01:16:03.397872+00:00",
+      "priorApproval": "267581cd45a89704dc5720c24cb9a589374c5bd218146b852dd426315e61ef75",
+      "priorReviewHash": "b2c77fe44b050c830c1cb2da1800ce706a652d81a8e9d88c415e8e019b98d747",
+      "priorMethod": "52f8b2b67394fa24253c1e466a1dc82652411ac87b8acd8c0171242bcb116126",
+      "reader": "1f72f942f7654a9654418b80a78b658995f91719d83892a4f263a975429b4343",
+      "snapReader": "851cf5276a49bcc60ca6fcfca5d8ef989a31ed0a7b60941e242edb218eb7dcc8",
+      "comparisonCases": 13,
+      "comparisonDifferences": 0,
+      "negativeControls": 24,
+      "note": "封存前核验 L01 书排按四元数姿态与高度筛选有效成员、取最长连续段，单本不计。搬运松手时指针下方为空但物品仍被可见捕获的情形，严格核对捕获、时间、投影、释放与吸附及下一步事件。沿用原分母、容差、全排判胜、实收和保持条件。前批 13 局离线复核一致，松手场景 24 项离线反向对照均拒绝，旧轨迹不计本次执行。"
+    },
+    "touch-queue": {
+      "approval": "0fe98e1f7e40d3e8d268a266e68b9f143c35eccd4d5c2ca9840aa2c5ab48a129",
+      "run": "suite-1797816490969-19aa7G",
+      "qaRun": "review-20261221T013824.126109Z",
+      "indexHash": "dcf1384e9b906c00ac38c12a4ac92893a93daeab68545638ab53d4aa630748b6",
+      "touchCases": 22,
+      "worldSamples": 223,
+      "queuedMoves": 109,
+      "verified": "2026-12-21T01:39:33.101062+00:00",
+      "scope": "补充离线核查全部触摸世界坐标取样，独立比较相邻派发、事件时间、实收与绘制。时间差为毫秒。"
+    },
+    "extension": {
+      "approval": "0fe98e1f7e40d3e8d268a266e68b9f143c35eccd4d5c2ca9840aa2c5ab48a129",
+      "commit": "f574e2dfbacf763deefed26371657f5a66b3efbc",
+      "dirty": true,
+      "observe": "c6f8808000cc3065dfb2a64712a793755592ea12101b52721002563ce5258de2",
+      "qaRun": "extension-20261221T020135.811871Z",
+      "verified": "2026-12-21T02:01:35.811871+00:00",
+      "scope": "review46 候选 L03 触摸稳定性附加 5 × 18 局。独立离线逐条核验原件，不计入批准 41 局。",
+      "result": "通过",
+      "groups": [
+        {
+          "group": 1,
+          "series": "m1-touch-npbvZi",
+          "logHash": "38b04c6a956a10d34a0039cc6255afa7a376a659209b8820ca35fdbdae88a7c8",
+          "indexHash": "f79fd5b30ca6571bb83fcb88594e19465085ab44803728f07933a8b5df5c4616",
+          "total": 18,
+          "passed": 18
+        },
+        {
+          "group": 2,
+          "series": "m1-touch-q44hDf",
+          "logHash": "d0c077d4fa03d089efb39b7c7798e7b25f1c5004c9cfbf12efc1b91d8661d1ee",
+          "indexHash": "637ba5866890b8108dbee7408ee022b7e323cf5791eea1e166cb682ca770bc60",
+          "total": 18,
+          "passed": 18
+        },
+        {
+          "group": 3,
+          "series": "m1-touch-Qh239M",
+          "logHash": "58b609440a830c1c8b1f2c3be96721a6395f2c458b5040ebfb2e298e0186e91b",
+          "indexHash": "05f476a31634851908c42312e6ae8c16507edbc21ca1262f8748d4abbecc0c2b",
+          "total": 18,
+          "passed": 18
+        },
+        {
+          "group": 4,
+          "series": "m1-touch-3LA1Mt",
+          "logHash": "cf73fadf2b3ebf0187ccfb8ae52734d2cd045f64a2038c88b4f421c1a20f44ca",
+          "indexHash": "c867e7b2cdcde901925d7e6e6c81c24529629d8b9b331215991d2202e2a5f172",
+          "total": 18,
+          "passed": 18
+        },
+        {
+          "group": 5,
+          "series": "m1-touch-DyeZhR",
+          "logHash": "a34a7913a6542abe79b08975835a8e7355620c11297bfe68885b47c752d271ac",
+          "indexHash": "d8f9672b634037ced92c8ac48d43500571da4cacad25e9e285e121a8928bc9c9",
+          "total": 18,
+          "passed": 18
+        }
+      ],
+      "total": 90,
+      "passed": 90,
+      "failed": 0,
+      "basePassed": 18,
+      "extraPassed": 72,
+      "ordinary": 45,
+      "ordinaryPassed": 45,
+      "offsetPassed": 45,
+      "offset": 45,
+      "inputsCovered": 360,
+      "distinctTraces": 90,
+      "failureCount": 0,
+      "failures": [],
+      "seed44Plus4": {
+        "total": 15,
+        "passed": 15,
+        "sampleTicks": [
+          57,
+          58
+        ],
+        "reversals": 0,
+        "stepChanges": 0,
+        "elapsedTicks": {
+          "2": 15
+        },
+        "cases": [
+          {
+            "group": 1,
+            "round": 1,
+            "replay": "replay-1797818098473-Nw0NsM",
+            "sampleTick": 57,
+            "receivedTick": 59,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 1,
+            "round": 2,
+            "replay": "replay-1797818119366-UKLoRw",
+            "sampleTick": 57,
+            "receivedTick": 59,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 1,
+            "round": 3,
+            "replay": "replay-1797818140491-rcOim1",
+            "sampleTick": 57,
+            "receivedTick": 59,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 2,
+            "round": 1,
+            "replay": "replay-1797818161662-aiWy6A",
+            "sampleTick": 57,
+            "receivedTick": 59,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 2,
+            "round": 2,
+            "replay": "replay-1797818182799-gYum8g",
+            "sampleTick": 57,
+            "receivedTick": 59,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 2,
+            "round": 3,
+            "replay": "replay-1797818204216-lfzFtd",
+            "sampleTick": 57,
+            "receivedTick": 59,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 3,
+            "round": 1,
+            "replay": "replay-1797818225735-MJDgN5",
+            "sampleTick": 57,
+            "receivedTick": 59,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 3,
+            "round": 2,
+            "replay": "replay-1797818247332-d3QmEA",
+            "sampleTick": 57,
+            "receivedTick": 59,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 3,
+            "round": 3,
+            "replay": "replay-1797818268528-Z1VWfh",
+            "sampleTick": 57,
+            "receivedTick": 59,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 4,
+            "round": 1,
+            "replay": "replay-1797818289791-vXPsPH",
+            "sampleTick": 57,
+            "receivedTick": 59,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 4,
+            "round": 2,
+            "replay": "replay-1797818310900-b4dIq1",
+            "sampleTick": 57,
+            "receivedTick": 59,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 4,
+            "round": 3,
+            "replay": "replay-1797818331995-PrUUxf",
+            "sampleTick": 57,
+            "receivedTick": 59,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 5,
+            "round": 1,
+            "replay": "replay-1797818353380-wh4dxa",
+            "sampleTick": 57,
+            "receivedTick": 59,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 5,
+            "round": 2,
+            "replay": "replay-1797818374532-JvYkLV",
+            "sampleTick": 58,
+            "receivedTick": 60,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          },
+          {
+            "group": 5,
+            "round": 3,
+            "replay": "replay-1797818396438-ki30IE",
+            "sampleTick": 57,
+            "receivedTick": 59,
+            "elapsedTicks": 2,
+            "actualOffset": [
+              4.0,
+              0.0
+            ],
+            "validOffset": true,
+            "projectedSteps": [
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.20215
+              ],
+              [
+                -1.965459,
+                -1.202154
+              ]
+            ],
+            "directionReversal": false,
+            "velocityChange": false,
+            "sampledAt60": false
+          }
+        ]
+      },
+      "explanation": "种子 44 的偏移局逐条核验采样前两步至首按实收时的投影位移，并按两步外推重建发出坐标。相邻位移向量点积小于零记录为反向，向量差长度超过 0.0001 CSS px 记录为步幅或方向变化。这两项只用于说明轨迹，验收仍按实收时偏移判定。",
+      "precision": "偏移判据按实收时中心加指定偏移后以 IEEE 754 binary32 精确比较。actualOffset 为实收坐标减单精度中心，公开值保留六位小数。普通局仅记录实际偏移，不要求精确为零。",
+      "planHash": "03269750ca57e1b2fea51208b68ab4208f7a7aa3129d0a8902ba20a33584d61d",
+      "sourceMethod": "3f83c93c4d7bad344d8936120dc318622433c5d221f9531a52acb67748e59170",
+      "methodHash": "a468ff10f362a108f945b4fd0b1a2124d853430b56f471e2f5b3c5f5abe4d5a1",
+      "newBrowserExecutions": 0
+    },
+    "renewal": {
+      "approval": "0fe98e1f7e40d3e8d268a266e68b9f143c35eccd4d5c2ca9840aa2c5ab48a129",
+      "run": "suite-1797816490969-19aa7G",
+      "planHash": "03269750ca57e1b2fea51208b68ab4208f7a7aa3129d0a8902ba20a33584d61d",
+      "indexHash": "dcf1384e9b906c00ac38c12a4ac92893a93daeab68545638ab53d4aa630748b6",
+      "originalQaRun": "review-20261221T013824.126109Z",
+      "originalReportHash": "9fce9c1482955d63e56976f12563b64923a2b78493a0932078988f509c5ed4c5",
+      "originalReceiptHash": "2e403553e9e250c16ca6541345ba57206ff5c2f848f5b99ac7c20c0c3e00e113",
+      "qaRun": "renewal-20261221T014138.637429Z",
+      "reportHash": "31c50d2c3ea82402b424dda50d9234d38b1e0ac30cb9569ce783671e7c9cf1b0",
+      "receiptHash": "5e1cfa61867afd7277c38191264701ea0ac34f3431bf3b9e7ccf99d9e9b0eea4",
+      "reissue": "audit-6lQsUc",
+      "requestHash": "5a91999ba8b8449d6be38d6a4a47bd2cd3fe704c317fcb64406fd1dc4e0288c6",
+      "groups": 15,
+      "cases": 41,
+      "traces": 41,
+      "images": 41,
+      "extra": 9,
+      "newBrowserExecutions": 0,
+      "verified": "2026-12-21T01:41:39.434461+00:00",
+      "privateDigest": "801c789d7f0427a87681a39910c37d6e9f7d8def66656a7423a04ea80d27af8a",
+      "result": "通过",
+      "note": "原批准、运行、索引、原报告及首份回执均保持原样。复核 15 组材料树及 41 对轨迹和截图摘要，逐条重建报告用例并核验 9 项故障对照的原记录。重出报告仅新增重出关联，Markdown 相对链接上移一级。独立复验不替代人工签收。"
+    }
+  },
+  "sha256": {
+    "after.txt": "102ced391cf1893e140288f4d531a073a5d372a5e4555691377aeed85d9068b2",
+    "approval.log": "d64d204eda3822a99a015a3c746ff70de50587107f54f1fa4eea1d6535f0fb9c",
+    "boundary.log": "d6770cb0707adc8223afb4f39c638d451e2c8e7c39053343fe8072cf111a2ffb",
+    "build.log": "ebbe3b727537ea4689e069cbd557b2e1df9c761c40a319eeb57b855152e5922e",
+    "check.log": "9863df359032236c131a294cce8099dd606934bcc5961e72bcefe3abf7d8f2d7",
+    "ci.log": "334c2589e1ac00f083cf98146d18e59fa4864a7ebe0a282f5478b2a915181d13",
+    "clean-extra.jsonl": "15c953df766f709ca63c95af811fcf37bab868188675ca2debaac8a5271899c5",
+    "controlled/mask.log": "4a8d7c1bf1f70fd24d4a1e6f8a2905d291a66cd91d65153c6c376c4e65bb9a24",
+    "controlled/preflight.json": "32ce1555fca4af83463687b6b262d56849d92dce6cfbfe1f441d17ab3066878a",
+    "desk-build.log": "803cd135346d2497ffee688d840dc3b2cc58cbad1ca3d53c1d8c21851e25d747",
+    "desk.tsv": "47e41f0df373539905b9bf1695c4c858ff9a844697a907032d2ab5b6631e7333",
+    "extra-clean-approve-gallery.log": "49d0eebc4c1fdbacc012bc59825019ef59cd9283e444910ba4fac5c518e5aa74",
+    "extra-clean-approve-lab.log": "a8b91946360d4152541d7c8070dc117e199de5e0adce98857502a0677784eeb4",
+    "extra-clean-browser.log": "10492ba4d71724101913c6e56cfff9e70918e1c8d127c74e76b2f8dc86d0a0fd",
+    "extra-clean-handoff-gallery.log": "18f43af663805b89d5bdb54f22d7409d24e1221f001c1fc5157e310231286afb",
+    "extra-clean-handoff-lab.log": "b95fc9b056ae53026cbeb62bda615b3bcf726d3e4b9c6b28bccf27b7f4018679",
+    "extra-clean-package.log": "377b2fe75f04257b8a2c638b7f1b596364d65d29d62eb8bd2fb206417f2b90e0",
+    "extra-clean-recovered.log": "ba851c79d77365beb95dd72dd3b164c0eaae484e3d826134067cc84f343c8a66",
+    "extra-clean-rename.log": "baee32a90f1d917a2b62e1e5c558da50f022baa10ca7f852cd9a6a0970a5bc89",
+    "extra-clean-restore.log": "b6bc989f39eebdfba8a22be3d69a987f74f52cf0af6edc8bd42383f56dbd6128",
+    "gallery-policy.json": "56d72207b1a6d814a969499c17f87f56617fb8de1f27154950d4134f7c05197d",
+    "gallery.json": "8ee1d3245eb47e6e267831e771d1ebbbda02567a4a02d16709e9905d70b7a730",
+    "initial.txt": "011fd636849643eb410a36983d720ab9879e7ebcf8816419957f7221698e1d7e",
+    "kit.log": "780d72e5d3dfb2008361b2d859070bca8787ba3db981ed70d4d1196d0d26922c",
+    "lab-policy.json": "2d2958a15e96a16d99cdf8245dfe9b0e4565bd265f0c9629cc11ce65b8c88be0",
+    "lab.json": "29341712f84c7c9b6535c2dd625c92072887f1eafbce700b101c31fad59c8ae0",
+    "legacy.log": "cd0b0dccda1612981c6e2e3579bdde3e616dc783a84bff4da2edd55fc30a8f68",
+    "observe.log": "f3c634b4a730c122d8a44b154fe4124f59c660751602543781532561af334a2b",
+    "op-clean/evidence/replay-1797819788199-wNTYkP/summary.json": "c9f29eb129749c9027a47acd4db0ee8b4920ef0e1dc16b8acd1da2663dad3a9c",
+    "op-clean/evidence/replay-1797819828943-aQv9UY/summary.json": "0ca849d1693074a88dc225bd6d321cbafa9532303b713f1e8a88b250a1e0ba55",
+    "op-clean/selfcheck/1797819771725-iVvmOf/command.json": "e814bd99715e830d93b89a9113c03349013d1d1caec68782346486cf042e32f2",
+    "op-clean/selfcheck/1797819771725-iVvmOf/result.json": "8462f66fcfdd060b38d6cf2debeab23f36409a8cb60339a299b412f3af08b3c3",
+    "op-clean/selfcheck/1797819774094-y0oLuG/command.json": "ded1decd85e5cb7014eebc16e0634ecbd4a3ede24012c0de05c98ccecfd3607a",
+    "op-clean/selfcheck/1797819774094-y0oLuG/result.json": "d77b798263844a4f53814f4e47a329da5162adbef828922b5d3333874f571814",
+    "op-clean/selfcheck/1797819774654-LysJrl/command.json": "d6a6f369ec8ed36fa5e9e138df0c3d247f225cc7da7d43085215d35822b87135",
+    "op-clean/selfcheck/1797819774654-LysJrl/result.json": "5c3af6fa3c8adc44220bba6afea658efb416da0d6b7e0784bf1f73a9974a2538",
+    "op-clean/selfcheck/1797819775061-gwzopR/command.json": "e2a80dcc363d8c99c70b605bbaff36556acf9e578acf64644a03f11140b6a701",
+    "op-clean/selfcheck/1797819775061-gwzopR/result.json": "a39bdd4186d0dcfa7cdf490353cf24353483c1c7582da5ad3e3b5465dcf78416",
+    "op-clean/selfcheck/1797819775805-OfMZTe/command.json": "6feeecc6095ec8bde61a143649475945cb2fbdea2306644b21a43a7a4a3b96bd",
+    "op-clean/selfcheck/1797819775805-OfMZTe/result.json": "b2b86f48c7eed12563f97cdd08b606cca0248cc217d082165d0588d58d488af7",
+    "op-clean/selfcheck/1797819776723-mzl43l/command.json": "352b9fadc8bd9f0691ea9d00f772d15a5eaea122296ca3a3048a24ee432b9084",
+    "op-clean/selfcheck/1797819776723-mzl43l/result.json": "75a17c7e71f9d71d8cf665fb6a58d5b0c050895cb7a09f6e46b5ae31529982c1",
+    "op-clean/selfcheck/1797819777275-kfe8NI/command.json": "dad0b750dc472148e5711eb330fa047484a9e22faa208d727237dcc8073bb58f",
+    "op-clean/selfcheck/1797819777275-kfe8NI/result.json": "2ee1253f44b6c8c59b7dbcf433394ad8863b65f3e451b92fb8f4c318b4e68f34",
+    "op-clean/selfcheck/1797819777938-HdZLa5/command.json": "075ccbe6fdce6a9dd4e40903f7827895d42fd31d677d0ad08769438b5bf158bd",
+    "op-clean/selfcheck/1797819777938-HdZLa5/result.json": "f395b92f2ccc538a325105b73e9d98c27ddeaca17505ff6c042f9586bd6c4901",
+    "op-clean/selfcheck/1797819778498-e6feeT/command.json": "59fb8db81e42379ec034843b6836b4637e7f440117b24739bf2bb4c7c9d5b96d",
+    "op-clean/selfcheck/1797819778498-e6feeT/result.json": "35eba1cb5688427deb61421a47b46d7bef7c9080c1015fd8ca0773f5c2dbce23",
+    "op-clean/selfcheck/1797819779067-4ENxx4/command.json": "1a6e1e9eb6fabf613b78b1e9e8053f58ff46a2493f624bb000073009afd89225",
+    "op-clean/selfcheck/1797819779067-4ENxx4/result.json": "306440976d3de0ab98270831b9b9c162f932f32a34634c1a03100d13f078d41a",
+    "op-clean/selfcheck/1797819779660-yXchBb/command.json": "ce6f017b55e38501e0a4878bdb38f4f75916adb67b1d258874f7980015c54cd5",
+    "op-clean/selfcheck/1797819779660-yXchBb/result.json": "ad8d646ddcf090eb1ccf12da8c6710d288d4f5db3e9c2bab9110f68c37eb9682",
+    "op-clean/selfcheck/1797819780436-KfhDXu/command.json": "aa4d777b3bba2d84835972573efcb1aedc8919e080bd3630007748f575d7424e",
+    "op-clean/selfcheck/1797819780436-KfhDXu/result.json": "9c0ffb2d44708f7f527c026e6e588301ff4681baf387898050fda6fe4f1f4063",
+    "op-clean/selfcheck/1797819781177-BosZGr/command.json": "aeb9a0abf11d82cc3f528d3d1dcbf6d74e7b7e833a94aee0b2d59802434a81ad",
+    "op-clean/selfcheck/1797819781177-BosZGr/result.json": "512dd2937d3b22be31b13a7d6429ac1b7216fdc5ac8e21a6de4f2ad53483b910",
+    "op-clean/selfcheck/1797819787280-hGHK8U/command.json": "c26debc46b4c0ede124343ebfe8a097009c0edac1a69a0ed0797b90b6368f6d9",
+    "op-clean/selfcheck/1797819787280-hGHK8U/result.json": "2dbc56ffa6c0d018846bab1947b3c6c868baae1afbf20611d4ddce5409558fd1",
+    "op-clean/selfcheck/1797819821849-18wlBo/command.json": "b0715518c972c00f3baed58c699766ca9bab0dd26766ed709d683040938b2a3a",
+    "op-clean/selfcheck/1797819821849-18wlBo/result.json": "fc71456832ac9869788504bf127e85a370ffc21e6ba2f6b05cc4fb55b9e45ce3",
+    "op-clean/selfcheck/1797819828046-Udzl9T/command.json": "2761e7114a3fe72c10728e2d94db6c4a1a000a4e21ea90d56ee3fc1fc7447b71",
+    "op-clean/selfcheck/1797819828046-Udzl9T/result.json": "191c4faf1cf9daf2bb4c1234a25d3f0ef9ce1c0576ef44cc6b006b0489091a5f",
+    "op-clean/selfcheck/1797819850062-cQ1ac4/command.json": "ff50e8383acdb5b30812823fcab471cd2cbdabca5946673e6a33750ff757af40",
+    "op-clean/selfcheck/1797819850062-cQ1ac4/result.json": "f6862d47a55669e17b81bd652155a7fb280568b3d9946582ddca390d938fefe2",
+    "operator-clean.log": "874aa5331a15b81f1883679d4e1781063ccbd05b6e9d2d1afec44c45080a0212",
+    "ordinary.log": "05b2f47f91646a0b470d4813f28a10d1cfb2f3e7fa563dfda9261ad5556ed070",
+    "pack-clean-after.txt": "d7060c5ceedcb086b9c5e571eccda4f0ea107f4ceaecbc4a7127620d7eaba506",
+    "pack-clean-before.txt": "d7060c5ceedcb086b9c5e571eccda4f0ea107f4ceaecbc4a7127620d7eaba506",
+    "playable/site.tsv": "a9cdc7d5e8700837f1af3f65905c4a0668a55482dcef0ab90a99b2c5c61e7aea",
+    "public/public.tsv": "ebe11e854408dc6932ff18504ec912578c26d70ab3f332ddd428b5349a89f9fe",
+    "publish.log": "e8bef81bc358b30fca4fa9471eb68f597ab45cea6f040cf69191c81e0e88c976",
+    "qa-public/binding.json": "cab5f5c2f041b228f5bf84ff8ffd7d93b44ba3896e15ecab0a588d4c1cc47f63",
+    "qa-public/encoding.json": "341ef4e6191c123ec00870400deb9d273bedbcdac3c3da247d328da12403851d",
+    "qa-public/extension.json": "f9601182f42c4db3adf4ecfacc8c904c326807d640955ea881bfd8ec71af6cc4",
+    "qa-public/fault-review.json": "0dcd57c1ad3ada1bc2e3cd927067cb284f701a3b39299bbd301572eb22ecdb17",
+    "qa-public/faults.json": "ffeeed39b772d83ab8af9fe825d168cf2cbbb1dc32ac8dacf359eddb7b6b7153",
+    "qa-public/progress-plan.json": "645b0a2a7a30bef4a3f751b35e881b142c940f13d99fca533dd7f38b10b7f4e7",
+    "qa-public/receipt.json": "2e403553e9e250c16ca6541345ba57206ff5c2f848f5b99ac7c20c0c3e00e113",
+    "qa-public/reissued.json": "5e1cfa61867afd7277c38191264701ea0ac34f3431bf3b9e7ccf99d9e9b0eea4",
+    "qa-public/renewal-plan.json": "edb909c03592ff83417afd3b1a42e4219a20ae6d2ce58017929823ca9b60db5b",
+    "qa-public/renewal-review.json": "d419130cea2c19c58f432b3aa1a33c863b7b038699735513fc62829538ed74c8",
+    "qa-public/review.json": "23b763c33721cf5ef35f5dfffc009b475625e179d3ba2952173451f198372687",
+    "qa-public/seal.json": "35e4961f673a0f66e41423c0c66e985fcce9b2c1972f7202605505176b092a08",
+    "qa-public/timing-summary.json": "a762ed152db2ff06cbd04b353bed71e754b8409d178be3285dc478d1608b7b0b",
+    "qa-public/touch-queue.json": "219bae5d4b5caeba364853575ccef31ca5553d5fc6492a0fa2fee2ce4ed506d8",
+    "reg-approved.log": "222b781588a00785f56ba242bdc48452edac019bc50047e5f60f759c0743cd0f",
+    "reg-basics.log": "06304d5453b255c9bb166ef8a008a3926c407745ee9344dde45d86c803221e29",
+    "reg-desk.log": "0088176ea9a132cb4431648914ca7667d3a2516a47c60c97f67fbb2cebed29e8",
+    "reg-drag.log": "742ed11f3295df94b8feed23844707c681b0f46ed4c01049637c7f72ac9a1dab",
+    "reg-gallery.log": "d0ff46cc9f16f79012e01ecba033663740d85c8640716e6d754e0c6cdc4b9193",
+    "reg-history.log": "9257d9d3a6df72db2dc2ac34bb3b2c28af1a342c8c57ff3d1f808e8d0f927840",
+    "reg-lab.log": "14d0b495e19bc0a24f591992fe540cbe6d2e7a678272c798f9c7d19616562cf3",
+    "reg-observe.log": "fde959e894766d0eb0dc4ecc18c9daac84a8ca1c79cfe98a2686dcd8d33ebee6",
+    "reg-restart.log": "4cdcf2f0e37439df9312ab832d6c26a23035aeb825e2c94470ed9f7380bb5146",
+    "reg-site.log": "a002cf97985a61a6d137caf8d1eb5c8e912dd1cc8514a80b396fe2a760edfb9c",
+    "reg-touch-1.log": "38b04c6a956a10d34a0039cc6255afa7a376a659209b8820ca35fdbdae88a7c8",
+    "reg-touch-2.log": "d0c077d4fa03d089efb39b7c7798e7b25f1c5004c9cfbf12efc1b91d8661d1ee",
+    "reg-touch-3.log": "58b609440a830c1c8b1f2c3be96721a6395f2c458b5040ebfb2e298e0186e91b",
+    "reg-touch-4.log": "cf73fadf2b3ebf0187ccfb8ae52734d2cd045f64a2038c88b4f421c1a20f44ca",
+    "reg-touch-5.log": "a34a7913a6542abe79b08975835a8e7355620c11297bfe68885b47c752d271ac",
+    "reg-ux.log": "e38f9c06fa46240a0332f412ec5ab123f98b0cce9e481e4bf3c6caf60a42bf63",
+    "restore-ci.log": "5d14c00117b551090d463642d663d57e62c72ac72c8213a60077d5c384d98f66",
+    "restored/workshop/evidence/replay-1797819964404-nFLs7H/summary.json": "d23290c5fb50d7c4471380111d716f672ad58c0c41b51b4328fc30dee500eda8",
+    "run-history.jsonl": "a35de171f3b122f5952f641d73ed742d61488a1a04200d957bcceba5f275d560",
+    "src/workshop/evidence/approved/0ae4087ee89b9c239a80fda3b0dcb58f454641b7d90e2ba49cd105da4f6f4cac/approval.json": "6f186dec6374f5257d583e4a43bb61929999533a53ad18b200c36b52ada93167",
+    "src/workshop/evidence/approved/0fe98e1f7e40d3e8d268a266e68b9f143c35eccd4d5c2ca9840aa2c5ab48a129/approval.json": "8f39f55f7ff87739cbdd05a7a43d817b732b9e66a308ae651e546e07e42767f1",
+    "src/workshop/evidence/approved/3b31504c669939e6771624d3c50fddeb01a6d1a6627606e0072a20ef07579e4b/approval.json": "6b239e1be435d06fa04cf0d411092eacf699013bb3212ef6c5a14993a335b095",
+    "src/workshop/evidence/approved/446b4f884a2019fd01d408e018296e8a535156a12f29081f7087cbb5931c029b/approval.json": "f4ab5eecbcad91697c417744127c978e754aaff916b15f6a65855d3d9976e48b",
+    "src/workshop/evidence/approved/480d210820a5bca37aea1257fae0c2084a9eaa7595abb20c333178a4c7195206/approval.json": "dfd5b730e412e6a083dea050810686e0bf00695d8d7fc072b9decd1d420145f2",
+    "src/workshop/evidence/approved/4bd91de6133fc9e9a3cdf2d19db5c9607db3571795fcca142d0f3144f25f502b/approval.json": "31ef501e3390d6ff321076de6584915934b83743c9058fba9b677055e65fd64a",
+    "src/workshop/evidence/approved/4fedcc5303e8f822d82ebc6a3a7e7465b258ddcea18a0bd5d956f694a567fdc7/approval.json": "c3c25269c1f7fedcbef73500e9e6878ea098b1b081121561856af2a5ba15be07",
+    "src/workshop/evidence/approved/51a2703f1f66c2d1ea92f087ed9a045292a8cfe46b24d89bf350ee7cdac4d206/approval.json": "0b3bed860547fb8c7c85701d7848c258a321e5bf8514d3acfa38f572e0cf0a88",
+    "src/workshop/evidence/approved/6364cd73af8fa22123b272790eaa56ca20d81eaa3f97620f28ccb3286e50c40f/approval.json": "7d122b536c63f560a3e8c43afe1dd58bbb489831746845c3bf9348bde2248449",
+    "src/workshop/evidence/approved/7d1412b4e023916702474947017c444caf41a7d7de401581c0ca5da672deab7e/approval.json": "1f011501cec3f804eb69559c35ff20882b715570420907df780ad96c811770c7",
+    "src/workshop/evidence/approved/9a7cdf19248b66e9c2bba7c9fc52f9333f83e8f98c3c2b8c7aec0c3ab1e56b45/approval.json": "a3ea97c293fc6cd06690032d12029aa6509350993bc78768ec256ebf066de6ef",
+    "src/workshop/evidence/approved/e6f1e4811d95864f392eccf93019f434b4b855de46b25e5465a12066a4975cb6/approval.json": "07b14b2d040ec249d7606e384a9df76f26f6e4f9ae6b5f7126d0e3c52ffd0638",
+    "src/workshop/evidence/approved/ee5b37d5ca3642ca0e40780b38ce98f1f734d586e09119db2127690668f76c86/approval.json": "31b867851f6731b7a74c67fa0cc990f453d681bbf2ebfbe9a6a9c785bf9e9594",
+    "src/workshop/evidence/approved/efd25899ad72d3bcce7647c9c15cc276ce45277e4981e411e28f9ed424158f6b/approval.json": "e449ae10742c447710ecd867babd1e5d51005b66cbc159dd62e46a7773c14a9f",
+    "src/workshop/evidence/legacy-review-f6lP4b/result.json": "66e0e06efd0534099c85844546da3a9fa21ffafd64c52c03ac713d0696624e78",
+    "src/workshop/evidence/r10-browser-31hjmJ/results.json": "22507b9646d9f91bd7b5392b82a389cde02ecd7e9422db2af8701f3acf8c6796",
+    "src/workshop/evidence/r10-input-cCLOj0/results.json": "198b27823144e39685740dffde0073d6eeafd634879136b38dd97063bb62cd00",
+    "src/workshop/evidence/r10-package-KqDfn2/results.json": "c9aa23af8bb93871d31f23e0fe96ad0a041b10751e02da373c4be2ed4159966e",
+    "switch-policy.json": "60d973b53f4138109ee1465bd17626c9bbfbe829063bcae05e68a83ee09ce0bd",
+    "switch.json": "18c2741fdb0738e08cb8494b064186bef460eeb15272b65ce73c3d571e77d735",
+    "switch.log": "d99af9398ad879348967177136c7cbbdca871e7c61a2b604e8f3cd0e7ac57b19",
+    "timeline.log": "29ffc721d1e3065dedc672b0f2472c2383d65b8e2ff77d2b1ccc030af490f49c",
+    "verified-src.json": "923c30a1bc3fa48e69e51254f416d34c3cb26a08d8c6a5a88b797aec29575540",
+    "versions.txt": "f40fb84b7d3798672b9aba34d60e113f5f3b4c528b4bd4334136d7ed8b179c44"
+  },
+  "root": ".cache/b4-review46",
+  "manifestCounts": {
+    "desk.tsv": 3,
+    "playable/site.tsv": 12,
+    "public/public.tsv": 978
+  },
+  "build": {
+    "ci": "passed",
+    "check": "passed",
+    "build": "passed",
+    "desk-build": "passed"
+  },
+  "preflight": {
+    "pass": true,
+    "rows": [
+      {
+        "at": "2026-12-21T01:28:01.832Z",
+        "browser": "159.0.4402.55",
+        "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+        "visibility": "visible",
+        "ready": 735,
+        "inputs": 0,
+        "interval": 16.700000002980232,
+        "lag": 3.5999999940395355,
+        "hz": [
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918
+        ]
+      },
+      {
+        "at": "2026-12-21T01:28:05.604Z",
+        "browser": "159.0.4402.55",
+        "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+        "visibility": "visible",
+        "ready": 725.2999999970198,
+        "inputs": 0,
+        "interval": 16.600000008940697,
+        "lag": 2.6000000089406967,
+        "hz": [
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918
+        ]
+      },
+      {
+        "at": "2026-12-21T01:28:09.344Z",
+        "browser": "159.0.4402.55",
+        "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+        "visibility": "visible",
+        "ready": 720.9000000059605,
+        "inputs": 0,
+        "interval": 16.700000002980232,
+        "lag": 2.699999988079071,
+        "hz": [
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918,
+          2918
+        ]
+      }
+    ]
+  },
+  "handoff": {
+    "entries": [
+      {
+        "proposalHash": "ee67c61f9e15c6143aafb90d5d2fb460324f00ec40d0db64ab0e8519ea48dc6d",
+        "task": "rehearse-lab-new",
+        "key": "lab@101",
+        "attempt": "1797818532941-Q7OyrU",
+        "contentHash": "9136f737829406fdbe4e713d7205d2b4f977b0d27a1a24a3798ac6a09e96816e",
+        "parent": null,
+        "changes": "旧样例跨视口复验，拖动终点改为世界坐标",
+        "failedChecks": [
+          "1797818456884-99FhWv"
+        ],
+        "cases": 8,
+        "run": "evidence/replay-1797818533733-ppHein",
+        "proof": "a73f1231c4d1a303ad1245f0264e10967da3a3a0e4e7b8cb357c25d94f11818a",
+        "receivedAt": "2026-12-21T02:02:54.542Z",
+        "status": "待集成",
+        "files": 168,
+        "session": [
+          "2026-12-21T02:00:33.564Z",
+          "2026-12-21T02:02:47.976Z"
+        ],
+        "commands": [
+          [
+            "1797818433695-ywgZh1",
+            "preflight",
+            0
+          ],
+          [
+            "1797818434641-YJVZ3G",
+            "init",
+            0
+          ],
+          [
+            "1797818435077-EYriHt",
+            "author list",
+            0
+          ],
+          [
+            "1797818435299-JlIc28",
+            "author search",
+            0
+          ],
+          [
+            "1797818435526-1ogyKT",
+            "author inspect",
+            0
+          ],
+          [
+            "1797818435745-xv4eSX",
+            "author assets",
+            0
+          ],
+          [
+            "1797818435992-70H3Zo",
+            "author assess",
+            0
+          ],
+          [
+            "1797818436246-kF8gdM",
+            "author refs",
+            0
+          ],
+          [
+            "1797818436478-moDZtI",
+            "validate",
+            0
+          ],
+          [
+            "1797818436712-fy3daB",
+            "draft",
+            0
+          ],
+          [
+            "1797818437176-BCcpxH",
+            "layout",
+            0
+          ],
+          [
+            "1797818437648-yk2C5C",
+            "cover",
+            0
+          ],
+          [
+            "1797818456884-99FhWv",
+            "check",
+            1
+          ],
+          [
+            "1797818512883-ysuBpd",
+            "diagnose",
+            0
+          ],
+          [
+            "1797818513425-OykaoL",
+            "refresh",
+            0
+          ],
+          [
+            "1797818532941-Q7OyrU",
+            "check",
+            0
+          ],
+          [
+            "1797818567433-tgwCz1",
+            "usage",
+            0
+          ]
+        ],
+        "plan": [
+          "mouse/author/edge",
+          "mouse/author/held",
+          "mouse/author/idle",
+          "mouse/solution/solve",
+          "touch/author/edge",
+          "touch/author/held",
+          "touch/author/idle",
+          "touch/solution/solve"
+        ],
+        "summaryHash": "9651ddf606e781747b6e6377737d1fca5d9c57303879a2e62489f17b8eb34fa7",
+        "bytes": 1738,
+        "sha256": {
+          "task.json": "7414ed3f172063f7daeefda9ba14107c17dcafd26e5e0daad518dc500f4d914e",
+          "record.json": "779b6a36ae6c4262a0c5b208d978cfd02fa06665a35e9cd6a4001128d204ecfa",
+          "issued.json": "666819ff3fa7ef90edc28d9b76e02feb3b6328f1d5de37ff0483c12dc50cba50",
+          "kit/public.tsv": "9e1167539a0b774a3e1862bb44e304efae62f2804e98d137ca13b5ffec0723a8",
+          "session.log": "5c267b75e475f86a16184ebaeada446e6159c6e19f85e8031f779ea41953b897",
+          "intake.json": "4c23b302f21866d74d299986327af354dc45cc534cc7b4a57172771635d3d4d4",
+          "measured.json": "1cf55e90412dc69a10bc916cadf99f60e021f19c5a59c96ffa19a79b75230880",
+          "pack.json": "664884a6d21440d2d9a4c97c28e40deb2ac37ae254be5a467da9d67a4971425f",
+          "approval.json": "76d2ea31f001ec41586cace2af137266a842853322c911701bac30be93918611",
+          "budget.json": "d935f23d32791d9eefc1d514948cd1b38e797fc47005e7ebb97477621f7ebb72"
+        }
+      },
+      {
+        "proposalHash": "28805fdf7a73339746e1f9ad3427fcc90349cbd1394526f9c390e9e1f4512c78",
+        "task": "rehearse-gallery-new",
+        "key": "gallery@101",
+        "attempt": "1797818632235-nWFHNS",
+        "contentHash": "bdf998217dc76c20b75e2b8ba0184d5e84914dbb4c89c8bf318c22b67bcaa8bb",
+        "parent": null,
+        "changes": "旧样例跨视口复验，拖动终点改为世界坐标",
+        "failedChecks": [],
+        "cases": 4,
+        "run": "evidence/replay-1797818633004-v5DDXA",
+        "proof": "6181ea1320c4b62addfdfeff3c039627dafd9da38070a28e1f1ac4a2dcc4c04c",
+        "receivedAt": "2026-12-21T02:04:17.840Z",
+        "status": "待集成",
+        "files": 116,
+        "session": [
+          "2026-12-21T02:03:30.720Z",
+          "2026-12-21T02:04:13.192Z"
+        ],
+        "commands": [
+          [
+            "1797818610849-o7V76f",
+            "preflight",
+            0
+          ],
+          [
+            "1797818611778-Pglwkp",
+            "init",
+            0
+          ],
+          [
+            "1797818612246-w6rn7k",
+            "author list",
+            0
+          ],
+          [
+            "1797818612460-Vlau4I",
+            "author search",
+            0
+          ],
+          [
+            "1797818612682-wA4daa",
+            "author inspect",
+            0
+          ],
+          [
+            "1797818612912-7ZSZ9R",
+            "author assets",
+            0
+          ],
+          [
+            "1797818613155-wHSM0H",
+            "author assess",
+            0
+          ],
+          [
+            "1797818613389-fFovEO",
+            "compose",
+            0
+          ],
+          [
+            "1797818613631-mMCjoL",
+            "compose",
+            0
+          ],
+          [
+            "1797818613884-2BtKEn",
+            "author refs",
+            0
+          ],
+          [
+            "1797818614111-lpYY8f",
+            "validate",
+            0
+          ],
+          [
+            "1797818614329-8DUEwq",
+            "draft",
+            0
+          ],
+          [
+            "1797818614767-kbNP5H",
+            "layout",
+            0
+          ],
+          [
+            "1797818615209-gOcFs4",
+            "cover",
+            0
+          ],
+          [
+            "1797818632235-nWFHNS",
+            "check",
+            0
+          ],
+          [
+            "1797818652727-OFi5mk",
+            "usage",
+            0
+          ]
+        ],
+        "plan": [
+          "mouse/author/held",
+          "mouse/solution/solve",
+          "touch/author/held",
+          "touch/solution/solve"
+        ],
+        "summaryHash": "6737021bba5c6e96aa01879e1861b5501472ff8b640c3844b6f9a17b9bec4005",
+        "bytes": 77620,
+        "sha256": {
+          "task.json": "2506b6c46727b0970934e47f5463065c9730c7f789bdcf962ff36a7e71664ab7",
+          "record.json": "779b6a36ae6c4262a0c5b208d978cfd02fa06665a35e9cd6a4001128d204ecfa",
+          "issued.json": "a6679f851ac507c2d25cbc15ed87df8a08dbc4cac34aab36b316ee47405f5b18",
+          "kit/public.tsv": "23203b512d244f1af444ae308757a7a937be41b3c4f7a9f8c80aa4aabc67f959",
+          "session.log": "751c5c37e5f3fc8cfb13bafbe657788cd3a3f5114f9880f8f190649cd83da83e",
+          "intake.json": "68a33cfe3781bc7d709b678b8b336e99923e08adc63b124538ceb5acc8423836",
+          "measured.json": "33faafd2fb0322cb956f486e419543eb4ebab23f64337df3407ba0091b15aa4c",
+          "pack.json": "e9762855794f913bedc7d88c061b5db37bc5a4031cb8bf596c134a5da33a83e1",
+          "approval.json": "ebf4f5315cb4ac245adcb5b0149431af92192c73c9d473592d6f8e8db4e3fb7d",
+          "budget.json": "fa79c304bbcc2f3beef982c30f8b9b1f0365a5514c09ff582e96a49199ab34d9"
+        }
+      },
+      {
+        "proposalHash": "bb4db40e66e86b4afe5ccd0da71329f3c6db3e2124017f96baa92b20c35b40b1",
+        "task": "rehearse-lab-repair",
+        "key": "lab@102",
+        "attempt": "1797818916470-4jlxcG",
+        "contentHash": "df852318c9ef1a47dc3656ee53ef521b5b3dd50e068f5fc0d7e83f67e6790001",
+        "parent": "lab@101",
+        "changes": "按复验轮次更新开场标题，保持玩法和判定",
+        "failedChecks": [],
+        "cases": 8,
+        "run": "evidence/replay-1797818917240-ScZucR",
+        "proof": "6a5685bf7f47e00f99b7069e5adc930f20ae6fa46abeb156e2500b821ee484b7",
+        "receivedAt": "2026-12-21T02:09:14.531Z",
+        "status": "待集成",
+        "files": 126,
+        "session": [
+          "2026-12-21T02:08:05.885Z",
+          "2026-12-21T02:09:10.884Z"
+        ],
+        "commands": [
+          [
+            "1797818886139-UdNUVN",
+            "preflight",
+            0
+          ],
+          [
+            "1797818887182-K1Ni7r",
+            "init",
+            0
+          ],
+          [
+            "1797818887687-iJhXis",
+            "author list",
+            0
+          ],
+          [
+            "1797818887956-EB9F26",
+            "author search",
+            0
+          ],
+          [
+            "1797818888290-r8Qq1f",
+            "author inspect",
+            0
+          ],
+          [
+            "1797818888543-4Pelzn",
+            "author assets",
+            0
+          ],
+          [
+            "1797818888821-5GeDLI",
+            "author assess",
+            0
+          ],
+          [
+            "1797818889066-GaHhLk",
+            "diagnose",
+            0
+          ],
+          [
+            "1797818889570-aFO7Rm",
+            "author refs",
+            0
+          ],
+          [
+            "1797818889823-yM0whR",
+            "validate",
+            0
+          ],
+          [
+            "1797818890071-Zo7Fjn",
+            "draft",
+            0
+          ],
+          [
+            "1797818890583-RXLdFG",
+            "layout",
+            0
+          ],
+          [
+            "1797818891053-bG9G7e",
+            "cover",
+            0
+          ],
+          [
+            "1797818909454-NCAJkO",
+            "recheck",
+            0
+          ],
+          [
+            "1797818916470-4jlxcG",
+            "check",
+            0
+          ],
+          [
+            "1797818950363-639pLe",
+            "usage",
+            0
+          ]
+        ],
+        "plan": [
+          "mouse/author/edge",
+          "mouse/author/held",
+          "mouse/author/idle",
+          "mouse/solution/solve",
+          "touch/author/edge",
+          "touch/author/held",
+          "touch/author/idle",
+          "touch/solution/solve"
+        ],
+        "summaryHash": "b548616b47fafedc1b86c72a6f7865975e31555fa7f77971a25772772291d354",
+        "bytes": 1767,
+        "sha256": {
+          "task.json": "d7706596090e412a80e983f7a461b69ddb89dd1fb86d391c6faff03f3800de58",
+          "record.json": "4e0733ed816859dae60958b4a6b93c69fbea8833e077bea5080b0579e70815e1",
+          "issued.json": "87837c0d97d139f83bb401f186552b66631e9370e56780dfcf02a3aef57d32b3",
+          "kit/public.tsv": "ce94a90242446f54724a73ac7f7ed8ede3668ca43978af615e76cbea9f3c7f24",
+          "session.log": "74663e6eb3424e15b483d149f590222af3757649ee7d0ff943a3a26100be0fd6",
+          "intake.json": "609bb1c57d7b672b7c6b933b892c27eaa3d07c194fe68cb1a5d4932ade5d365e",
+          "measured.json": "068efdb7b6c5eee3ea854788af43cfe15f25638e2766e2bab29770cdc6048f6b",
+          "pack.json": "1a63cfe922e488848f5374c3598a63ebfa11d4e66e3cb217c3eed264eaacd4cf",
+          "approval.json": "bccf47923ba9308a355a803948e69c997577a2adfeda11ccc84c60d3e70bcce8",
+          "budget.json": "6c1795ed69ccdc11e5d9320376a6412324ce15f6b093d8e932612ca4dfc14e7d"
+        }
+      },
+      {
+        "proposalHash": "a460a8780e3a5090e1607dd7221b4c128da42dbd50e494b21301e997d5021342",
+        "task": "rehearse-gallery-repair",
+        "key": "gallery@102",
+        "attempt": "1797819020564-GbqWSE",
+        "contentHash": "6feb127edce2b46e2ef7aab8e8c3e020969f96fa0e013496d46d4dc9e1ca1da4",
+        "parent": "gallery@101",
+        "changes": "按复验轮次更新开场标题，保持玩法和判定",
+        "failedChecks": [],
+        "cases": 4,
+        "run": "evidence/replay-1797819021395-1qXXQp",
+        "proof": "ba993b28e385ced1c0eff693217d5ada4af1052a63a3d6d469ab9cb47ad86072",
+        "receivedAt": "2026-12-21T02:10:47.451Z",
+        "status": "待集成",
+        "files": 145,
+        "session": [
+          "2026-12-21T02:09:51.100Z",
+          "2026-12-21T02:10:43.208Z"
+        ],
+        "commands": [
+          [
+            "1797818991320-PU9MYL",
+            "preflight",
+            0
+          ],
+          [
+            "1797818992387-pTUwLk",
+            "init",
+            0
+          ],
+          [
+            "1797818992860-2hNUc8",
+            "author list",
+            0
+          ],
+          [
+            "1797818993148-CifqzX",
+            "author search",
+            0
+          ],
+          [
+            "1797818993393-LmJG4T",
+            "author inspect",
+            0
+          ],
+          [
+            "1797818993615-XembZ0",
+            "author assets",
+            0
+          ],
+          [
+            "1797818993868-nN7NG8",
+            "author assess",
+            0
+          ],
+          [
+            "1797818994081-cgP3ql",
+            "diagnose",
+            0
+          ],
+          [
+            "1797818994547-rAetqv",
+            "compose",
+            0
+          ],
+          [
+            "1797818994851-9MZvSC",
+            "compose",
+            0
+          ],
+          [
+            "1797818995129-iQQRIH",
+            "author refs",
+            0
+          ],
+          [
+            "1797818995379-IMcJsK",
+            "validate",
+            0
+          ],
+          [
+            "1797818995632-cPxyMA",
+            "draft",
+            0
+          ],
+          [
+            "1797818996081-9rUUiw",
+            "layout",
+            0
+          ],
+          [
+            "1797818996536-B6ywvl",
+            "cover",
+            0
+          ],
+          [
+            "1797819013804-BtqXYu",
+            "recheck",
+            0
+          ],
+          [
+            "1797819020564-GbqWSE",
+            "check",
+            0
+          ],
+          [
+            "1797819042668-g0pReg",
+            "usage",
+            0
+          ]
+        ],
+        "plan": [
+          "mouse/author/held",
+          "mouse/solution/solve",
+          "touch/author/held",
+          "touch/solution/solve"
+        ],
+        "summaryHash": "f6d6f4ec987db208c5b395c33a83ca17ee46c390cb042ede1c563384f83790fd",
+        "bytes": 77649,
+        "sha256": {
+          "task.json": "1c46edeea0ed75bacba0696236af838ac6a891d417d38ec48ff8d4e7478a148e",
+          "record.json": "14225ee75b89e901b5a62cf21099607b27e3a7cc2958deade76cb99db268b5f3",
+          "issued.json": "e7257464e38c1dc69872ee9751fd7eff30fa295c6f8bdde46a06ae06bf904b76",
+          "kit/public.tsv": "7d7936641a099845675a76648e3d1becf5fd972fc255dffb06e9c56369e1a59c",
+          "session.log": "e2f8af659692aed28c432fcacc3361c555c599db5fc371b2e69389e45dd154a7",
+          "intake.json": "4d6f7a6ced57b53b4c79ccf76210728c0acc642f792e0729cd298f5893854f09",
+          "measured.json": "52c8b49572e878ebbbefdd8e400d8d10cee2e6fee10fc5cf910c52d6f599689f",
+          "pack.json": "40aa07703a83de036b38c92b84238041ca138a912d9d9b82d19be88bfc82dd4e",
+          "approval.json": "7b304a6571bd8cd4faa0fa17485ab6c228c07d86403712e9211c12b4680bcec0",
+          "budget.json": "2d633af9a982c9b7167d859142604837c2cc4925c928ed0cab16f0f756dc5a5c"
+        }
+      },
+      {
+        "proposalHash": "b179e98f33e1ce7d03ad1707d319ccfff373c6a7fd1855c6075c6674e5baea98",
+        "task": "rehearse-gallery-again",
+        "key": "gallery@103",
+        "attempt": "1797819372290-Hwvjdz",
+        "contentHash": "1d41000c2010bab5d8ff91bd037555640003b7b07c470a4112c2f6b4e47bd2ae",
+        "parent": "gallery@102",
+        "changes": "按复验轮次更新开场标题，保持玩法和判定",
+        "failedChecks": [],
+        "cases": 4,
+        "run": "evidence/replay-1797819373193-1vlPQ8",
+        "proof": "5a25206ed51a61a50eaedfc8cc2e5b9547cfe4d8380747dd927d07a19b6138a5",
+        "receivedAt": "2026-12-21T02:16:46.974Z",
+        "status": "待集成",
+        "files": 145,
+        "session": [
+          "2026-12-21T02:15:39.728Z",
+          "2026-12-21T02:16:34.615Z"
+        ],
+        "commands": [
+          [
+            "1797819339914-xd6tOW",
+            "preflight",
+            0
+          ],
+          [
+            "1797819341422-nvBvWd",
+            "init",
+            0
+          ],
+          [
+            "1797819341928-m9ykmh",
+            "author list",
+            0
+          ],
+          [
+            "1797819342311-fbR78F",
+            "author search",
+            0
+          ],
+          [
+            "1797819342568-9XGDOj",
+            "author inspect",
+            0
+          ],
+          [
+            "1797819342897-6Vx9IN",
+            "author assets",
+            0
+          ],
+          [
+            "1797819343229-AKhHQa",
+            "author assess",
+            0
+          ],
+          [
+            "1797819343481-5Vpbin",
+            "diagnose",
+            0
+          ],
+          [
+            "1797819343995-pWvD6R",
+            "compose",
+            0
+          ],
+          [
+            "1797819344303-BoBtFq",
+            "compose",
+            0
+          ],
+          [
+            "1797819344590-bemGo8",
+            "author refs",
+            0
+          ],
+          [
+            "1797819344863-2g0qXS",
+            "validate",
+            0
+          ],
+          [
+            "1797819345139-A8NxYZ",
+            "draft",
+            0
+          ],
+          [
+            "1797819345664-SlTK8d",
+            "layout",
+            0
+          ],
+          [
+            "1797819346212-wyME7m",
+            "cover",
+            0
+          ],
+          [
+            "1797819364702-tGR0Lr",
+            "recheck",
+            0
+          ],
+          [
+            "1797819372290-Hwvjdz",
+            "check",
+            0
+          ],
+          [
+            "1797819394029-BWARit",
+            "usage",
+            0
+          ]
+        ],
+        "plan": [
+          "mouse/author/held",
+          "mouse/solution/solve",
+          "touch/author/held",
+          "touch/solution/solve"
+        ],
+        "summaryHash": "76b7d4ea1d7afb64ab1b10461760688aae761528deb7eb89f128422352b8604b",
+        "bytes": 77649,
+        "sha256": {
+          "task.json": "93ccc01f27047c8a68af04539e783d2aef10891ef8ed4d56dd71a02541577cec",
+          "record.json": "6b2b1e35517a7c2a80b40724fb6a5c046e118159ceb13967d63805002d83d7e9",
+          "issued.json": "dd5c91a12e7f0f1f14718bbcbc48c41983d7c9513ab12255f610af682532cec2",
+          "kit/public.tsv": "9c37050055539f3056ac9bf18fc069e01e34211774d5b31658d12631491bdbaa",
+          "session.log": "dcb1b4e8eb804036c2f36d77961ef9a31f1ca16c6390170c88edc05c28ab4914",
+          "intake.json": "b7cec61db5de124310c76b8cbed586804c3ded48e46bd04817b3a4232c58e2e9",
+          "measured.json": "fe8cc54cc44e8043dcde3aca62a556799068422c94e29f75496be750d0c08bcc",
+          "pack.json": "b9e19b790dd10c1e0a43ef84506852a6454a89f28561fb303d4671c327d878d1",
+          "approval.json": "1e504503bfa90ad74fc291035b5b7fd201a45272c8bd582940e211eaf32bd611",
+          "budget.json": "4f6a84ff6f1a0ed5b52b86d9c8625e8ea37f5d5129e1dfebed4ba60c459ff3bb"
+        }
+      }
+    ],
+    "issues": [
+      {
+        "at": "2026-12-21T02:09:13.069Z",
+        "task": "rehearse-lab-repair",
+        "key": "lab@102",
+        "attempt": "1797818916470-4jlxcG",
+        "error": "Error: E_HANDOFF /parent/hash",
+        "issue": "issue-1jBlY0"
+      },
+      {
+        "at": "2026-12-21T02:10:45.806Z",
+        "task": "rehearse-gallery-repair",
+        "key": "gallery@102",
+        "attempt": "1797819020564-GbqWSE",
+        "error": "Error: E_HANDOFF /parent/hash",
+        "issue": "issue-ByTVza"
+      },
+      {
+        "at": "2026-12-21T02:16:41.826Z",
+        "task": "rehearse-gallery-again",
+        "key": "gallery@103",
+        "attempt": "1797819372290-Hwvjdz",
+        "error": "Error: E_HANDOFF /parent/hash",
+        "issue": "issue-kH1igL"
+      }
+    ],
+    "inboxSha256": "596ec32da237cee23103e81f4b927e24e612c2074941d62727d3d5fac5a48c52",
+    "htmlSha256": "84153db53210932cf388922582a1c7f25ca7279661c5f107bb57507f051e14fe",
+    "injection": {
+      "run": "replay-1797818457680-IZpy5T",
+      "sha256": "bce6c27de456910b322218c3b508309c0bb65ac1b75fbfbc930e255eb0cc9990",
+      "failed": 2,
+      "total": 8,
+      "code": "E_TIMEOUT"
+    },
+    "collection": [
+      {
+        "stage": "new",
+        "id": "3b31504c669939e6771624d3c50fddeb01a6d1a6627606e0072a20ef07579e4b",
+        "keys": [
+          "lab@101",
+          "gallery@101"
+        ],
+        "cap": 79358,
+        "status": "已计量，未设上限",
+        "exact": "已声明的上限均满足",
+        "negative": [
+          "Error: E_BUDGET /budget/collection  actual=79358 limit=79357 bytes",
+          "Error: E_BUDGET /scope",
+          "Error: E_BUDGET /members/0"
+        ]
+      },
+      {
+        "stage": "repair",
+        "id": "ee5b37d5ca3642ca0e40780b38ce98f1f734d586e09119db2127690668f76c86",
+        "previous": "3b31504c669939e6771624d3c50fddeb01a6d1a6627606e0072a20ef07579e4b",
+        "keys": [
+          "lab@101",
+          "gallery@102"
+        ],
+        "cap": 79387,
+        "status": "已计量，未设上限",
+        "exact": "已声明的上限均满足",
+        "negative": [
+          "Error: E_BUDGET /budget/collection  actual=79387 limit=79386 bytes",
+          "Error: E_BUDGET /scope",
+          "Error: E_BUDGET /members/0"
+        ]
+      }
+    ],
+    "collectionHash": "a920dab52ec2edaf9b9800a31f7ec7830e0e052b869249af0e4f163c1217cdc8",
+    "boundary": {
+      "parent": 10,
+      "child": 10
+    },
+    "simulatedLedger": {
+      "batch": "A11.10 模拟统计，非生产记录",
+      "scope": "rehearsal",
+      "rows": [
+        {
+          "id": "alpha",
+          "task": "甲",
+          "author": "模拟作者",
+          "category": "A",
+          "reused": [
+            "studio@1"
+          ],
+          "added": [],
+          "firstCheck": false,
+          "firstReview": false,
+          "rounds": 1,
+          "interventions": [],
+          "rescued": false,
+          "wallMs": 360000
+        },
+        {
+          "id": "beta",
+          "task": "乙",
+          "author": "模拟作者",
+          "category": "B",
+          "reused": [],
+          "added": [
+            "示意扩展"
+          ],
+          "firstCheck": true,
+          "rounds": 0,
+          "interventions": [],
+          "rescued": false,
+          "wallMs": 600000
+        },
+        {
+          "id": "gamma",
+          "task": "丙",
+          "author": "模拟作者",
+          "category": "未分类",
+          "reused": [],
+          "added": [],
+          "rounds": 0,
+          "interventions": [],
+          "rescued": false,
+          "wallMs": null
+        }
+      ],
+      "firstCheck": {
+        "assigned": 3,
+        "evaluated": 2,
+        "passed": 1,
+        "pending": 1,
+        "rate": 0.5
+      },
+      "firstReview": {
+        "assigned": 3,
+        "evaluated": 1,
+        "passed": 0,
+        "pending": 2,
+        "rate": 0
+      },
+      "pureData": {
+        "assigned": 3,
+        "evaluated": 2,
+        "passed": 1,
+        "pending": 1,
+        "rate": 0.5
+      },
+      "interventions": 0,
+      "rescues": [],
+      "elapsed": {
+        "submitted": 2,
+        "pending": 1,
+        "medianMs": 480000
+      },
+      "records": [
+        {
+          "id": "alpha",
+          "repairChecks": {
+            "autonomous": 0,
+            "passed": 0,
+            "assisted": 0,
+            "unknown": 2,
+            "attempts": [
+              {
+                "revision": 1,
+                "attempt": "A1:retry",
+                "after": "A1:first",
+                "status": "未知",
+                "passed": true
+              },
+              {
+                "revision": 2,
+                "attempt": "A2:full",
+                "after": "A1:return",
+                "status": "未知",
+                "passed": true
+              }
+            ]
+          },
+          "revisions": [
+            1,
+            2
+          ],
+          "playableMs": null,
+          "repairs": [
+            300000
+          ],
+          "milestones": [
+            {
+              "revision": 1,
+              "task": "甲",
+              "received": "2026-12-20T09:00:00+08:00",
+              "timeline": [
+                {
+                  "type": "full",
+                  "at": "2026-12-20T09:02:00+08:00",
+                  "attempt": "A1:first",
+                  "exit": 1,
+                  "proof": "模拟首败",
+                  "elapsedMs": 120000
+                },
+                {
+                  "type": "full",
+                  "at": "2026-12-20T09:05:00+08:00",
+                  "attempt": "A1:retry",
+                  "exit": 0,
+                  "proof": "模拟重跑",
+                  "elapsedMs": 300000
+                },
+                {
+                  "type": "submit",
+                  "at": "2026-12-20T01:06:00Z",
+                  "attempt": "A1:intake",
+                  "proof": "模拟跨根接收",
+                  "elapsedMs": 360000
+                },
+                {
+                  "type": "return",
+                  "at": "2026-12-20T01:07:00Z",
+                  "attempt": "A1:return",
+                  "reason": "交互不清楚",
+                  "proof": "模拟退回",
+                  "elapsedMs": 420000
+                }
+              ]
+            },
+            {
+              "revision": 2,
+              "task": "甲返修",
+              "received": "2026-12-20T01:08:00Z",
+              "timeline": [
+                {
+                  "type": "full",
+                  "at": "2026-12-20T01:11:00Z",
+                  "attempt": "A2:full",
+                  "exit": 0,
+                  "proof": "模拟返修全检",
+                  "elapsedMs": 660000
+                },
+                {
+                  "type": "submit",
+                  "at": "2026-12-20T01:12:00Z",
+                  "attempt": "A2:intake",
+                  "proof": "模拟返修接收",
+                  "elapsedMs": 720000
+                },
+                {
+                  "type": "accept",
+                  "at": "2026-12-20T01:14:00Z",
+                  "attempt": "A2:accept",
+                  "proof": "模拟复评",
+                  "elapsedMs": 840000
+                }
+              ]
+            }
+          ],
+          "full": 3,
+          "passed": 2,
+          "charges": [
+            {
+              "revision": 1,
+              "model": "未知",
+              "assets": "未知",
+              "tokens": "未知",
+              "currency": "未知"
+            },
+            {
+              "revision": 2,
+              "model": "未知",
+              "assets": "未知",
+              "tokens": "未知",
+              "currency": "未知"
+            }
+          ]
+        },
+        {
+          "id": "beta",
+          "repairChecks": {
+            "autonomous": 0,
+            "passed": 0,
+            "assisted": 0,
+            "unknown": 0,
+            "attempts": []
+          },
+          "revisions": [
+            1
+          ],
+          "playableMs": null,
+          "repairs": [],
+          "milestones": [
+            {
+              "revision": 1,
+              "task": "乙",
+              "received": "2026-12-20T09:00:00+08:00",
+              "timeline": [
+                {
+                  "type": "full",
+                  "at": "2026-12-20T01:09:00Z",
+                  "attempt": "B1:full",
+                  "exit": 0,
+                  "proof": "模拟全检",
+                  "elapsedMs": 540000
+                },
+                {
+                  "type": "submit",
+                  "at": "2026-12-20T01:10:00Z",
+                  "attempt": "B1:intake",
+                  "proof": "模拟接收",
+                  "elapsedMs": 600000
+                }
+              ]
+            }
+          ],
+          "full": 1,
+          "passed": 1,
+          "charges": [
+            {
+              "revision": 1,
+              "model": "未知",
+              "assets": "未知",
+              "tokens": "未知",
+              "currency": "未知"
+            }
+          ]
+        },
+        {
+          "id": "gamma",
+          "repairChecks": {
+            "autonomous": 0,
+            "passed": 0,
+            "assisted": 0,
+            "unknown": 0,
+            "attempts": []
+          },
+          "revisions": [
+            1
+          ],
+          "playableMs": null,
+          "repairs": [],
+          "milestones": [
+            {
+              "revision": 1,
+              "task": "丙",
+              "received": "2026-12-20T09:00:00+08:00",
+              "timeline": []
+            }
+          ],
+          "full": 0,
+          "passed": 0,
+          "charges": [
+            {
+              "revision": 1,
+              "model": "未知",
+              "assets": "未知",
+              "tokens": "未知",
+              "currency": "未知"
+            }
+          ]
+        }
+      ],
+      "playable": {
+        "measured": 0,
+        "pending": 3,
+        "medianMs": null
+      },
+      "averageReturns": 1,
+      "independence": "阻塞",
+      "knownCosts": {},
+      "knownTokens": "未知",
+      "unknown": {
+        "model": 4,
+        "assets": 4,
+        "tokens": 4
+      }
+    }
+  },
+  "interoperability": {
+    "jobs": [
+      {
+        "job": "approve-lab",
+        "start": "2026-12-21T10:24:11.4171033+08:00",
+        "finish": "2026-12-21T10:24:12.5258632+08:00",
+        "status": 0,
+        "args": [
+          "--import",
+          "tsx",
+          "tools/release.ts",
+          "approve",
+          "../../lab.json",
+          "../../lab-policy.json",
+          "../../op-clean/data/levels"
+        ]
+      },
+      {
+        "job": "approve-gallery",
+        "start": "2026-12-21T10:24:12.5355611+08:00",
+        "finish": "2026-12-21T10:24:13.3920430+08:00",
+        "status": 0,
+        "args": [
+          "--import",
+          "tsx",
+          "tools/release.ts",
+          "approve",
+          "../../gallery.json",
+          "../../gallery-policy.json",
+          "../../op-clean/data/levels"
+        ]
+      },
+      {
+        "job": "package",
+        "start": "2026-12-21T10:24:13.4239925+08:00",
+        "finish": "2026-12-21T10:24:16.6994452+08:00",
+        "status": 0,
+        "args": [
+          "--import",
+          "tsx",
+          "experiments/r10-package.mjs",
+          "0fe98e1f7e40d3e8d268a266e68b9f143c35eccd4d5c2ca9840aa2c5ab48a129",
+          "446b4f884a2019fd01d408e018296e8a535156a12f29081f7087cbb5931c029b",
+          "e6f1e4811d95864f392eccf93019f434b4b855de46b25e5465a12066a4975cb6",
+          "6364cd73af8fa22123b272790eaa56ca20d81eaa3f97620f28ccb3286e50c40f",
+          "../../op-clean",
+          "../../playable/site"
+        ]
+      },
+      {
+        "job": "restore",
+        "start": "2026-12-21T10:24:16.7127246+08:00",
+        "finish": "2026-12-21T10:24:17.7350995+08:00",
+        "status": 0,
+        "args": [
+          "--import",
+          "tsx",
+          "tools/release.ts",
+          "restore",
+          "6364cd73af8fa22123b272790eaa56ca20d81eaa3f97620f28ccb3286e50c40f",
+          "../../restored"
+        ]
+      },
+      {
+        "job": "handoff-lab",
+        "start": "2026-12-21T10:24:17.7485460+08:00",
+        "finish": "2026-12-21T10:24:50.3860898+08:00",
+        "status": 0,
+        "args": [
+          "--import",
+          "tsx",
+          "tools/workshop.ts",
+          "test",
+          "--id",
+          "lab",
+          "--revision",
+          "1",
+          "--viewport",
+          "390x844",
+          "--mode",
+          "both",
+          "--levels",
+          "../../op-clean/data/levels"
+        ]
+      },
+      {
+        "job": "handoff-gallery",
+        "start": "2026-12-21T10:24:50.4024301+08:00",
+        "finish": "2026-12-21T10:25:11.1041178+08:00",
+        "status": 0,
+        "args": [
+          "--import",
+          "tsx",
+          "tools/workshop.ts",
+          "test",
+          "--id",
+          "gallery",
+          "--revision",
+          "1",
+          "--viewport",
+          "390x844",
+          "--mode",
+          "both",
+          "--levels",
+          "../../op-clean/data/levels"
+        ]
+      },
+      {
+        "job": "rename",
+        "start": "2026-12-21T10:25:11.1185532+08:00",
+        "finish": "2026-12-21T10:25:46.4141110+08:00",
+        "status": 0,
+        "args": [
+          "--import",
+          "tsx",
+          "tools/workshop.ts",
+          "test",
+          "--id",
+          "sample-geometry",
+          "--revision",
+          "1",
+          "--viewport",
+          "390x844",
+          "--mode",
+          "both",
+          "--levels",
+          "../../../r10-run/renamed/levels"
+        ]
+      },
+      {
+        "job": "recovered",
+        "start": "2026-12-21T10:26:00.9667216+08:00",
+        "finish": "2026-12-21T10:26:29.4911940+08:00",
+        "status": 0,
+        "args": [
+          "--import",
+          "tsx",
+          "../../restore.mjs",
+          "6364cd73af8fa22123b272790eaa56ca20d81eaa3f97620f28ccb3286e50c40f"
+        ]
+      },
+      {
+        "job": "browser",
+        "start": "2026-12-21T10:26:29.5225596+08:00",
+        "finish": "2026-12-21T10:27:26.7078613+08:00",
+        "status": 0,
+        "args": [
+          "--import",
+          "tsx",
+          "experiments/r10-browser.mjs",
+          "0fe98e1f7e40d3e8d268a266e68b9f143c35eccd4d5c2ca9840aa2c5ab48a129",
+          "446b4f884a2019fd01d408e018296e8a535156a12f29081f7087cbb5931c029b",
+          "6364cd73af8fa22123b272790eaa56ca20d81eaa3f97620f28ccb3286e50c40f",
+          "evidence/suite-1797816490969-19aa7G",
+          "../../qa-public/seal.json",
+          "../../qa-public/receipt.json"
+        ]
+      }
+    ],
+    "e03": [
+      {
+        "op": "preflight",
+        "status": 0
+      },
+      {
+        "op": "author",
+        "status": 0
+      },
+      {
+        "op": "choose",
+        "status": 0
+      },
+      {
+        "op": "source",
+        "status": 0
+      },
+      {
+        "op": "source",
+        "status": 0
+      },
+      {
+        "op": "author",
+        "status": 0
+      },
+      {
+        "op": "validate",
+        "status": 0
+      },
+      {
+        "op": "author",
+        "status": 0
+      },
+      {
+        "op": "compose",
+        "status": 0
+      },
+      {
+        "op": "compose",
+        "status": 0
+      },
+      {
+        "op": "draft",
+        "status": 0
+      },
+      {
+        "op": "draft",
+        "status": 0
+      },
+      {
+        "op": "cover",
+        "status": 0
+      },
+      {
+        "op": "check",
+        "status": 0
+      },
+      {
+        "op": "cover",
+        "status": 0
+      },
+      {
+        "op": "check",
+        "status": 0
+      },
+      {
+        "op": "usage",
+        "status": 0
+      }
+    ],
+    "author": [
+      {
+        "id": "lab",
+        "run": "replay-1797819788199-wNTYkP",
+        "passed": 8,
+        "sha256": "c9f29eb129749c9027a47acd4db0ee8b4920ef0e1dc16b8acd1da2663dad3a9c"
+      },
+      {
+        "id": "gallery",
+        "run": "replay-1797819828943-aQv9UY",
+        "passed": 4,
+        "sha256": "0ca849d1693074a88dc225bd6d321cbafa9532303b713f1e8a88b250a1e0ba55"
+      }
+    ],
+    "restore": [
+      {
+        "id": "gallery",
+        "run": "replay-1797819964404-nFLs7H",
+        "passed": 4,
+        "sha256": "d23290c5fb50d7c4471380111d716f672ad58c0c41b51b4328fc30dee500eda8"
+      }
+    ],
+    "handoff-lab": {
+      "suite": "evidence/suite-1797819858100-07D4kp",
+      "index": "505d9a5029caf3b0e9f8ab9bd807819890e031d7afa8c2d44be26373724102fb",
+      "report": "0fd66381a0c884f3850228d9aedcdfae941aff66cc417cfcc48ba0b397713ee9",
+      "run": "evidence/replay-1797819858760-mY3yDD",
+      "sha256": "d22e5dcb7a081e02e3ab7e17dd08126fde31c7c909d28de59eaa82ac0275a1fa",
+      "passed": 8
+    },
+    "handoff-gallery": {
+      "suite": "evidence/suite-1797819890750-TOjx6l",
+      "index": "476860402467a2ec4aa69a48137486555dd5689755deb10cdc785500dd6f3922",
+      "report": "bc7422ff95d6c74492b2d0839249baf618a1d24dea8be5a3e1f4409295e4ea1f",
+      "run": "evidence/replay-1797819891380-owMoeV",
+      "sha256": "5a359f9695374e3dfef79661b960c6adc88bef751a49a314f94bf5df921b9ce4",
+      "passed": 4
+    },
+    "rename": {
+      "suite": "evidence/suite-1797819911710-iMzbdr",
+      "index": "2ee7449dc14de63c2142ae6852800dd989b5e62944c879263471db80005ce2f6",
+      "report": "07a1e593013bac093585ce3757020fe84567f8c6a4f9e03c2ceb9b2664a102f7",
+      "run": "evidence/replay-1797819912648-M5n5GB",
+      "sha256": "0d97f5f14685a2d29ae6b572cc3ba017bb0aa849cdf8e07df6bee43665423b72",
+      "passed": 8
+    },
+    "legacy": {
+      "signed": 4,
+      "returned": 1,
+      "unchanged": true,
+      "sha256": "66e0e06efd0534099c85844546da3a9fa21ffafd64c52c03ac713d0696624e78"
+    }
+  },
+  "decisions": [
+    {
+      "id": "51a2703f1f66c2d1ea92f087ed9a045292a8cfe46b24d89bf350ee7cdac4d206",
+      "previous": null,
+      "chain": [
+        "51a2703f1f66c2d1ea92f087ed9a045292a8cfe46b24d89bf350ee7cdac4d206"
+      ],
+      "siteHash": "249833170ed5d999287b660e7cd620e2979e795452395d211beec4c7710b03ea",
+      "oldHash": null,
+      "keys": [
+        "lab@101",
+        "gallery@101"
+      ],
+      "publicCases": 22,
+      "bytes": 79358,
+      "receiptHash": "d78f69fa572f976dd520196fae350a5f72f5df63d06e0323cd256e1f882d67fe",
+      "failures": [
+        "一字节超额",
+        "错序工具包",
+        "遗漏反例",
+        "同名异议",
+        "站点已存在",
+        "保护目录 site",
+        "保护目录 h10-approved",
+        "保护目录 h10-inbox",
+        "缺少批准包"
+      ],
+      "rebuilt": true,
+      "rollback": false,
+      "review": {
+        "schemaVersion": 1,
+        "event": "approved-rehearsal",
+        "at": "2026-12-21T02:04:35.054Z",
+        "decision": {
+          "base": "0fe98e1f7e40d3e8d268a266e68b9f143c35eccd4d5c2ca9840aa2c5ab48a129",
+          "label": "example-new",
+          "previous": null,
+          "actor": "工程集成人",
+          "source": "样例集合等额计量演练",
+          "collection": 79358,
+          "members": [
+            {
+              "key": "lab@101",
+              "proof": "a73f1231c4d1a303ad1245f0264e10967da3a3a0e4e7b8cb357c25d94f11818a",
+              "classification": "A",
+              "reason": "原基座双包复用，隔离样例无扩展",
+              "random": false,
+              "negative": [
+                "idle",
+                "edge",
+                "held"
+              ],
+              "limits": {}
+            },
+            {
+              "key": "gallery@101",
+              "proof": "6181ea1320c4b62addfdfeff3c039627dafd9da38070a28e1f1ac4a2dcc4c04c",
+              "classification": "A",
+              "reason": "原基座双包复用，隔离样例无扩展",
+              "random": false,
+              "negative": [
+                "held"
+              ],
+              "limits": {}
+            }
+          ],
+          "defaultKey": "lab@101"
+        },
+        "receipts": [
+          {
+            "kitHash": "9e1167539a0b774a3e1862bb44e304efae62f2804e98d137ca13b5ffec0723a8",
+            "proposalHash": "ee67c61f9e15c6143aafb90d5d2fb460324f00ec40d0db64ab0e8519ea48dc6d",
+            "contentHash": "9136f737829406fdbe4e713d7205d2b4f977b0d27a1a24a3798ac6a09e96816e",
+            "attempt": "1797818532941-Q7OyrU",
+            "receivedAt": "2026-12-21T02:02:54.542Z",
+            "installation": 61846098,
+            "key": "lab@101",
+            "proof": "a73f1231c4d1a303ad1245f0264e10967da3a3a0e4e7b8cb357c25d94f11818a",
+            "taskHash": "ce2ecaf65a513d10cc8db16486952f922cfb3d546690d617cd87319c32163813"
+          },
+          {
+            "kitHash": "23203b512d244f1af444ae308757a7a937be41b3c4f7a9f8c80aa4aabc67f959",
+            "proposalHash": "28805fdf7a73339746e1f9ad3427fcc90349cbd1394526f9c390e9e1f4512c78",
+            "contentHash": "bdf998217dc76c20b75e2b8ba0184d5e84914dbb4c89c8bf318c22b67bcaa8bb",
+            "attempt": "1797818632235-nWFHNS",
+            "receivedAt": "2026-12-21T02:04:17.840Z",
+            "installation": 61846081,
+            "key": "gallery@101",
+            "proof": "6181ea1320c4b62addfdfeff3c039627dafd9da38070a28e1f1ac4a2dcc4c04c",
+            "taskHash": "edf52f08b6c24e136b4752e0b52a23994c36c22d597523ade13b9e6bdc2c7095"
+          }
+        ],
+        "usage": {
+          "installation": null,
+          "levels": [
+            {
+              "key": "lab@101",
+              "runtime": 1738,
+              "modelBytes": 0,
+              "bytes": 1738
+            },
+            {
+              "key": "gallery@101",
+              "runtime": 5288,
+              "modelBytes": 72332,
+              "bytes": 77620
+            }
+          ],
+          "models": 7,
+          "collection": 79358,
+          "budget": {
+            "collection": 79358
+          }
+        },
+        "range": "5d671ff131cab4affd1dd202bae5114a8eb36cff11c2dfe3ea2af2f80074a032",
+        "matrix": "0530172bbb89a6c60d2133813bff29ea973d7f2f2765c378eb38ea573e4b5432"
+      },
+      "recordHash": "2a92b5e2574798da8c0ac1b247049e14fd2b98680fd067b7d7731c08861a7f1a",
+      "run": "evidence/suite-1797818688591-vGUZB1",
+      "runHash": "1253a97e5c01f46e4e6828505dfafec981d89414ec7d49a2ca55eddc87ee779f",
+      "indexHash": "b36eaac3f30cf041b0148695622810cc77b679b0f7e594e5262ffd81f5669ada",
+      "meterHash": "459c3250e39ff281fb7ff772b9b6a24eb0cc3b33aad91070b53ffd54f2275595",
+      "plan": {
+        "base": "0fe98e1f7e40d3e8d268a266e68b9f143c35eccd4d5c2ca9840aa2c5ab48a129",
+        "label": "example-new",
+        "previous": null,
+        "actor": "工程集成人",
+        "source": "样例集合等额计量演练",
+        "collection": 79358,
+        "members": [
+          {
+            "key": "lab@101",
+            "proof": "a73f1231c4d1a303ad1245f0264e10967da3a3a0e4e7b8cb357c25d94f11818a",
+            "classification": "A",
+            "reason": "原基座双包复用，隔离样例无扩展",
+            "random": false,
+            "negative": [
+              "idle",
+              "edge",
+              "held"
+            ],
+            "limits": {}
+          },
+          {
+            "key": "gallery@101",
+            "proof": "6181ea1320c4b62addfdfeff3c039627dafd9da38070a28e1f1ac4a2dcc4c04c",
+            "classification": "A",
+            "reason": "原基座双包复用，隔离样例无扩展",
+            "random": false,
+            "negative": [
+              "held"
+            ],
+            "limits": {}
+          }
+        ],
+        "defaultKey": "lab@101"
+      }
+    },
+    {
+      "id": "9a7cdf19248b66e9c2bba7c9fc52f9333f83e8f98c3c2b8c7aec0c3ab1e56b45",
+      "previous": "51a2703f1f66c2d1ea92f087ed9a045292a8cfe46b24d89bf350ee7cdac4d206",
+      "chain": [
+        "9a7cdf19248b66e9c2bba7c9fc52f9333f83e8f98c3c2b8c7aec0c3ab1e56b45",
+        "51a2703f1f66c2d1ea92f087ed9a045292a8cfe46b24d89bf350ee7cdac4d206"
+      ],
+      "siteHash": "af8e2dcb61b1ad7f8319726c810aa7ff82e1e388f40e24304681c9027048dd52",
+      "oldHash": "249833170ed5d999287b660e7cd620e2979e795452395d211beec4c7710b03ea",
+      "keys": [
+        "lab@101",
+        "gallery@102"
+      ],
+      "publicCases": 22,
+      "bytes": 79387,
+      "receiptHash": "b303a30dfaec39fb775512b5fb9b1c82416ea863ac31979a211e8d5d8a96a09d",
+      "failures": [
+        "一字节超额",
+        "错序工具包",
+        "遗漏反例",
+        "父版缺失",
+        "同修订不同父批",
+        "同名异议",
+        "站点已存在",
+        "保护目录 site",
+        "保护目录 h10-approved",
+        "保护目录 h10-inbox",
+        "缺少批准包",
+        "旧修订异物"
+      ],
+      "rebuilt": true,
+      "rollback": true,
+      "review": {
+        "schemaVersion": 1,
+        "event": "approved-rehearsal",
+        "at": "2026-12-21T02:10:59.493Z",
+        "decision": {
+          "base": "0fe98e1f7e40d3e8d268a266e68b9f143c35eccd4d5c2ca9840aa2c5ab48a129",
+          "label": "example-repair",
+          "previous": "51a2703f1f66c2d1ea92f087ed9a045292a8cfe46b24d89bf350ee7cdac4d206",
+          "actor": "工程集成人",
+          "source": "样例集合等额计量演练",
+          "collection": 79387,
+          "members": [
+            {
+              "key": "lab@101",
+              "proof": "a73f1231c4d1a303ad1245f0264e10967da3a3a0e4e7b8cb357c25d94f11818a",
+              "classification": "A",
+              "reason": "原基座双包复用，隔离样例无扩展",
+              "random": false,
+              "negative": [
+                "idle",
+                "edge",
+                "held"
+              ],
+              "limits": {}
+            },
+            {
+              "key": "gallery@102",
+              "proof": "ba993b28e385ced1c0eff693217d5ada4af1052a63a3d6d469ab9cb47ad86072",
+              "classification": "A",
+              "reason": "原基座双包复用，隔离样例无扩展",
+              "random": false,
+              "negative": [
+                "held"
+              ],
+              "limits": {}
+            }
+          ],
+          "defaultKey": "lab@101"
+        },
+        "receipts": [
+          {
+            "kitHash": "9e1167539a0b774a3e1862bb44e304efae62f2804e98d137ca13b5ffec0723a8",
+            "proposalHash": "ee67c61f9e15c6143aafb90d5d2fb460324f00ec40d0db64ab0e8519ea48dc6d",
+            "contentHash": "9136f737829406fdbe4e713d7205d2b4f977b0d27a1a24a3798ac6a09e96816e",
+            "attempt": "1797818532941-Q7OyrU",
+            "receivedAt": "2026-12-21T02:02:54.542Z",
+            "installation": 61846098,
+            "key": "lab@101",
+            "proof": "a73f1231c4d1a303ad1245f0264e10967da3a3a0e4e7b8cb357c25d94f11818a",
+            "taskHash": "ce2ecaf65a513d10cc8db16486952f922cfb3d546690d617cd87319c32163813"
+          },
+          {
+            "kitHash": "7d7936641a099845675a76648e3d1becf5fd972fc255dffb06e9c56369e1a59c",
+            "proposalHash": "a460a8780e3a5090e1607dd7221b4c128da42dbd50e494b21301e997d5021342",
+            "contentHash": "6feb127edce2b46e2ef7aab8e8c3e020969f96fa0e013496d46d4dc9e1ca1da4",
+            "attempt": "1797819020564-GbqWSE",
+            "receivedAt": "2026-12-21T02:10:47.451Z",
+            "installation": 61966728,
+            "key": "gallery@102",
+            "proof": "ba993b28e385ced1c0eff693217d5ada4af1052a63a3d6d469ab9cb47ad86072",
+            "taskHash": "90865784a61a6818e1e1fc065559cb469f8debe630992c5117da2d3d1a1a266a"
+          }
+        ],
+        "usage": {
+          "installation": null,
+          "levels": [
+            {
+              "key": "lab@101",
+              "runtime": 1738,
+              "modelBytes": 0,
+              "bytes": 1738
+            },
+            {
+              "key": "gallery@102",
+              "runtime": 5317,
+              "modelBytes": 72332,
+              "bytes": 77649
+            }
+          ],
+          "models": 7,
+          "collection": 79387,
+          "budget": {
+            "collection": 79387
+          }
+        },
+        "range": "9a8c20d2c9cce555421253b53746f315f6028147a17c694ddf26d2bed4d51e79",
+        "matrix": "8dae91b592b1c41e93ec7eca85a49321d8411a12804dd350f01c83b1e3d5f701"
+      },
+      "recordHash": "c2396d8eabef80570a9473ced620169a8d9ef5bf69f3b85710a5c7b0ed562d43",
+      "run": "evidence/suite-1797819072959-4vDZKO",
+      "runHash": "20c8e0e08899641f16907609b2f1d334fd02723ae835edfcd43e00a66cc76f49",
+      "indexHash": "36568409ae3dfe715f12e29a2cbfa0a270a3b77c718246d96baa1bc4103b9b35",
+      "meterHash": "2ab13f4b10ce9116ab5abf6e0696fc294f512450a70081f2927c83bb67ded1a6",
+      "plan": {
+        "base": "0fe98e1f7e40d3e8d268a266e68b9f143c35eccd4d5c2ca9840aa2c5ab48a129",
+        "label": "example-repair",
+        "previous": "51a2703f1f66c2d1ea92f087ed9a045292a8cfe46b24d89bf350ee7cdac4d206",
+        "actor": "工程集成人",
+        "source": "样例集合等额计量演练",
+        "collection": 79387,
+        "members": [
+          {
+            "key": "lab@101",
+            "proof": "a73f1231c4d1a303ad1245f0264e10967da3a3a0e4e7b8cb357c25d94f11818a",
+            "classification": "A",
+            "reason": "原基座双包复用，隔离样例无扩展",
+            "random": false,
+            "negative": [
+              "idle",
+              "edge",
+              "held"
+            ],
+            "limits": {}
+          },
+          {
+            "key": "gallery@102",
+            "proof": "ba993b28e385ced1c0eff693217d5ada4af1052a63a3d6d469ab9cb47ad86072",
+            "classification": "A",
+            "reason": "原基座双包复用，隔离样例无扩展",
+            "random": false,
+            "negative": [
+              "held"
+            ],
+            "limits": {}
+          }
+        ],
+        "defaultKey": "lab@101"
+      }
+    },
+    {
+      "id": "4fedcc5303e8f822d82ebc6a3a7e7465b258ddcea18a0bd5d956f694a567fdc7",
+      "previous": "9a7cdf19248b66e9c2bba7c9fc52f9333f83e8f98c3c2b8c7aec0c3ab1e56b45",
+      "chain": [
+        "4fedcc5303e8f822d82ebc6a3a7e7465b258ddcea18a0bd5d956f694a567fdc7",
+        "9a7cdf19248b66e9c2bba7c9fc52f9333f83e8f98c3c2b8c7aec0c3ab1e56b45",
+        "51a2703f1f66c2d1ea92f087ed9a045292a8cfe46b24d89bf350ee7cdac4d206"
+      ],
+      "siteHash": "8dd70669fc722481aaddeaedc2f811417a2ff708f9f5a51332035c14fff28f6b",
+      "oldHash": "af8e2dcb61b1ad7f8319726c810aa7ff82e1e388f40e24304681c9027048dd52",
+      "keys": [
+        "lab@101",
+        "gallery@103"
+      ],
+      "publicCases": 22,
+      "bytes": 79387,
+      "receiptHash": "56066127a030dfbec6637395ec441fae5097faeaf3ab6bef803c78da864b23f6",
+      "failures": [
+        "一字节超额",
+        "错序工具包",
+        "遗漏反例",
+        "父版缺失",
+        "同修订不同父批",
+        "同名异议",
+        "站点已存在",
+        "保护目录 site",
+        "保护目录 h10-approved",
+        "保护目录 h10-inbox",
+        "缺少批准包",
+        "旧修订异物"
+      ],
+      "rebuilt": true,
+      "rollback": true,
+      "review": {
+        "schemaVersion": 1,
+        "event": "approved-rehearsal",
+        "at": "2026-12-21T02:17:29.011Z",
+        "decision": {
+          "base": "0fe98e1f7e40d3e8d268a266e68b9f143c35eccd4d5c2ca9840aa2c5ab48a129",
+          "label": "example-again",
+          "previous": "9a7cdf19248b66e9c2bba7c9fc52f9333f83e8f98c3c2b8c7aec0c3ab1e56b45",
+          "actor": "工程集成人",
+          "source": "样例集合等额计量演练",
+          "collection": 79387,
+          "members": [
+            {
+              "key": "lab@101",
+              "proof": "a73f1231c4d1a303ad1245f0264e10967da3a3a0e4e7b8cb357c25d94f11818a",
+              "classification": "A",
+              "reason": "原基座双包复用，隔离样例无扩展",
+              "random": false,
+              "negative": [
+                "idle",
+                "edge",
+                "held"
+              ],
+              "limits": {}
+            },
+            {
+              "key": "gallery@103",
+              "proof": "5a25206ed51a61a50eaedfc8cc2e5b9547cfe4d8380747dd927d07a19b6138a5",
+              "classification": "A",
+              "reason": "原基座双包复用，隔离样例无扩展",
+              "random": false,
+              "negative": [
+                "held"
+              ],
+              "limits": {}
+            }
+          ],
+          "defaultKey": "lab@101"
+        },
+        "receipts": [
+          {
+            "kitHash": "9e1167539a0b774a3e1862bb44e304efae62f2804e98d137ca13b5ffec0723a8",
+            "proposalHash": "ee67c61f9e15c6143aafb90d5d2fb460324f00ec40d0db64ab0e8519ea48dc6d",
+            "contentHash": "9136f737829406fdbe4e713d7205d2b4f977b0d27a1a24a3798ac6a09e96816e",
+            "attempt": "1797818532941-Q7OyrU",
+            "receivedAt": "2026-12-21T02:02:54.542Z",
+            "installation": 61846098,
+            "key": "lab@101",
+            "proof": "a73f1231c4d1a303ad1245f0264e10967da3a3a0e4e7b8cb357c25d94f11818a",
+            "taskHash": "ce2ecaf65a513d10cc8db16486952f922cfb3d546690d617cd87319c32163813"
+          },
+          {
+            "kitHash": "9c37050055539f3056ac9bf18fc069e01e34211774d5b31658d12631491bdbaa",
+            "proposalHash": "b179e98f33e1ce7d03ad1707d319ccfff373c6a7fd1855c6075c6674e5baea98",
+            "contentHash": "1d41000c2010bab5d8ff91bd037555640003b7b07c470a4112c2f6b4e47bd2ae",
+            "attempt": "1797819372290-Hwvjdz",
+            "receivedAt": "2026-12-21T02:16:46.974Z",
+            "installation": 61966220,
+            "key": "gallery@103",
+            "proof": "5a25206ed51a61a50eaedfc8cc2e5b9547cfe4d8380747dd927d07a19b6138a5",
+            "taskHash": "00bc66ed3279a77f0f50ab28fc338a797a42ee2d2a6a873e8620d70ada2815dd"
+          }
+        ],
+        "usage": {
+          "installation": null,
+          "levels": [
+            {
+              "key": "lab@101",
+              "runtime": 1738,
+              "modelBytes": 0,
+              "bytes": 1738
+            },
+            {
+              "key": "gallery@103",
+              "runtime": 5317,
+              "modelBytes": 72332,
+              "bytes": 77649
+            }
+          ],
+          "models": 7,
+          "collection": 79387,
+          "budget": {
+            "collection": 79387
+          }
+        },
+        "range": "69b076295f6a34898cfa40e825db0b798802ebb94e1e08cd28ba61b18bf21f5e",
+        "matrix": "22c45c9b670b7d45b6e7e51c7c2ad8ce4c01e0f237a3f4c955e6f590fb22370b"
+      },
+      "recordHash": "c2d1b86dcb59d0f9cf7a1adfcc98be57084224f90a641efebf73b33977c2b4ca",
+      "run": "evidence/suite-1797819492777-FstAm3",
+      "runHash": "1304dc70eb666105822e48d938c91ce1f13b06ccfd61463e7c63bdae4ea153b5",
+      "indexHash": "932ff5b7c9b87606a51f2cdb70e66d0c403af4971c77e27128854f1854f93a68",
+      "meterHash": "41ec2ab4cbf0f7a93910bf17d95266002e0fc78cbf745dae318cf300a32d5566",
+      "plan": {
+        "base": "0fe98e1f7e40d3e8d268a266e68b9f143c35eccd4d5c2ca9840aa2c5ab48a129",
+        "label": "example-again",
+        "previous": "9a7cdf19248b66e9c2bba7c9fc52f9333f83e8f98c3c2b8c7aec0c3ab1e56b45",
+        "actor": "工程集成人",
+        "source": "样例集合等额计量演练",
+        "collection": 79387,
+        "members": [
+          {
+            "key": "lab@101",
+            "proof": "a73f1231c4d1a303ad1245f0264e10967da3a3a0e4e7b8cb357c25d94f11818a",
+            "classification": "A",
+            "reason": "原基座双包复用，隔离样例无扩展",
+            "random": false,
+            "negative": [
+              "idle",
+              "edge",
+              "held"
+            ],
+            "limits": {}
+          },
+          {
+            "key": "gallery@103",
+            "proof": "5a25206ed51a61a50eaedfc8cc2e5b9547cfe4d8380747dd927d07a19b6138a5",
+            "classification": "A",
+            "reason": "原基座双包复用，隔离样例无扩展",
+            "random": false,
+            "negative": [
+              "held"
+            ],
+            "limits": {}
+          }
+        ],
+        "defaultKey": "lab@101"
+      }
+    }
+  ],
+  "inspection": [
+    {
+      "key": "lab@101",
+      "view": "390x844",
+      "capture": "1797818513425-OykaoL",
+      "tick": 90,
+      "issues": [
+        [
+          "small-control",
+          "开启声音"
+        ],
+        [
+          "small-control",
+          "暂停"
+        ],
+        [
+          "small-control",
+          "重置"
+        ],
+        [
+          "small-control",
+          "lab"
+        ],
+        [
+          "floating",
+          "orb"
+        ]
+      ],
+      "sha256": {
+        "inspection-390x844.json": "8499749a0011211b20ad6e90b2b35ec4460fe8078234703f9f4e4b79327b8962",
+        "overlay-390x844.png": "6a63082a02792efc23759503907aa83ec8711d16f04b7b77fe036ef4ef778110",
+        "layout-390x844.png": "8b3ae42bb957638688c98e5a732656f64170be15a4419f969535d5237ee8a6be"
+      }
+    },
+    {
+      "key": "lab@101",
+      "view": "1280x720",
+      "capture": "1797818513425-OykaoL",
+      "tick": 90,
+      "issues": [
+        [
+          "small-control",
+          "开启声音"
+        ],
+        [
+          "small-control",
+          "暂停"
+        ],
+        [
+          "small-control",
+          "重置"
+        ],
+        [
+          "small-control",
+          "lab"
+        ],
+        [
+          "floating",
+          "orb"
+        ]
+      ],
+      "sha256": {
+        "inspection-1280x720.json": "213da01e3e60eb675a0ac2f9267d38e2d141faa153453bbcdbf012cc53aff901",
+        "overlay-1280x720.png": "9cb44967659a2606b0d39623db222336c1e77b6eb6a4e2e2587e5dad107cc9c8",
+        "layout-1280x720.png": "a43aab6d5306e77bc2251e4451d0a54d35c4eeb9d5471d63ae53ad5d1593a0ed"
+      }
+    },
+    {
+      "key": "lab@101",
+      "view": "360x800",
+      "capture": "1797818513425-OykaoL",
+      "tick": 90,
+      "issues": [
+        [
+          "small-control",
+          "开启声音"
+        ],
+        [
+          "small-control",
+          "暂停"
+        ],
+        [
+          "small-control",
+          "重置"
+        ],
+        [
+          "small-control",
+          "lab"
+        ],
+        [
+          "floating",
+          "orb"
+        ]
+      ],
+      "sha256": {
+        "inspection-360x800.json": "c54da9ac6e8a8a8be0f6b9c5b8cf2c9f5dab9b70e75990f922fe694658ea55af",
+        "overlay-360x800.png": "05fc7263e614dee73440e4b233dbf97bed88612eab94786ac1333d7341c57f64",
+        "layout-360x800.png": "62071b19fef2f7acecd23d8287782804526844104c5f679a924aa96791c8194c"
+      }
+    },
+    {
+      "key": "lab@101",
+      "view": "430x932",
+      "capture": "1797818513425-OykaoL",
+      "tick": 90,
+      "issues": [
+        [
+          "small-control",
+          "开启声音"
+        ],
+        [
+          "small-control",
+          "暂停"
+        ],
+        [
+          "small-control",
+          "重置"
+        ],
+        [
+          "small-control",
+          "lab"
+        ],
+        [
+          "floating",
+          "orb"
+        ]
+      ],
+      "sha256": {
+        "inspection-430x932.json": "6fe4d38a6781fde847f1b4d7301709f0a7c3d22bb6d025aa3a62579d77f97bc1",
+        "overlay-430x932.png": "7395f229f8bbce89407e4421f8845488695cbdf21c670c637ddddc29dbb293cc",
+        "layout-430x932.png": "197c417b17c266fa6b0a76fc036a22782d93e6800580ae2e41cb8043b8030392"
+      }
+    },
+    {
+      "key": "gallery@101",
+      "view": "390x844",
+      "capture": "1797818615209-gOcFs4",
+      "tick": 89,
+      "issues": [
+        [
+          "small-control",
+          "开启声音"
+        ],
+        [
+          "small-control",
+          "暂停"
+        ],
+        [
+          "small-control",
+          "重置"
+        ],
+        [
+          "small-control",
+          "gallery"
+        ],
+        [
+          "floating",
+          "payload"
+        ]
+      ],
+      "sha256": {
+        "inspection-390x844.json": "0f4a64d9d6941cd7b35733778dd150a195205fcc34629ffea37f785065d90f44",
+        "overlay-390x844.png": "b68202a10e0e3369790dab5c9e936827d384bc07259133a85fb94c6dbb80322a",
+        "layout-390x844.png": "703b4f9d018ca0ec4f072a3e4db76cd765db50687b330cbd173069e456f8fdbd"
+      }
+    },
+    {
+      "key": "gallery@101",
+      "view": "1280x720",
+      "capture": "1797818615209-gOcFs4",
+      "tick": 77,
+      "issues": [
+        [
+          "small-control",
+          "开启声音"
+        ],
+        [
+          "small-control",
+          "暂停"
+        ],
+        [
+          "small-control",
+          "重置"
+        ],
+        [
+          "small-control",
+          "gallery"
+        ],
+        [
+          "floating",
+          "payload"
+        ]
+      ],
+      "sha256": {
+        "inspection-1280x720.json": "7a3849b3230a0dcb7481d552ca9d408391fb01b86a0bd918a346952843f5dd11",
+        "overlay-1280x720.png": "22bc301961fd9fcba935cd56aad9cb67b40ca2be813df099302c4f55831c42cd",
+        "layout-1280x720.png": "50faeb26fbdcaf85bcc0bd171d42f4ae76aafe8297513199ead5ea669b8481f0"
+      }
+    },
+    {
+      "key": "gallery@101",
+      "view": "360x800",
+      "capture": "1797818615209-gOcFs4",
+      "tick": 75,
+      "issues": [
+        [
+          "small-control",
+          "开启声音"
+        ],
+        [
+          "small-control",
+          "暂停"
+        ],
+        [
+          "small-control",
+          "重置"
+        ],
+        [
+          "small-control",
+          "gallery"
+        ],
+        [
+          "floating",
+          "payload"
+        ]
+      ],
+      "sha256": {
+        "inspection-360x800.json": "8b2639b3c58a2c25d9bcf44d7a30e01a2f9fa17119427b5d9f26b5d64b79fd3a",
+        "overlay-360x800.png": "e4c47699146c9de18f99433dd2ba7696a1c2868939f753c1373e8e125995adee",
+        "layout-360x800.png": "6e7db34f3154c57c1abdd955e08eaf3f58563e307446706db07b66f8fdf12066"
+      }
+    },
+    {
+      "key": "gallery@101",
+      "view": "430x932",
+      "capture": "1797818615209-gOcFs4",
+      "tick": 75,
+      "issues": [
+        [
+          "small-control",
+          "开启声音"
+        ],
+        [
+          "small-control",
+          "暂停"
+        ],
+        [
+          "small-control",
+          "重置"
+        ],
+        [
+          "small-control",
+          "gallery"
+        ],
+        [
+          "floating",
+          "payload"
+        ]
+      ],
+      "sha256": {
+        "inspection-430x932.json": "089b5f23b63e79748ba231d333f0bc46f83a702100cf36b2385fd6ba93678274",
+        "overlay-430x932.png": "15f1447f0473f2459dbe57d46d1402a55795a8073798e67489d4dc39f87f835c",
+        "layout-430x932.png": "6926a6605d3e0f889fc9623fc8cfb29f742ca53f2dc96f13bdba314429e7fdfd"
+      }
+    },
+    {
+      "key": "lab@102",
+      "view": "390x844",
+      "capture": "1797818891053-bG9G7e",
+      "tick": 90,
+      "issues": [
+        [
+          "small-control",
+          "开启声音"
+        ],
+        [
+          "small-control",
+          "暂停"
+        ],
+        [
+          "small-control",
+          "重置"
+        ],
+        [
+          "small-control",
+          "lab"
+        ],
+        [
+          "floating",
+          "orb"
+        ]
+      ],
+      "sha256": {
+        "inspection-390x844.json": "53680a6a25772add460daccd2c1bda55fcd707c22cea5ee23f6fc8a2e4b86372",
+        "overlay-390x844.png": "e2a8ccc19878a23c240878bd386325f802f516829e426a761edc668c220657a5",
+        "layout-390x844.png": "b81cbba3031d1aa195f72713a4d647604a721568f35436889f3e9d53215cbeb4"
+      }
+    },
+    {
+      "key": "lab@102",
+      "view": "1280x720",
+      "capture": "1797818891053-bG9G7e",
+      "tick": 91,
+      "issues": [
+        [
+          "small-control",
+          "开启声音"
+        ],
+        [
+          "small-control",
+          "暂停"
+        ],
+        [
+          "small-control",
+          "重置"
+        ],
+        [
+          "small-control",
+          "lab"
+        ],
+        [
+          "floating",
+          "orb"
+        ]
+      ],
+      "sha256": {
+        "inspection-1280x720.json": "23459f33927ba60a72ca16e0cb6f535585708a2ed7f66a6ff9b18afafde9e548",
+        "overlay-1280x720.png": "36f6a3f23c982f01dce1b0cab73765a1a7cb85163404820c421047ceeac482a5",
+        "layout-1280x720.png": "31994c2b64f37a498b5fe7e83eec13021a05b05abf1fad320b11133eb1dbb5cf"
+      }
+    },
+    {
+      "key": "lab@102",
+      "view": "360x800",
+      "capture": "1797818891053-bG9G7e",
+      "tick": 90,
+      "issues": [
+        [
+          "small-control",
+          "开启声音"
+        ],
+        [
+          "small-control",
+          "暂停"
+        ],
+        [
+          "small-control",
+          "重置"
+        ],
+        [
+          "small-control",
+          "lab"
+        ],
+        [
+          "floating",
+          "orb"
+        ]
+      ],
+      "sha256": {
+        "inspection-360x800.json": "1e0a1c5b2d5b64b5c025147e0b64a19dfec032cad9a9f62ce075c0c62b6a71a3",
+        "overlay-360x800.png": "7cd5eef494c75bbe14e7473da5c005b0913d9f8b3017d6c1146698cabfbf00ba",
+        "layout-360x800.png": "c2d764d91fb6b8947ba4066371633d51f86f6c1a3634173e3128305ed8fd9902"
+      }
+    },
+    {
+      "key": "lab@102",
+      "view": "430x932",
+      "capture": "1797818891053-bG9G7e",
+      "tick": 90,
+      "issues": [
+        [
+          "small-control",
+          "开启声音"
+        ],
+        [
+          "small-control",
+          "暂停"
+        ],
+        [
+          "small-control",
+          "重置"
+        ],
+        [
+          "small-control",
+          "lab"
+        ],
+        [
+          "floating",
+          "orb"
+        ]
+      ],
+      "sha256": {
+        "inspection-430x932.json": "513142fad59fb4f3d6e7b450717571064bd98e123fe4ad3ae0cec487a30cec90",
+        "overlay-430x932.png": "c20f9341546332fd7e2073cecff6a7e0777d78ddd0424d8f267bfbc1bcf2d26e",
+        "layout-430x932.png": "9f0f0983dbc64af1d5c8f41e3317e907a7074b8c0272a690e5bf8bbe350de090"
+      }
+    },
+    {
+      "key": "gallery@102",
+      "view": "390x844",
+      "capture": "1797818996536-B6ywvl",
+      "tick": 91,
+      "issues": [
+        [
+          "small-control",
+          "开启声音"
+        ],
+        [
+          "small-control",
+          "暂停"
+        ],
+        [
+          "small-control",
+          "重置"
+        ],
+        [
+          "small-control",
+          "gallery"
+        ],
+        [
+          "floating",
+          "payload"
+        ]
+      ],
+      "sha256": {
+        "inspection-390x844.json": "ca291512cf9c6e556d6bb4795e1a85cd912a41bd67e3e6e1f5ebf96175222e3a",
+        "overlay-390x844.png": "27d77810f47a403675cfc1a6a3468d4650755143bb73a429007c8b9251d23fa4",
+        "layout-390x844.png": "4a4d2583fedb643c01ad8a462ff9e9539483d276cf94d91ab1555492b05991d5"
+      }
+    },
+    {
+      "key": "gallery@102",
+      "view": "1280x720",
+      "capture": "1797818996536-B6ywvl",
+      "tick": 76,
+      "issues": [
+        [
+          "small-control",
+          "开启声音"
+        ],
+        [
+          "small-control",
+          "暂停"
+        ],
+        [
+          "small-control",
+          "重置"
+        ],
+        [
+          "small-control",
+          "gallery"
+        ],
+        [
+          "floating",
+          "payload"
+        ]
+      ],
+      "sha256": {
+        "inspection-1280x720.json": "fca3bf378ba101ed49f9dab7e47af6e868dea00167a1105a04d3b2059c109ab9",
+        "overlay-1280x720.png": "8b739df773c7c4da6f2245fc82a5a9729dce5e19da4c9bee3e2504411d2a80e9",
+        "layout-1280x720.png": "bcc2cc99e494d9db89df0fc2164225b165265f5754d091ac0ff3e80fd12843c0"
+      }
+    },
+    {
+      "key": "gallery@102",
+      "view": "360x800",
+      "capture": "1797818996536-B6ywvl",
+      "tick": 75,
+      "issues": [
+        [
+          "small-control",
+          "开启声音"
+        ],
+        [
+          "small-control",
+          "暂停"
+        ],
+        [
+          "small-control",
+          "重置"
+        ],
+        [
+          "small-control",
+          "gallery"
+        ],
+        [
+          "floating",
+          "payload"
+        ]
+      ],
+      "sha256": {
+        "inspection-360x800.json": "db40bf32c7339d72010679f023709241e9d11efdcbfab51870ee393ea1fd40dc",
+        "overlay-360x800.png": "68b60d58a93b048335554ad00cde8718c3e64209198b73859790bc26dee601dd",
+        "layout-360x800.png": "3e4520252086317340e39869a74cab73b5e1bb86b29a2978194c0433d5aa28d3"
+      }
+    },
+    {
+      "key": "gallery@102",
+      "view": "430x932",
+      "capture": "1797818996536-B6ywvl",
+      "tick": 75,
+      "issues": [
+        [
+          "small-control",
+          "开启声音"
+        ],
+        [
+          "small-control",
+          "暂停"
+        ],
+        [
+          "small-control",
+          "重置"
+        ],
+        [
+          "small-control",
+          "gallery"
+        ],
+        [
+          "floating",
+          "payload"
+        ]
+      ],
+      "sha256": {
+        "inspection-430x932.json": "ad49e0c743b6cb796bee463da4f697fc6d32ab4e59eca7d8dcde6e4d646f4378",
+        "overlay-430x932.png": "6925c41a03d84f44b9ffe38ed321edee05d722546020ec3e6b1f23e2e028aeca",
+        "layout-430x932.png": "d1125472871289787c0e6f670f3ea0a915fa21a7ecb0fe014c9e52ee800a3386"
+      }
+    },
+    {
+      "key": "gallery@103",
+      "view": "390x844",
+      "capture": "1797819346212-wyME7m",
+      "tick": 92,
+      "issues": [
+        [
+          "small-control",
+          "开启声音"
+        ],
+        [
+          "small-control",
+          "暂停"
+        ],
+        [
+          "small-control",
+          "重置"
+        ],
+        [
+          "small-control",
+          "gallery"
+        ],
+        [
+          "floating",
+          "payload"
+        ]
+      ],
+      "sha256": {
+        "inspection-390x844.json": "6560b66efc9fa51846a74e17d0e1d0bee111f7d77f0b195f3806259b7ff1ea86",
+        "overlay-390x844.png": "f59528c87fefef44ab4bc83d6c32451d1c63c4fa5e6a8b0329857b4941c70a72",
+        "layout-390x844.png": "8da5604a6e1fbd4ea43d2203ba08882abd7806d6d7c774bb3b11fb8769e060a4"
+      }
+    },
+    {
+      "key": "gallery@103",
+      "view": "1280x720",
+      "capture": "1797819346212-wyME7m",
+      "tick": 76,
+      "issues": [
+        [
+          "small-control",
+          "开启声音"
+        ],
+        [
+          "small-control",
+          "暂停"
+        ],
+        [
+          "small-control",
+          "重置"
+        ],
+        [
+          "small-control",
+          "gallery"
+        ],
+        [
+          "floating",
+          "payload"
+        ]
+      ],
+      "sha256": {
+        "inspection-1280x720.json": "7d8ff3a4e46d62fd57458f012ead2fed89187f0bfcd28de6717c502a975c3305",
+        "overlay-1280x720.png": "3118c4255fe6d93055fc8c545466f23e357347643f73cf8d97e7b59fbd8f1aaf",
+        "layout-1280x720.png": "cb71a3b9cfc6b5fface7209b9cee38b2afe34ed64da6cd4fa128d06bc5226f98"
+      }
+    },
+    {
+      "key": "gallery@103",
+      "view": "360x800",
+      "capture": "1797819346212-wyME7m",
+      "tick": 75,
+      "issues": [
+        [
+          "small-control",
+          "开启声音"
+        ],
+        [
+          "small-control",
+          "暂停"
+        ],
+        [
+          "small-control",
+          "重置"
+        ],
+        [
+          "small-control",
+          "gallery"
+        ],
+        [
+          "floating",
+          "payload"
+        ]
+      ],
+      "sha256": {
+        "inspection-360x800.json": "5bfbb5cdab894e01e87e686ab277397afe753f6faad03a83d11d0cb5b24a4ad3",
+        "overlay-360x800.png": "9ad313cfab42a14036bf59062d3a5b16f7b40908b8e95296f5d50623077941f1",
+        "layout-360x800.png": "5a8d5aa588f3e396b382d77a45565788bdb1de3ee65b524a9e5df596dfcebe76"
+      }
+    },
+    {
+      "key": "gallery@103",
+      "view": "430x932",
+      "capture": "1797819346212-wyME7m",
+      "tick": 75,
+      "issues": [
+        [
+          "small-control",
+          "开启声音"
+        ],
+        [
+          "small-control",
+          "暂停"
+        ],
+        [
+          "small-control",
+          "重置"
+        ],
+        [
+          "small-control",
+          "gallery"
+        ],
+        [
+          "floating",
+          "payload"
+        ]
+      ],
+      "sha256": {
+        "inspection-430x932.json": "975976350152b7950729e9dccf0edf5c7293e861c14b62ffaf0e254c69429037",
+        "overlay-430x932.png": "4d6d7771481b7fb0c0e45fd7d777c99773cf56c0b006c6e61207c3932e554021",
+        "layout-430x932.png": "32be8d5d2507ffd74e08ad0d9c4b28789d46743754cfbe99d67c8b0bbae5d25c"
+      }
+    }
+  ],
+  "review46": {
+    "returns-new.json": [
+      {
+        "key": "lab@101",
+        "batch": "dbba43ab-7ca5-4c06-810a-86d7cca921bc",
+        "requestId": "return-lab-101",
+        "at": "2026-12-21T02:07:28.858Z",
+        "orderHash": "e243aad7b4563cedca6699d59ae59c3ef5e4befba940f6bfbb9b394591833cfc",
+        "action": "退回"
+      },
+      {
+        "key": "gallery@101",
+        "batch": "608a65e4-e43e-48dc-ae1c-c86ff90ea9f4",
+        "requestId": "return-gallery-101",
+        "at": "2026-12-21T02:07:30.112Z",
+        "orderHash": "d9cbedd43a3257815e98a8d2ac6c1ef0bfc00e77509db5f94a5402b329403e2c",
+        "action": "退回"
+      }
+    ],
+    "returns-repair.json": [
+      {
+        "key": "gallery@102",
+        "batch": "85059049-1391-4470-a4d0-ac58a186e74e",
+        "requestId": "return-gallery-102",
+        "at": "2026-12-21T02:14:07.836Z",
+        "previous": "608a65e4-e43e-48dc-ae1c-c86ff90ea9f4",
+        "orderHash": "4b10a19ec56bf6dba035e538aa4a552f01081078384ddc924e835ec0f174d778",
+        "action": "退回"
+      }
+    ],
+    "timing.json": {
+      "batch": {
+        "schemaVersion": 2,
+        "batch": "双轮返修演练",
+        "scope": "rehearsal",
+        "tasks": [
+          {
+            "id": "lab",
+            "task": "rehearse-lab-new",
+            "revision": 101,
+            "received": "2026-12-21T02:00:33.564Z",
+            "author": "授权样例脚本",
+            "category": "A",
+            "reused": [
+              "studio@1"
+            ],
+            "added": [],
+            "events": [
+              {
+                "type": "intervention",
+                "action": "edit",
+                "actor": "集成演练脚本",
+                "attempt": "rehearse-lab-new-fixture",
+                "reason": "使用既有样例",
+                "detail": "注入参考答案或按授权脚本修改",
+                "rescue": true,
+                "proof": "5c267b75e475f86a16184ebaeada446e6159c6e19f85e8031f779ea41953b897",
+                "at": "2026-12-21T02:00:33.564Z"
+              },
+              {
+                "type": "draft",
+                "attempt": "1797818436712-fy3daB",
+                "at": "2026-12-21T02:00:37.137Z",
+                "exit": 0,
+                "proof": "59ba0d60af96f7d86e2e722ea26d36d3d94b19d66480adb5e528ed45cd1d86aa"
+              },
+              {
+                "type": "full",
+                "attempt": "1797818456884-99FhWv",
+                "at": "2026-12-21T02:01:52.828Z",
+                "exit": 1,
+                "proof": "fc4164ce1a1a67bcb6582cb91a418c047ed8348240182c1994dc61ec0f312faa"
+              },
+              {
+                "type": "full",
+                "attempt": "1797818532941-Q7OyrU",
+                "at": "2026-12-21T02:02:47.391Z",
+                "exit": 0,
+                "proof": "910bef73a865a3753f86e938982dc172a11ba8d5f4cf588a118598b6be5cef74"
+              },
+              {
+                "type": "submit",
+                "attempt": "rehearse-lab-new-received",
+                "at": "2026-12-21T02:02:54.542Z",
+                "proof": "a73f1231c4d1a303ad1245f0264e10967da3a3a0e4e7b8cb357c25d94f11818a"
+              },
+              {
+                "type": "return",
+                "attempt": "return-lab-101",
+                "at": "2026-12-21T02:07:28.858Z",
+                "proof": "dbba43ab-7ca5-4c06-810a-86d7cca921bc",
+                "reason": "合成退回，核对复验标题"
+              }
+            ]
+          },
+          {
+            "id": "lab",
+            "task": "rehearse-lab-repair",
+            "revision": 102,
+            "received": "2026-12-21T02:08:05.885Z",
+            "author": "授权样例脚本",
+            "category": "A",
+            "reused": [
+              "studio@1"
+            ],
+            "added": [],
+            "events": [
+              {
+                "type": "intervention",
+                "action": "edit",
+                "actor": "集成演练脚本",
+                "attempt": "rehearse-lab-repair-fixture",
+                "reason": "使用既有样例",
+                "detail": "注入参考答案或按授权脚本修改",
+                "rescue": true,
+                "proof": "74663e6eb3424e15b483d149f590222af3757649ee7d0ff943a3a26100be0fd6",
+                "at": "2026-12-21T02:08:05.885Z"
+              },
+              {
+                "type": "draft",
+                "attempt": "1797818890071-Zo7Fjn",
+                "at": "2026-12-21T02:08:10.520Z",
+                "exit": 0,
+                "proof": "fe2b1b01eea6bd55a109e99a41fd70b688e4f828b39f62714f060640eef9959c"
+              },
+              {
+                "type": "partial",
+                "attempt": "1797818909454-NCAJkO",
+                "at": "2026-12-21T02:08:36.428Z",
+                "exit": 0,
+                "proof": "c7ccf9afb1feeb553d9050ea18abb76d280250a130b1371fc2af8ca0ed514f7b"
+              },
+              {
+                "type": "full",
+                "attempt": "1797818916470-4jlxcG",
+                "at": "2026-12-21T02:09:10.318Z",
+                "exit": 0,
+                "proof": "fbabccae6e14f74f74f23a118b653fd8f0978414a4a365a56addea780952b852"
+              },
+              {
+                "type": "submit",
+                "attempt": "rehearse-lab-repair-received",
+                "at": "2026-12-21T02:09:14.531Z",
+                "proof": "6a5685bf7f47e00f99b7069e5adc930f20ae6fa46abeb156e2500b821ee484b7"
+              }
+            ]
+          },
+          {
+            "id": "gallery",
+            "task": "rehearse-gallery-new",
+            "revision": 101,
+            "received": "2026-12-21T02:03:30.720Z",
+            "author": "授权样例脚本",
+            "category": "A",
+            "reused": [
+              "studio@1"
+            ],
+            "added": [],
+            "events": [
+              {
+                "type": "intervention",
+                "action": "edit",
+                "actor": "集成演练脚本",
+                "attempt": "rehearse-gallery-new-fixture",
+                "reason": "使用既有样例",
+                "detail": "注入参考答案或按授权脚本修改",
+                "rescue": true,
+                "proof": "751c5c37e5f3fc8cfb13bafbe657788cd3a3f5114f9880f8f190649cd83da83e",
+                "at": "2026-12-21T02:03:30.720Z"
+              },
+              {
+                "type": "draft",
+                "attempt": "1797818614329-8DUEwq",
+                "at": "2026-12-21T02:03:34.728Z",
+                "exit": 0,
+                "proof": "475cc795e87a7813416f13e1aa855c598b2afa66c040889305ff2a4bd68e47e8"
+              },
+              {
+                "type": "full",
+                "attempt": "1797818632235-nWFHNS",
+                "at": "2026-12-21T02:04:12.690Z",
+                "exit": 0,
+                "proof": "29af295abbf1170dadec96256abbd9729d82a891915d205e37704c2d9f58d513"
+              },
+              {
+                "type": "submit",
+                "attempt": "rehearse-gallery-new-received",
+                "at": "2026-12-21T02:04:17.840Z",
+                "proof": "6181ea1320c4b62addfdfeff3c039627dafd9da38070a28e1f1ac4a2dcc4c04c"
+              },
+              {
+                "type": "return",
+                "attempt": "return-gallery-101",
+                "at": "2026-12-21T02:07:30.112Z",
+                "proof": "608a65e4-e43e-48dc-ae1c-c86ff90ea9f4",
+                "reason": "合成退回，核对复验标题"
+              }
+            ]
+          },
+          {
+            "id": "gallery",
+            "task": "rehearse-gallery-repair",
+            "revision": 102,
+            "received": "2026-12-21T02:09:51.100Z",
+            "author": "授权样例脚本",
+            "category": "A",
+            "reused": [
+              "studio@1"
+            ],
+            "added": [],
+            "events": [
+              {
+                "type": "intervention",
+                "action": "edit",
+                "actor": "集成演练脚本",
+                "attempt": "rehearse-gallery-repair-fixture",
+                "reason": "使用既有样例",
+                "detail": "注入参考答案或按授权脚本修改",
+                "rescue": true,
+                "proof": "e2f8af659692aed28c432fcacc3361c555c599db5fc371b2e69389e45dd154a7",
+                "at": "2026-12-21T02:09:51.100Z"
+              },
+              {
+                "type": "draft",
+                "attempt": "1797818995632-cPxyMA",
+                "at": "2026-12-21T02:09:56.041Z",
+                "exit": 0,
+                "proof": "f0674d69b9c4f1f9d8838920cfc3434cfb3cf78d3fb387cc9084746116cd1d1e"
+              },
+              {
+                "type": "partial",
+                "attempt": "1797819013804-BtqXYu",
+                "at": "2026-12-21T02:10:20.486Z",
+                "exit": 0,
+                "proof": "018b5a76fa0fddcdcc1193ac5cd4d70c6dc387ac20d7871195c61f37f11ba742"
+              },
+              {
+                "type": "full",
+                "attempt": "1797819020564-GbqWSE",
+                "at": "2026-12-21T02:10:42.595Z",
+                "exit": 0,
+                "proof": "5d1b9a69a5d0a848f700f22cc0d723f6878250173c14eb3a54ad8fad591047c9"
+              },
+              {
+                "type": "submit",
+                "attempt": "rehearse-gallery-repair-received",
+                "at": "2026-12-21T02:10:47.451Z",
+                "proof": "ba993b28e385ced1c0eff693217d5ada4af1052a63a3d6d469ab9cb47ad86072"
+              },
+              {
+                "type": "return",
+                "attempt": "return-gallery-102",
+                "at": "2026-12-21T02:14:07.836Z",
+                "proof": "85059049-1391-4470-a4d0-ac58a186e74e",
+                "reason": "合成退回，核对复验标题"
+              }
+            ]
+          },
+          {
+            "id": "gallery",
+            "task": "rehearse-gallery-again",
+            "revision": 103,
+            "received": "2026-12-21T02:15:39.728Z",
+            "author": "授权样例脚本",
+            "category": "A",
+            "reused": [
+              "studio@1"
+            ],
+            "added": [],
+            "events": [
+              {
+                "type": "intervention",
+                "action": "edit",
+                "actor": "集成演练脚本",
+                "attempt": "rehearse-gallery-again-fixture",
+                "reason": "使用既有样例",
+                "detail": "注入参考答案或按授权脚本修改",
+                "rescue": true,
+                "proof": "dcb1b4e8eb804036c2f36d77961ef9a31f1ca16c6390170c88edc05c28ab4914",
+                "at": "2026-12-21T02:15:39.728Z"
+              },
+              {
+                "type": "draft",
+                "attempt": "1797819345139-A8NxYZ",
+                "at": "2026-12-21T02:15:45.602Z",
+                "exit": 0,
+                "proof": "e772e428cab993fd20c5cebae401e577571ff2e13cfe05962361e5bbebd2f02f"
+              },
+              {
+                "type": "partial",
+                "attempt": "1797819364702-tGR0Lr",
+                "at": "2026-12-21T02:16:12.243Z",
+                "exit": 0,
+                "proof": "021cc2a202527bdf3c0e2d0931f7e84a9a0e4c84a5bf8ad9cce6cd79c01a9d0c"
+              },
+              {
+                "type": "full",
+                "attempt": "1797819372290-Hwvjdz",
+                "at": "2026-12-21T02:16:33.967Z",
+                "exit": 0,
+                "proof": "c2f3392d1918d0a56ef0ddae99b01e1088f2f6ef19d74c0f1af6b3e8edee381f"
+              },
+              {
+                "type": "submit",
+                "attempt": "rehearse-gallery-again-received",
+                "at": "2026-12-21T02:16:46.974Z",
+                "proof": "5a25206ed51a61a50eaedfc8cc2e5b9547cfe4d8380747dd927d07a19b6138a5"
+              }
+            ]
+          }
+        ],
+        "fullAttempts": [
+          "1797818456884-99FhWv",
+          "1797818532941-Q7OyrU",
+          "1797818916470-4jlxcG",
+          "1797818632235-nWFHNS",
+          "1797819020564-GbqWSE",
+          "1797819372290-Hwvjdz"
+        ]
+      },
+      "summary": {
+        "batch": "双轮返修演练",
+        "scope": "rehearsal",
+        "rows": [
+          {
+            "id": "lab",
+            "task": "rehearse-lab-new",
+            "author": "授权样例脚本",
+            "category": "A",
+            "reused": [
+              "studio@1"
+            ],
+            "added": [],
+            "firstCheck": false,
+            "firstReview": false,
+            "rounds": 1,
+            "interventions": [
+              "使用既有样例",
+              "使用既有样例"
+            ],
+            "rescued": true,
+            "wallMs": 140978
+          },
+          {
+            "id": "gallery",
+            "task": "rehearse-gallery-new",
+            "author": "授权样例脚本",
+            "category": "A",
+            "reused": [
+              "studio@1"
+            ],
+            "added": [],
+            "firstCheck": true,
+            "firstReview": false,
+            "rounds": 2,
+            "interventions": [
+              "使用既有样例",
+              "使用既有样例",
+              "使用既有样例"
+            ],
+            "rescued": true,
+            "wallMs": 47120
+          }
+        ],
+        "firstCheck": {
+          "assigned": 2,
+          "evaluated": 2,
+          "passed": 1,
+          "pending": 0,
+          "rate": 0.5
+        },
+        "firstReview": {
+          "assigned": 2,
+          "evaluated": 2,
+          "passed": 0,
+          "pending": 0,
+          "rate": 0
+        },
+        "pureData": {
+          "assigned": 2,
+          "evaluated": 2,
+          "passed": 2,
+          "pending": 0,
+          "rate": 1
+        },
+        "interventions": 5,
+        "rescues": [
+          "lab",
+          "gallery"
+        ],
+        "elapsed": {
+          "submitted": 2,
+          "pending": 0,
+          "medianMs": 94049
+        },
+        "records": [
+          {
+            "id": "lab",
+            "repairChecks": {
+              "autonomous": 0,
+              "passed": 0,
+              "assisted": 2,
+              "unknown": 0,
+              "attempts": [
+                {
+                  "revision": 101,
+                  "attempt": "1797818532941-Q7OyrU",
+                  "after": "1797818456884-99FhWv",
+                  "status": "人工介入",
+                  "passed": true
+                },
+                {
+                  "revision": 102,
+                  "attempt": "1797818916470-4jlxcG",
+                  "after": "return-lab-101",
+                  "status": "人工介入",
+                  "passed": true
+                }
+              ]
+            },
+            "revisions": [
+              101,
+              102
+            ],
+            "playableMs": null,
+            "repairs": [
+              105673
+            ],
+            "milestones": [
+              {
+                "revision": 101,
+                "task": "rehearse-lab-new",
+                "received": "2026-12-21T02:00:33.564Z",
+                "timeline": [
+                  {
+                    "type": "intervention",
+                    "action": "edit",
+                    "actor": "集成演练脚本",
+                    "attempt": "rehearse-lab-new-fixture",
+                    "reason": "使用既有样例",
+                    "detail": "注入参考答案或按授权脚本修改",
+                    "rescue": true,
+                    "proof": "5c267b75e475f86a16184ebaeada446e6159c6e19f85e8031f779ea41953b897",
+                    "at": "2026-12-21T02:00:33.564Z",
+                    "elapsedMs": 0
+                  },
+                  {
+                    "type": "draft",
+                    "attempt": "1797818436712-fy3daB",
+                    "at": "2026-12-21T02:00:37.137Z",
+                    "exit": 0,
+                    "proof": "59ba0d60af96f7d86e2e722ea26d36d3d94b19d66480adb5e528ed45cd1d86aa",
+                    "elapsedMs": 3573
+                  },
+                  {
+                    "type": "full",
+                    "attempt": "1797818456884-99FhWv",
+                    "at": "2026-12-21T02:01:52.828Z",
+                    "exit": 1,
+                    "proof": "fc4164ce1a1a67bcb6582cb91a418c047ed8348240182c1994dc61ec0f312faa",
+                    "elapsedMs": 79264
+                  },
+                  {
+                    "type": "full",
+                    "attempt": "1797818532941-Q7OyrU",
+                    "at": "2026-12-21T02:02:47.391Z",
+                    "exit": 0,
+                    "proof": "910bef73a865a3753f86e938982dc172a11ba8d5f4cf588a118598b6be5cef74",
+                    "elapsedMs": 133827
+                  },
+                  {
+                    "type": "submit",
+                    "attempt": "rehearse-lab-new-received",
+                    "at": "2026-12-21T02:02:54.542Z",
+                    "proof": "a73f1231c4d1a303ad1245f0264e10967da3a3a0e4e7b8cb357c25d94f11818a",
+                    "elapsedMs": 140978
+                  },
+                  {
+                    "type": "return",
+                    "attempt": "return-lab-101",
+                    "at": "2026-12-21T02:07:28.858Z",
+                    "proof": "dbba43ab-7ca5-4c06-810a-86d7cca921bc",
+                    "reason": "合成退回，核对复验标题",
+                    "elapsedMs": 415294
+                  }
+                ]
+              },
+              {
+                "revision": 102,
+                "task": "rehearse-lab-repair",
+                "received": "2026-12-21T02:08:05.885Z",
+                "timeline": [
+                  {
+                    "type": "intervention",
+                    "action": "edit",
+                    "actor": "集成演练脚本",
+                    "attempt": "rehearse-lab-repair-fixture",
+                    "reason": "使用既有样例",
+                    "detail": "注入参考答案或按授权脚本修改",
+                    "rescue": true,
+                    "proof": "74663e6eb3424e15b483d149f590222af3757649ee7d0ff943a3a26100be0fd6",
+                    "at": "2026-12-21T02:08:05.885Z",
+                    "elapsedMs": 452321
+                  },
+                  {
+                    "type": "draft",
+                    "attempt": "1797818890071-Zo7Fjn",
+                    "at": "2026-12-21T02:08:10.520Z",
+                    "exit": 0,
+                    "proof": "fe2b1b01eea6bd55a109e99a41fd70b688e4f828b39f62714f060640eef9959c",
+                    "elapsedMs": 456956
+                  },
+                  {
+                    "type": "partial",
+                    "attempt": "1797818909454-NCAJkO",
+                    "at": "2026-12-21T02:08:36.428Z",
+                    "exit": 0,
+                    "proof": "c7ccf9afb1feeb553d9050ea18abb76d280250a130b1371fc2af8ca0ed514f7b",
+                    "elapsedMs": 482864
+                  },
+                  {
+                    "type": "full",
+                    "attempt": "1797818916470-4jlxcG",
+                    "at": "2026-12-21T02:09:10.318Z",
+                    "exit": 0,
+                    "proof": "fbabccae6e14f74f74f23a118b653fd8f0978414a4a365a56addea780952b852",
+                    "elapsedMs": 516754
+                  },
+                  {
+                    "type": "submit",
+                    "attempt": "rehearse-lab-repair-received",
+                    "at": "2026-12-21T02:09:14.531Z",
+                    "proof": "6a5685bf7f47e00f99b7069e5adc930f20ae6fa46abeb156e2500b821ee484b7",
+                    "elapsedMs": 520967
+                  }
+                ]
+              }
+            ],
+            "full": 3,
+            "passed": 2,
+            "charges": [
+              {
+                "revision": 101,
+                "model": "未知",
+                "assets": "未知",
+                "tokens": "未知",
+                "currency": "未知"
+              },
+              {
+                "revision": 102,
+                "model": "未知",
+                "assets": "未知",
+                "tokens": "未知",
+                "currency": "未知"
+              }
+            ]
+          },
+          {
+            "id": "gallery",
+            "repairChecks": {
+              "autonomous": 0,
+              "passed": 0,
+              "assisted": 2,
+              "unknown": 0,
+              "attempts": [
+                {
+                  "revision": 102,
+                  "attempt": "1797819020564-GbqWSE",
+                  "after": "return-gallery-101",
+                  "status": "人工介入",
+                  "passed": true
+                },
+                {
+                  "revision": 103,
+                  "attempt": "1797819372290-Hwvjdz",
+                  "after": "return-gallery-102",
+                  "status": "人工介入",
+                  "passed": true
+                }
+              ]
+            },
+            "revisions": [
+              101,
+              102,
+              103
+            ],
+            "playableMs": null,
+            "repairs": [
+              197339,
+              159138
+            ],
+            "milestones": [
+              {
+                "revision": 101,
+                "task": "rehearse-gallery-new",
+                "received": "2026-12-21T02:03:30.720Z",
+                "timeline": [
+                  {
+                    "type": "intervention",
+                    "action": "edit",
+                    "actor": "集成演练脚本",
+                    "attempt": "rehearse-gallery-new-fixture",
+                    "reason": "使用既有样例",
+                    "detail": "注入参考答案或按授权脚本修改",
+                    "rescue": true,
+                    "proof": "751c5c37e5f3fc8cfb13bafbe657788cd3a3f5114f9880f8f190649cd83da83e",
+                    "at": "2026-12-21T02:03:30.720Z",
+                    "elapsedMs": 0
+                  },
+                  {
+                    "type": "draft",
+                    "attempt": "1797818614329-8DUEwq",
+                    "at": "2026-12-21T02:03:34.728Z",
+                    "exit": 0,
+                    "proof": "475cc795e87a7813416f13e1aa855c598b2afa66c040889305ff2a4bd68e47e8",
+                    "elapsedMs": 4008
+                  },
+                  {
+                    "type": "full",
+                    "attempt": "1797818632235-nWFHNS",
+                    "at": "2026-12-21T02:04:12.690Z",
+                    "exit": 0,
+                    "proof": "29af295abbf1170dadec96256abbd9729d82a891915d205e37704c2d9f58d513",
+                    "elapsedMs": 41970
+                  },
+                  {
+                    "type": "submit",
+                    "attempt": "rehearse-gallery-new-received",
+                    "at": "2026-12-21T02:04:17.840Z",
+                    "proof": "6181ea1320c4b62addfdfeff3c039627dafd9da38070a28e1f1ac4a2dcc4c04c",
+                    "elapsedMs": 47120
+                  },
+                  {
+                    "type": "return",
+                    "attempt": "return-gallery-101",
+                    "at": "2026-12-21T02:07:30.112Z",
+                    "proof": "608a65e4-e43e-48dc-ae1c-c86ff90ea9f4",
+                    "reason": "合成退回，核对复验标题",
+                    "elapsedMs": 239392
+                  }
+                ]
+              },
+              {
+                "revision": 102,
+                "task": "rehearse-gallery-repair",
+                "received": "2026-12-21T02:09:51.100Z",
+                "timeline": [
+                  {
+                    "type": "intervention",
+                    "action": "edit",
+                    "actor": "集成演练脚本",
+                    "attempt": "rehearse-gallery-repair-fixture",
+                    "reason": "使用既有样例",
+                    "detail": "注入参考答案或按授权脚本修改",
+                    "rescue": true,
+                    "proof": "e2f8af659692aed28c432fcacc3361c555c599db5fc371b2e69389e45dd154a7",
+                    "at": "2026-12-21T02:09:51.100Z",
+                    "elapsedMs": 380380
+                  },
+                  {
+                    "type": "draft",
+                    "attempt": "1797818995632-cPxyMA",
+                    "at": "2026-12-21T02:09:56.041Z",
+                    "exit": 0,
+                    "proof": "f0674d69b9c4f1f9d8838920cfc3434cfb3cf78d3fb387cc9084746116cd1d1e",
+                    "elapsedMs": 385321
+                  },
+                  {
+                    "type": "partial",
+                    "attempt": "1797819013804-BtqXYu",
+                    "at": "2026-12-21T02:10:20.486Z",
+                    "exit": 0,
+                    "proof": "018b5a76fa0fddcdcc1193ac5cd4d70c6dc387ac20d7871195c61f37f11ba742",
+                    "elapsedMs": 409766
+                  },
+                  {
+                    "type": "full",
+                    "attempt": "1797819020564-GbqWSE",
+                    "at": "2026-12-21T02:10:42.595Z",
+                    "exit": 0,
+                    "proof": "5d1b9a69a5d0a848f700f22cc0d723f6878250173c14eb3a54ad8fad591047c9",
+                    "elapsedMs": 431875
+                  },
+                  {
+                    "type": "submit",
+                    "attempt": "rehearse-gallery-repair-received",
+                    "at": "2026-12-21T02:10:47.451Z",
+                    "proof": "ba993b28e385ced1c0eff693217d5ada4af1052a63a3d6d469ab9cb47ad86072",
+                    "elapsedMs": 436731
+                  },
+                  {
+                    "type": "return",
+                    "attempt": "return-gallery-102",
+                    "at": "2026-12-21T02:14:07.836Z",
+                    "proof": "85059049-1391-4470-a4d0-ac58a186e74e",
+                    "reason": "合成退回，核对复验标题",
+                    "elapsedMs": 637116
+                  }
+                ]
+              },
+              {
+                "revision": 103,
+                "task": "rehearse-gallery-again",
+                "received": "2026-12-21T02:15:39.728Z",
+                "timeline": [
+                  {
+                    "type": "intervention",
+                    "action": "edit",
+                    "actor": "集成演练脚本",
+                    "attempt": "rehearse-gallery-again-fixture",
+                    "reason": "使用既有样例",
+                    "detail": "注入参考答案或按授权脚本修改",
+                    "rescue": true,
+                    "proof": "dcb1b4e8eb804036c2f36d77961ef9a31f1ca16c6390170c88edc05c28ab4914",
+                    "at": "2026-12-21T02:15:39.728Z",
+                    "elapsedMs": 729008
+                  },
+                  {
+                    "type": "draft",
+                    "attempt": "1797819345139-A8NxYZ",
+                    "at": "2026-12-21T02:15:45.602Z",
+                    "exit": 0,
+                    "proof": "e772e428cab993fd20c5cebae401e577571ff2e13cfe05962361e5bbebd2f02f",
+                    "elapsedMs": 734882
+                  },
+                  {
+                    "type": "partial",
+                    "attempt": "1797819364702-tGR0Lr",
+                    "at": "2026-12-21T02:16:12.243Z",
+                    "exit": 0,
+                    "proof": "021cc2a202527bdf3c0e2d0931f7e84a9a0e4c84a5bf8ad9cce6cd79c01a9d0c",
+                    "elapsedMs": 761523
+                  },
+                  {
+                    "type": "full",
+                    "attempt": "1797819372290-Hwvjdz",
+                    "at": "2026-12-21T02:16:33.967Z",
+                    "exit": 0,
+                    "proof": "c2f3392d1918d0a56ef0ddae99b01e1088f2f6ef19d74c0f1af6b3e8edee381f",
+                    "elapsedMs": 783247
+                  },
+                  {
+                    "type": "submit",
+                    "attempt": "rehearse-gallery-again-received",
+                    "at": "2026-12-21T02:16:46.974Z",
+                    "proof": "5a25206ed51a61a50eaedfc8cc2e5b9547cfe4d8380747dd927d07a19b6138a5",
+                    "elapsedMs": 796254
+                  }
+                ]
+              }
+            ],
+            "full": 3,
+            "passed": 3,
+            "charges": [
+              {
+                "revision": 101,
+                "model": "未知",
+                "assets": "未知",
+                "tokens": "未知",
+                "currency": "未知"
+              },
+              {
+                "revision": 102,
+                "model": "未知",
+                "assets": "未知",
+                "tokens": "未知",
+                "currency": "未知"
+              },
+              {
+                "revision": 103,
+                "model": "未知",
+                "assets": "未知",
+                "tokens": "未知",
+                "currency": "未知"
+              }
+            ]
+          }
+        ],
+        "playable": {
+          "measured": 0,
+          "pending": 2,
+          "medianMs": null
+        },
+        "averageReturns": 1.5,
+        "independence": "失败",
+        "knownCosts": {},
+        "knownTokens": "未知",
+        "unknown": {
+          "model": 5,
+          "assets": 5,
+          "tokens": 5
+        }
+      }
+    },
+    "reissue.json": {
+      "reissue": "audit-Bt9f9x",
+      "reason": "演练在同次完整回放上重新生成验收报告"
+    },
+    "report-check.json": {
+      "key": "gallery@103",
+      "approved": "4fedcc5303e8f822d82ebc6a3a7e7465b258ddcea18a0bd5d956f694a567fdc7",
+      "run": "evidence/suite-1797819492777-FstAm3",
+      "original": "e1277204-6737-4548-a89d-0c3aa8d328a2",
+      "reissued": "cf6f29a5-bad1-49b1-8e10-2313f24d24e5",
+      "before": [
+        "3a10c95578ece16704a0b65eb40957fed61fc731854a2ac5a861d8b9f3dfbc44",
+        "932ff5b7c9b87606a51f2cdb70e66d0c403af4971c77e27128854f1854f93a68",
+        "1304dc70eb666105822e48d938c91ce1f13b06ccfd61463e7c63bdae4ea153b5",
+        "4d832ad29df1ea2faae34e3b4be5e7c30699eec03e6ea687ff6f54d76cb3a010"
+      ],
+      "newHash": "f33ee6ce2a3081fb6ea5a5019df6c53239779e834e492a56d6b88a8b03c4a8c8",
+      "pending": true,
+      "staleRejected": true
+    },
+    "hashes": {
+      "returns-new.json": "9550ac221d921a8a839b89325f901a12aa7880a7986a885648d62a3fb9a15fa8",
+      "returns-repair.json": "6121592110e6c8b083b0373da568be926a5fee4c86ada9e594e5060808e1d57e",
+      "timing.json": "aa2e7b38dc8e0a8f3c5000e959937330eadaf1eb6a42c287d159149e10f20008",
+      "reissue.json": "368bc1de24bef219a28acaac487a4bf058fcbf72167443ed83c78a73d39fed85",
+      "report-check.json": "349e56a918f3dab1cea8d459db941b105f1ecee99412a9b817b5deb8a905e111"
+    },
+    "repairs": [
+      {
+        "key": "lab@102",
+        "batch": "dbba43ab-7ca5-4c06-810a-86d7cca921bc",
+        "event": "return-lab-101",
+        "repair": {
+          "schemaVersion": 1,
+          "taskHash": "e0640f192ae84dff461991b10e6187468c11dc1b5d36948c27be402cb54f457b",
+          "items": [
+            {
+              "id": "title",
+              "status": "addressed",
+              "reproduction": "读取授权父版标题，核对样例开场",
+              "cause": "原题名未区分本轮交付",
+              "confidence": "父版场景字段与公开意见核对",
+              "change": "场景标题改为样例复验",
+              "files": [
+                "level.json"
+              ],
+              "verification": "复查标题并以原种子做局部与双端全检",
+              "handoff": null,
+              "difficulty": null
+            }
+          ],
+          "local": {
+            "attempt": "1797818909454-NCAJkO",
+            "path": "evidence/replay-1797818910235-N7SAvO/summary.json",
+            "sha256": "22a6be738c3df2523a6066ad7fe4beedbc1746c2d677246db7f844d92ea6d4c2",
+            "cases": [
+              "mouse/solution/solve"
+            ]
+          }
+        }
+      },
+      {
+        "key": "gallery@102",
+        "batch": "608a65e4-e43e-48dc-ae1c-c86ff90ea9f4",
+        "event": "return-gallery-101",
+        "repair": {
+          "schemaVersion": 1,
+          "taskHash": "90865784a61a6818e1e1fc065559cb469f8debe630992c5117da2d3d1a1a266a",
+          "items": [
+            {
+              "id": "title",
+              "status": "addressed",
+              "reproduction": "读取授权父版标题，核对样例开场",
+              "cause": "原题名未区分本轮交付",
+              "confidence": "父版场景字段与公开意见核对",
+              "change": "场景标题改为样例复验",
+              "files": [
+                "level.json"
+              ],
+              "verification": "复查标题并以原种子做局部与双端全检",
+              "handoff": null,
+              "difficulty": null
+            }
+          ],
+          "local": {
+            "attempt": "1797819013804-BtqXYu",
+            "path": "evidence/replay-1797819014587-cqBw3M/summary.json",
+            "sha256": "b21848b33b3fbba69dc0f2e6473c0f5fedd536e516093b5c1c6d2c8ef2199dae",
+            "cases": [
+              "mouse/solution/solve"
+            ]
+          }
+        }
+      },
+      {
+        "key": "gallery@103",
+        "batch": "85059049-1391-4470-a4d0-ac58a186e74e",
+        "event": "return-gallery-102",
+        "repair": {
+          "schemaVersion": 1,
+          "taskHash": "00bc66ed3279a77f0f50ab28fc338a797a42ee2d2a6a873e8620d70ada2815dd",
+          "items": [
+            {
+              "id": "title",
+              "status": "addressed",
+              "reproduction": "读取授权父版标题，核对样例开场",
+              "cause": "原题名未区分本轮交付",
+              "confidence": "父版场景字段与公开意见核对",
+              "change": "场景标题改为再次复验",
+              "files": [
+                "level.json"
+              ],
+              "verification": "复查标题并以原种子做局部与双端全检",
+              "handoff": null,
+              "difficulty": null
+            }
+          ],
+          "local": {
+            "attempt": "1797819364702-tGR0Lr",
+            "path": "evidence/replay-1797819365658-WCkUSo/summary.json",
+            "sha256": "990d68d2384a3065f17bea583f1150b4be1df3c043699ea6ea0c0300c2a88395",
+            "cases": [
+              "mouse/solution/solve"
+            ]
+          }
+        }
+      }
+    ],
+    "browser": {
+      "checks": [
+        "paired-return-diff-archive-export-gallery@102",
+        "paired-return-diff-archive-export-gallery@103",
+        "no-hint-player-cancel-no-decision",
+        "stale-window-guard-reload-experience-export",
+        "reissue-same-run-new-batch-history-only"
+      ],
+      "errors": [],
+      "batches": [
+        {
+          "approved": "9a7cdf19248b66e9c2bba7c9fc52f9333f83e8f98c3c2b8c7aec0c3ab1e56b45",
+          "key": "gallery@102",
+          "batch": "85059049-1391-4470-a4d0-ac58a186e74e",
+          "status": "已退回",
+          "run": "evidence/suite-1797819072959-4vDZKO"
+        },
+        {
+          "approved": "4fedcc5303e8f822d82ebc6a3a7e7465b258ddcea18a0bd5d956f694a567fdc7",
+          "key": "gallery@103",
+          "batch": "e1277204-6737-4548-a89d-0c3aa8d328a2",
+          "status": "待验收",
+          "run": "evidence/suite-1797819492777-FstAm3"
+        },
+        {
+          "approved": "4fedcc5303e8f822d82ebc6a3a7e7465b258ddcea18a0bd5d956f694a567fdc7",
+          "key": "gallery@103",
+          "batch": "cf6f29a5-bad1-49b1-8e10-2313f24d24e5",
+          "status": "待验收",
+          "run": "evidence/suite-1797819492777-FstAm3",
+          "reissue": "audit-Bt9f9x"
+        }
+      ],
+      "source": "仅演练副本，体验为合成手记，未使用独立回执"
+    },
+    "browserFiles": {
+      "experience.png": "cf832ae11373991f0778d5e74b4a972c4e5c4ec173dcc9af53a0a29288a9c570",
+      "pair-gallery@102.png": "4466fecfe6cd19c92c4c284adf0ed404cb90edb5e08a22197213ee40c9b15103",
+      "pair-gallery@103.png": "e007679a1dadbb67d2200db4690adfe5f0b599c38baad168806acf8dc76be8ce",
+      "reissue.png": "114f42263fdf23f178e0589144c3d1dba8bf8ed5b78f2536c0cb79488a8bf6c0",
+      "response-gallery@102.png": "fc3b6d18081024421a668d56b7390caeaa37c8bda0df7a37d61d21b058b01f7a",
+      "response-gallery@103.png": "c8e61afaa77d4c816073ba4afbc2387f94dcb35d55a37fa5dbd8759b3231ce4a",
+      "results.json": "9f84824a5278d45098660b5270edca7a514c987b87142466abf034eb69641ea0"
+    },
+    "renewal": {
+      "approved": "0fe98e1f7e40d3e8d268a266e68b9f143c35eccd4d5c2ca9840aa2c5ab48a129",
+      "run": "suite-1797816490969-19aa7G",
+      "key": "L01@6",
+      "original": "7ccf14af-75bb-4d08-9d3a-fdced57cf6a8",
+      "stale": "0b9cf094-19fa-49eb-b429-95bd3462c58a",
+      "before": {
+        "plan.json": "315560d5754d5f3c55d79b9c1ea45bc2ce0ff65b2ae603dc2281f69d3cdd5f9f",
+        "index.json": "dcf1384e9b906c00ac38c12a4ac92893a93daeab68545638ab53d4aa630748b6",
+        "run.tsv": "968dd0820d4e7d03fa66696dc14f6081d2b76d1502152a17e3458e82a0c9d811",
+        "report.json": "9fce9c1482955d63e56976f12563b64923a2b78493a0932078988f509c5ed4c5"
+      },
+      "reportHash": "31c50d2c3ea82402b424dda50d9234d38b1e0ac30cb9569ce783671e7c9cf1b0",
+      "options": {
+        "reissue": "audit-6lQsUc",
+        "reason": "复核相同原始证据与独立回执的重新关联"
+      },
+      "receipt": "2e403553e9e250c16ca6541345ba57206ff5c2f848f5b99ac7c20c0c3e00e113",
+      "newBatch": "5e02750e-6a7c-4f0a-b3fb-3bb9e48dfb92",
+      "status": "待验收",
+      "updated": "5e1cfa61867afd7277c38191264701ea0ac34f3431bf3b9e7ccf99d9e9b0eea4"
+    },
+    "labDiagnosis": {
+      "sha256": "55a891f5c720863b089ca2a0e13ee1a757bf39d845adad4d87359ec79628fed5",
+      "cases": [
+        {
+          "case": "mouse/solution/solve",
+          "seed": 42,
+          "kind": "solution"
+        },
+        {
+          "case": "touch/solution/solve",
+          "seed": 42,
+          "kind": "solution"
+        }
+      ]
+    }
+  },
+  "previous": {
+    "formal46": {
+      "approval": "46ae220d3f7ec8f16ee02ff9228714c7a4de472bd5351b012639960b195f4754",
+      "ordinary": "7be97371d36f97ffbc3633355c0ebf84a8ce206b7cc11b27b6757361bf9b311e"
+    },
+    "stage46": {
+      "approval": "371ed264abe4519211c273c220b1ecb9126b5a0214d2203b75603500e055d2c5",
+      "ordinary": "16b4fa1627d0cfba7abb838618983a2c1740e9bf8e1461a4ebd97c162abe7d71"
+    },
+    "final46": {
+      "approval": "9fc1fc9936d8d1e8b23841357a19459c79b941296f9e89d852ca4dd9c3956616",
+      "ordinary": "ad4982a97e348f9834a524da09f2bb70e8b39a2e5117a14d5424613c1b1ff526"
+    }
+  },
+  "gitTree": "c386d539d27a1e2b0d43c4ba987e88cc512ba3c1",
+  "environment": [
+    "v24.16.0",
+    "11.13.0"
+  ],
+  "changes": {
+    "workshop/H10.md": "990bdecf6d75ecfa7881e06d4614e56daaea398680e3aed1666b2d2a015e9573",
+    "workshop/experiments/h10-approval.mjs": "a4d1e17fdc41593068bbaa4edb6d2e87a3f0a1adec55bdcabbfd9b4fa4854d89",
+    "workshop/experiments/h10-author.sh": "2341369d2b61f271086280346341218363ba115d24788c99cd7ab0294c1cd98d",
+    "workshop/experiments/h10-flow.mjs": "b25d839bb1d47f2f4eb5af4591ecb2f8286ca4885b7acf5005b179ff2b118098",
+    "workshop/tools/BATCH-METERING.md": "7e553ec963c6f13d813b20f414d085c4f60d868e82f86b59c62f48b262e8b35e",
+    "workshop/tools/HANDOFF-APPROVAL.md": "d8e712b22b4b176c51639c6496ec07e13d5bff1faa6abe76636e856c5cfa1265",
+    "workshop/tools/TASK-DELIVERY.md": "9be23f720cf4f43c9d1047f79ce5e2a29803a451fc0f6772b95b5b82f9d00ae7",
+    "workshop/tools/handoff-cli.ts": "0a023b359bc18df6a94888620586cdd83ff1e97b895dc78ec10ac5b6a281f9e7",
+    "workshop/tools/handoff-register.ts": "2d1bd4a44da48ab83e37fb7cc23885e464cfbfdbc556f91be844a2978a622724",
+    "workshop/tools/handoff.test.ts": "19f322f4fdddec544a88d56d78542b4f15d8cb20e8d24b7daad99470fddfe81d",
+    "workshop/tools/handoff.ts": "6482d4b6806687a06a4939acdce7d613363863ec266d9dc3622298b6c95ae607",
+    "workshop/tools/kit-boundary.mjs": "b5b7cea2e69a0dc013462fdb2f9387f0e56f149ee47e7498952fea60b8bca44f",
+    "workshop/tools/kit-boundary.test.ts": "37682cf54244f291c448f932371fd734a1174d51e8d551620c1d1f7b494be84c",
+    "workshop/tools/kit-launch.mjs": "40be819cbde927bccd4813e73f755caebc6341e23c644677bf0d5baf1da48ecd",
+    "workshop/tools/kit-refresh.ts": "7f51ca4c7c079613cf0f2bbdaf4f0de2898ed76fbf218db622f07fd80f18b03b",
+    "workshop/tools/kit-task.ts": "721e121f8434fbb156f73ba5c4a91bfc2f0f30b438b2d7eb5988ff460666c78e",
+    "workshop/tools/kit.ts": "aecee3636a3e3b602a66e0649145470fc8e3122e484f052b577f21d472f5e08d",
+    "workshop/tools/ledger-batch.test.ts": "5c9328266c326042cd86f11a50531d438c1b53fb69f971a78cb34766d6f5c94d",
+    "workshop/tools/ledger.ts": "f05653e7846683125287dbfa307b96d09a33f490d0ac1544cdf19af6a41f010c",
+    "workshop/tools/replay-browser.test.ts": "5aed5d1b38540be01111dabc5bc7c710ee713a132f6987ac5df2d4040ac990bc",
+    "workshop/tools/replay-browser.ts": "20415549186d8e223a502ef209b67bb366822dd2565f23729ab03ec7131481ed",
+    "workshop/tools/runs.ts": "06b8cc6fc610dc46d8e23151dc3b877fd371e49f3f4723f8cb38760535c8ff16",
+    "workshop/workbench/catalog/README.md": "23b12e4e536de366b8e2fd35ccce41062bdaa67538cd94dc8897330c8931e10a",
+    "workshop/workbench/catalog/approved.test.ts": "c3183d000c61dd9821728ffb1b8c6baf25418429650e883c3317b9bc6a9c3825",
+    "workshop/workbench/catalog/approved.ts": "11a37093335cde046eb20b4701258ccfc95c6436a0d2094a7ef766a89a0a8fa8",
+    "workshop/workbench/catalog/audit.ts": "9e1e06c9ea5679f16d92801f992343e947219dda56816f59c0afc33e6b4fa5f7",
+    "workshop/workbench/catalog/handoff.ts": "8e1083f7831984e97d29b408e57cd51f4dacbd56f911f5800d29b22a37a889bf",
+    "workshop/workbench/catalog/index.ts": "877569f8fde2be0740e2924c6a040888a9ed8f23f6addb9aaeb82b0e04b04aaf",
+    "workshop/workbench/catalog/intake.test.ts": "540f4336c03f121cdee80f8e4027847522dfa69f537690fe30d624d66ae774d6",
+    "workshop/workbench/catalog/snapshot.ts": "d8e8971591b2dfba3c91435f102413d249ad44184f2041b7b378373bd524a5c6",
+    "workshop/workbench/records/store.test.ts": "8637db888f4e960b341d4ffc928fdae07f41e5a8be4f3b1022931df3b7332e07",
+    "workshop/workbench/records/store.ts": "2996b5e2b0f0913360a67541c562f03cd6cb6782f51e76035223e3694fc27c88",
+    "workshop/workbench/server.ts": "cd7018a8555c94e0961405ff1d00ee3482740edb7467749ad9ac76368a65f7d9",
+    "workshop/workbench/shared/reports.ts": "686f25d5630186506ad0ad100b9e84f0e02a1159823fbf166a17afe9ed99b9c8",
+    "workshop/workbench/shared/types.ts": "542edeb1542e9f8ea50e0cee2dc1955475895da4064865832395f626ba7a60b7",
+    "workshop/workbench/start.ts": "569e56786b2f4fcf5894c946a9ffe461355ca1b428e3d5f0641685b16d58f96c",
+    "workshop/workbench/ui/decision.tsx": "771daf6419c181659ae53a48ee8bbbf25efbe69627af2e2c9de23b5b69efeec8",
+    "workshop/workbench/ui/details.test.tsx": "0789415f671d7ce60341aa7c4029034ba17a9c02f4bbe78b6bd7f04f67d41da4",
+    "workshop/workbench/ui/evidence.tsx": "4d63e5c7267992933af41219a727eba16edd0c51ee8b47e959aa184caae893e4",
+    "workshop/workbench/ui/main.tsx": "69874c7aa252e6f7efee6fd3f9aaef5358dd7b6c25a8b56f89d0911b288c593d",
+    "workshop/workbench/ui/runtime.ts": "7bc392d6aec5145edab11751bc2ae3421a13e39eadbfbb1d93295b0e28781a55",
+    "workshop/workbench/ui/style.css": "1b6df498b478b8d11c334f9efd1ac4eb58b91bf42e48c0b7cd8a45035b2dd373",
+    "workshop/experiments/h10-cycle.ps1": "1b2f7edf6f5fad5cd98c3aa537fe017f1e928d0d703d1d7c143cf00b286fd73b",
+    "workshop/experiments/h10-review.mjs": "02d8213cc31afce0dcce772eda95dae79466003679ca298e483d415723127726",
+    "workshop/experiments/h10-timeline.mjs": "c34c4547ff4eb32988759f4c58a37e305a64c84990967be69c71d0d35c7e40e9",
+    "workshop/tools/kit-diagnosis.test.ts": "db3685b5544913988d55292fffefefe4d2b5063cf29a02d50230debf27307d48",
+    "workshop/tools/kit-diagnosis.ts": "ff7ec3ee2943f3b3cdbf37e797ca6985bb88f409ebc7581cd3aaea6273eb5668",
+    "workshop/tools/kit-repair.ts": "3a043ca16a6b55a9b9844437972c1168dc7d1a0d8f34037511aa2d1b44953d78",
+    "workshop/workbench/authorize.test.ts": "33726081e9f72592a3d0795e6d2177dd2d157ba554cab9db819b6c79d23376b0",
+    "workshop/workbench/authorize.ts": "53c105bd73ad8bb2c093380fb7de2ba7883560b78e00e3a6116d66d73bef98d5",
+    "workshop/workbench/catalog/production.ts": "5d29d92245fa3945002c67d27be07b33bbe4d850e3f28354f4b6b0fe43d93631",
+    "workshop/workbench/repair-browser.mjs": "464e668bb76d9468b2f1e59ba505f7d4cfc448d8fd0f08dd5500aa1fe7f68aaa",
+    "workshop/workbench/ui/experience.tsx": "341d4556a972954c7beb49ce1dd1fda8771b15f56f38c9cf2f7eb4b57f3ee14e",
+    "workshop/workbench/verify-reissue.mjs": "ead547b3d20c435fcdd161daeb74fe9ec79c1142aef2cecc281ee8630b477e1f"
+  },
+  "scope": "第四批 4.5–4.6 工作副本",
+  "verification": [
+    "任务、互操作及 QA 均按本根单独执行。原件保存于 root 字段所指本地目录。",
+    "rawChain 逐局使用回放目录名、summary.json、case-1.json、case-1.frames.json 的 SHA-256（目录名使用原文）组成数组，按 index 顺序以紧凑 JSON 编码再取 SHA-256。"
+  ]
+}
