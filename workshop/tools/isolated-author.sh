@@ -29,6 +29,14 @@ disjoint "$out" "$kit"
 disjoint "$runtime" "$kit"
 session=()
 runner=()
+channel=()
+if [[ "$1" == --channel ]]; then
+  [[ "$#" == 1 && -f "$kit/task.json" ]] || { echo 'E_SCOPE expected issued kit' >&2; exit 1; }
+  here=$(realpath -e -- "$(dirname -- "$0")")
+  channel=(--ro-bind "$here/author-channel.mjs" /author-channel.mjs
+           --ro-bind "$here/kit-boundary.mjs" /kit-boundary.mjs)
+  set -- node /author-channel.mjs
+fi
 if [[ -f "$kit/task.json" ]]; then
   # Only the integrator can supply this digest. Do not resolve it from author input.
   if [[ ! "${WORKSHOP_KIT_HASH:-}" =~ ^[a-f0-9]{64}$ ]] ||
@@ -57,4 +65,4 @@ exec bwrap --unshare-all --die-with-parent --new-session --clearenv \
   --ro-bind "$runtime" /runtime --ro-bind "$kit" /public --bind "$out" /author \
   --setenv PATH /runtime/node_modules/node-linux-x64/bin:/usr/bin:/bin \
   --setenv LANG C.UTF-8 --setenv HOME /tmp/home --setenv LD_LIBRARY_PATH /runtime/lib:/runtime \
-  --setenv WORKSHOP_BROWSER_PATH /runtime/chromium --chdir /author "${session[@]}" -- "${runner[@]}" "$@"
+  --setenv WORKSHOP_BROWSER_PATH /runtime/chromium --chdir /author "${session[@]}" "${channel[@]}" -- "${runner[@]}" "$@"

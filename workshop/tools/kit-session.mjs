@@ -52,7 +52,9 @@ function probe(role){
 if(process.argv[2]==='--probe-child')probe('child')
 else{
   const digest=verify()
-  record('start',{digest,node:process.version,tool:process.argv[2],browser:process.env.WORKSHOP_BROWSER_PATH})
+  const adapter=process.argv.length===4&&process.argv[2]==='node'&&process.argv[3]==='/author-channel.mjs'
+    ?{channel:hash(readFileSync('/author-channel.mjs')),boundary:hash(readFileSync('/kit-boundary.mjs'))}:{}
+  record('start',{digest,node:process.version,tool:process.argv[2],browser:process.env.WORKSHOP_BROWSER_PATH,...adapter})
   probe('parent')
   const child=spawnSync(process.execPath,['/session.mjs','--probe-child'],{stdio:'inherit'})
   assert.equal(child.status,0,'E_SCOPE child probe')
