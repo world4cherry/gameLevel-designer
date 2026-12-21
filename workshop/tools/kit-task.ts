@@ -68,7 +68,7 @@ export function authorContent(kit:string,work:string,task:HandoffTask){
   return handoffContent(task,resolve(work,draftPath(task)),parentPath(kit,task),resolve(kit,'catalog'))
 }
 export function proposal(task:HandoffTask,kitHash:string,fields:Pick<HandoffProposal,
-    'attempt'|'content'|'capture'|'selfcheck'|'changes'|'cost'>){
+    'attempt'|'content'|'capture'|'selfcheck'|'changes'|'cost'|'repair'>){
   readActiveTask(task)
   return readProposal({schemaVersion:2,role:'author',scope:'H10',task:task.task,version:task.version,
     taskHash:taskHash(task),kitHash,key:task.key,parent:task.parent,seed:task.seed,base:task.base,budget:task.budget,

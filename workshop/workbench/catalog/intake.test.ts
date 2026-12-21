@@ -1,6 +1,7 @@
 import {afterEach,beforeEach,expect,it,vi} from 'vitest'
 import {cpSync,mkdirSync,mkdtempDisposableSync,renameSync,writeFileSync} from 'node:fs'
 import {dirname,resolve} from 'node:path'
+import {tmpdir} from 'node:os'
 import {digest,makeMatrix,receiptKeys,type Approval} from '../../tools/approval'
 import {attachReceipt,approvedScope,chronologicalRuns} from './approved'
 import {snapshot} from './snapshot'
@@ -15,8 +16,7 @@ import * as observation from '../../tools/trace-audit'
 const source=resolve('../production/levels/L01')
 let tmp:ReturnType<typeof mkdtempDisposableSync>
 beforeEach(()=>{
-  mkdirSync('.cache',{recursive:true})
-  tmp=mkdtempDisposableSync(resolve('.cache','desk-intake-'))
+  tmp=mkdtempDisposableSync(resolve(tmpdir(),'desk-intake-'))
   vi.spyOn(process,'cwd').mockReturnValue(tmp.path)
 })
 afterEach(()=>{vi.restoreAllMocks();tmp.remove()})

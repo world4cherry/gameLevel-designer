@@ -7,6 +7,7 @@ import {verifyDelivery} from '../../tools/production'
 import {isDeepStrictEqual as same} from 'node:util'
 import {validate,validateCaseReport} from '../../contracts/validate'
 import {handoffContent,keyParts,readProposal,type HandoffTask} from '../../tools/handoff.ts'
+import {localPlan,repairOrder} from '../../tools/kit-repair'
 import {options,plan} from '../../tools/replay-core'
 import {checkCapture,checkObservation} from '../../tools/trace-audit'
 import {json,manifest,sha,tree} from './manifest'
@@ -50,6 +51,7 @@ export function auditSubmission(copy:string,task:HandoffTask,kitHash:string,atte
   checkAttempt(cover)
   check(p.attempt===attempt&&same(get('data/changes.json'),{changes:p.changes,cost:p.cost}),'changes')
   const allowed=new Set(['changes.json',...content.files.map(f=>prefix+f.name),...content.models.map(m=>'models/'+m)])
+  if(p.repair)allowed.add('repair.json')
   for(const name of subdir(bytes,'data').keys())check(allowed.has(name),'data/'+name)
   function command(folder:string,op:string,args:string[]){
     const pre='selfcheck/'+folder+'/'
@@ -80,7 +82,7 @@ export function auditSubmission(copy:string,task:HandoffTask,kitHash:string,atte
   check(same(colliders.initial.objects.map((o:any)=>o.id).sort(),bodies.sort()),'碰撞图对象')
   // The inventory of the issued kit is pinned by the registry at intake.
   // Pre-4.1 packages did not require the extra four paired views.
-  if(catalog&&existsSync(resolve(catalog,'../LAYOUT.md'))){
+  if(p.repair||catalog&&existsSync(resolve(catalog,'../LAYOUT.md'))){
     const doc=verifyDelivery(resolve(copy,'data',prefix),{catalog})
     for(const size of sizes(task.plan)){
       for(const tag of ['layout','overlay'])dimensions(take(bytes,before+tag+'-'+size+'.png'),size)
@@ -93,64 +95,87 @@ export function auditSubmission(copy:string,task:HandoffTask,kitHash:string,atte
     const event=requests.find((r:any)=>r.build===build)
     check(event&&same(event.errors,[])&&event.requests.includes('/'+prefix+'level.json'),'封面请求 '+build)
   }
-  const directory=p.selfcheck.path.slice(0,-'/summary.json'.length)
-  const reports=subdir(bytes,directory)
-  const bundle=manifest(reports),images=manifest(subdir(bytes,'selfcheck/'+cover))
-  check(same(get(path+'proof.json'),{runHash:bundle.hash,captureHash:images.hash})&&
-    take(bytes,path+'run.tsv').toString()===bundle.tsv&&take(bytes,path+'capture.tsv').toString()===images.tsv,'采集与运行清单')
-  const replay=get(path+'replay.json')
-  check(replay.exitCode===0&&replay.stdout.split(/\r?\n/)[0]===directory,'replay')
-  const summary=get(p.selfcheck.path)
-  check(sha(take(bytes,p.selfcheck.path))===p.selfcheck.sha256&&same(summary.errors,[])&&
-    summary.commit===base.origin.commit&&summary.dirty===base.origin.dirty&&
-    summary.buildHash===base.players.observe&&sha(take(reports,'build.tsv'))===base.players.observe,'summary')
-  // summary.levels is historical provenance only. Never open a producer path.
-  const argv=['--id',id,'--revision',v,'--levels','data/levels','--mode','both','--case','all']
-  check(same(summary.command,argv)&&summary.levels.replaceAll('\\','/').endsWith('/data/levels'),'运行命令')
-  const expectedFiles=new Map<string,Buffer>()
-  for(const name of allowed){
-    if(name.startsWith('models/')||['level','solution','acceptance','art'].some(n=>name===prefix+n+'.json')){
-      const source=take(bytes,'data/'+name)
-      check(take(reports,name).equals(source),'内容错版 '+name)
-      expectedFiles.set(name,source)
-    }
-  }
-  const expected=manifest(expectedFiles)
-  check(take(reports,'content-0.tsv').toString()===expected.tsv,'content-0.tsv')
-  const opts=options(argv)
-  const suite=plan({id,revision},opts,level,json(take(expectedFiles,prefix+'solution.json')),
-    json(take(expectedFiles,prefix+'acceptance.json')))
-  const tests=opts.modes.flatMap(mode=>suite.trials.map(trial=>({mode,trial})))
-  check(summary.cases.length===tests.length&&
-    same(tests.map(({mode,trial})=>mode+'/'+trial.kind+'/'+trial.id).sort(),p.selfcheck.cases),'自检矩阵')
   const unique=new Set<string>()
-  for(const [i,{mode,trial}] of tests.entries()){
-    const stem='case-'+(i+1),file=directory+'/'+stem,row=summary.cases[i]
-    const report=dataFile(reports,stem+'.json'),trace=dataFile(reports,stem+'.frames.json')
-    const png=take(reports,stem+'.png')
-    const viewport=mode==='mouse'?task.plan.mouse:task.plan.touch
-    dimensions(png,viewport)
-    check(row.path===file+'.json'&&row.id===id&&row.revision===revision&&row.mode===mode&&
-      row.seed===seed&&row.kind===trial.kind&&row.caseId===trial.id&&row.result==='通过'&&
-      row.code===null&&!row.expectedTimeout,stem+' 索引')
-    if(trial.kind==='author')validateCaseReport(report,level,suite.documents.acceptance)
-    else validate('Report',report,level)
-    check(report.levelId===id&&report.revision===revision&&report.seed===seed&&
-      report.device.endsWith(' '+viewport+' '+mode)&&report.caseId===trial.id&&
-      report.commit===summary.commit&&report.buildHash===summary.buildHash&&report.result==='通过'&&
-      !report.errorCode&&same(report.failures,[])&&report.actual.observedSeed===seed&&
-      report.actual.kind===trial.kind&&report.actual.contentHash===expected.hash&&
-      same(report.expected,{...trial.expected,timeoutMs:trial.timeoutMs,observeMs:trial.observeMs}),stem+' 报告')
-    check(same(report.evidence,[file+'.frames.json',directory+'/content-0.tsv',directory+'/build.tsv',file+'.png'])&&
-      trace.seed===seed&&same(trace.errors,[])&&trace.tick===trace.frames.at(-1)?.tick&&
-      trace.projection.width+'x'+trace.projection.height===viewport,stem+' 实收视口')
-    const legacy=!!catalog&&!existsSync(resolve(catalog,'../INPUT.md'))
-    checkObservation(trace,level,mode,0,trial.steps,png,true,{report,trial,viewport,seen:unique,legacy})
+  function auditReplay(path:string,reference:typeof p.selfcheck,subset?:ReturnType<typeof localPlan>){
+    const directory=reference.path.slice(0,-'/summary.json'.length)
+    const reports=subdir(bytes,directory)
+    const bundle=manifest(reports),images=manifest(subdir(bytes,'selfcheck/'+cover))
+    check(same(get(path+'proof.json'),{runHash:bundle.hash,captureHash:images.hash})&&
+      take(bytes,path+'run.tsv').toString()===bundle.tsv&&take(bytes,path+'capture.tsv').toString()===images.tsv,'采集与运行清单')
+    const replay=get(path+'replay.json')
+    check(replay.exitCode===0&&replay.stdout.split(/\r?\n/)[0]===directory,'replay')
+    const summary=get(reference.path)
+    check(sha(take(bytes,reference.path))===reference.sha256&&same(summary.errors,[])&&
+      summary.commit===base.origin.commit&&summary.dirty===base.origin.dirty&&
+      summary.buildHash===base.players.observe&&sha(take(reports,'build.tsv'))===base.players.observe,'summary')
+    // summary.levels is historical provenance only. Never open a producer path.
+    const argv=['--id',id,'--revision',v,'--levels','data/levels','--mode',subset?.mode??'both','--case',subset?.kind??'all']
+    check(same(summary.command,argv)&&summary.levels.replaceAll('\\','/').endsWith('/data/levels'),'运行命令')
+    const sources=['level','art']
+    if(subset?.kind!=='author')sources.push('solution')
+    if(subset?.kind!=='solution')sources.push('acceptance')
+    const expectedFiles=new Map<string,Buffer>()
+    for(const name of allowed){
+      if(name.startsWith('models/')||sources.some(n=>name===prefix+n+'.json')){
+        const source=take(bytes,'data/'+name)
+        check(take(reports,name).equals(source),'内容错版 '+name)
+        expectedFiles.set(name,source)
+      }
+    }
+    const expected=manifest(expectedFiles)
+    check(take(reports,'content-0.tsv').toString()===expected.tsv,'content-0.tsv')
+    const opts=options(argv)
+    const suite=plan({id,revision},opts,level,get('data/'+prefix+'solution.json'),
+      get('data/'+prefix+'acceptance.json'))
+    const tests=opts.modes.flatMap(mode=>suite.trials.map(trial=>({mode,trial})))
+    check(summary.cases.length===tests.length&&
+      same(tests.map(({mode,trial})=>mode+'/'+trial.kind+'/'+trial.id).sort(),reference.cases),'自检矩阵')
+
+    for(const [i,{mode,trial}] of tests.entries()){
+      const stem='case-'+(i+1),file=directory+'/'+stem,row=summary.cases[i]
+      const report=dataFile(reports,stem+'.json'),trace=dataFile(reports,stem+'.frames.json')
+      const png=take(reports,stem+'.png')
+      const viewport=mode==='mouse'?task.plan.mouse:task.plan.touch
+      dimensions(png,viewport)
+      check(row.path===file+'.json'&&row.id===id&&row.revision===revision&&row.mode===mode&&
+        row.seed===seed&&row.kind===trial.kind&&row.caseId===trial.id&&row.result==='通过'&&
+        row.code===null&&!row.expectedTimeout,stem+' 索引')
+      if(trial.kind==='author')validateCaseReport(report,level,suite.documents.acceptance)
+      else validate('Report',report,level)
+      check(report.levelId===id&&report.revision===revision&&report.seed===seed&&
+        report.device.endsWith(' '+viewport+' '+mode)&&report.caseId===trial.id&&
+        report.commit===summary.commit&&report.buildHash===summary.buildHash&&report.result==='通过'&&
+        !report.errorCode&&same(report.failures,[])&&report.actual.observedSeed===seed&&
+        report.actual.kind===trial.kind&&report.actual.contentHash===expected.hash&&
+        same(report.expected,{...trial.expected,timeoutMs:trial.timeoutMs,observeMs:trial.observeMs}),stem+' 报告')
+      check(same(report.evidence,[file+'.frames.json',directory+'/content-0.tsv',directory+'/build.tsv',file+'.png'])&&
+        trace.seed===seed&&same(trace.errors,[])&&trace.tick===trace.frames.at(-1)?.tick&&
+        trace.projection.width+'x'+trace.projection.height===viewport,stem+' 实收视口')
+      const legacy=!p.repair&&!!catalog&&!existsSync(resolve(catalog,'../INPUT.md'))
+      checkObservation(trace,level,mode,0,trial.steps,png,true,{report,trial,viewport,seen:unique,legacy})
+    }
+    return {cases:tests.length,run:directory}
   }
+  if(p.repair){
+    const {local,...response}=p.repair
+    const prior=command(local.attempt,'recheck',[key,task.task])
+    check(prior.started>=capture.finished&&prior.finished<=run.started&&
+      same(prior.stdout,{response,capture:p.capture,local})&&same(get('data/repair.json'),response),
+      '返修说明或局部复测顺序不符')
+    for(const name of bytes.keys()){
+      const other=/^selfcheck\/([^/]+)\/command\.json$/.exec(name)?.[1]
+      if(!other||other===local.attempt||get(name).op!=='recheck')continue
+      const result=get('selfcheck/'+other+'/result.json')
+      check(Number.isInteger(result.exitCode)&&Date.parse(result.finished)>=Date.parse(get(name).started)&&
+        Date.parse(result.finished)<=prior.started&&other.slice(0,13)<local.attempt.slice(0,13),'局部复测记录缺失、更新或并发')
+    }
+    auditReplay('selfcheck/'+local.attempt+'/',local,localPlan(repairOrder(task)!))
+  }
+  const verified=auditReplay(path,p.selfcheck)
   const failedChecks=priorFailures(bytes,kitHash,attempt)
   return {proposalHash:sha(take(bytes,path+'proposal.json')),task:task.task,key,attempt,
     contentHash:content.hash,parent:task.parent?.key??null,changes:p.changes,failedChecks,
-    cases:tests.length,run:directory,proof:manifest(bytes).hash}
+    ...verified,proof:manifest(bytes).hash}
 }
 export function priorFailures(bytes:Map<string,Buffer>,kitHash:string,selected:string){
   checkAttempt(selected)

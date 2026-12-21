@@ -10,7 +10,7 @@ const root=fileURLToPath(new URL('kit.json',import.meta.url))
 const kit=resolve(root,'..'),work=process.cwd()
 const [op,...args]=process.argv.slice(2)
 const commands={author:'contracts/author.mjs',validate:'contracts/cli.mjs',compose:'tools/compose.mjs',choose:'catalog/choose.mjs'}
-const actions=['init','preflight','source','layout','preview','draft','cover','refresh','check','usage']
+const actions=['init','preflight','source','layout','preview','draft','cover','refresh','check','usage','diagnose','recheck']
 if(!Object.hasOwn(commands,op)&&!actions.includes(op))throw Error('E_ARGS '+[...Object.keys(commands),...actions].join(' | '))
 if(inside(kit,work)||inside(work,kit)||realpathSync(work)!==work||realpathSync(kit)!==kit)
   throw Error('E_PATH use separate kit and working directories')

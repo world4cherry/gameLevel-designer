@@ -3,6 +3,8 @@ import {copyFileSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,rmSync,write
 import {join,resolve} from 'node:path'
 import {tmpdir} from 'node:os'
 import {verifyDelivery} from './production'
+import {diagnose} from './kit-diagnosis'
+import {localPlan,readRepairOrder,readResponse,repairOrder,type RepairItem} from './kit-repair'
 import {acceptTask,authorizeTask,bindKit,issueTask,rejectTask,revokeTask} from './handoff-register'
 import {handoffContent,plannedCases,readActiveTask,readProposal,readTask,taskHash,verifyParent,type HandoffTask,type ParentProof} from './handoff.ts'
 
@@ -134,6 +136,78 @@ function fixture(base:string,id:string,revision=1){
 }
 
 describe('H10.3/H10.4 independent reconstruction',()=>{
+  it('binds a real parent, public repair instructions and two distinct runs to the new proposal',()=>{
+    const old=fixture('parent','lab'),dir=fixture('author','lab',2)
+    const hash=verifyDelivery(old).info.hash
+    const item:RepairItem={id:'title',kind:'config',symptom:'缺标题',expected:'有标题',actual:'标题为空',
+      evidence:'演练截图所示',seed:42,cases:['mouse/solution/solve'],files:['level.json'],paths:['/scene/title']}
+    const later={...item,id:'second',kind:'gameplay',paths:['/scene/task'],cases:['mouse/author/idle']}
+    const instruction=JSON.stringify({schemaVersion:1,items:[item,later]})
+    const t={...newTask(),parent:{...parent,hash,instruction},key:'lab@2'}
+    const order=repairOrder(t)!
+    const noEdits=handoffContent(t,dir,old)
+    const file=join(dir,'level.json')
+    const level=JSON.parse(readFileSync(file,'utf8'))
+    level.scene.title='交接演练'
+    writeFileSync(file,JSON.stringify(level))
+    const resources=join(dir,'resources.json')
+    rmSync(resources)
+    writeFileSync(resources,JSON.stringify(verifyDelivery(dir,{draft:true}).resources))
+    const content=handoffContent(t,dir,old)
+    mkdirSync(join(root,'selfcheck'))
+    const diagnosis=diagnose(t,root,'now')
+    expect(diagnosis.order).toEqual(order)
+    const response=diagnosis.template!
+    for(const row of response.items)Object.assign(row,{reproduction:'启动样例',cause:'提示缺失',
+      confidence:'配置与截图一致',change:'补充标题',verification:'原种子复查后全检'})
+    Object.assign(response.items[1],{status:'deferred',files:[],change:'保留说明',handoff:'请负责人裁定措辞'})
+    const cases=plannedCases(t)
+    const local={attempt:'1797767062614-sample',path:'evidence/replay-1/summary.json',
+      sha256:digest(8),cases:localPlan(order).cases(cases)}
+    expect(local.cases).toEqual(cases.filter(k=>k.startsWith('mouse/')))
+    const p={schemaVersion:2,role:'author',scope:'H10',task:t.task,version:t.version,
+      taskHash:taskHash(t),kitHash:kit,attempt:'check-1',key:t.key,parent:t.parent,seed:t.seed,
+      base:t.base,budget:t.budget,changes:'补标题',cost:'未知',content,repair:{...response,local},
+      capture:{attempt:'cover-1',hash:content.hash,kitHash:kit},
+      selfcheck:{path:'evidence/replay-2/summary.json',sha256:digest(9),cases}}
+    expect(readProposal(p,t,kit,content)).toEqual(p)
+    const check=(value:object)=>readResponse(value,order,taskHash(t),content)
+    const [first,second]=response.items
+    for(const value of [[],[first],[second,first],[first,first],[{...first,approval:hash},second],
+      [{...first,cause:' '},second],[first,{...second,handoff:null}],[{...first,files:['solution.json']},second]])
+      expect(()=>check({...response,items:value})).toThrow(/E_REPAIR/)
+    expect(()=>check({...response,taskHash:digest(7)})).toThrow(/identity/)
+    expect(()=>readResponse(response,order,taskHash(t),noEdits)).toThrow(/diff/)
+    const padded=structuredClone(content)
+    padded.diff.push({name:'layout.json',status:'modified',before:digest(7),after:digest(8),fields:[]})
+    expect(()=>readResponse(response,order,taskHash(t),padded)).toThrow(/unauthorized-file/)
+    for(const repair of [undefined,response,{...p.repair,local:{...local,path:p.selfcheck.path}},
+      {...p.repair,local:{...local,cases:cases.slice(-4)}}])
+      expect(()=>readProposal({...p,repair},t,kit,content)).toThrow()
+    for(const path of ['/objects/1/size/0','/winCondition/tolerance','/scene/task','/objects/1/behaviors/0/speed']){
+      const bad=structuredClone(content)
+      bad.diff.find(f=>f.name==='level.json')!.fields.push(path)
+      expect(()=>readResponse(response,order,taskHash(t),bad)).toThrow(/unauthorized/)
+    }
+    const bad=structuredClone(content)
+    bad.diff.find(f=>f.name==='acceptance.json')!.fields.push('/cases/0/expected/tolerance')
+    expect(()=>readResponse(response,order,taskHash(t),bad)).toThrow(/unauthorized/)
+    expect(verifyDelivery(old).info.hash).toBe(hash)
+    for(const note of ['{','[1]','{"schemaVersion":9,"items":[]}',instruction.slice(1)])
+      expect(()=>readTask({...t,parent:{...t.parent,instruction:note}})).toThrow(/E_REPAIR/)
+    for(const overrides of [{seed:1},{cases:['mouse/author/hidden']},{evidence:' '},{kind:'other'},{private:'x'},
+      {files:['acceptance.json']},{paths:['/scene']},{paths:['/objects/0/behaviors/0/speed']},{kind:'qa'}])
+      expect(()=>readRepairOrder({schemaVersion:1,items:[{...item,...overrides}]},t)).toThrow(/E_REPAIR/)
+    const hard=readRepairOrder({schemaVersion:1,items:[{...item,kind:'difficulty'},later]},t)
+    expect(()=>readResponse(response,hard,taskHash(t),content)).toThrow(/difficulty/)
+    const difficulty={repeat:'重复操作不结算',choices:'检查选择分支',shortcut:'检查捷径',parameter:'比较提示强度',
+      impact:'可读性',before:'查看默认标题后尝试',after:'查看新标题后尝试',observation:'难度待评',blindReview:true}
+    const answer=(blindReview:boolean)=>({...response,items:[{...first,difficulty:{...difficulty,blindReview}},second]})
+    expect(()=>readResponse(answer(false),hard,taskHash(t),content)).toThrow(/blindReview/)
+    expect(readResponse(answer(true),hard,taskHash(t),content)).toEqual(answer(true))
+    const stopped=readRepairOrder({schemaVersion:1,items:[item,{...later,kind:'engine',files:[],paths:[]}]},t)
+    expect(()=>readResponse(response,stopped,taskHash(t),content)).toThrow(/移交基座组/)
+  })
   it('refuses a named negative test changed to expect a win despite a fresh file manifest',()=>{
     const dir=fixture('rewritten','lab')
     const acceptance=join(dir,'acceptance.json'),resources=join(dir,'resources.json')

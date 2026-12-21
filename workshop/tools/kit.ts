@@ -1,4 +1,5 @@
-import {existsSync} from 'node:fs'
+import {existsSync,readdirSync} from 'node:fs'
+import {isDeepStrictEqual as same} from 'node:util'
 import {assistLayout} from './layout-assist'
 import {sizes,inspectView,auditInspection} from './kit-inspection'
 import {execFileSync,spawnSync} from 'node:child_process'
@@ -12,6 +13,9 @@ import {deliveryUsage,verifyDelivery} from './production'
 import {assignment,authorContent,draftPath,draftStatus,initialize,proposal as issueProposal,readChanges} from './kit-task'
 import {refreshDraft} from './kit-refresh'
 import {auditCatalog,digest} from './intake-assets'
+import {taskHash} from './handoff'
+import {localPlan,readResponse,repairOrder,type RepairProof} from './kit-repair'
+import {diagnose} from './kit-diagnosis'
 
 const kit=fileURLToPath(new URL('../',import.meta.url))
 const [op,...args]=process.argv.slice(2)
@@ -173,8 +177,26 @@ function selfcheck(s:Choice,doc:Doc,task:string){
       auditInspection(doc,size,read(join(dir,'inspection-'+size+'.json')))
     }
   }
+  const order=issued&&repairOrder(issued)
+  const partial=op==='recheck'
+  if(partial&&!order)throw Error('E_REPAIR /order requires an authorized repair')
+  const local=partial&&order?localPlan(order):null
+  const response=issued&&order&&before?readResponse(read('data/repair.json'),order,taskHash(issued),before):null
+  let repair:RepairProof|undefined
+  if(issued&&response&&!partial){
+    const prior=readdirSync('selfcheck').filter(name=>/^\d{13}-[\w-]{6}$/.test(name)&&
+      read(join('selfcheck',name,'command.json')).op==='recheck').sort().at(-1)
+    if(!prior)throw Error('E_REPAIR /local run recheck before check')
+    const dir=resolve('selfcheck',prior),result=read(join(dir,'result.json'))
+    if(result.exitCode!==0||result.kitHash!==process.env.KIT_HASH)throw Error('E_REPAIR /local failed')
+    const {local:record,...binding}=JSON.parse(result.stdout)
+    if(!same(binding,{response,capture})||record.attempt!==prior||
+      !/^evidence\/replay-[\w-]+\/summary\.json$/.test(record.path)||
+      digest(readFileSync(record.path))!==record.sha256)throw Error('E_REPAIR /local stale')
+    repair={...response,local:record}
+  }
   const child=spawnSync(process.execPath,[join(kit,'tools/replay.mjs'),'--id',s.id,'--revision',s.v,
-    '--levels',issued?'data/levels':resolve('data/levels'),'--mode','both','--case','all',
+    '--levels',issued?'data/levels':resolve('data/levels'),'--mode',local?.mode??'both','--case',local?.kind??'all',
     ...(issued?[]:['--viewport','390x844'])],{
     encoding:'utf8',env:{...process.env,OPERATOR_TRIAL:'1'}})
   if(child.error)throw child.error
@@ -184,7 +206,8 @@ function selfcheck(s:Choice,doc:Doc,task:string){
     throw Error('E_REPLAY '+run+' '+child.stderr+' inspect selfcheck replay.json')
   const path=issued?run+'/summary.json':join(run,'summary.json'),report=read(path)
   const tests=read(join(s.dir,'acceptance.json')).cases.map((c:{id:string})=>'author/'+c.id)
-  const want=['mouse','touch'].flatMap(mode=>[...tests,'solution/solve'].map(id=>mode+'/'+id))
+  const all=['mouse','touch'].flatMap(mode=>[...tests,'solution/solve'].map(id=>mode+'/'+id))
+  const want=local?local.cases(all):all
   const seen=report.cases.map((c:any)=>{
     if(c.id!==s.id||c.revision!==s.revision||c.seed!==doc.info.seed||c.result!=='通过')throw Error('E_REPORT '+c.path)
     if(issued){
@@ -201,13 +224,16 @@ function selfcheck(s:Choice,doc:Doc,task:string){
     const content=authorContent(kit,work,issued)
     if(content.hash!==before?.hash||JSON.stringify(changes)!==JSON.stringify(readChanges(work)))
       throw Error('E_CHANGED /draft changed during selfcheck')
+    if(response&&!same(response,read('data/repair.json')))throw Error('E_CHANGED /repair')
     const seal=(dir:string,name:string)=>execFileSync(process.execPath,
       [join(kit,'tools/hash.mjs'),dir,join(attempt,name+'.tsv')],
       {encoding:'utf8',env:{...process.env,CHECK:'0'}}).split(' ')[0]
     save(join(attempt,'proof.json'),{runHash:seal(run,'run'),
       captureHash:seal(resolve('selfcheck',capture.attempt),'capture')})
-    const submission=issueProposal(issued,process.env.KIT_HASH!,{...changes,
-      attempt:basename(attempt),content,capture,selfcheck:{path,sha256:digest(readFileSync(path)),cases:seen}})
+    const selfcheck={path,sha256:digest(readFileSync(path)),cases:seen}
+    if(partial)return {response,capture,local:{attempt:basename(attempt),...selfcheck}}
+    const submission=issueProposal(issued,process.env.KIT_HASH!,{...changes,...(repair?{repair}:{}),
+      attempt:basename(attempt),content,capture,selfcheck})
     save(join(attempt,'proposal.json'),submission)
     return submission
   }
@@ -239,6 +265,11 @@ async function main(){
   if(issued){
     if(op==='init'&&!args.length)return initialize(kit,process.cwd(),issued)
     if(op==='source'||args[0]!==issued.key||op==='usage'&&args.length!==1)throw Error('E_SCOPE /key')
+    if(op==='diagnose'&&args.length===1){
+      const result=diagnose(issued,process.cwd(),basename(attempt))
+      save(join(attempt,'diagnosis.json'),result)
+      return result
+    }
     if(op==='draft'&&args.length===1){
       const status=draftStatus(issued,process.cwd())
       save(join(attempt,'draft.json'),status)
@@ -247,7 +278,7 @@ async function main(){
   }
   if(op==='usage'&&args.length&&new Set(args).size===args.length)
     return deliveryUsage(args.map(key=>verify(selection(key))),installationBytes,budget)
-  if(args.length!==(op==='check'?2:1))throw Error('E_ARGS /'+op+' see DELIVERY.md')
+  if(args.length!==(['check','recheck'].includes(op)?2:1))throw Error('E_ARGS /'+op+' see DELIVERY.md')
   const s=selection(args[0])
   if(op==='source'&&['lab@1','gallery@1'].includes(s.key)){
     mkdirSync(resolve(s.dir,'..'),{recursive:true})
@@ -262,7 +293,7 @@ async function main(){
     save(join(attempt,'layout-result.json'),result)
     return result
   }
-  if(op==='check')return selfcheck(s,verify(s),args[1])
+  if(op==='check'||issued&&op==='recheck')return selfcheck(s,verify(s),args[1])
   if(issued&&op==='refresh'){
     return refreshDraft(process.cwd(),attempt,issued,process.env.KIT_HASH!,async compose=>{
       if(compose)execFileSync(process.execPath,[join(kit,'tools/compose.mjs'),draftPath(issued)])

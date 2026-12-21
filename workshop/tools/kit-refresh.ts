@@ -35,7 +35,7 @@ export async function refreshDraft<T>(work:string,attempt:string,task:HandoffTas
   const checked=readdirSync(checks,{withFileTypes:true}).some(entry=>{
     if(!entry.isDirectory()||entry.name===basename(attempt))return false
     const root=resolve(checks,entry.name),step=read(root,'command.json')
-    if(step.op!=='check'||step.issued!==kitHash||!same(step.args,[task.key,task.task])||
+    if(!['check','recheck'].includes(step.op)||step.issued!==kitHash||!same(step.args,[task.key,task.task])||
       !(Date.parse(step.started)>=Date.parse(result.finished)))return false
     return existsSync(resolve(root,'result.json'))&&read(root,'result.json').kitHash===kitHash
   })

@@ -4,6 +4,7 @@ import {lstatSync,realpathSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {capabilityReferences} from '../contracts/validate'
 import {deliveryUsage,verifyDelivery,type DeliveryBudget} from './production'
+import {checkRepair,repairOrder,type RepairProof} from './kit-repair'
 
 // A task names an already approved base. The public kit includes the task,
 // so its own digest is bound later in the integrator's private register.
@@ -25,6 +26,7 @@ export type HandoffProposal={
   seed:number,base:HandoffTask['base'],budget:DeliveryBudget,changes:string,cost:string,
   content:ReturnType<typeof handoffContent>,capture:{attempt:string,hash:string,kitHash:string},
   selfcheck:{path:string,sha256:string,cases:string[]}
+  repair?:RepairProof
 }
 
 function assert(ok:unknown,path:string):asserts ok{
@@ -81,6 +83,7 @@ export function readTask(value:unknown):HandoffTask{
   assert(Array.isArray(p.negative)&&p.negative.length>0&&p.negative.length<=4096&&p.negative.every(label)&&
     new Set(p.negative).size===p.negative.length,'plan/negative')
   assert(p.mouse==='1280x720'&&p.touch==='390x844'&&same(p.layouts,['360x800','430x932']),'plan/viewports')
+  repairOrder(t)
   return t
 }
 export function taskHash(task:HandoffTask){
@@ -116,6 +119,7 @@ export function verifyParent(task:HandoffTask,parentDir?:string,catalog?:string)
   assert(parentDir,'parent/missing')
   const doc=readDelivery(parentDir,catalog)
   assert(doc.info.id+'@'+doc.info.revision===parent.key&&doc.info.hash===parent.hash,'parent/hash')
+  if(repairOrder(task))assert(doc.info.seed===task.seed,'parent/seed')
   return doc
 }
 
@@ -157,7 +161,9 @@ export function handoffContent(task:HandoffTask,dir:string,parentDir?:string,cat
 }
 export function readProposal(value:unknown,task:HandoffTask,kitHash:string,
   content:ReturnType<typeof handoffContent>):HandoffProposal{
-  shape(value,'schemaVersion role scope task version taskHash kitHash attempt key parent seed base budget changes cost content capture selfcheck','proposal')
+  const order=repairOrder(task)
+  shape(value,'schemaVersion role scope task version taskHash kitHash attempt key parent seed base budget changes cost content capture selfcheck'+
+    (order?' repair':''),'proposal')
   const p=value as HandoffProposal
   assert(p.schemaVersion===2&&p.role==='author'&&p.scope==='H10'&&p.task===task.task&&p.version===task.version,'proposal/version')
   assert(p.taskHash===taskHash(task)&&hash(kitHash)&&p.kitHash===kitHash,'proposal/authority')
@@ -169,6 +175,7 @@ export function readProposal(value:unknown,task:HandoffTask,kitHash:string,
   shape(p.selfcheck,'path sha256 cases','proposal/selfcheck')
   assert(typeof p.selfcheck.path==='string'&&/^evidence\/replay-[\w-]+\/summary\.json$/.test(p.selfcheck.path)&&
     hash(p.selfcheck.sha256)&&same(p.selfcheck.cases,plannedCases(task)),'proposal/selfcheck')
+  if(order)checkRepair(p,order)
   return p
 }
 

@@ -61,6 +61,8 @@ it('admits a fresh root with spaces and captures only tool assurance',()=>{
   expect(kit.launch('init').stdout).toContain('handler')
   writeFileSync(resolve(kit.cwd,'selfcheck/demo@1.capture.json'),'{}')
   expect(kit.launch('check','demo@1','T1').status).toBe(0)
+  expect(kit.launch('diagnose','demo@1').stdout).toContain('handler')
+  expect(kit.launch('recheck','demo@1','T1').status).toBe(0)
   const attempts=resolve(kit.cwd,'selfcheck')
   const name=readdirSync(attempts).find(n=>!n.endsWith('.json'))!
   expect(JSON.parse(readFileSync(resolve(attempts,name,'boundary.json'),'utf8')))
@@ -70,8 +72,11 @@ it('admits E03 samples only under the matching profile',()=>{
   const legacy=fixture({scope:'E03',leak:true})
   expect(legacy.run(['source','lab@1']).status).toBe(0)
   expect(legacy.run(['init']).status).not.toBe(0)
+  expect(legacy.run(['diagnose','lab@1']).stderr).toContain('E_SCOPE')
+  expect(legacy.run(['recheck','lab@1','T1']).stderr).toContain('E_SCOPE')
   const task=fixture()
-  for(const args of [['source','lab@1'],['cover','other@1'],['layout','other@1'],['layout','demo@1','bad'],['check','demo@1','wrong']])
+  for(const args of [['source','lab@1'],['cover','other@1'],['layout','other@1'],['layout','demo@1','bad'],
+    ['diagnose','other@1'],['recheck','demo@1','wrong'],['check','demo@1','wrong']])
     expect(task.launch(...args).stderr).toContain('E_SCOPE')
 })
 it('rejects expired assignments, unsupported versions, role confusion and leaked sources',()=>{
