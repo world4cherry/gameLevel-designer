@@ -18,6 +18,7 @@ bash tools/isolated-author.sh "$runtime" "$tmp/kit" "$tmp/out" bash -ceu '
   test ! -e /mnt/e
   key=$(node -p "require(\"/public/task.json\").key")
   task=$(node -p "require(\"/public/task.json\").task")
+  repair=$(node -p "Boolean(require(\"/public/task.json\").parent)")
   dir=data/levels/${key/@/\/}
   run(){
     echo RUN "$@" "$(date -u +%FT%T.%3NZ)"
@@ -40,7 +41,7 @@ bash tools/isolated-author.sh "$runtime" "$tmp/kit" "$tmp/out" bash -ceu '
     fs.writeFileSync(\"selfcheck/design.json\",JSON.stringify(design),{flag:\"wx\"})
   "
   run author assess selfcheck/design.json
-  if [[ "$key" != *@101 ]]; then
+  if [[ "$repair" == true ]]; then
     node /public/author-run.mjs diagnose "$key" </dev/null > selfcheck/diagnosis.json
   fi
   node -e "
@@ -58,11 +59,12 @@ bash tools/isolated-author.sh "$runtime" "$tmp/kit" "$tmp/out" bash -ceu '
       const {order,template}=require(\"./selfcheck/diagnosis.json\")
       const item=order.items[0]
       if(item.paths[0]!==\"/scene/title\"||order.items.length!==1)throw Error(\"scope\")
-      level.scene.title=item.expected
+      // Only the deliberately rejected first repair uses a draft marker.
+      level.scene.title=item.expected+(task.key===\"gallery@203\"?\"（初稿）\":\"\")
       Object.assign(template.items[0],{
         reproduction:\"读取授权父版标题，核对样例开场\",
         cause:\"原题名未区分本轮交付\",confidence:\"父版场景字段与公开意见核对\",
-        change:\"场景标题改为\"+item.expected,verification:\"复查标题并以原种子做局部与双端全检\"})
+        change:\"场景标题改为\"+level.scene.title,verification:\"复查标题并以原种子做局部与双端全检\"})
       save(\"data/repair.json\",template)
       save(path,level,\"w\")
     }
@@ -95,7 +97,7 @@ bash tools/isolated-author.sh "$runtime" "$tmp/kit" "$tmp/out" bash -ceu '
   else
     run cover "$key"
   fi
-  if [[ "$key" != *@101 ]]; then
+  if [[ "$repair" == true ]]; then
     run recheck "$key" "$task"
   fi
   run check "$key" "$task"
