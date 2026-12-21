@@ -1,0 +1,2471 @@
+{
+  "scope": "independent author distribution",
+  "branch": "codex/ai-level-authoring",
+  "baseline": "d838c7108d5e5402f69db0bb693ab5882a67a74e",
+  "uncommitted": true,
+  "archive": {
+    "name": "AI-Level-Authoring-v1.zip",
+    "sha256": "a8efb64e595f9fd0818474d6bc8a733ef0834d64c0d67986bd0e6e115f781a1c",
+    "bytes": 20548582,
+    "contents": "a4397f46fdae18d5179f47eddfb220ed79a6af27fc2b2ca3faf995be2807f64e",
+    "files": 996
+  },
+  "build": {
+    "baseline": "41e8e222f028b09193d6d610aad52692121001f5a45e8f088c34b3ad26e04123",
+    "maintenance": "2bf252d10b998c1bc5e374bf5f010fb7779c37e67927693f216d6fb60b135518",
+    "sources": {
+      "workshop/contracts/author-guide.ts": "ffc10bc1aee197fd3f2dd539fd6efce1603505d3ceeb82b4028cc9f6cabb83c2",
+      "workshop/contracts/author.ts": "821bfd18a5f51f0efb9566f16fbb63f119ffe7104f6c37437e64a7b2e03d1823",
+      "workshop/contracts/cli.ts": "2571cbf958a3b38203fbff1cbe50562587f6c9e0f6905679859ae878587a7131",
+      "workshop/index.html": "8a13ead0e07b60179ae30333eeb5569abf10811d9508cc701b7dfcd8ab659cd2",
+      "workshop/player/main.ts": "9a2e9a836f8a2156f4b63c95531eaf357d2d8b21e1b0413ecbb9944efba6a184",
+      "workshop/player/navigation.ts": "9e7f1cdb381d1e206ebc9e598f2811d877f53d48c4fc52fcf50afe180a089133",
+      "workshop/tools/compose.ts": "cc1772c5b7019a73c38e9b9c54290bf8d916ae025d73289c2432249f7d146c28",
+      "workshop/tools/kit-diagnosis.ts": "3d12f7eeea1c5a7c6bf0d1228b97bc1949b3a73a0d4184faa4580daf80765d06",
+      "workshop/tools/kit.ts": "75730fa4ddfe55bb14dd481542428729cd9b0f6aa25fa5be617692753ed4a55e",
+      "workshop/tools/layout-assist.ts": "d9d3654086e0c24b2d7469b6125e4e4098d4e49252e169ccbf0a03f6a5a5b32d",
+      "workshop/tools/production.ts": "74f914db930d4265ab154357c27ad3185bda104723f428a36c33a6ca49be0242",
+      "workshop/tools/replay-browser.ts": "bac72191e71a9a36662309a17a134d5e0876921414997ddb17f3051a63d54662",
+      "workshop/tools/replay-core.ts": "5b171f49df25f3982f59c04eac5b23ff955df4592e127f82ca10d72d7e018ff7",
+      "workshop/tools/replay.test.ts": "8e829c6cbfcdc44e8da9d918ce109311b8ede62e022756485fa0cfd6839d65be",
+      "workshop/tools/replay.ts": "20b01ca2b2f9a73cea627419238205a51da35692773d3a103a9c6525c5d4257a",
+      "workshop/tools/serve.mjs": "f444a223bb09f3c840cafa257ae8626c62da227eeb5c2e9420939af7fa4e03b5",
+      "workshop/make.mjs": "7afe30f4cdae44cac5b64dc7b8f28f4c86fb3318c4177d47f731f1cbd8845956",
+      "workshop/tools/drag-clock.test.ts": "6cee5405517220f208f55e998e6ff0e7da9c7073f06ebc5c619ebeb550f1eecf"
+    }
+  },
+  "runtime": {
+    "schemaVersion": 1,
+    "scope": "local",
+    "players": {
+      "release": "96ecc169c08d02b85bcfbc72e274f08ff4315c8ce4e4f97d773d4d48cde0e87e",
+      "observe": "ff3f1a3e11971b1f0472ac2f5cac8ab4af4d8764e21edc8f69f6b87da8a7d0e4"
+    },
+    "budget": {}
+  },
+  "manifest": "4ff33243affb04ae6e2c95b169fc0c9b11ef3dd296007b4d4416173f0deded3c",
+  "referenceSuites": [
+    {
+      "scope": "current",
+      "result": "失败",
+      "passed": 40,
+      "cases": 41,
+      "errors": [
+        "E_RUN evidence/replay-1797856901761-xAWIIO",
+        "E_CASE evidence/replay-1797856901761-xAWIIO/case-1.json"
+      ],
+      "report": {
+        "path": "control/workshop/evidence/suite-1797856459016-eW39K8/report.json",
+        "sha256": "aeee3553022fee6ab889764003d4059ce01434bbc4d931220fc9ea80b5c3d7a9"
+      },
+      "allReferencedFiles": 154,
+      "failures": [
+        {
+          "path": "evidence/replay-1797856901761-xAWIIO/case-1.json",
+          "firstFailure": "Error: E_OFFSET /steps/1/target requires a visible center"
+        }
+      ]
+    },
+    {
+      "scope": "history",
+      "result": "通过",
+      "passed": 104,
+      "cases": 104,
+      "errors": [],
+      "report": {
+        "path": "control/workshop/evidence/suite-1797856917283-4rVuO3/report.json",
+        "sha256": "9909c772f60001c91f7e121614abe0df7427e68dd45653a0108cbf47e071238a"
+      },
+      "allReferencedFiles": 336,
+      "failures": []
+    },
+    {
+      "scope": "lab",
+      "result": "通过",
+      "passed": 18,
+      "cases": 18,
+      "errors": [],
+      "report": {
+        "path": "control/workshop/evidence/suite-1797857667887-Avbtyw/report.json",
+        "sha256": "75d89d999509aa37051a583a14259056a2c3b0529a8bf249f1fc02e322691593"
+      },
+      "allReferencedFiles": 58,
+      "failures": []
+    },
+    {
+      "scope": "gallery",
+      "result": "通过",
+      "passed": 24,
+      "cases": 24,
+      "errors": [],
+      "report": {
+        "path": "control/workshop/evidence/suite-1797857772246-qCeNRo/report.json",
+        "sha256": "72412b1c59249c6f1084fe970755457251440adf5b50516e1cbf869ac909d436"
+      },
+      "allReferencedFiles": 84,
+      "failures": []
+    },
+    {
+      "scope": "current",
+      "result": "失败",
+      "passed": 38,
+      "cases": 41,
+      "errors": [
+        "E_RUN evidence/replay-1797857965162-MYMRH9",
+        "E_CASE evidence/replay-1797857965162-MYMRH9/case-2.json",
+        "E_CASE evidence/replay-1797857965162-MYMRH9/case-3.json",
+        "E_RUN evidence/replay-1797858413408-d6AJNp",
+        "E_CASE evidence/replay-1797858413408-d6AJNp/case-1.json"
+      ],
+      "report": {
+        "path": "control/workshop/evidence/suite-1797857961156-htQLPB/report.json",
+        "sha256": "103c3c0ff6d3868d18d6996df0b4ccdf75123e463422b2657e120c6d3ec228a0"
+      },
+      "allReferencedFiles": 156,
+      "failures": [
+        {
+          "path": "evidence/replay-1797857965162-MYMRH9/case-2.json",
+          "firstFailure": "Error: E_TIMEOUT /steps/16"
+        },
+        {
+          "path": "evidence/replay-1797857965162-MYMRH9/case-3.json",
+          "firstFailure": "Error: E_TIMEOUT /steps/16"
+        },
+        {
+          "path": "evidence/replay-1797858413408-d6AJNp/case-1.json",
+          "firstFailure": "Error: E_OFFSET /steps/1/target requires a visible center"
+        }
+      ]
+    },
+    {
+      "scope": "current",
+      "result": "通过",
+      "passed": 41,
+      "cases": 41,
+      "errors": [],
+      "report": {
+        "path": "control/workshop/evidence/suite-1797859027475-P7PQh8/report.json",
+        "sha256": "814c809281408e3d06d8e52a0adadaa9963d61544b388a27dc058a48f66fa0c1"
+      },
+      "allReferencedFiles": 153,
+      "failures": []
+    }
+  ],
+  "referenceWindow": {
+    "pass": true,
+    "mask": 4095,
+    "source": {
+      "path": "window-v1/preflight.json",
+      "sha256": "29871cbc68696b6ec6b177426ccbd2ec52f716ed16af5f0b55f0be4a132d3769"
+    },
+    "samples": [
+      {
+        "visibility": "visible",
+        "inputs": 0,
+        "interval": 16.69999998807907,
+        "lag": 2,
+        "browser": "159.0.4402.55"
+      },
+      {
+        "visibility": "visible",
+        "inputs": 0,
+        "interval": 16.600000008940697,
+        "lag": 1.7000000029802322,
+        "browser": "159.0.4402.55"
+      },
+      {
+        "visibility": "visible",
+        "inputs": 0,
+        "interval": 16.600000008940697,
+        "lag": 2.2999999970197678,
+        "browser": "159.0.4402.55"
+      }
+    ]
+  },
+  "logs": [
+    {
+      "path": "control-build.log",
+      "sha256": "3dd7322f4b641e6f016730fd3f6489a644c9875bf558a7544686a5759f1ff5e7"
+    },
+    {
+      "path": "control-desk.log",
+      "sha256": "6c079f4f2d5f00199c01c3f8fb5d46d61715c17fbbc1a83df28df2910d79ed2e"
+    },
+    {
+      "path": "control-types.log",
+      "sha256": "9863df359032236c131a294cce8099dd606934bcc5961e72bcefe3abf7d8f2d7"
+    },
+    {
+      "path": "control-unit.log",
+      "sha256": "21e23a58d51b6662ac68447f5cc33924fecc49ad23f7a607cea5682f6cbe0262"
+    },
+    {
+      "path": "control-observe.log",
+      "sha256": "01713ee382282a4597415a9acb757dd971053bf544d61bd0e3c0510724455b82"
+    },
+    {
+      "path": "source-test2.log",
+      "sha256": "6e4e13ed50362f35c87dad7f6ea115a901b8898a3f6eab90224767ee076582b3"
+    },
+    {
+      "path": "source-doctor2.log",
+      "sha256": "c02b49554d354f12499e8abc7ca38168e0e61494bb2f5e35cfa7f02781d7f753"
+    },
+    {
+      "path": "kit-unit1.log",
+      "sha256": "841833ff4671cc93f60949eed1f0771677189d9b390308ff37134a93e11e652f"
+    },
+    {
+      "path": "drag-before.log",
+      "sha256": "f08f9591f57a44b2327d11d188632de0fd67b1f038af2f2e094b3469efd1034b"
+    },
+    {
+      "path": "drag-after.log",
+      "sha256": "b65afe8d4f5be9ea306e65301424139b73fe62900ffaa54babeda19c7ccfaec1"
+    },
+    {
+      "path": "drag-final.log",
+      "sha256": "f224b623a1432b870820fc105473c341c17f104e61f149ca2d5befa3a5d2cc02"
+    },
+    {
+      "path": "core-type.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "protection": {
+    "unrelatedFilesSHA": 39,
+    "homeReviewFilesSHA": 310,
+    "evidenceSizeAndMtime": 14513
+  },
+  "preliminaryCLI": {
+    "transcript": {
+      "path": "first-run-cli.json",
+      "sha256": "1542825d2d4c85aa4dd22bcbd3494cd8c5335b59cbc66d8bca88d4aa32acfda7"
+    },
+    "commands": 69,
+    "expectedRejects": 14,
+    "tests": [
+      {
+        "key": "lab@1",
+        "modes": {
+          "mouse": 4,
+          "touch": 4
+        },
+        "cases": 8,
+        "report": {
+          "path": "first-run/projects/lab/evidence/replay-1797856672638-FcRmBy/summary.json",
+          "sha256": "6b32bc68a2e087417bd5c2334fc5cd66ace06519d432dacc70654285e214c780"
+        },
+        "capture": "first-run/projects/lab/selfcheck/1797856652960-CWaRef",
+        "run": {
+          "count": 30,
+          "sortedPathAndSHA256": "d4903910da4a17a2420b7784f19d7ce38ef0699046cbc8b2167040103255dd63"
+        },
+        "kitHash": "61b3729a670b56452924b000d21960816b0d983713e04ff748aff2304e2e77b3"
+      },
+      {
+        "key": "lab@1",
+        "modes": {
+          "mouse": 4,
+          "touch": 4
+        },
+        "cases": 8,
+        "report": {
+          "path": "first-run/projects/lab/evidence/replay-1797856729979-zafkpW/summary.json",
+          "sha256": "4e475dd10ceb989765e9d647d48edbfdc0a049f5b94a70ff84cc25102734d6f7"
+        },
+        "capture": "first-run/projects/lab/selfcheck/1797856709329-TYFQHk",
+        "run": {
+          "count": 30,
+          "sortedPathAndSHA256": "050dba622fb2a430114fa183d004ec690927afc52ea7b66f61c05cbc46c764a6"
+        },
+        "kitHash": "61b3729a670b56452924b000d21960816b0d983713e04ff748aff2304e2e77b3"
+      },
+      {
+        "key": "gallery@1",
+        "modes": {
+          "mouse": 2,
+          "touch": 2
+        },
+        "cases": 4,
+        "report": {
+          "path": "first-run/projects/gallery/evidence/replay-1797856791170-Vnk2iH/summary.json",
+          "sha256": "7ad0cb4471a32c835a5177df064eac7b94c08bdc60e6333ffe2586e9704e0b46"
+        },
+        "capture": "first-run/projects/gallery/selfcheck/1797856772132-6uN3sm",
+        "run": {
+          "count": 26,
+          "sortedPathAndSHA256": "28c8cab5522f132a6351fa92ea28feb5d8d5c734a3bbad99f992f69ca04f0ab0"
+        },
+        "kitHash": "a09097313cde2fbec98a4589946219d06a83f78539bae8d09fa37da27f9ada68"
+      },
+      {
+        "key": "L03@6",
+        "modes": {
+          "mouse": 4,
+          "touch": 4
+        },
+        "cases": 8,
+        "report": {
+          "path": "first-run/projects/L03/evidence/replay-1797856917669-k8OM0J/summary.json",
+          "sha256": "50e97befedad81cb3fb68fd57ccffb1cdcd9baac0bee5cf54ba20897873e4c8a"
+        },
+        "capture": "first-run/projects/L03/selfcheck/1797856860071-fh37wS",
+        "run": {
+          "count": 31,
+          "sortedPathAndSHA256": "8697c22cc2522d687a651971126b4d3d1755532766fabc4d9fc6806a47036529"
+        },
+        "kitHash": "a09097313cde2fbec98a4589946219d06a83f78539bae8d09fa37da27f9ada68"
+      },
+      {
+        "key": "L02@6",
+        "modes": {
+          "mouse": 5,
+          "touch": 5
+        },
+        "cases": 10,
+        "report": {
+          "path": "first-run/projects/L02/evidence/replay-1797857031166-WadWlt/summary.json",
+          "sha256": "adfb38bd3dd8fa706538d688f8abe5ab262b4e238c4357048d3f0dc6da16ae68"
+        },
+        "capture": "first-run/projects/L02/selfcheck/1797856991788-ZxC40e",
+        "run": {
+          "count": 37,
+          "sortedPathAndSHA256": "f5495d56f319cf53c37b7e4a7c820ddb4b74fa8d62e1daa95024ac59b34278f4"
+        },
+        "kitHash": "a09097313cde2fbec98a4589946219d06a83f78539bae8d09fa37da27f9ada68"
+      },
+      {
+        "key": "L01@6",
+        "modes": {
+          "mouse": 4,
+          "touch": 4
+        },
+        "cases": 8,
+        "report": {
+          "path": "first-run/projects/L01/evidence/replay-1797857168275-Mm8VzH/summary.json",
+          "sha256": "f38011b68ee1ef2060940b9a5cfacefaea621b1ead75560d59babb7e401b9923"
+        },
+        "capture": "first-run/projects/L01/selfcheck/1797857148919-hrtfUo",
+        "run": {
+          "count": 31,
+          "sortedPathAndSHA256": "79ff6043c9e012cc70c121073426f91e446fa8d912dd9ae922f3c621c2c20ae2"
+        },
+        "kitHash": "a09097313cde2fbec98a4589946219d06a83f78539bae8d09fa37da27f9ada68"
+      }
+    ],
+    "exports": [
+      {
+        "key": "lab@1",
+        "files": 19,
+        "hash": "edfb04e081d6dd92afb82d19055f5ec590c7c1826e118b9a3036cc5a8fae359a",
+        "htmlBytes": 5280346
+      },
+      {
+        "key": "gallery@1",
+        "files": 27,
+        "hash": "55a2854ee45be2a08564bc2f0cfff99ce8efdc8ae4223f65afe508e316c157f6",
+        "htmlBytes": 5379730
+      },
+      {
+        "key": "L03@6",
+        "files": 20,
+        "hash": "d5e228e6fcb25e3a9e642770ca8930939454695e2b4fdcea00cedd8b824be4d8",
+        "htmlBytes": 5317259
+      },
+      {
+        "key": "L02@6",
+        "files": 20,
+        "hash": "15a047a4f676f7ab9ff63ba68499372dac50355a6e0eb7c7a8277b9d1b043e8b",
+        "htmlBytes": 5335733
+      },
+      {
+        "key": "L01@6",
+        "files": 20,
+        "hash": "bd0f99d0f959d2faeb59d22aa3ad31cdc53fcd7320167e20e79a1d0e9b4c5fb4",
+        "htmlBytes": 5306162
+      }
+    ],
+    "assertions": [
+      {
+        "args": [
+          "doctor"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "create",
+          "lab",
+          "42"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "create",
+          "lab"
+        ],
+        "exit": 1,
+        "expectedError": "已存在"
+      },
+      {
+        "args": [
+          "export",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_"
+      },
+      {
+        "args": [
+          "draft",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "JSON"
+      },
+      {
+        "args": [
+          "draft",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_BUDGET"
+      },
+      {
+        "args": [
+          "draft",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_NEGATIVE"
+      },
+      {
+        "args": [
+          "diagnose",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "draft",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "layout",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "cover",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "check",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_"
+      },
+      {
+        "args": [
+          "export",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_STALE"
+      },
+      {
+        "args": [
+          "verified",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "cover",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_STALE"
+      },
+      {
+        "args": [
+          "check",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_EXISTS"
+      },
+      {
+        "args": [
+          "revise",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "create",
+          "gallery",
+          "42"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "compose",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "preview",
+          "gallery@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_STALE"
+      },
+      {
+        "args": [
+          "draft",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "layout",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "cover",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "check",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "gallery@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_EXISTS"
+      },
+      {
+        "args": [
+          "revise",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "create",
+          "L03",
+          "42"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "compose",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "draft",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "layout",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "cover",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "check",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "L03@6"
+        ],
+        "exit": 1,
+        "expectedError": "E_EXISTS"
+      },
+      {
+        "args": [
+          "revise",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "create",
+          "L02",
+          "42"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "compose",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "draft",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "layout",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "cover",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "check",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "L02@6"
+        ],
+        "exit": 1,
+        "expectedError": "E_EXISTS"
+      },
+      {
+        "args": [
+          "revise",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "create",
+          "L01",
+          "42"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "compose",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "draft",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "layout",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "cover",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "check",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "L01@6"
+        ],
+        "exit": 1,
+        "expectedError": "E_EXISTS"
+      },
+      {
+        "args": [
+          "revise",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "expectedError": null
+      }
+    ]
+  },
+  "beforeDragFixCLI": {
+    "transcript": {
+      "path": "解压验收 AI-Level-Authoring-1-cli.json",
+      "sha256": "67f156915b5249602ea2dffc1b41e5fee4658018c477d651491917192aaaa9e2"
+    },
+    "commands": 71,
+    "expectedRejects": 15,
+    "tests": [
+      {
+        "key": "lab@1",
+        "modes": {
+          "mouse": 4,
+          "touch": 4
+        },
+        "cases": 8,
+        "report": {
+          "path": "解压验收 AI-Level-Authoring-1/projects/lab/evidence/replay-1797857253333-KH5XNN/summary.json",
+          "sha256": "8b53eb877a99f426997f9867d5ba6d678212177b6f76cad0283fdde228ae532e"
+        },
+        "capture": "解压验收 AI-Level-Authoring-1/projects/lab/selfcheck/1797857233037-2K1xYm",
+        "run": {
+          "count": 30,
+          "sortedPathAndSHA256": "d451425b75fd10bc1df63aa67ffaa6d617e0fdb07d522f57195ac5f0015c6fe2"
+        },
+        "kitHash": "0f098201646cf7272760f6a54fbd2671546fb5c5350b8d715f2f69d016a30994"
+      },
+      {
+        "key": "lab@1",
+        "modes": {
+          "mouse": 4,
+          "touch": 4
+        },
+        "cases": 8,
+        "report": {
+          "path": "解压验收 AI-Level-Authoring-1/projects/lab/evidence/replay-1797857311076-ta6vIC/summary.json",
+          "sha256": "d1f3ee24490e4e5f4731704abcb05b782a83bd0f80b35a1960082e19cdf402d6"
+        },
+        "capture": "解压验收 AI-Level-Authoring-1/projects/lab/selfcheck/1797857290478-TkV1P7",
+        "run": {
+          "count": 30,
+          "sortedPathAndSHA256": "7db3e2af7ed332d68833246ac4a335c1722883aa1fa7b5f83fd92b6de7fbc681"
+        },
+        "kitHash": "0f098201646cf7272760f6a54fbd2671546fb5c5350b8d715f2f69d016a30994"
+      },
+      {
+        "key": "gallery@1",
+        "modes": {
+          "mouse": 2,
+          "touch": 2
+        },
+        "cases": 4,
+        "report": {
+          "path": "解压验收 AI-Level-Authoring-1/projects/gallery/evidence/replay-1797857368772-14YGJp/summary.json",
+          "sha256": "8fd19cebc36fcaf5f3f2a0d3b447177d7453ac7c01276de83363aee7ed92247a"
+        },
+        "capture": "解压验收 AI-Level-Authoring-1/projects/gallery/selfcheck/1797857350477-p9or7W",
+        "run": {
+          "count": 26,
+          "sortedPathAndSHA256": "6cfb8daf4536a6a320e24557f80b333c95e1171a3c054f7f1562aac2e2b7a398"
+        },
+        "kitHash": "84a4aaf250ae23ee98a1be7bdd7f3b7219041cc6aefca01f8fe1b8c4b232cf36"
+      },
+      {
+        "key": "L01@6",
+        "modes": {
+          "mouse": 4,
+          "touch": 4
+        },
+        "cases": 8,
+        "report": {
+          "path": "解压验收 AI-Level-Authoring-1/projects/L01/evidence/replay-1797857412989-Cic5Z3/summary.json",
+          "sha256": "bde7fa3f0ba52257210fbfb46df302ecb618a2a767d0eb97f62f5740d194c512"
+        },
+        "capture": "解压验收 AI-Level-Authoring-1/projects/L01/selfcheck/1797857394535-yXFlrr",
+        "run": {
+          "count": 31,
+          "sortedPathAndSHA256": "376dfbca880a67ec464abe73c1043f2ebdc430e3ae847a95d3799d2c6e2b8aea"
+        },
+        "kitHash": "84a4aaf250ae23ee98a1be7bdd7f3b7219041cc6aefca01f8fe1b8c4b232cf36"
+      },
+      {
+        "key": "L02@6",
+        "modes": {
+          "mouse": 5,
+          "touch": 5
+        },
+        "cases": 10,
+        "report": {
+          "path": "解压验收 AI-Level-Authoring-1/projects/L02/evidence/replay-1797857546785-QfcgEP/summary.json",
+          "sha256": "fc3a6ffc87abfc64540632c4ab18420bf1a49ae2c5e255ba988aa18fec32430b"
+        },
+        "capture": "解压验收 AI-Level-Authoring-1/projects/L02/selfcheck/1797857531441-oSNnGG",
+        "run": {
+          "count": 37,
+          "sortedPathAndSHA256": "073683af29a43660fe86223b78c9b587f7b83f97c8ce0f0aae4dd2bb0b15e9ea"
+        },
+        "kitHash": "84a4aaf250ae23ee98a1be7bdd7f3b7219041cc6aefca01f8fe1b8c4b232cf36"
+      },
+      {
+        "key": "L03@6",
+        "modes": {
+          "mouse": 4,
+          "touch": 4
+        },
+        "cases": 8,
+        "report": {
+          "path": "解压验收 AI-Level-Authoring-1/projects/L03/evidence/replay-1797857697246-L2jlZa/summary.json",
+          "sha256": "a37343129cf5a07da21b8dd870cc52c69a308bb2f2564ba76af8a3eaede66d0e"
+        },
+        "capture": "解压验收 AI-Level-Authoring-1/projects/L03/selfcheck/1797857663969-MVhrap",
+        "run": {
+          "count": 31,
+          "sortedPathAndSHA256": "97d6f4dd6d6866749f704a6d379bb22a4c9d9dcbcc3ec2272889158769cdcfa1"
+        },
+        "kitHash": "84a4aaf250ae23ee98a1be7bdd7f3b7219041cc6aefca01f8fe1b8c4b232cf36"
+      }
+    ],
+    "exports": [
+      {
+        "key": "lab@1",
+        "files": 19,
+        "hash": "edfb04e081d6dd92afb82d19055f5ec590c7c1826e118b9a3036cc5a8fae359a",
+        "htmlBytes": 5280346
+      },
+      {
+        "key": "gallery@1",
+        "files": 27,
+        "hash": "55a2854ee45be2a08564bc2f0cfff99ce8efdc8ae4223f65afe508e316c157f6",
+        "htmlBytes": 5379730
+      },
+      {
+        "key": "L01@6",
+        "files": 20,
+        "hash": "bd0f99d0f959d2faeb59d22aa3ad31cdc53fcd7320167e20e79a1d0e9b4c5fb4",
+        "htmlBytes": 5306162
+      },
+      {
+        "key": "L02@6",
+        "files": 20,
+        "hash": "15a047a4f676f7ab9ff63ba68499372dac50355a6e0eb7c7a8277b9d1b043e8b",
+        "htmlBytes": 5335733
+      },
+      {
+        "key": "L03@6",
+        "files": 20,
+        "hash": "d5e228e6fcb25e3a9e642770ca8930939454695e2b4fdcea00cedd8b824be4d8",
+        "htmlBytes": 5317259
+      }
+    ],
+    "assertions": [
+      {
+        "args": [
+          "doctor",
+          "--static"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "doctor"
+        ],
+        "exit": 1,
+        "expectedError": "browserType"
+      },
+      {
+        "args": [
+          "doctor"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "create",
+          "lab",
+          "42"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "create",
+          "lab"
+        ],
+        "exit": 1,
+        "expectedError": "已存在"
+      },
+      {
+        "args": [
+          "export",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_"
+      },
+      {
+        "args": [
+          "draft",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "JSON"
+      },
+      {
+        "args": [
+          "draft",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_BUDGET"
+      },
+      {
+        "args": [
+          "draft",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_NEGATIVE"
+      },
+      {
+        "args": [
+          "diagnose",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "draft",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "layout",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "cover",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "check",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_"
+      },
+      {
+        "args": [
+          "export",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_STALE"
+      },
+      {
+        "args": [
+          "verified",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "cover",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_STALE"
+      },
+      {
+        "args": [
+          "check",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_EXISTS"
+      },
+      {
+        "args": [
+          "revise",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "create",
+          "gallery",
+          "42"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "compose",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "preview",
+          "gallery@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_STALE"
+      },
+      {
+        "args": [
+          "draft",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "layout",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "cover",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "check",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "gallery@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_EXISTS"
+      },
+      {
+        "args": [
+          "revise",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "create",
+          "L01",
+          "42"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "compose",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "draft",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "layout",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "cover",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "check",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "L01@6"
+        ],
+        "exit": 1,
+        "expectedError": "E_EXISTS"
+      },
+      {
+        "args": [
+          "revise",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "create",
+          "L02",
+          "42"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "compose",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "draft",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "layout",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "cover",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "check",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "L02@6"
+        ],
+        "exit": 1,
+        "expectedError": "E_EXISTS"
+      },
+      {
+        "args": [
+          "revise",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "create",
+          "L03",
+          "42"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "compose",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "draft",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "layout",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "cover",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "check",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "L03@6"
+        ],
+        "exit": 1,
+        "expectedError": "E_EXISTS"
+      },
+      {
+        "args": [
+          "revise",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "expectedError": null
+      }
+    ]
+  },
+  "finalCLI": {
+    "transcript": {
+      "path": "解压验收 AI-Level-Authoring-v1-cli.json",
+      "sha256": "30db70615eed485ae647b71332c3e49912bcc338343608652275cc74921fd636"
+    },
+    "commands": 71,
+    "expectedRejects": 15,
+    "tests": [
+      {
+        "key": "lab@1",
+        "modes": {
+          "mouse": 4,
+          "touch": 4
+        },
+        "cases": 8,
+        "report": {
+          "path": "解压验收 AI-Level-Authoring-v1/projects/lab/evidence/replay-1797858491899-HsYebL/summary.json",
+          "sha256": "f244830efb8130151bfde10aa8820cc1d1338021bd3e8109c39e02c50953fbcb"
+        },
+        "capture": "解压验收 AI-Level-Authoring-v1/projects/lab/selfcheck/1797858473455-2oqe2m",
+        "run": {
+          "count": 30,
+          "sortedPathAndSHA256": "cf5a6b7071b3c49ebef40fb233f55f4a6a420d6007b4fa89c8587452780012a7"
+        },
+        "kitHash": "cebbaaade2baf82561318930f44133941a78f05e4d1eaf6b623f6f366ce78372"
+      },
+      {
+        "key": "lab@1",
+        "modes": {
+          "mouse": 4,
+          "touch": 4
+        },
+        "cases": 8,
+        "report": {
+          "path": "解压验收 AI-Level-Authoring-v1/projects/lab/evidence/replay-1797858545379-wBKCzV/summary.json",
+          "sha256": "eff88c36c5fcd69675cd9aea45351da2ad44cdf4f1941c0f703daf583a53b0b9"
+        },
+        "capture": "解压验收 AI-Level-Authoring-v1/projects/lab/selfcheck/1797858526379-neHqPa",
+        "run": {
+          "count": 30,
+          "sortedPathAndSHA256": "ae40daa195e698da0dafec1754a193926c96232d4febfc62137c6039261a02b2"
+        },
+        "kitHash": "cebbaaade2baf82561318930f44133941a78f05e4d1eaf6b623f6f366ce78372"
+      },
+      {
+        "key": "gallery@1",
+        "modes": {
+          "mouse": 2,
+          "touch": 2
+        },
+        "cases": 4,
+        "report": {
+          "path": "解压验收 AI-Level-Authoring-v1/projects/gallery/evidence/replay-1797858599722-UjN9AI/summary.json",
+          "sha256": "c69544f8324f530bb6b3bdee8c535d1996c80396e0620600812d1117beaf9a8a"
+        },
+        "capture": "解压验收 AI-Level-Authoring-v1/projects/gallery/selfcheck/1797858582437-JW1sar",
+        "run": {
+          "count": 26,
+          "sortedPathAndSHA256": "ddf60a9b200aba72303548150e695fe5bbe52701335efa6d247ba181392269c9"
+        },
+        "kitHash": "d6d60c56ed4c087f0c54c990a9d20f9d0dd8aec0c9cf72b0f5554ec9e526b1ce"
+      },
+      {
+        "key": "L01@6",
+        "modes": {
+          "mouse": 4,
+          "touch": 4
+        },
+        "cases": 8,
+        "report": {
+          "path": "解压验收 AI-Level-Authoring-v1/projects/L01/evidence/replay-1797858640239-NlPkHi/summary.json",
+          "sha256": "70e283801464a9789d253b08a4db5b513584fbaaa8a2672c6908ca018ac989fd"
+        },
+        "capture": "解压验收 AI-Level-Authoring-v1/projects/L01/selfcheck/1797858623942-J4Vi4A",
+        "run": {
+          "count": 31,
+          "sortedPathAndSHA256": "4ddd20288c00823e628ba895a4c87798dbd3069aeb72f5e0b6d185f59578c4ef"
+        },
+        "kitHash": "d6d60c56ed4c087f0c54c990a9d20f9d0dd8aec0c9cf72b0f5554ec9e526b1ce"
+      },
+      {
+        "key": "L02@6",
+        "modes": {
+          "mouse": 5,
+          "touch": 5
+        },
+        "cases": 10,
+        "report": {
+          "path": "解压验收 AI-Level-Authoring-v1/projects/L02/evidence/replay-1797858769893-8wQEI0/summary.json",
+          "sha256": "c12b8e695383c28dffa73c582612b985f9fdf83e002c5fdbb371331202368ef6"
+        },
+        "capture": "解压验收 AI-Level-Authoring-v1/projects/L02/selfcheck/1797858755709-jppUpG",
+        "run": {
+          "count": 37,
+          "sortedPathAndSHA256": "8eefb4b3d043f2c583d7cb37fca9463240a8df38bdb4b6b1a0992431788f230c"
+        },
+        "kitHash": "d6d60c56ed4c087f0c54c990a9d20f9d0dd8aec0c9cf72b0f5554ec9e526b1ce"
+      },
+      {
+        "key": "L03@6",
+        "modes": {
+          "mouse": 4,
+          "touch": 4
+        },
+        "cases": 8,
+        "report": {
+          "path": "解压验收 AI-Level-Authoring-v1/projects/L03/evidence/replay-1797858904284-4mcfoe/summary.json",
+          "sha256": "e4a90860ca18d1f95d02613d4e5ae28f1004615dce3f9179c46f9b4528e9499a"
+        },
+        "capture": "解压验收 AI-Level-Authoring-v1/projects/L03/selfcheck/1797858873877-wiKUvu",
+        "run": {
+          "count": 31,
+          "sortedPathAndSHA256": "5d9d8689282280cbf11bbe09d38ab32523e793de14258c0f7a1f3e82a8d0258b"
+        },
+        "kitHash": "d6d60c56ed4c087f0c54c990a9d20f9d0dd8aec0c9cf72b0f5554ec9e526b1ce"
+      }
+    ],
+    "exports": [
+      {
+        "key": "lab@1",
+        "files": 19,
+        "hash": "edfb04e081d6dd92afb82d19055f5ec590c7c1826e118b9a3036cc5a8fae359a",
+        "htmlBytes": 5280346
+      },
+      {
+        "key": "gallery@1",
+        "files": 27,
+        "hash": "55a2854ee45be2a08564bc2f0cfff99ce8efdc8ae4223f65afe508e316c157f6",
+        "htmlBytes": 5379730
+      },
+      {
+        "key": "L01@6",
+        "files": 20,
+        "hash": "bd0f99d0f959d2faeb59d22aa3ad31cdc53fcd7320167e20e79a1d0e9b4c5fb4",
+        "htmlBytes": 5306162
+      },
+      {
+        "key": "L02@6",
+        "files": 20,
+        "hash": "15a047a4f676f7ab9ff63ba68499372dac50355a6e0eb7c7a8277b9d1b043e8b",
+        "htmlBytes": 5335733
+      },
+      {
+        "key": "L03@6",
+        "files": 20,
+        "hash": "d5e228e6fcb25e3a9e642770ca8930939454695e2b4fdcea00cedd8b824be4d8",
+        "htmlBytes": 5317259
+      }
+    ],
+    "assertions": [
+      {
+        "args": [
+          "doctor",
+          "--static"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "doctor"
+        ],
+        "exit": 1,
+        "expectedError": "browserType"
+      },
+      {
+        "args": [
+          "doctor"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "create",
+          "lab",
+          "42"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "create",
+          "lab"
+        ],
+        "exit": 1,
+        "expectedError": "已存在"
+      },
+      {
+        "args": [
+          "export",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_"
+      },
+      {
+        "args": [
+          "draft",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "JSON"
+      },
+      {
+        "args": [
+          "draft",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_BUDGET"
+      },
+      {
+        "args": [
+          "draft",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_NEGATIVE"
+      },
+      {
+        "args": [
+          "diagnose",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "draft",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "layout",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "cover",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "check",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_"
+      },
+      {
+        "args": [
+          "export",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_STALE"
+      },
+      {
+        "args": [
+          "verified",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "cover",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_STALE"
+      },
+      {
+        "args": [
+          "check",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "lab@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_EXISTS"
+      },
+      {
+        "args": [
+          "revise",
+          "lab@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "create",
+          "gallery",
+          "42"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "compose",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "preview",
+          "gallery@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_STALE"
+      },
+      {
+        "args": [
+          "draft",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "layout",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "cover",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "check",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "gallery@1"
+        ],
+        "exit": 1,
+        "expectedError": "E_EXISTS"
+      },
+      {
+        "args": [
+          "revise",
+          "gallery@1"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "create",
+          "L01",
+          "42"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "compose",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "draft",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "layout",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "cover",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "check",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "L01@6"
+        ],
+        "exit": 1,
+        "expectedError": "E_EXISTS"
+      },
+      {
+        "args": [
+          "revise",
+          "L01@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "create",
+          "L02",
+          "42"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "compose",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "draft",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "layout",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "cover",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "check",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "L02@6"
+        ],
+        "exit": 1,
+        "expectedError": "E_EXISTS"
+      },
+      {
+        "args": [
+          "revise",
+          "L02@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "create",
+          "L03",
+          "42"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "compose",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "draft",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "layout",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "cover",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "check",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "verified",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "export",
+          "L03@6"
+        ],
+        "exit": 1,
+        "expectedError": "E_EXISTS"
+      },
+      {
+        "args": [
+          "revise",
+          "L03@6"
+        ],
+        "exit": 0,
+        "expectedError": null
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "expectedError": null
+      }
+    ]
+  },
+  "play": {
+    "source": {
+      "path": "独立交付-ZOypj2/results.json",
+      "sha256": "753ca265edd2854a45446a9cb9f201f14a78aa01a96bcd46d9ab1de958d76266"
+    },
+    "results": [
+      {
+        "id": "lab",
+        "revision": 1,
+        "player": [
+          [
+            "preview",
+            "互动挑战"
+          ],
+          [
+            "offline",
+            "互动挑战"
+          ],
+          [
+            "site",
+            "互动挑战"
+          ]
+        ],
+        "requests": 51,
+        "nofiles": 20,
+        "events": [
+          "preview",
+          "offline",
+          "site"
+        ],
+        "errors": [],
+        "sizes": [
+          "390 × 844",
+          "360 × 800",
+          "430 × 932",
+          "1280 × 720"
+        ],
+        "publicBytes": 1
+      },
+      {
+        "id": "gallery",
+        "revision": 1,
+        "player": [
+          [
+            "preview",
+            "小熊的书桌"
+          ],
+          [
+            "offline",
+            "小熊的书桌"
+          ],
+          [
+            "site",
+            "小熊的书桌"
+          ]
+        ],
+        "requests": 147,
+        "nofiles": 20,
+        "events": [
+          "preview",
+          "offline",
+          "site"
+        ],
+        "errors": [],
+        "sizes": [
+          "390 × 844",
+          "360 × 800",
+          "430 × 932",
+          "1280 × 720"
+        ],
+        "publicBytes": 9
+      }
+    ]
+  },
+  "checks": [
+    {
+      "path": "test-core/results-static.json",
+      "sha256": "20769081112094be69045a3e17f3de6d6c14ded2bb4eac2b5e1f2b2fe027837b"
+    },
+    {
+      "path": "test-core/results.json",
+      "sha256": "6c977751d572e6ad36e0266a69e517b4addbce84ac8cf619fe1dcc93df498b44"
+    },
+    {
+      "path": "test-core/results-budget.json",
+      "sha256": "9be51bc74f489d6b9746746a7b839aa620a51b294e2922472e4387e405d693b3"
+    },
+    {
+      "path": "play-work/独立测试 CFiqFa/results.json",
+      "sha256": "2f9bb9d84795a45c3b712bcd47cd3b5bb11a379d310b5812cc578128e496bf3f"
+    }
+  ]
+}
