@@ -4,6 +4,9 @@ import type { State,Item,Review,Report } from '../shared/types'
 import { Catalog, sourceLabel, decisionLabel } from './common'
 import { Reports,Overview,Versions } from './evidence'
 import { DecisionForm,formalReview } from './decision'
+import { ExperienceRecord,readExperience } from './experience'
+import { opinionFields } from '../shared/types'
+import { roleResults } from '../shared/reports'
 import { initialItem,shareLink } from './runtime'
 
 const entry:Item={
@@ -19,6 +22,59 @@ describe('工作台版本和意见显示',()=>{
   const integrated:Report={run:'suite-a',expected:1,actual:1,result:'通过',summary:'成功'}
   const approved:Item={...entry,submission:{id:'a',source:'b',dataRef:'c',range:'d',matrix:'e',
     defaultKey:entry.key,observe:'f',runs:[]},author:[integrated],independent:[{...integrated}],qaRun:'qa-b'}
+  it('负责人手记区分零次和未采集，时长建议不作门槛，八项意见独立记录',()=>{
+    const data=new FormData()
+    data.set('device','  ')
+    expect(readExperience(data,entry.key)).toBeUndefined()
+    data.set('undo','0')
+    expect(readExperience(data,entry.key)).toMatchObject({undo:0,reset:null,opinions:{公平:null}})
+    data.set('seconds','32.5')
+    for(const topic of opinionFields)data.set(topic,'感受 '+topic)
+    const x=readExperience(data,entry.key)!
+    expect(x).toMatchObject({device:null,key:entry.key,operations:null,attempts:null,source:'负责人手记',seconds:32.5})
+    const html=renderToStaticMarkup(<ExperienceRecord record={x}/>)
+    expect(html).toContain('撤销次数</dt><dd>0')
+    expect(html).toContain('重置次数</dt><dd>未知')
+    expect(html).toContain('10–30 秒仅供观察')
+    for(const topic of opinionFields)expect(html).toContain('感受 '+topic)
+    for(const invalid of ['-1','0.5','Infinity','NaN','9007199254740992']){
+      data.set('operations',invalid)
+      expect(()=>readExperience(data,entry.key)).toThrow('操作数')
+    }
+  })
+  it('试玩链接直达本版玩家包，报告重出展示原因、摘要和结论对照',()=>{
+    const item={...approved,author:[{...integrated,reportHash:'new-hash',reissue:{
+      folder:'audit-a',reason:'补全排版',originalResult:'通过',originalHash:'old-hash'}}]}
+    const page=renderToStaticMarkup(<Overview item={item} state={state} report={()=>{}}/>)
+    expect(page).toContain('href="/?id=L01&amp;v=4&amp;nav=1"')
+    expect(page).toContain('无解法提示试玩')
+    expect(page).toContain('本批次单独验收')
+    const reports=renderToStaticMarkup(<Reports item={item}/>)
+    for(const text of ['补全排版','old-hash','new-hash','通过 → 通过','人工意见'])expect(reports).toContain(text)
+  })
+  it('受限目录按指定退回事件成对展示，历史角色缺失时明确标识',()=>{
+    const parent={key:'L01@3',hash:'delivery-3',batch:'old',event:'event-3',approval:'before',instruction:'请复核'}
+    const old:Review={...entry,key:parent.key,mode:'演练',action:'退回',operator:'甲',seq:1,requestId:parent.event,
+      expectedSeq:0,comment:'原文 <请复核>',reports:[],time:'2026-01-02T00:00:00Z',viewport:'390x844',batch:parent.batch,
+      submission:{...approved.submission!,id:parent.approval,delivery:parent.hash}}
+    const item:Item={...approved,selfchecks:[integrated],independent:[{...integrated,result:'阻塞'}],
+      comparison:{...entry,key:parent.key,id:parent.approval,reviews:[old],siteHash:'old-site'},
+      submission:{...approved.submission!,delivery:'new',handoff:{proof:'p',taskHash:'t',proposalHash:'proposal',
+        attempt:'full-1',parent,changes:'重写提示',
+        order:{schemaVersion:1,items:[{id:'a',kind:'gameplay',symptom:'目标不明',seed:1,cases:['mouse/solution/solve'],
+          expected:'容易辨认',actual:'未辨认',evidence:'公开图',files:['level.json'],paths:['/scene/task']}]},
+        repair:{schemaVersion:1,taskHash:'t',local:{attempt:'local-1',sha256:'hash',path:'file',cases:[]},
+          items:[{id:'a',status:'deferred',reproduction:'复现',cause:'说明缺失',confidence:'多次发现',files:[],
+            change:'待处理',handoff:'请负责人裁定',verification:'双输入复验',difficulty:null}]}}}}
+    expect(roleResults(item)).toEqual({selfcheck:'通过',integration:'通过',independent:'阻塞'})
+    const render=()=>renderToStaticMarkup(<Versions item={item} state={{...state,entries:[item]}} choose={()=>{}}/>)
+    const html=render()
+    for(const text of ['L01@3 → L01@4','作者自检','集成复测','独立复验','人工意见','未知','重写提示',
+      '原文 &lt;请复核&gt;','待负责人裁定','目标不明','说明缺失','双输入复验','full-1','local-1','event-3','export-previous'])
+      expect(html).toContain(text)
+    item.comparison!.reviews=[]
+    expect(render()).toContain('无法核验指定的退回事件')
+  })
   it('已审报告缺少自检时显示未提供，旧模式仍为未测',()=>{
     expect(renderToStaticMarkup(<Reports item={approved}/>)).toContain('>未提供</span>')
     expect(renderToStaticMarkup(<Reports item={entry}/>)).toContain('>未测</span>')

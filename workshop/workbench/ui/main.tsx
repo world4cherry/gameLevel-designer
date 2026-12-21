@@ -9,7 +9,7 @@ import { Inspector } from '../inspect/Inspector'
 import { Catalog, Modal, Notice, Status, sourceLabel, decisionLabel } from './common'
 import { Overview, Reports, Versions } from './evidence'
 import { DecisionForm } from './decision'
-import { api, explain, fit, initialItem, readFrame, shareLink, sizes, type Frame } from './runtime'
+import { api, explain, fit, initialItem, playerUrl, readFrame, shareLink, sizes, type Frame } from './runtime'
 import './style.css'
 
 const tabs={overview:'验收',reports:'报告',versions:'版本',inspect:'检查'}
@@ -56,9 +56,7 @@ function Workspace({state,update,first}:{state:State,update:(state:State)=>void,
   const surface=useRef<HTMLDivElement>(null)
   const item=state.entries.find(i=>i.key===key)??first
   const playing=state.entries.find(i=>i.key===session.key)
-  const src=playing?.playable?(diagnose?'/diagnose/':'/')+'?'+new URLSearchParams({
-    id:playing.id,v:String(playing.revision),...(playing.submission?{nav:'1'}:{})
-  }):''
+  const src=playing?playerUrl(playing,diagnose):''
   const {w,h,scale}=fit(bounds.width,bounds.height,viewport)
   const ready=frame.ready && frame.key===item.key && item.playable && !frame.error
   const issue=!playing?.playable?'运行清单异常，无法启动此版':frame.error
@@ -262,7 +260,7 @@ function Workspace({state,update,first}:{state:State,update:(state:State)=>void,
         {state.warning && <Notice>{state.warning}</Notice>}
         {item.status==='不可核验' && <Notice>仅保留原决定，当前不可核验。{item.blockers.join('、')}</Notice>}
         {item.errors.map((e,i)=><Notice key={i}>{e}</Notice>)}
-        {tab==='overview'?<Overview item={item} state={state} report={()=>show('reports')}/>:
+        {tab==='overview'?<Overview item={item} state={state} report={()=>show('reports')} compare={()=>show('versions')}/>:
           tab==='reports'?<Reports item={item}/>:
             tab==='versions'?<Versions item={item} state={state} choose={launch}/>:
               ready?<Inspector frame={frameRef} levelKey={item.key}/>:<p>等待匹配的观测会话…</p>}
@@ -311,7 +309,7 @@ function Workspace({state,update,first}:{state:State,update:(state:State)=>void,
       </div>
     </Modal>}
     {modal==='help' && <Modal title="使用说明" close={()=>open('')}>
-      <h3>选关与试玩</h3><p>选择封面进入游戏。切换诊断和视口会重开本局。使用游戏内的暂停按钮冻结场景，按 Esc 退出专注试玩。</p>
+      <h3>选关与试玩</h3><p>选择封面进入游戏。「无解法提示试玩」单独打开玩家版，仅保留游戏内指令。返回本页后，在签收或退回表单中展开「试玩体验」填写手记。切换诊断和视口会重开本局。使用游戏内的暂停按钮冻结场景，按 Esc 退出专注试玩。</p>
       <h3>诊断与报告</h3><p>进入诊断模式检查物体、碰撞体及规则。报告按来源分组，人工意见仅绑定当前修订与批次。</p>
       <h3>分享与验收</h3><p>复制链接需先配置独立试玩站点。另一台设备仅能打开玩家试玩。验收候选仍需负责人核验并签收，体验稿仅供本机对照。</p>
       <p>分享站点当前{state.canShare?'已开启，另一台设备应连接同一局域网。':'未开启。启动时使用 --share-ip 指定局域网地址可开启，省略该选项并重启可关闭。'}</p>

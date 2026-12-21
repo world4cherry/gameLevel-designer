@@ -1,11 +1,13 @@
 import { useState, useEffect, type ReactNode } from 'react'
 import { ArrowRight, ArrowUpRight, FileDown, FileText, GitCompare, History, Play } from 'lucide-react'
-import type { Change,Item,Report,State } from '../shared/types'
+import type { Change,Item,Report,State,Submission } from '../shared/types'
+import { roleResults } from '../shared/reports'
 import { decisionLabel, sourceLabel, Notice, Status, result } from './common'
-import { api, explain, request } from './runtime'
+import { api, explain, playerUrl, request } from './runtime'
+import { ExperienceRecord } from './experience'
 
 export function Info({label,children}:{label:string,children:ReactNode}){
-  return <div className="info"><span>{label}</span><div>{children || '无'}</div></div>
+  return <div className="info"><span>{label}</span><div>{children===''?'无':children??'无'}</div></div>
 }
 
 export function Identity({item}:{item:Pick<Item,'batch'|'contentHash'|'playerHash'|'submission'>}){
@@ -16,6 +18,13 @@ export function Identity({item}:{item:Pick<Item,'batch'|'contentHash'|'playerHas
     <Info label="播放器">{item.playerHash}</Info>
     {s&&<>
       <Info label="已审快照">{s.id}</Info>
+      {s.delivery&&<Info label="交付摘要">{s.delivery}</Info>}
+      {s.handoff&&<>
+        <Info label="接收凭证">{s.handoff.proof}</Info>
+        <Info label="任务摘要">{s.handoff.taskHash}</Info>
+        <Info label="提案摘要">{s.handoff.proposalHash}</Info>
+        <Info label="全检尝试">{s.handoff.attempt}</Info>
+      </>}
       <Info label="基座提交">{s.source}</Info>
       <Info label="数据版本">{s.dataRef}</Info>
       <Info label="范围">{s.range}</Info>
@@ -24,6 +33,11 @@ export function Identity({item}:{item:Pick<Item,'batch'|'contentHash'|'playerHas
       {s.authors?.map(a=><Info key={a.run} label="作者证据">{a.run} · {a.proof}</Info>)}
       <Info label="公开封存">{s.seal}</Info>
       <Info label="独立回执">{s.receipt}</Info>
+      {s.runs.map(run=>run.reissue&&<div key={run.run}>
+        <Info label="报告重出">{run.run} · {run.reissue.reason}</Info>
+        <Info label="原报告">{run.reissue.originalResult} · {run.reissue.originalHash}</Info>
+        <Info label="重出报告">{run.result} · {run.reportHash}</Info>
+      </div>)}
     </>}
   </div>
 }
@@ -42,6 +56,7 @@ function Runs({title,rows,empty,qaRun}:{title:string,rows:Report[],empty?:'未�
       {r.reissue&&<>
         <Info label="报告重出">{r.reissue.folder} · {r.reissue.reason}</Info>
         <Info label="原报告">{r.reissue.originalResult} · {r.reissue.originalHash}</Info>
+        <Info label="结论对照">{r.reissue.originalResult} → {r.result}</Info>
       </>}
       {r.cases?.map((c,i)=><details key={i} className="case">
         <summary>{c.result}　{c.name}</summary>
@@ -60,19 +75,23 @@ export function Reports({item}:{item:Item}){
     {item.submission&&<Runs title="作者自检" rows={item.selfchecks??[]} empty="未提供"/>}
     <Runs title={item.submission?'集成复测':'作者自检'} rows={item.author}/>
     <Runs title="独立复验" rows={item.independent} qaRun={item.qaRun}/>
+    {item.submission&&<ReviewHistory item={item} title="人工意见"/>}
   </>
 }
 
 type HistoryItem=Pick<Item,'key'|'reviews'|'archived'|'batch'>
-function ReviewHistory({item,archived=false}:{item:HistoryItem,archived?:boolean}){
+function ReviewHistory({item,archived=false,title}:{item:HistoryItem,archived?:boolean,title?:string}){
   const records=archived?item.archived??[]:item.reviews
   return <section>
-    <h3><History/>{archived?'旧批次 · 只读':'验收记录'} <small>{records.length}</small></h3>
+    <h3><History/>{title??(archived?'旧批次 · 只读':'验收记录')} <small>{records.length}</small></h3>
     {!records.length && <p className="hint">本版暂无人工意见</p>}
     {records.slice().reverse().map(r=><details key={r.batch} open={!archived}>
       <summary>{r.mode} · {r.operator} · {r.action}</summary>
       <small>{r.time}</small>
+      <Info label="事件号">{r.requestId} · 序号 {r.seq}</Info>
       <Info label="意见">{r.comment}</Info>
+      {r.experience&&<ExperienceRecord record={r.experience}/>}
+      {r.roles&&<Info label="当时结果">作者自检 {r.roles.selfcheck} · 集成复测 {r.roles.integration} · 独立复验 {r.roles.independent}</Info>}
       {r.h01&&<>
         <Info label="体验确认">{r.h01.checks.join('、')}</Info>
         <Info label="样板偏离">{r.h01.style}</Info>
@@ -88,7 +107,8 @@ function ReviewHistory({item,archived=false}:{item:HistoryItem,archived?:boolean
       </>}
       <Info label="视口">{r.viewport}</Info>
       <Info label="关联报告">{r.reports.join('、')}</Info>
-      {r.previous && <Info label="关联修订">{r.previous}</Info>}
+      {r.previous && <Info label="原批次">{r.previous}</Info>}
+      {r.submission?.handoff?.parent&&<Info label="父事件">{r.submission.handoff.parent.event}</Info>}
       <Identity item={r}/>
       {r.siteHash && <a href={'/api/archive?'+new URLSearchParams({key:r.key,batch:r.batch})}
         target="_blank" rel="noreferrer">回看当时的试玩包 <ArrowUpRight size={14}/></a>}
@@ -121,12 +141,16 @@ export function Export({item,batch}:{item:HistoryItem,batch?:string}){
   </>
 }
 
-export function Overview({item,state,report}:{
-  item:Item,state:State,report:()=>void
+export function Overview({item,state,report,compare}:{
+  item:Item,state:State,report:()=>void,compare?:()=>void
 }){
+  const handoff=item.submission?.handoff
+  const reissue=item.author.at(-1)?.reissue
   return <>
     <section>
       <h3>验收进度<button className="text" onClick={report}>查看报告 <ArrowRight size={14}/></button></h3>
+      {item.playable&&<a className="outline" data-testid="blind-play" href={playerUrl(item)}
+        target="_blank" rel="noreferrer"><Play size={15}/>无解法提示试玩 <ArrowUpRight size={14}/></a>}
       <ul className="progress">
         {item.submission&&<li>作者自检 <Status value={result(item.selfchecks??[],'未提供')}/></li>}
         <li>{item.submission?'集成复测':'作者自检'} <Status value={result(item.author)}/></li>
@@ -135,10 +159,14 @@ export function Overview({item,state,report}:{
       </ul>
     </section>
     <section>
-      <h3><FileText/>版本信息</h3>
+      <h3><FileText/>版本信息{handoff?.parent&&compare&&
+        <button className="text" onClick={compare}>查看返修对照 <ArrowRight size={14}/></button>}</h3>
       <Info label="来源">{sourceLabel(item,state.rehearsal)}</Info>
       <Info label="随机种子">{String(item.seed)}</Info>
-      <Info label="修订说明">{item.summary}</Info>
+      {handoff?<details><summary>作者说明与建议</summary>
+        <Info label="修订说明">{item.summary}</Info>
+      </details>:<Info label="修订说明">{item.summary}</Info>}
+      {reissue&&<Notice>报告重出 · {reissue.reason}。本批次单独验收。</Notice>}
       <details>
         <summary>批次与完整哈希</summary>
         <Identity item={item}/>
@@ -193,20 +221,117 @@ function Diff({from,to}:{from:Item,to:Item}){
   </>
 }
 
+type Handoff=NonNullable<Submission['handoff']>
+function RepairNotes({handoff}:{handoff:Handoff}){
+  const {order,repair,parent}=handoff
+  if(!parent)return null
+  return <section data-testid="repair-notes">
+    <h3>返修说明</h3>
+    <Info label="修订原因">{handoff.changes}</Info>
+    {order?order.items.map(issue=>{
+      const answer=repair?.items.find(r=>r.id===issue.id)
+      const difficulty=answer?.difficulty
+      return <details key={issue.id} data-testid="repair-item">
+        <summary>{issue.id} · {answer?.status==='addressed'?'已处理':answer?'待负责人裁定':'缺答复'} · {issue.symptom}</summary>
+        <Info label="预期">{issue.expected}</Info>
+        <Info label="实测">{issue.actual}</Info>
+        <Info label="公开证据">{issue.evidence}</Info>
+        <Info label="复查用例">种子 {issue.seed} · {issue.cases.join('、')}</Info>
+        {answer&&<>
+          <Info label="复现">{answer.reproduction}</Info>
+          <Info label="原因">{answer.cause}</Info>
+          <Info label="判断依据">{answer.confidence}</Info>
+          <Info label="改动">{answer.change}</Info>
+          <Info label="涉及文件">{answer.files.join('、')}</Info>
+          <Info label="验证">{answer.verification}</Info>
+          {answer.handoff&&<Notice>待裁定 · {answer.handoff}</Notice>}
+          {difficulty&&<>
+            <h4>作者难度建议</h4>
+            <Info label="重复操作">{difficulty.repeat}</Info>
+            <Info label="选择">{difficulty.choices}</Info>
+            <Info label="捷径">{difficulty.shortcut}</Info>
+            <Info label="参数">{difficulty.parameter}</Info>
+            <Info label="可能影响">{difficulty.impact}</Info>
+            <Info label="原路径">{difficulty.before}</Info>
+            <Info label="改后路径">{difficulty.after}</Info>
+            <Info label="观察">{difficulty.observation}</Info>
+            <p>请负责人无解法提示试玩，独立评价难度。</p>
+          </>}
+        </>}
+      </details>
+    }):<Info label="修改要求">{parent.instruction}</Info>}
+    {repair&&<details>
+      <summary>局部复查与全检</summary>
+      <Info label="局部尝试">{repair.local.attempt}</Info>
+      <Info label="用例">{repair.local.cases.join('、')}</Info>
+      <Info label="复查摘要">{repair.local.sha256}</Info>
+      <Info label="全检尝试">{handoff.attempt}</Info>
+    </details>}
+  </section>
+}
+
+function Pair({item,old}:{item:Item,old:NonNullable<Item['comparison']>}){
+  const roles=roleResults(item)
+  const parent=item.submission?.handoff?.parent
+  // The store filters repairs by parent event. A manual comparison can still
+  // contain multiple historical decisions with no designated reference.
+  const record=old.reviews.length===1?old.reviews[0]:undefined
+  const rows:[string,string|undefined,string][]=[
+    ['作者自检',record?.roles?.selfcheck??record?.submission?.authors?.at(-1)?.result,roles.selfcheck],
+    ['集成复测',record?.roles?.integration??record?.submission?.runs.at(-1)?.result,roles.integration],
+    ['独立复验',record?.roles?.independent,roles.independent],
+    ['人工意见',record?(record.action==='退回'?'已退回':record.mode==='演练'?'演练已签收':'已签收'):
+      old.reviews.length>1?'多批次':'无记录',decisionLabel(item)]
+  ]
+  return <section data-testid="comparison">
+    <h3><GitCompare/>{old.key} → {item.key}</h3>
+    <table className="pair">
+      <thead><tr><th>角色</th><th>{parent?'原版':'对照版'}</th><th>{parent?'修改版':'本版'}</th></tr></thead>
+      <tbody>
+        <tr><th>试玩</th><td>
+          <a href={'/api/compare?'+new URLSearchParams({key:item.key})} data-testid="old-play"
+            target="_blank" rel="noreferrer" title={old.title}>{old.key} <ArrowUpRight size={14}/></a>
+        </td><td>{item.playable?<a href={playerUrl(item)} target="_blank" rel="noreferrer">
+          {item.key} <ArrowUpRight size={14}/></a>:'不可用'}</td></tr>
+        {rows.map(([title,left,right])=><tr key={title}><th>{title}</th>
+          <td><Status value={left??'未知'}/></td><td><Status value={right}/></td></tr>)}
+      </tbody>
+    </table>
+    {parent&&!record&&<Notice>无法核验指定的退回事件，请核对原批次与记录库。</Notice>}
+    {record&&<Info label={parent?'退回原文':'旧版意见'}>{record.comment}</Info>}
+    <details>
+      <summary>批准快照与批次</summary>
+      <Info label="旧快照">{old.id}</Info>
+      <Info label="本次快照">{item.submission?.id}</Info>
+      {parent&&<>
+        <Info label="父版交付">{parent.hash}</Info>
+        <Info label="原批次">{parent.batch}</Info>
+        <Info label="父事件">{parent.event}</Info>
+      </>}
+      <Info label="本版交付">{item.submission?.delivery}</Info>
+      <Info label="本批次">{item.batch}</Info>
+    </details>
+  </section>
+}
+
 export function Versions({item,state,choose}:{item:Item,state:State,choose:(item:Item)=>void}){
   const versions=state.entries.filter(i=>i.id===item.id && i.key!==item.key).sort((a,b)=>b.revision-a.revision)
   const [key,compare]=useState((versions.find(v=>v.group==='history'&&v.revision<item.revision)??versions[0])?.key)
   const base=versions.find(v=>v.key===key)
   const old=item.comparison
+  const handoff=item.submission?.handoff
+  const parent=handoff?.parent
+  if(parent&&!old)return <>
+    <Notice>无法打开任务指定的原版 {parent.key}，请核对批准快照和原批次。</Notice>
+    <RepairNotes handoff={handoff}/>
+  </>
   if(old)return <>
-    <h3><GitCompare/>{old.key} → {item.key}</h3>
-    <Info label="旧快照">{old.id}</Info>
-    <Info label="本次快照">{item.submission?.id}</Info>
-    <a className="outline" href={'/api/compare?'+new URLSearchParams({key:item.key})}
-      target="_blank" rel="noreferrer"><Play size={15}/>打开旧站 · {old.title} <ArrowUpRight size={14}/></a>
+    <Pair item={item} old={old}/>
+    {handoff&&<RepairNotes handoff={handoff}/>}
+    <h3>实际差异</h3>
     <Changes key={old.id+item.key} from={old.key} to={item.key}/>
-    <ReviewHistory item={{key:old.key,batch:'',reviews:[],archived:old.reviews}} archived/>
-    <ReviewHistory item={item}/>
+    <ReviewHistory title={old.key+' · 旧批次 · 只读'} item={{key:old.key,batch:'',reviews:[],archived:old.reviews}} archived/>
+    <ReviewHistory title={item.key+' · 本批次'} item={item}/>
   </>
   if(!base)return <p className="hint">暂无其他修订可供对照</p>
   return <>

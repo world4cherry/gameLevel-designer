@@ -11,6 +11,13 @@ export function shareLink({key,batch,proof}:Item){
   return api<{url:string}>('share',{key,batch,proof})
 }
 
+export function playerUrl(item:Item,diagnose=false){
+  if(!item.playable)return ''
+  return (diagnose?'/diagnose/':'/')+'?'+new URLSearchParams({
+    id:item.id,v:String(item.revision),...(item.submission?{nav:'1'}:{})
+  })
+}
+
 export const sizes = [[390, 844], [360, 800], [430, 932], [1280, 720]] as const
 
 export function fit(width: number, height: number, preset: number) {

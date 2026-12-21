@@ -145,6 +145,19 @@ summary{cursor:pointer}
 .compare select{min-width:0;flex:1;padding:8px;background:white;border-radius:8px;border:1px solid #d3dde1}
 .change{padding:8px 0;border-bottom:1px solid var(--line)}
 .change .info{grid-template-columns:36px auto}
+.pair{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;text-align:center}
+.pair th,.pair td{padding:7px 3px;border-bottom:1px solid var(--line)}
+.pair th:first-child{width:60px;text-align:left;color:var(--muted);font-weight:500}
+.pair th:last-child,.pair td:last-child{background:#eef9f6}
+.pair .status{white-space:normal}
+.panel>details+section{margin-top:18px}
+.measurements{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.measurements label{min-width:0;margin:0}
+.panel section details.experience{background:#fff}
+.experience dl{margin:8px 0}
+.experience dl div{display:grid;grid-template-columns:76px 1fr;gap:6px;padding:4px 0}
+.experience dt{color:var(--muted)}
+.experience dd{white-space:pre-wrap;margin:0}
 .actions{border-top:1px solid var(--line);padding:16px var(--inset)}
 .actions>div{gap:10px}
 .actions button{flex:1;min-height:40px}

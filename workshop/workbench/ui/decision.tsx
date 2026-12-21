@@ -4,6 +4,7 @@ import { reportLinks } from '../shared/reports'
 import { Identity, Info } from './evidence'
 import { Modal, Notice } from './common'
 import { api, explain } from './runtime'
+import { ExperienceFields, readExperience } from './experience'
 
 type Props = {
   item:Item,state:State,viewport:string,action:Decision['action']
@@ -56,7 +57,7 @@ export function DecisionForm({item,state,viewport,action,cancel,saved,valid}:Pro
       if(fresh.mode!==state.mode || !record || record.batch!==item.batch || record.proof!==item.proof ||
         record.contentHash!==item.contentHash || record.playerHash!==item.playerHash ||
         record.group!=='current'||record.status!=='待验收'||record.blockers.length ||
-        JSON.stringify([item.author,item.independent])!==JSON.stringify([record.author,record.independent]))
+        JSON.stringify([item.selfchecks,item.author,item.independent])!==JSON.stringify([record.selfchecks,record.author,record.independent]))
         throw Error('版本、意见或必验材料有变化，请关闭并刷新工作台后重新核对')
       verify(true)
     }).catch(err=>{if(!ctrl.signal.aborted)fail(explain(err))})
@@ -80,9 +81,11 @@ export function DecisionForm({item,state,viewport,action,cancel,saved,valid}:Pro
       key:item.key,batch:item.batch,proof:item.proof,expectedSeq:seq,operator:value('operator'),comment:value('comment'),
       viewport,action,...(signing?{confirmed:true}:Object.fromEntries(Object.keys(fields).map(k=>[k,value(k)])))
     }
-    if(formal){
-      try{body.h01=formalReview(data)}catch(err){fail(explain(err));return}
-    }
+    try{
+      if(formal)body.h01=formalReview(data)
+      const experience=readExperience(data,item.key)
+      if(experience)body.experience=experience
+    }catch(err){fail(explain(err));return}
     const signature=JSON.stringify(body)
     if(intent.current.body!==signature)intent.current={body:signature,requestId:crypto.randomUUID()}
     waiting(true)
@@ -107,6 +110,7 @@ export function DecisionForm({item,state,viewport,action,cancel,saved,valid}:Pro
         <label>负责人<input name="operator" required maxLength={64} placeholder="填写姓名"/></label>
         <label>{signing?'签收意见':'退回原因'}<textarea name="comment" required maxLength={2000} rows={3}
           placeholder={signing?'记录目标理解、单指操作、反馈、视觉与难度评价':'说明需要修改的问题'}/></label>
+        <ExperienceFields levelKey={item.key}/>
         {formal&&<>
           <fieldset className="h01">
             <legend>H01 · 本版体验逐项确认</legend>
@@ -125,7 +129,7 @@ export function DecisionForm({item,state,viewport,action,cancel,saved,valid}:Pro
           <label key={k}>{fields[k]}<textarea name={k} rows={k in preset?1:2} required maxLength={2000}
             defaultValue={k in preset?preset[k as keyof typeof preset]:''}/></label>)}
       </div>
-      {error&&<Notice>{error}</Notice>}
+      {error&&<Notice>{error}{dirty&&'　未提交的意见仍保留在本表单，关闭或刷新前请先复制。'}</Notice>}
       <footer className="modal-actions">
         <button type="button" className="outline" disabled={busy} onClick={close}>取消</button>
         <button type="submit" className="primary" data-testid="submit-decision" disabled={busy||!verified}>
