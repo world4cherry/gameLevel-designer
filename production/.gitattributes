@@ -1,4 +1,0 @@
-levels/gallery/**.json text eol=lf
-levels/gallery/**/*.json text eol=lf
-*.glb binary
-*.webp binary
