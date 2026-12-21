@@ -28,7 +28,9 @@
 运行 `node --import tsx tools/ledger.ts tools/ledger-example.json` 可复算 A11.10 的三项模拟分配。原数组输入仍按 E09 读取。版本 2 的输入每次限定一个 batch 和 scope（rehearsal、P03、P05 分开）。tasks 按同关修订递增，每份保留 task、author、received、revision、reused、added、category 及 events。category 待判时省略。跨修订按关卡 ID 合并，类别取已核定的最高变更范围。每个时间包含时区。
 
 - fullAttempts 从外部全检调度记录独立抄录，含失败和缺件退出。全批 attempt 唯一。每次事件附 proof 资料引用，原件由受控库保留。工具核对尝试清单与事件一一对应。引用真实性和清单来源由独立复核人检查。
-- draft 或 partial 不计全检。playable 另需 inputProof，分别留存加载就绪和输入生效依据。full 需要退出码 exit。submit 只登记跨根接收成功，以接收回执为依据。return 保留退回原因 reason。accept 表示人工通过。修订变化后旧全检不计，重送必须有本版完整全检通过。
+- draft 或 partial 不计全检。playable 另需 inputProof。其 draftHash 须与最近一次成功 draft 的 64 位小写十六进制摘要相同。visibleAt、readyAt、inputAt 使用带时区时间，先看到并加载就绪，再实际输入。以 inputAt 计时。缺少分时证据的旧引用只作留档。independent 和 manual 分别登记独立回执与人工待验入队，放在 submit 后、决定前，各自有尝试号及凭据，均不算人工决定。records 内的 milestones 保留每次尝试与累计用时。full 需要退出码 exit。submit 只登记跨根接收成功，以接收回执为依据。return 保留退回原因 reason。accept 表示人工通过。修订变化后旧全检不计，重送必须有本版完整全检通过。
 - intervention 记录 actor、action（clarify 澄清、feedback 体验意见或 edit 人工代改）、detail、reason、rescue。代改必须声明救场。任何救场使独立性失败，后续成功不覆盖。缺整场 isolationProof 标阻塞，具备引用仍由独立复核人裁定。
 - 各修订的 costs 可给 model、assets、currency、tokens 和 proof。金额非负且有币种，token 为非负安全整数。仅统计附凭据的已知项，分币种小计，不填零。unknown 按修订统计缺凭据或缺值项。缺样本的比率和中位数为 null，表示暂无结果。
 - 样例的甲含两版，首检 1/2，纯数据 1/2，人工首过 0/1，未评或未完成分别 1、1、2。首次完整提交耗时分别 6、10 分钟，中位数 480000 毫秒。平均退回 1 次。甲从退回到重送为 300000 毫秒。未提供试玩时间与费用依据，保持未知。此数据不能用来推算生产效率或独立性通过。
+
+每关 repairChecks 只对失败全检或退回后紧接的完整复测归档。再次失败以新失败为下一次起点，重复跑成功结果不累加。仅生产批具有 isolationProof，且本次全检用 repairOf 指向失败或退回尝试、提供独立核查的 independenceProof 并且无代改时，才列入有凭据的自主尝试，按该次退出码统计通过。引用须由独立复审人核对原件。代改后的复测单列，缺证标记未知。样例脚本的通过次数不代表自主返修成功数。

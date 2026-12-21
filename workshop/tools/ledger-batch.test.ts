@@ -31,7 +31,30 @@ it('requires evidence of actual input for first playable, excludes draft and com
   events.splice(1,0,{type:'playable',at:'2026-12-20T01:00:20Z',attempt:'p',proof:'就绪'})
   expect(()=>summarizeBatch(data)).toThrow('E_PROOF')
   events[1].inputProof='有效操作'
+  expect(summarizeBatch(data).playable.measured).toBe(0)
+  const draftHash='a'.repeat(64)
+  events[0].draftHash=draftHash
+  Object.assign(events[1],{draftHash,visibleAt:'2026-12-20T01:00:11Z',
+    readyAt:'2026-12-20T01:00:15Z',inputAt:events[1].at})
   expect(summarizeBatch(data).playable).toEqual({measured:1,pending:2,medianMs:20000})
+  events[1].draftHash='b'.repeat(64)
+  expect(()=>summarizeBatch(data)).toThrow('E_PROOF')
+  events[1].draftHash=draftHash
+  events[1].inputAt='2026-12-20T01:00:13Z'
+  expect(()=>summarizeBatch(data)).toThrow('E_ORDER')
+})
+it('keeps the receipt and human queue separate without implying a decision',()=>{
+  const data=sample(),events=data.tasks[2].events
+  const receipt={type:'independent' as const,proof:'公开回执',at:'2026-12-20T01:11:00Z',attempt:'b-qa'}
+  events.push(receipt,{type:'manual',proof:'待验批',at:'2026-12-20T01:12:00Z',attempt:'b-review'})
+  const result=summarizeBatch(data)
+  expect(result.records[1].milestones[0].timeline.map(x=>x.elapsedMs)).toEqual([540000,600000,660000,720000])
+  expect(result.firstReview.pending).toBe(2)
+  events.push({...receipt,at:'2026-12-20T01:13:00Z',attempt:'late'})
+  expect(()=>summarizeBatch(data)).toThrow('E_MILESTONE')
+  events.length=1
+  events.push(receipt)
+  expect(()=>summarizeBatch(data)).toThrow('E_MILESTONE')
 })
 it('checks attempt inventory, evidence, timestamps, uniqueness and scope',()=>{
   const d=sample()
@@ -57,5 +80,34 @@ it('keeps unproved costs unknown, separates currencies and validates counts',()=
   for(const tokens of [1.2,-1,Number.MAX_SAFE_INTEGER+1]){
     d.tasks[0].costs.tokens=tokens
     expect(()=>summarizeBatch(d)).toThrow('E_COST')
+  }
+})
+
+it('attributes repairs only with failure linkage, isolation and separate evidence',()=>{
+  const data=sample()
+  const stats=()=>summarizeBatch(data).records[0].repairChecks
+  expect(stats()).toMatchObject({autonomous:0,passed:0,unknown:2})
+  const retry=data.tasks[0].events[1],repair=data.tasks[1].events[0]
+  retry.repairOf='A1:first'
+  retry.independenceProof='独立复核记录甲'
+  expect(stats).toThrow('E_REPAIR')
+  data.scope='P03'
+  data.isolationProof='隔离登记'
+  expect(stats()).toMatchObject({autonomous:1,passed:1,unknown:1})
+  repair.repairOf='A1:first'
+  expect(stats).toThrow('E_REPAIR')
+  repair.repairOf='A1:return'
+  data.tasks[1].events.unshift({type:'intervention',at:data.tasks[1].received,attempt:'assist',
+    actor:'工程人员',action:'edit',detail:'代改',proof:'记录',reason:'修订',rescue:true})
+  expect(stats()).toMatchObject({autonomous:1,passed:1,assisted:1,unknown:0})
+  repair.independenceProof='错误记录'
+  expect(stats).toThrow('E_REPAIR')
+})
+
+it('requires a new revision for checks after a return or acceptance',()=>{
+  for(const index of [0,1]){
+    const data=sample(),events=data.tasks[index].events
+    events.push({...events[0],at:events.at(-1)!.at,attempt:'late-full'})
+    expect(()=>summarizeBatch(data)).toThrow('E_REVISION /closed')
   }
 })

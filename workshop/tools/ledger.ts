@@ -90,7 +90,9 @@ export function summarize(tasks:Task[]){
     elapsed:{submitted:n,pending:rows.length-n,medianMs:n?(times[Math.floor((n-1)/2)]+times[Math.floor(n/2)])/2:null}}
 }
 type EvidenceEvent = Omit<Event,'type'> & {
-  type:Event['type']|'playable',proof:string,inputProof?:string,
+  type:Event['type']|'playable'|'independent'|'manual',proof:string,inputProof?:string,
+  repairOf?:string,independenceProof?:string,
+  draftHash?:string,visibleAt?:string,readyAt?:string,inputAt?:string,
   actor?:string,action?:'clarify'|'feedback'|'edit',detail?:string
 }
 type Revision = Omit<Task,'events'|'costs'> & {
@@ -126,6 +128,9 @@ export function summarizeBatch(batch:BatchLedger){
     let latest=start,revision=0,waiting=false,accepted=false,submitted=false
     let category:Task['category'],playableMs:number|undefined,returnAt:number|undefined
     const repairs:number[]=[],events:Event[]=[],charges=[]
+    const milestones=[]
+    const corrections=[]
+    let trigger:string|undefined,assisted=false
     for(const v of versions){
       if(v.revision<=revision||time(v.received)<latest||waiting||accepted)throw Error('E_REVISION /'+id)
       latest=time(v.received)
@@ -133,14 +138,52 @@ export function summarizeBatch(batch:BatchLedger){
       submitted=false
       if(v.category&&(!category||v.category>category))category=v.category
       const local:Event[]=[]
+      const timeline=[]
+      let closed=false,independent=false,manual=false,activeDraft:string|undefined
       for(const e of v.events){
+        if(closed)throw Error('E_REVISION /closed 请另开修订')
         if(!e||!nonempty(e.attempt)||attempts.has(e.attempt)||time(e.at)<latest)throw Error('E_ORDER /attempt')
         if(!nonempty(e.proof))throw Error('E_PROOF /'+e.attempt)
         latest=time(e.at)
         attempts.add(e.attempt)
+        if(e.type==='intervention'&&e.rescue)assisted=true
+        if(e.type!=='full'&&(e.repairOf!==undefined||e.independenceProof!==undefined))
+          throw Error('E_REPAIR /full')
+        if(e.type==='return')trigger=e.attempt
+        if(e.type==='full'){
+          if(e.repairOf!==undefined&&(!nonempty(e.repairOf)||trigger!==e.repairOf))
+            throw Error('E_REPAIR /repairOf')
+          if(e.independenceProof!==undefined&&(!nonempty(e.independenceProof)||!e.repairOf||
+              !nonempty(batch.isolationProof)||assisted||batch.scope==='rehearsal'))
+            throw Error('E_REPAIR /independenceProof')
+          if(trigger)corrections.push({revision,attempt:e.attempt,after:trigger,
+            status:assisted?'人工介入':e.independenceProof?'有独立核验凭据':'未知',
+            passed:e.exit===0,independenceProof:e.independenceProof})
+          trigger=e.exit===0?undefined:e.attempt
+        }
+        timeline.push({...e,elapsedMs:latest-start})
+        if(e.type==='draft')activeDraft=e.exit===0?e.draftHash:undefined
+        if(e.type==='independent'||e.type==='manual'){
+          if(!submitted||!waiting||manual)throw Error('E_MILESTONE /'+e.attempt)
+          if(e.type==='independent'){
+            if(independent)throw Error('E_MILESTONE /duplicate')
+            independent=true
+          }else manual=true
+          continue
+        }
         if(e.type==='playable'){
           if(!nonempty(e.inputProof))throw Error('E_PROOF /input')
-          playableMs??=latest-start
+          // Retain older references for inspection. Only timed observations
+          // tied to a successfully loaded draft enter the measured median.
+          if([e.draftHash,e.visibleAt,e.readyAt,e.inputAt].some(x=>x!==undefined)){
+            if(!activeDraft||!/^[a-f0-9]{64}$/.test(activeDraft)||e.draftHash!==activeDraft||
+              !e.visibleAt||!e.readyAt||!e.inputAt)throw Error('E_PROOF /draft')
+            const visible=time(e.visibleAt),ready=time(e.readyAt),input=time(e.inputAt)
+            const draft=[...local].reverse().find(x=>x.type==='draft')!
+            if(Math.min(visible,ready)<time(draft.at)||input<Math.max(visible,ready)||input>latest)
+              throw Error('E_ORDER /playable')
+            playableMs=Math.min(playableMs??Infinity,input-start)
+          }
           continue
         }
         if(e.type==='intervention'){
@@ -148,6 +191,9 @@ export function summarizeBatch(batch:BatchLedger){
             (e.action==='edit'&&!e.rescue))throw Error('E_RESCUE /'+e.attempt)
         }
         if(e.type==='full')fullAttempts.add(e.attempt)
+        if(e.type==='intervention'&&e.rescue)activeDraft=undefined
+        if(waiting&&(e.type==='draft'||e.type==='partial'||e.rescue))
+          throw Error('E_PENDING /'+e.attempt)
         if(e.type==='submit'){
           if(submitted)throw Error('E_REVISION /resubmit')
           if(returnAt!==undefined)repairs.push(latest-returnAt)
@@ -156,6 +202,7 @@ export function summarizeBatch(batch:BatchLedger){
         }
         if(e.type==='accept'||e.type==='return'){
           waiting=false
+          closed=true
           if(e.type==='return')returnAt=latest
           else accepted=true
         }
@@ -165,6 +212,7 @@ export function summarizeBatch(batch:BatchLedger){
       // older revision can never satisfy a newer revision's submit event.
       taskRow({...v,events:local})
       events.push(...local)
+      milestones.push({revision,task:v.task,received:v.received,timeline})
       const costs=v.costs
       if(costs!==undefined&&(!costs||typeof costs!=='object'||Array.isArray(costs)))throw Error('E_COST /costs')
       const withProof=nonempty(costs?.proof)?costs:undefined
@@ -186,7 +234,11 @@ export function summarizeBatch(batch:BatchLedger){
         tokens:withProof?.tokens??'未知',currency:currency??'未知'})
     }
     const checks=events.filter(e=>e.type==='full')
-    records.push({id,revisions:versions.map(v=>v.revision),playableMs:playableMs??null,repairs,
+    const autonomous=corrections.filter(c=>c.status==='有独立核验凭据')
+    const repairChecks={autonomous:autonomous.length,passed:autonomous.filter(c=>c.passed).length,
+      assisted:corrections.filter(c=>c.status==='人工介入').length,
+      unknown:corrections.filter(c=>c.status==='未知').length,attempts:corrections}
+    records.push({id,repairChecks,revisions:versions.map(v=>v.revision),playableMs:playableMs??null,repairs,milestones,
       full:checks.length,passed:checks.filter(e=>!e.exit).length,charges})
     merged.push({id,task:initial.task,received:initial.received,author:initial.author,category,events,
       reused:[...new Set(versions.flatMap(v=>v.reused))],added:[...new Set(versions.flatMap(v=>v.added))]})
