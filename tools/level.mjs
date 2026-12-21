@@ -1,0 +1,139 @@
+import {existsSync,mkdirSync,mkdtempSync,readdirSync,writeFileSync,renameSync} from 'node:fs'
+import {resolve,join,relative} from 'node:path'
+import {spawnSync} from 'node:child_process'
+import {root,hash,json,normal,folder,walk,verify} from './files.mjs'
+import {preview,exportGame} from './play.mjs'
+
+const [op,...args]=process.argv.slice(2)
+const say=value=>console.log(JSON.stringify(value,null,2))
+const store=(p,v)=>writeFileSync(p,JSON.stringify(v,null,2)+'\n',{flag:'wx'})
+const runtime=join(root,'runtime')
+const commands=['draft','compose','layout','cover','check','usage','diagnose','verified','preview','export']
+const help=[
+  'doctor [--static] | create <id> [seed] | revise <id>@<revision> | list',
+  'capabilities [category] | assets <keyword> | choose <file.json>',
+  'author list|search|inspect|assets|refs|assess ... | validate <protocol> <file> [level.json]',
+  commands.join(' | ')+'  <id>[@<revision>]  (preview 可另加端口)',
+  '省略修订时使用该项目最新版本。操作步骤见 docs/QUICKSTART.md。'
+]
+function expect(ok,detail=help.join('\n')){if(!ok)throw Error('E_ARGS '+detail)}
+function identity(key){
+  const match=/^([a-zA-Z0-9][a-zA-Z0-9_.-]{0,95})(?:@([1-9]\d{0,9}))?$/.exec(key??'')
+  expect(match&&!match[1].endsWith('.')&&!/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(match[1])&&
+    (!match[2]||Number(match[2])<=2147483647),'需要安全的关卡编号，如 my-game 或 my-game@1')
+  return {id:match[1],revision:Number(match[2]||0)}
+}
+function revisions(work,id){
+  const base=normal(join(work,'data','levels',id),true)
+  return readdirSync(base).filter(n=>/^[1-9]\d{0,9}$/.test(n)).map(Number).sort((a,b)=>a-b)
+}
+function create(parent,id,seed){
+  expect(Number.isSafeInteger(seed)&&seed>=0&&seed<=4294967295,'seed 应为 0 至 4294967295 的整数')
+  expect(!readdirSync(parent).some(name=>name.toLowerCase()===id.toLowerCase()),'项目已存在，请用 revise 创建修订')
+  const work=join(parent,id)
+  mkdirSync(work)
+  for(const name of ['selfcheck','evidence','data/models'])mkdirSync(join(work,name),{recursive:true})
+  const dir=join(work,'data','levels',id,'1')
+  mkdirSync(dir,{recursive:true})
+  const base={schemaVersion:1,levelId:id,revision:1,seed}
+  // Deliberately incomplete. The author supplies the mechanics, win condition and tests.
+  store(join(dir,'level.json'),{schemaVersion:1,id,revision:1,seed,scene:{template:'studio@1',gravity:[0,-9.81,0]},objects:[],zones:[],winCondition:{},onWin:[]})
+  store(join(dir,'solution.json'),{...base,timeoutMs:15000,steps:[]})
+  store(join(dir,'acceptance.json'),{...base,cases:[]})
+  return {key:id+'@1',path:relative(root,dir),next:'空白草稿。填写玩法、场景、解法和反例后运行 draft。详见 docs/LEVEL-FORMAT.md'}
+}
+function revise(p,all){
+  const {work,id,revision}=p
+  const next=all.at(-1)+1
+  expect(next<=2147483647,'修订号超出范围')
+  const base=join(work,'data','levels',id)
+  const from=join(base,String(revision)), to=join(base,String(next))
+  const docs=['level','solution','acceptance',...(existsSync(join(from,'layout.json'))?['layout']:[])].map(name=>{
+    const data=json(normal(join(from,name+'.json')))
+    if(name!=='layout'||Object.hasOwn(data,'revision'))data.revision=next
+    return [name,data]
+  })
+  const tmp=mkdtempSync(join(work,'selfcheck','revision-'))
+  for(const [name,data] of docs)store(join(tmp,name+'.json'),data)
+  renameSync(tmp,to)
+  return {key:id+'@'+next,path:relative(root,to),from:p.key,next:'只复制源文件。调整后重新 cover 和 check'}
+}
+function execute(file,params,work,env){
+  const result=spawnSync(process.execPath,[join(runtime,file),...params],{
+    cwd:work,encoding:'utf8',maxBuffer:32*1024*1024,env:{...env,NODE_OPTIONS:'',NODE_PATH:'',CATALOG:join(runtime,'catalog'),LEVELS:join(work,'data','levels')}
+  })
+  return {exitCode:result.status??1,stdout:result.stdout??'',stderr:result.error?.message||result.stderr||''}
+}
+function core(action,params,work,kit){
+  const config=join(work,'budget.json')
+  const budget=existsSync(config)?JSON.stringify(json(normal(config))):undefined
+  const kitHash=budget?hash(kit.digest+budget):kit.digest
+  const attempt=mkdtempSync(join(folder(work,'selfcheck'),Date.now()+'-'))
+  store(join(attempt,'command.json'),{op:action,args:params,started:new Date().toISOString()})
+  const env={...process.env,ATTEMPT:attempt,KIT_HASH:kitHash,KIT_BYTES:String(kit.bytes)}
+  delete env.LEVEL_BUDGET
+  if(budget!==undefined)env.LEVEL_BUDGET=budget
+  const result=execute('tools/kit.mjs',[action,...params],work,env)
+  store(join(attempt,'result.json'),{...result,kitHash})
+  console.error('记录 '+relative(root,attempt))
+  if(result.exitCode!==0)throw Error(result.stderr.trim()||'E_TOOL '+action)
+  return JSON.parse(result.stdout)
+}
+async function main(){
+  if(!op||op==='help'||op==='--help')return console.log(help.join('\n'))
+  const kit=verify()
+  const env={...process.env}
+  if(op==='doctor'){
+    expect(!args.length||args.length===1&&args[0]==='--static')
+    const dir=folder(root,'.author-check')
+    return say(core('preflight',args,dir,kit))
+  }
+  if(['author','assets','capabilities','choose','validate'].includes(op)){
+    const file=op==='choose'?'catalog/choose.mjs':op==='validate'?'contracts/cli.mjs':'contracts/author.mjs'
+    const params=op==='assets'?['assets',...args]:op==='capabilities'?['list',...args]:args
+    if(file==='contracts/author.mjs')expect(['list','search','inspect','assets','refs','assess'].includes(params[0]))
+    if(op==='choose')expect(args.length===1)
+    const result=execute(file,params,root,env)
+    process.stdout.write(result.stdout)
+    process.stderr.write(result.stderr)
+    process.exitCode=result.exitCode
+    return
+  }
+  const parent=folder(root,'projects')
+  if(op==='list'){
+    expect(!args.length)
+    return say(readdirSync(parent).map(id=>{
+      const work=normal(join(parent,id),true)
+      walk(work,()=>{})
+      return {id,revisions:revisions(work,id)}
+    }))
+  }
+  expect(commands.includes(op)||op==='create'||op==='revise')
+  const {id,revision:requested}=identity(args[0])
+  if(op==='create'){
+    expect(!requested&&args.length<=2&&(!args[1]||/^\d+$/.test(args[1])))
+    return say(create(parent,id,Number(args[1]??42)))
+  }
+  expect(args.length===1||op==='preview'&&args.length===2)
+  expect(readdirSync(parent).includes(id),'未找到项目 '+id+'，请先 create 或 list')
+  const work=normal(join(parent,id),true)
+  walk(work,()=>{})
+  const all=revisions(work,id)
+  const revision=requested||all.at(-1)
+  expect(all.includes(revision)&&revision<=2147483647,'未找到修订，请使用 list')
+  const key=id+'@'+revision
+  const p={root,id,revision,key,work}
+  if(op==='revise')return say(revise(p,all))
+  if(op==='preview'){
+    const port=Number(args[1]??0)
+    expect(port===0||Number.isInteger(port)&&port>=1024&&port<=65535,'端口应为 0 或 1024–65535')
+    const {url,gameUrl}=await preview({...p,port})
+    return say({key,url,gameUrl})
+  }
+  if(op==='export'){
+    const proposal=core('verified',[key],work,kit)
+    return say(await exportGame({...p,proposal}))
+  }
+  say(core(op,[key],work,kit))
+}
+main().catch(error=>{console.error(error.message);process.exitCode=1})
