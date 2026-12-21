@@ -4,8 +4,8 @@ import {existsSync,lstatSync,mkdirSync,mkdtempSync,readdirSync,realpathSync,rena
 import {basename,dirname,isAbsolute,relative,resolve,sep} from 'node:path'
 import {isDeepStrictEqual as same} from 'node:util'
 import {pathToFileURL} from 'node:url'
-import {readActiveTask,taskHash,type HandoffTask} from '../tools/handoff.ts'
-import {acceptTask,authorizeTask,registeredReceipts} from '../tools/handoff-register'
+import {readActiveTask,taskHash,verifyParent,type HandoffTask} from '../tools/handoff.ts'
+import {acceptTask,authorizeTask,recordFailure,registeredReceipts} from '../tools/handoff-register'
 import {requireLive} from '../tools/handoff-cli'
 import {deliveryUsage,guardOutput} from '../tools/production'
 import {auditSubmission,checkAttempt,priorFailures} from './catalog/handoff'
@@ -68,6 +68,20 @@ export function copyAuthor(source:string,copy:string){
   return proof
 }
 
+// The receiver chooses these paths and the check attempt. Their mistakes
+// cannot be charged to the author, even if the supplied kit is authentic.
+function verifySelection(copy:string,task:HandoffTask,kitHash:string,attempt:string){
+  const path=resolve(copy,'selfcheck',attempt)
+  const proposal=resolve(path,'proposal.json'),command=resolve(path,'command.json')
+  check(existsSync(proposal)&&existsSync(command),'/selection/attempt 未找到全检提案和命令')
+  const p=json(file(proposal)),cmd=json(file(command))
+  check(p?.attempt===attempt&&p.task===task.task&&p.key===task.key&&p.version===task.version&&
+    p.taskHash===taskHash(task)&&p.kitHash===kitHash&&same(p.parent,task.parent),
+    '/selection/proposal 请核对交件目录、任务、发包和尝试号')
+  check(cmd?.op==='check'&&cmd.issued===kitHash&&same(cmd.args,[task.key,task.task]),
+    '/selection/command 请核对全检命令和发包')
+}
+
 type Audit=ReturnType<typeof auditSubmission>
 export function publishCopy(root:string,stage:string,task:HandoffTask,kitHash:string,audit:Audit){
   const {proof,proposalHash}=audit
@@ -80,7 +94,7 @@ export function publishCopy(root:string,stage:string,task:HandoffTask,kitHash:st
   check(same(json(file(resolve(archive,'intake.json'))),audit)&&
     manifest(inventory(resolve(archive,'author'))).hash===proof,'同名副本冲突或损坏')
   let receipt
-  try{receipt=acceptTask(root,task,kitHash,proposalHash,proof)}
+  try{receipt=acceptTask(root,task,kitHash,proposalHash,proof,audit.attempt)}
   catch(e){
     if(!String(e).includes('/register/conflict'))throw e
     receipt=registeredReceipts(root).find(r=>r.taskHash===taskHash(task)&&r.kitHash===kitHash&&
@@ -97,15 +111,20 @@ export function receive(root:string,taskFile:string,kit:string,source:string,att
   const inbox=folder(root,'h10-inbox')
   checkAttempt(attempt)
   const task=readActiveTask(json(file(taskFile)))
+  let auditing:{kitHash:string,proof:string}|undefined
   try{
     requireLive(task)
     const kitHash=verifyKit(root,task,kit)
+    verifyParent(task,parentDir,resolve(kit,'catalog'))
     const proof=manifest(inventory(source)).hash
     const existing=resolve(inbox,proof)
     const stage=existsSync(existing)?existing:mkdtempSync(resolve(inbox,'.pending-'))
     const copy=resolve(stage,'author')
     if(stage!==existing)check(copyAuthor(source,copy)===proof,'复制期间源目录变化')
+    verifySelection(copy,task,kitHash,attempt)
+    auditing={kitHash,proof}
     const audit=auditSubmission(copy,task,kitHash,attempt,parentDir,resolve(kit,'catalog'))
+    auditing=undefined
     check(proof===audit.proof&&manifest(inventory(source)).hash===proof,'交件期间源目录发生变化')
     requireLive(task)
     return publishCopy(root,stage,task,kitHash,audit)
@@ -115,7 +134,8 @@ export function receive(root:string,taskFile:string,kit:string,source:string,att
       .replaceAll(resolve(source),'[作者区]').slice(0,500)
     const drop=mkdtempSync(resolve(folder(root,'h10-issues'),'issue-'))
     writeFileSync(resolve(drop,'issue.json'),JSON.stringify({at:new Date().toISOString(),task:task.task,
-      key:task.key,attempt,error,issue:basename(drop)})+'\n',{flag:'wx'})
+      key:task.key,taskHash:taskHash(task),attempt,error,issue:basename(drop),...auditing})+'\n',{flag:'wx'})
+    if(auditing)recordFailure(root,task,auditing.kitHash,basename(drop))
     throw e
   }
 }

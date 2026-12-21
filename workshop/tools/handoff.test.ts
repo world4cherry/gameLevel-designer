@@ -5,11 +5,11 @@ import {tmpdir} from 'node:os'
 import {verifyDelivery} from './production'
 import {diagnose} from './kit-diagnosis'
 import {localPlan,readRepairOrder,readResponse,repairOrder,type RepairItem} from './kit-repair'
-import {acceptTask,authorizeTask,bindKit,issueTask,rejectTask,revokeTask} from './handoff-register'
+import {acceptTask,authorizeTask,bindKit,issueTask,recordFailure,registeredReceipts,rejectTask,revokeTask} from './handoff-register'
 import {handoffContent,plannedCases,readActiveTask,readProposal,readTask,taskHash,verifyParent,type HandoffTask,type ParentProof} from './handoff.ts'
 
 const digest=(n:number)=>String(n).repeat(64)
-const kit=digest(4),refusal=digest(5)
+const kit=digest(4)
 const parent:ParentProof={key:'lab@1',hash:digest(6),approval:digest(7),batch:'b1',event:'return-1',instruction:'复核交付'}
 const newTask=():HandoffTask=>({
   schemaVersion:2,scope:'H10',purpose:'rehearsal',task:'demo',version:1,key:'lab@1',seed:42,session:'writer-1',
@@ -74,24 +74,85 @@ describe('H10.1 task authority',()=>{
 })
 
 describe('H10.3 revision chain',()=>{
+  function failure(t:HandoffTask){
+    const issue='issue-abcdef',attempt='1797767062614-failed'
+    const dir=resolve(root,'h10-issues',issue),path=join(dir,'issue.json')
+    mkdirSync(dir,{recursive:true})
+    const data={issue,attempt,at:new Date().toISOString(),task:t.task,key:t.key,taskHash:taskHash(t),
+      kitHash:kit,proof:digest(8),error:'E_INBOX 缺件'}
+    writeFileSync(path,JSON.stringify(data))
+    return {issue,attempt,path,data}
+  }
   it.each([null,parent])('resubmits against the same reviewed parent after a technical refusal (%j)',p=>{
     const t={...newTask(),parent:p,key:p?'lab@2':'lab@1'}
     const history=p?[p.key]:[]
     issueTask(root,t,p,history)
     bindKit(root,t,kit)
+    const {issue,attempt,path,data}=failure(t)
+    const refusal=recordFailure(root,t,kit,issue)!
+    expect(authorizeTask(root,t,kit)).toBe(taskHash(t))
+    expect(()=>rejectTask(root,t,digest(9))).toThrow(/failure\/evidence/)
+    writeFileSync(path,JSON.stringify(data)+' ')
+    expect(()=>rejectTask(root,t,refusal)).toThrow(/failure\/evidence/)
+    writeFileSync(path,JSON.stringify(data))
     rejectTask(root,t,refusal)
     expect(()=>authorizeTask(root,t)).toThrow(/inactive/)
     const retry={key:t.key,taskHash:taskHash(t),refusal}
     const next={...t,version:2,key:'lab@3',retry}
     expect(()=>issueTask(root,{...next,task:'other'},p,history)).toThrow()
-    expect(()=>issueTask(root,{...next,retry:null},p,history)).toThrow()
-    expect(()=>issueTask(root,{...next,retry:{...retry,refusal:digest(1)}},p,history)).toThrow()
+    expect(()=>issueTask(root,{...next,task:'other',version:1,retry:null},p,history))
+      .toThrow(p?/refusal\/task/:/new\/history/)
+    expect(()=>issueTask(root,{...next,retry:null},p,history)).toThrow(/refusal-chain/)
+    expect(()=>issueTask(root,{...next,retry:{...retry,refusal:digest(1)}},p,history)).toThrow(/refusal-chain/)
+    for(const change of [{brief:'换题'},{seed:43},{budget:{level:5}},{plan:{...t.plan,negative:['idle']}},
+      {base:{...t.base,approval:digest(7)}}])
+      expect(()=>issueTask(root,{...next,...change},p,history)).toThrow(/refusal\/scope/)
+    const bad={...parent,key:t.key}
+    expect(()=>issueTask(root,{...next,parent:bad},bad,[t.key])).toThrow(/version/)
+    rmSync(path)
+    expect(()=>issueTask(root,next,p,history)).toThrow(/failure\/path/)
+    writeFileSync(path,JSON.stringify(data))
     issueTask(root,next,p,history)
     bindKit(root,next,kit)
-    const receipt=acceptTask(root,next,kit,digest(1))
+    expect(()=>acceptTask(root,next,kit,digest(1),undefined,attempt)).toThrow(/refusal\/attempt/)
+    expect(registeredReceipts(root)).toEqual([])
+    const receipt=acceptTask(root,next,kit,digest(1),undefined,'1797767062615-second')
     expect(acceptTask(root,next,kit,digest(1))).toEqual(receipt)
     expect(()=>acceptTask(root,next,kit,digest(2))).toThrow(/conflict/)
     expect(()=>rejectTask(root,next,refusal)).toThrow()
+  })
+  it('keeps authenticated intake errors separate from rejection and preserves post-receipt idempotence',()=>{
+    const t={...newTask(),key:'lab@2',parent}
+    issueTask(root,t,parent,[parent.key])
+    bindKit(root,t,kit)
+    const {issue,path,data}=failure(t)
+    for(const change of [{task:'other'},{taskHash:digest(7)},{key:'lab@3'},{kitHash:digest(6)},
+      {proof:null},{error:''},{attempt:'invalid'},{at:'2025-01-01T00:00:00Z'}]){
+      writeFileSync(path,JSON.stringify({...data,...change}))
+      expect(()=>recordFailure(root,t,kit,issue)).toThrow(/failure\/identity/)
+    }
+    writeFileSync(path,JSON.stringify(data))
+    const hash=recordFailure(root,t,kit,issue)!
+    const receipt=acceptTask(root,t,kit,digest(1))
+    expect(recordFailure(root,t,kit,issue)).toBeUndefined()
+    expect(()=>rejectTask(root,t,hash)).toThrow(/refusal/)
+    expect(acceptTask(root,t,kit,digest(1))).toEqual(receipt)
+    expect(registeredReceipts(root)).toEqual([receipt])
+  })
+  it('requires the same evidence after revocation of a replacement authorization',()=>{
+    const t=newTask()
+    issueTask(root,t)
+    bindKit(root,t,kit)
+    const {issue}=failure(t)
+    const refusal=recordFailure(root,t,kit,issue)!
+    rejectTask(root,t,refusal)
+    const retry={key:t.key,taskHash:taskHash(t),refusal}
+    const next={...t,key:'lab@2',version:2,retry}
+    issueTask(root,next)
+    revokeTask(root,next)
+    const last={...next,key:'lab@3',version:3}
+    expect(()=>issueTask(root,{...last,retry:null})).toThrow(/previous\/active/)
+    expect(issueTask(root,last)).toBe(taskHash(last))
   })
   it('checks the reviewed parent, prior decision and stale sibling conflicts',()=>{
     const t={...newTask(),parent,key:'lab@2'}

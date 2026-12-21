@@ -1,12 +1,13 @@
-import {afterEach,beforeEach,describe,expect,it} from 'vitest'
+import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest'
 import {mkdirSync,mkdtempSync,readFileSync,readdirSync,renameSync,rmSync,writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {tmpdir} from 'node:os'
-import {issueTask,bindKit,revokeTask} from '../tools/handoff-register'
+import {issueTask,authorizeTask,bindKit,rejectTask,revokeTask} from '../tools/handoff-register'
+import * as cli from '../tools/handoff-cli'
 import {taskHash,type HandoffTask} from '../tools/handoff.ts'
 import {checkAttempt,priorFailures} from './catalog/handoff'
 import {file,manifest,sha,tree} from './catalog/manifest'
-import {copyAuthor,listIntake,publishCopy,renderIntake} from './handoff'
+import {copyAuthor,listIntake,publishCopy,receive,renderIntake} from './handoff'
 
 let home:string,source:string,registry:string,inbox:string
 const kit='a'.repeat(64),attempt='1797767062614-sample'
@@ -32,6 +33,60 @@ beforeEach(()=>{
   bindKit(registry,task,kit)
 })
 afterEach(()=>rmSync(home,{recursive:true,force:true}))
+
+describe('H10.3 接收参数与技术拒收',()=>{
+  afterEach(()=>{vi.restoreAllMocks()})
+  function setup(){
+    // Only the live build is stubbed. Use a separately issued and bound kit,
+    // the real receive path, and the on-disk registry for each assertion.
+    vi.spyOn(cli,'requireLive').mockImplementation(()=>{})
+    const root=resolve(home,'接收'),pack=resolve(home,'发包'),path=resolve(pack,'task.json')
+    mkdirSync(pack)
+    writeFileSync(path,JSON.stringify(task))
+    writeFileSync(resolve(pack,'kit.json'),JSON.stringify({taskHash:taskHash(task),schemaVersion:2,
+      role:'author',scope:task.scope,origin:task.base.origin,players:task.base.players,budget:task.budget}))
+    const {tsv,hash}=manifest(tree(pack))
+    writeFileSync(resolve(pack,'public.tsv'),tsv)
+    issueTask(root,task)
+    bindKit(root,task,hash)
+    const data=resolve(source,'selfcheck',attempt)
+    const proposal={task:task.task,version:task.version,key:task.key,parent:task.parent,
+      taskHash:taskHash(task),kitHash:hash,attempt}
+    const command={op:'check',issued:hash,args:[task.key,task.task]}
+    writeFileSync(resolve(data,'proposal.json'),JSON.stringify(proposal))
+    writeFileSync(resolve(data,'command.json'),JSON.stringify(command))
+    return {root,pack,path,data,proposal,command,hash}
+  }
+  it.each(['parent','attempt','task','command'])('误传 %s 仅留诊断，不能拒收或改变授权',field=>{
+    const {root,pack,path,data,proposal,command,hash}=setup()
+    const authority=resolve(root,'h10-authority'),before=manifest(tree(authority)).hash
+    if(field==='task')writeFileSync(resolve(data,'proposal.json'),JSON.stringify({...proposal,task:'other'}))
+    if(field==='command')writeFileSync(resolve(data,'command.json'),JSON.stringify({...command,issued:kit}))
+    const selected=field==='attempt'?'1797767062614-absent':attempt
+    const parent=field==='parent'?resolve('../production/levels/lab/1'):undefined
+    const reason=field==='parent'?'/parent/unexpected':'/selection/'+(field==='task'?'proposal':field)
+    expect(()=>receive(root,path,pack,source,selected,parent)).toThrow(reason)
+    const {issues,entries}=listIntake(root)
+    expect(entries).toEqual([])
+    expect(issues).toHaveLength(1)
+    expect(issues[0].proof).toBeUndefined()
+    const bytes=file(resolve(root,'h10-issues',issues[0].issue,'issue.json'))
+    expect(()=>rejectTask(root,task,sha(bytes))).toThrow(/failure\/evidence/)
+    expect(authorizeTask(root,task,hash)).toBe(taskHash(task))
+    expect(manifest(tree(authority)).hash).toEqual(before)
+  })
+  it('交件归属已核对后缺少交付内容，原始诊断可以登记技术拒收',()=>{
+    const {root,pack,path,hash}=setup()
+    expect(()=>receive(root,path,pack,source,attempt)).toThrow()
+    const {issues}=listIntake(root)
+    expect(issues).toHaveLength(1)
+    expect(issues[0].kitHash).toBe(hash)
+    expect(issues[0].proof).toBe(manifest(tree(source)).hash)
+    const bytes=file(resolve(root,'h10-issues',issues[0].issue,'issue.json'))
+    expect(rejectTask(root,task,sha(bytes))).toBe(taskHash(task))
+    expect(()=>authorizeTask(root,task,hash)).toThrow(/inactive/)
+  })
+})
 
 // Test only the publish/recovery boundary with a synthetic audit object.
 // Production intake first performs the full independent replay audit.
