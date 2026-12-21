@@ -29,14 +29,9 @@ export function orbitCamera(camera:OrthographicCamera|PerspectiveCamera,center:V
     camera.zoom=clamp(camera.zoom*factor,minZoom,maxZoom)
     update()
   }
-  function reset(){
-    yaw=0
-    pitch=defaultPitch
-    camera.zoom=clamp(1,minZoom,maxZoom)
-    update()
-  }
-  reset()
-  return {rotate,scale,reset,read:()=>({yaw,pitch,zoom:camera.zoom})}
+  camera.zoom=clamp(1,minZoom,maxZoom)
+  update()
+  return {rotate,scale,read:()=>({yaw,pitch,zoom:camera.zoom})}
 }
 
 // Only a gesture that began on the background may rotate or pinch. A second
@@ -78,16 +73,6 @@ export function orbitInput(canvas:HTMLCanvasElement,signal:AbortSignal,orbit:Ret
     const px=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)
     orbit.scale(Math.exp(clamp(-px*.0015,-2,2)))
   },{passive:false,signal})
-  const button=document.createElement('button')
-  button.id='view-reset'
-  button.title='恢复视角 · 拖动空白处转动，滚轮或双指缩放'
-  button.setAttribute('aria-label','恢复视角')
-  button.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"><path d="M12 2 21 7v10l-9 5-9-5V7Z M3 7l9 5 9-5 M12 12v10"/></svg>'
-  button.style.lineHeight='0'
-  button.addEventListener('click',()=>{
-    if(!blocked()&&!points.size) orbit.reset()
-  },{signal})
-  document.querySelector('#sound')?.before(button)
-  signal.addEventListener('abort',()=>{cancel();button.remove()},{once:true})
+  signal.addEventListener('abort',cancel,{once:true})
   return {start,move,cancel,owns:(id:number)=>points.has(id),get active(){return points.size>0}}
 }

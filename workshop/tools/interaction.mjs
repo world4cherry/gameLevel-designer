@@ -1,7 +1,7 @@
 // Run the public experiment and authored revisions using browser input only.
 import {chromium} from 'playwright'
 import {preview,browserReady} from './serve.mjs'
-import {mkdirSync,writeFileSync} from 'node:fs'
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 
 const out='evidence/interaction-'+Date.now()
@@ -95,10 +95,12 @@ try{
   const rotated=await sample('rotate')
   assert(rotated.orbit.yaw<-35&&rotated.orbit.pitch>60)
   assert(Object.values(rotated.objects).every(o=>!o.dragging))
-  if(touch){
+  async function pinch(from,to){
     const two=(type,d)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:d?[{x:15,y:210,id:1},{x:15+d,y:210,id:2}]:[]})
-    await two('touchStart',70);await two('touchMove',110);await two('touchEnd',0)
-  }else await page.mouse.wheel(0,-240)
+    await two('touchStart',from);await two('touchMove',to);await two('touchEnd',0)
+  }
+  if(touch)await pinch(70,110)
+  else await page.mouse.wheel(0,-240)
   const zoomed=await sample('zoom')
   assert(zoomed.orbit.zoom>1)
   await grab('cube-1')
@@ -119,10 +121,10 @@ try{
     assert.deepEqual(adjusted.orbit,zoomed.orbit)
   }
   await send('End')
-  await tap('#view-reset')
-  assert.deepEqual((await sample('reset-camera')).orbit,initial.orbit)
+  assert.equal(await page.locator('#view-reset').count(),0)
   await tap('#reset')
   await page.waitForSelector('canvas[data-ready]')
+  assert.deepEqual((await sample('restart-camera')).orbit,initial.orbit)
   await tap('#sound')
   if(phase2)await send('Start',...(await read()).screen.slider)
   else await grab('slider')
@@ -205,6 +207,41 @@ try{
   const stacked=await sample('books')
   assert(Math.abs(stacked.objects['book-red'].position[1]-.33)<.02)
   assert(!stacked.objects['book-red'].locked)
+  // Complete the real rail puzzle from an oblique view. A wide window has
+  // room for the train; the zoomed phone must expand the frame during exit.
+  if(vertical){
+    await load('L02',6)
+    await send('Start',20,viewport.height*.32)
+    await move([96,viewport.height*.32+28],6)
+    await send('End')
+    if(touch)await pinch(100,117)
+    else await page.mouse.wheel(0,-100)
+    const before=await sample('rail-camera')
+    assert(before.orbit.yaw<-15&&before.orbit.pitch>68&&before.orbit.zoom>1.1)
+    const solution=JSON.parse(readFileSync('../production/levels/L02/6/solution.json','utf8'))
+    for(const action of solution.steps){
+      if(action.type==='down')await send('Start',...(await read()).screen[action.target])
+      if(action.type==='move')await move(project(before,action.world),18)
+      if(action.type==='up')await send('End')
+      if(action.type==='wait'&&action!==solution.steps.at(-1))await page.waitForTimeout(action.durationMs)
+    }
+    await page.waitForFunction(()=>window.observe(-2).presentation.active,null,{timeout:5000})
+    const during=await sample('rail-moving')
+    await page.waitForSelector('dialog[open]',{timeout:8000})
+    assert.match(await page.locator('dialog').innerText(),/挑战成功/)
+    const after=await sample('rail-end')
+    for(const {orbit,events} of [during,after]){
+      assert.equal(orbit.yaw,before.orbit.yaw)
+      assert.equal(orbit.pitch,before.orbit.pitch)
+      assert.equal(events.length,1)
+    }
+    assert(after.orbit.zoom<=during.orbit.zoom&&during.orbit.zoom<=before.orbit.zoom)
+    if(touch)assert(after.orbit.zoom<before.orbit.zoom)
+    else assert.equal(after.orbit.zoom,before.orbit.zoom)
+    const last=await page.evaluate(()=>window.observe(-1).presentation.history.at(-1))
+    assert(last.pageShown&&last.bounds.min[0]>3.4)
+    console.log(mode,'rail',before.orbit,after.orbit)
+  }
   assert.deepEqual(errors,[])
   console.log(mode,'OK')
   await page.close()

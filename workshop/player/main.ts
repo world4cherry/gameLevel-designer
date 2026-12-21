@@ -107,8 +107,6 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
       }
     }
     if(!sim.hold.events) return false
-    // Reveal the full authored path even if the player zoomed in while clearing it.
-    if(win.motion)ui.orbit?.reset()
     effects.play('win')
     effects.burst(innerWidth/2,innerHeight*.45)
     return true

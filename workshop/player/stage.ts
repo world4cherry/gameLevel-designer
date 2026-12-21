@@ -119,6 +119,47 @@ export function lerpPosition(origin:T.Vector3Like,motion:Motion,elapsed:number){
   return new T.Vector3().copy(origin).lerp(new T.Vector3(...motion.to),t)
 }
 
+// Victory motion is a translation with a frozen orientation. Project the real
+// vertices at both ends once, so an offset model that already fits never zooms.
+function frameMotion(camera:Stage['camera'],body:T.Object3D,motion:Motion,elapsed:number){
+  const zoom=camera.zoom
+  const view=new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
+  const delta=new T.Vector3(...motion.to).sub(body.position)
+  const shift=new T.Vector4(delta.x,delta.y,delta.z,0).applyMatrix4(view)
+  const vertex=new T.Vector3(),clip=new T.Vector4()
+  let start=1,end=1,minW=Infinity
+  body.updateWorldMatrix(true,true)
+  body.traverseVisible(mesh=>{
+    if(!(mesh instanceof T.Mesh))return
+    const matrix=new T.Matrix4().multiplyMatrices(view,mesh.matrixWorld)
+    for(let i=0;i<mesh.geometry.attributes.position.count;i++){
+      mesh.getVertexPosition(i,vertex)
+      clip.set(vertex.x,vertex.y,vertex.z,1).applyMatrix4(matrix)
+      // Changing zoom cannot rescue geometry crossing the camera plane.
+      if(clip.w<=0||clip.w+shift.w<=0)continue
+      minW=Math.min(minW,clip.w)
+      start=Math.max(start,Math.abs(clip.x)/clip.w,Math.abs(clip.y)/clip.w)
+      clip.add(shift)
+      end=Math.max(end,Math.abs(clip.x)/clip.w,Math.abs(clip.y)/clip.w)
+    }
+  })
+  // For perspective, a receding point travels faster in screen space at
+  // first. Bound that progress using the nearest vertex. Orthographic w=1.
+  const depthGain=Math.max(0,shift.w/minW)
+  return (time:number)=>{
+    if(start===1&&end===1)return
+    const t=elapsed>=motion.seconds?1:T.MathUtils.clamp((time-elapsed)/(motion.seconds-elapsed),0,1)
+    const progress=t*(1+depthGain)/(1+t*depthGain)
+    const extent=start+Math.max(0,end-start)*progress
+    // The input zoom limits apply to gestures, not to the locked presentation.
+    const next=zoom/extent
+    if(next<camera.zoom){
+      camera.zoom=next
+      camera.updateProjectionMatrix()
+    }
+  }
+}
+
 export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Object3D[],
                          shadows:T.Object3D[]=[]) {
   const {gl,camera,scene}=stage
@@ -160,6 +201,7 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
   // The physical pose is frozen during a translation-only presentation.
   // Measure all mesh vertices once, including offsets and local scales in the GLB.
   let offsets:T.Box3|undefined
+  let framing:{width:number,height:number,apply:(time:number)=>void}|undefined
   let guide:CarryGuide|null=null
   let anchor:{item:Item,local:T.Vector3}|undefined
   function setAnchor(item?:Item,point?:T.Vector3){
@@ -226,6 +268,14 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
         if(o.dragging||pressed===o) material.emissive.addScalar(.16)
       }
     })
+    if(motion&&stage.orbit){
+      const {width,height}=viewport()
+      if(!framing||width!==framing.width||height!==framing.height){
+        const body=bodies[sim.items.findIndex(o=>o.s.id===motion.target)]
+        framing={width,height,apply:frameMotion(camera,body,motion,elapsed)}
+      }
+      framing.apply(elapsed)
+    }
     gl.render(scene,camera)
     if(stage.overlay&&(guide||previousGuide))stage.overlay(guide,gl.domElement.getBoundingClientRect(),toScreen)
     if(motion && (motion.finish || import.meta.env.MODE==='observe')){

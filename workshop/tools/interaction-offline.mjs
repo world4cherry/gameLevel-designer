@@ -32,7 +32,7 @@ try{
   await page.mouse.wheel(0,-120)
   await page.waitForTimeout(220)
   await page.screenshot({path:dir+'/'+name+'.png'})
-  await page.click('#view-reset')
+  assert.equal(await page.locator('#view-reset').count(),0)
   await page.click('#pause')
   await page.click('#action')
   await page.click('#reset')
@@ -42,7 +42,7 @@ try{
       await page.click('nav a[href="?id='+id+'&v=4"]')
       await ready()
       assert.equal(await page.locator('nav a.active').getAttribute('href'),'?id='+id+'&v=4')
-      assert.equal(await page.locator('#view-reset').count(),id==='L03'?0:1)
+      assert.equal(await page.locator('#view-reset').count(),0)
     }
   }else{
     // Real mouse, original camera. Drop two cubes over the centre one.

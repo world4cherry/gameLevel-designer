@@ -21,10 +21,9 @@ function sceneInput(perspective=false,extra:Level['objects']=[],zones:Level['zon
   vi.stubGlobal('innerWidth',800)
   vi.stubGlobal('innerHeight',600)
   vi.stubGlobal('window',Object.assign(new EventTarget(),{performance}))
-  const reset=Object.assign(new EventTarget(),{setAttribute:vi.fn(),style:{},remove:vi.fn()})
   const ring={setAttribute:vi.fn(),style:{setProperty:vi.fn()},remove:vi.fn()}
   const append=vi.fn()
-  vi.stubGlobal('document',{createElement:(type:string)=>type==='button'?reset:ring,body:{append},querySelector:()=>({before:vi.fn()})})
+  vi.stubGlobal('document',{createElement:vi.fn(()=>ring),body:{append}})
   const captured=new Set<number>()
   const canvas=Object.assign(new EventTarget(),{
     setPointerCapture:(id:number)=>captured.add(id),releasePointerCapture:(id:number)=>captured.delete(id),
@@ -61,7 +60,7 @@ function sceneInput(perspective=false,extra:Level['objects']=[],zones:Level['zon
     return [(v.x+1)*400,(1-v.y)*300] as const
   }
   ui.render()
-  return {ui,sim,input,bodies,shadows,orbit,controller,reset,captured,pointer,wheel,project,pause:()=>{paused=true},feedback,append,ring,canvas}
+  return {ui,sim,input,bodies,shadows,orbit,controller,captured,pointer,wheel,project,pause:()=>{paused=true},feedback,append,ring,canvas}
 }
 
 it('a second finger cancels a rail drag and restores the initial stop without charging a move',()=>{
@@ -442,8 +441,8 @@ it.each([false,true])('preserves the surface anchor through pickup and translati
   expect(Math.hypot(placed.x,placed.z)).toBeGreaterThan(.25)
 })
 
-it('locks a camera gesture over foreground, bounds tilt, pinch and wheel, and resets only the camera',()=>{
-  const {sim,orbit,input,pointer,wheel,reset,captured,controller,pause}=sceneInput()
+it('locks a camera gesture over foreground, bounds tilt, pinch and wheel without a separate reset button',()=>{
+  const {sim,orbit,input,pointer,wheel,captured,controller,pause}=sceneInput()
   const initial=orbit.read(),position=sim.items[0].body.translation()
   pointer('pointerdown',10,10)
   pointer('pointermove',12,13)
@@ -459,21 +458,59 @@ it('locks a camera gesture over foreground, bounds tilt, pinch and wheel, and re
   pointer('pointermove',0,0)
   wheel(5000)
   expect(orbit.read()).toEqual({yaw:-110,pitch:85,zoom:.75})
-  reset.dispatchEvent(new Event('click'))
-  expect(orbit.read()).toEqual(initial)
+  expect(document.createElement).not.toHaveBeenCalledWith('button')
   expect(sim.items[0].body.translation()).toEqual(position)
   pointer('pointerdown',700,100)
   pointer('pointermove',10,-300)
-  expect(orbit.read()).toEqual({yaw:110,pitch:25,zoom:1})
+  expect(orbit.read()).toEqual({yaw:110,pitch:25,zoom:.75})
   pointer('lostpointercapture',10,-300)
   expect(captured.size).toBe(0)
   pause()
   wheel(-100)
-  reset.dispatchEvent(new Event('click'))
-  expect(orbit.read()).toEqual({yaw:110,pitch:25,zoom:1})
+  expect(orbit.read()).toEqual({yaw:110,pitch:25,zoom:.75})
   controller.abort()
-  expect(reset.remove).toHaveBeenCalledTimes(1)
+  expect(captured.size).toBe(0)
 })
+
+for(const perspective of [false,true]){
+  const mode=perspective?'perspective':'orthographic'
+  it(mode+' keeps the player view for a visible victory path',()=>{
+    const {ui,orbit}=sceneInput(perspective)
+    orbit.rotate(75,20)
+    orbit.scale(1.3)
+    const before=orbit.read()
+    for(const t of [0,.5,1])ui.render({target:'book',to:[1,.15,0],seconds:1},t)
+    expect(orbit.read()).toEqual(before)
+  })
+
+  it(mode+' frames a moving offset mesh without turning or zooming back in',()=>{
+    const {ui,orbit,bodies,project}=sceneInput(perspective)
+    orbit.rotate(75,20)
+    orbit.scale(1.5)
+    const before=orbit.read()
+    const mesh=bodies[0]
+    mesh.geometry.translate(.5,0,0)
+    const vertices=mesh.geometry.attributes.position
+    const motion={target:'book',to:[8,.15,-4] as [number,number,number],seconds:2}
+    let previous=before.zoom
+    for(let step=0;step<=20;step++){
+      ui.render(motion,step/10)
+      const pose=orbit.read()
+      expect(pose.yaw).toBe(before.yaw)
+      expect(pose.pitch).toBe(before.pitch)
+      expect(pose.zoom).toBeLessThanOrEqual(previous)
+      if(step===0)expect(pose.zoom).toBe(before.zoom)
+      previous=pose.zoom
+      for(let i=0;i<vertices.count;i++){
+        const [x,y]=project(mesh.localToWorld(new T.Vector3().fromBufferAttribute(vertices,i)))
+        expect(Math.abs(x-400)).toBeLessThanOrEqual(400.0001)
+        expect(Math.abs(y-300)).toBeLessThanOrEqual(300.0001)
+      }
+    }
+    expect(previous).toBeLessThan(before.zoom)
+    expect(mesh.position.toArray()).toEqual(motion.to)
+  })
+}
 
 it('cancels camera and object gestures on blur without leaving a captured pointer',()=>{
   const {orbit,pointer,sim,captured,project}=sceneInput()
