@@ -214,7 +214,12 @@ export function report(dir:string){
   // Never replace the original outcome of a failed run during a later audit.
   const out=existsSync(dir+'/report.json')?mkdtempSync(dir+'/audit-')+'/report':dir+'/report'
   if(out!==dir+'/report')for(let i=0;i<text.length;i++)text[i]=text[i].replace('[报告](../','[报告](../../')
-  save(out+'.json',{scope:plan.scope,result,errors,command:plan.command,groups,cases})
+  // Identical conclusions still require a distinct report and QA receipt.
+  const reissue=plan.approval&&out!==dir+'/report'?{
+    folder:basename(resolve(out,'..')),run:basename(dir),originalHash:hashFile(dir+'/report.json'),
+    planHash:hashFile(dir+'/plan.json'),indexHash:hashFile(dir+'/index.json')
+  }:undefined
+  save(out+'.json',{scope:plan.scope,result,errors,command:plan.command,groups,cases,reissue})
   writeFileSync(out+'.md',text.join('\n')+'\n')
   console.log(result,cases.length,out+'.md',failed?.firstFailure??errors[0]??'')
   if(result!=='通过')process.exitCode=1

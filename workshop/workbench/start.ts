@@ -9,7 +9,7 @@ const text={type:'string'} as const
 const list={...text,multiple:true} as const
 const {values:v}=parseArgs({options:{
   port:text,home:text,run:list,qa:list,draft:list,gates:text,'share-ip':text,'share-port':text,
-  approved:text,seal:text,reissue:text,reason:text,author:text,compare:text,
+  approved:text,seal:text,reissue:text,reason:text,author:text,compare:text,registry:text,
   formal:{type:'boolean'},open:{type:'boolean'},local:{type:'boolean'}
 }})
 function port(s:string|undefined,n:number){
@@ -36,7 +36,7 @@ async function launch(){
   if(drafts.some(dir=>resolve(dir)===resolve('.cache/m1-yard/levels')))
     console.log('第 6 修订已移入正式候选，忽略旧版调车草稿目录。')
   const desk=await startDesk({home,mode:v.formal?'正式':'演练',runs,qa:v.qa??[],drafts,
-    approved:v.approved,seal:v.seal,reissue:v.reissue,reason:v.reason,author:v.author,compare:v.compare,
+    approved:v.approved,seal:v.seal,reissue:v.reissue,reason:v.reason,author:v.author,compare:v.compare,registry:v.registry,
     port:port(v.port,4192),shareIP:v['share-ip'],sharePort:port(v['share-port'],4191),gates:v.gates})
   const url=desk.origin+'/desk/'
   console.log('游戏验收工作台',desk.db.state().mode,url)

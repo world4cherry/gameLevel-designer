@@ -6,15 +6,16 @@ import type {Entry,Report} from '../shared/types'
 
 export interface ApprovedOptions {
   approved?:string
+  registry?:string
   author?:string
   compare?:string
   seal?:string
   reissue?:string
   reason?:string
 }
-export function approvedScope({approved:id,seal,reissue,reason,author,compare}:ApprovedOptions,runs:string[],qa:string[],drafts:string[]){
+export function approvedScope({approved:id,seal,reissue,reason,author,compare,registry}:ApprovedOptions,runs:string[],qa:string[],drafts:string[]){
   if(id===undefined){
-    if([seal,reissue,reason,author,compare].some(v=>v!==undefined))throw Error('E_ARGS 需要 --approved')
+    if([seal,reissue,reason,author,compare,registry].some(v=>v!==undefined))throw Error('E_ARGS 需要 --approved')
     return
   }
   if(author!==undefined&&!author.trim()||compare===id)throw Error('E_ARGS 请指定有效作者目录及不同的对照快照')
@@ -23,6 +24,8 @@ export function approvedScope({approved:id,seal,reissue,reason,author,compare}:A
   if((reissue!==undefined||reason!==undefined)&&(!reissue||!/^audit-[\w-]+$/.test(reissue)||
     !reason?.trim()||reason.length>1000||!runs.length))throw Error('E_ARGS 报告重出需 --run、--reissue audit-… 和 --reason')
   const a=loadApproval(id),root=approvalRoot(id)
+  if(a.dataRef.startsWith('H10-')?author!==undefined||registry!==undefined&&!registry.trim():registry!==undefined)
+    throw Error('E_ARGS H10 仅接受 --registry，旧版作者自检使用 --author')
   const keys=a.members.map(m=>m.key)
   if(!keys.includes(a.defaultKey)||new Set(a.members.map(m=>m.id)).size!==keys.length||
     a.members.some(m=>!validKey(m.key)||m.key!==m.id+'@'+m.revision))throw Error('E_SCOPE 已审成员或默认关异常')

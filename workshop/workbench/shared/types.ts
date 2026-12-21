@@ -13,6 +13,13 @@ export interface Report {
   cases?:{name:string; mode:string; seed:number; result:string; detail:string; image?:string; viewport?:string}[]
 }
 export type Submission={
+  delivery?:string
+  handoff?:{
+    proof:string;taskHash:string;proposalHash:string;attempt:string;changes:string
+    parent:import('../../tools/handoff').ParentProof|null
+    order?:import('../../tools/kit-repair').RepairOrder
+    repair?:import('../../tools/kit-repair').RepairProof
+  }
   id:string;source:string;dataRef:string;range:string;matrix:string;defaultKey:string;observe:string
   runs:Pick<Report,'run'|'proof'|'reportHash'|'reissue'|'result'>[]
   seal?:string;receipt?:string
@@ -46,7 +53,14 @@ export interface Entry extends Identity {
 }
 export interface Change {path:string; before:string; after:string; kind:'新增'|'删除'|'修改'|'未变'}
 export type Mode='演练'|'正式'
+export const opinionFields=['理解目标','操作','挑战','公平','反馈','错误恢复','美术','完成体验'] as const
+export type Experience={
+  key:string;source:'负责人手记';device:string|null;operations:number|null;attempts:number|null
+  undo:number|null;reset:number|null;seconds:number|null
+  opinions:Record<typeof opinionFields[number],string|null>
+}
 export interface Decision {
+  experience?:Experience
   h01?:{checks:string[];style:string;production:string}
   proof:string
   key:string
@@ -66,6 +80,7 @@ export interface Decision {
   confirmed?:boolean
 }
 export interface Review extends Decision,Identity {
+  roles?:{selfcheck:Result|'未提供';integration:Result;independent:Result}
   submission?:Submission
   siteHash?:string
   seq:number

@@ -49,8 +49,8 @@ export async function startDesk(settings:Settings){
   const ui=tree('dist-desk')
   if(!ui.has('index.html'))throw Error('请先运行 npm run desk:build')
   const sourceCommit=settings.approved===undefined?execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim():undefined
-  const {approved,seal,reissue,reason,compare,author}=settings
-  const c=await createCatalog({archiveDir:resolve(home,'archive'),runs,qa,drafts,sourceCommit,approved,seal,reissue,reason,compare,author})
+  const {approved,seal,reissue,reason,compare,author,registry}=settings
+  const c=await createCatalog({archiveDir:resolve(home,'archive'),runs,qa,drafts,sourceCommit,approved,seal,reissue,reason,compare,author,registry})
   const observe=existsSync(resolve(c.observeDir,'index.html'))?tree(c.observeDir):new Map<string,Buffer>()
   if(observe.size&&manifest(observe).hash!==c.entries[0]?.observeHash)throw Error('观测版已变更，请重启')
   for(const [name,bytes] of observe)if(name.startsWith('assets/')&&c.files.has(name)&&c.files.get(name)!==sha(bytes))

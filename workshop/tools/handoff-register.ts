@@ -164,6 +164,11 @@ export function rejectTask(root:string,task:HandoffTask,refusal:string){
 export function registeredReceipts(root:string){
   return [...register(root).states.values()].flatMap(s=>s.receipt?[s.receipt]:[])
 }
+// Archival lookup only. Expired tasks can be reviewed, never re-authorized here.
+export function registeredTask(root:string,key:string){
+  const state=register(root).states.get(key)
+  return state?.receipt?state.task:undefined
+}
 export function acceptTask(root:string,task:HandoffTask,kitHash:string,proposalHash:string,proof?:string):Receipt{
   const {active,append}=register(root)
   const state=active(task,kitHash)

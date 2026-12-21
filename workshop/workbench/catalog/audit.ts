@@ -126,12 +126,15 @@ export async function readRun(path:string,entries:Entry[],items:Map<string,Revis
     const indexBytes=read('index.json'),groups=json(indexBytes),original=read('report.json')
     const reissue=approved?.reissue
     const reportBytes=reissue?read(reissue.folder+'/report.json'):original
-    const report=json(reportBytes)
+    const previous=json(original),report=reissue?json(reportBytes):previous
+    assert(previous.reissue===undefined,'核验失败，原报告被重出件替换')
     const metadata:Partial<Report>=approved?{reportHash:sha(reportBytes)}:{}
     if(reissue){
-      const previous=json(original)
-      assert(isDeepStrictEqual(previous.command,command)&&isDeepStrictEqual(previous.groups,groups)&&
+      assert(previous.scope===scope&&isDeepStrictEqual(previous.command,command)&&isDeepStrictEqual(previous.groups,groups)&&
         ['失败','通过'].includes(previous.result),'核验失败，重出报告缺少可关联的原始结果')
+      assert(sha(reportBytes)!==sha(original),'核验失败，重出报告与原件相同')
+      checkEqual(report.reissue,{folder:reissue.folder,run,originalHash:sha(original),planHash:sha(planBytes),
+          indexHash:sha(indexBytes)},'核验失败，重出报告不属于本次运行、原报告或重出目录')
       metadata.reissue={...reissue,originalHash:sha(original),originalResult:previous.result}
     }
     if(!isDeepStrictEqual(saved.jobs,jobs)){

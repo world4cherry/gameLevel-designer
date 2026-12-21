@@ -3,6 +3,7 @@ vi.mock('../../tools/trace-audit',()=>({checkObservation:vi.fn()}))
 import {afterEach,beforeEach,expect,it,vi} from 'vitest'
 import {cpSync,mkdirSync,mkdtempDisposableSync,renameSync,writeFileSync} from 'node:fs'
 import {basename,dirname,resolve} from 'node:path'
+import {tmpdir} from 'node:os'
 import {jobStamp,digest,makeMatrix,receiptKeys,runBinding,type Approval} from '../../tools/approval'
 import {checkScope,schedule} from '../../tools/runs'
 import {snapshot} from './snapshot'
@@ -16,8 +17,7 @@ const source=resolve('../production/levels/L01/6')
 const run='evidence/suite-fixture',key='L01@6',groupDir='levels/L01/6/'
 let tmp:ReturnType<typeof mkdtempDisposableSync>
 beforeEach(()=>{
-  mkdirSync('.cache',{recursive:true})
-  tmp=mkdtempDisposableSync(resolve('.cache','approved-desk-'))
+  tmp=mkdtempDisposableSync(resolve(tmpdir(),'approved-desk-'))
   // All relative reads (including the tools' approvalRoot) resolve to this copy.
   vi.spyOn(process,'cwd').mockReturnValue(tmp.path)
 })
@@ -155,7 +155,16 @@ it('keeps original decisions and exports separate on an explicitly reissued repo
   expect(store(await createCatalog(opts)).item(key)).toMatchObject({batch:row.batch,status:'已退回'})
   const next={...opts,reissue:'audit-mock',reason:'报告版式修正'}
   const path=run+'/audit-mock/report.json'
-  write(path,JSON.stringify(json(file(run+'/report.json')),null,2))
+  const sourceFile=run+'/report.json'
+  write(path,file(sourceFile))
+  write('old.json',{...receipt,reportHash:hash(sourceFile)})
+  const copied=(await createCatalog({...next,qa:['old.json']})).entries[0]
+  expect(copied.author[0].result).toBe('阻塞')
+  expect(copied.independent[0].result).toBe('阻塞')
+  write(path,JSON.stringify(json(file(sourceFile)),null,2)+'\n ')
+  expect((await createCatalog(next)).entries[0].author[0].result).toBe('阻塞')
+  write(path,{...json(file(sourceFile)),reissue:{folder:next.reissue,run:basename(run),originalHash:hash(sourceFile),
+    planHash:hash(run+'/plan.json'),indexHash:hash(run+'/index.json')}})
   await expect(createCatalog({...next,reason:''})).rejects.toThrow('重出')
   expect((await createCatalog(next)).entries[0].independent[0].result).toBe('阻塞')
   write('renew.json',{...receipt,reportHash:hash(path)})
@@ -164,4 +173,32 @@ it('keeps original decisions and exports separate on an explicitly reissued repo
   expect(fresh.item(key).batch).not.toBe(row.batch)
   expect(fresh.exportRecords(key,row.batch).record).toMatchObject({action:'退回',reports:[basename(run),receipt.qaRun]})
   expect(store(await createCatalog(opts)).item(key)).toMatchObject({batch:row.batch,status:'已退回'})
+})
+
+it('binds each reissue to the report, exact plan, index, folder and untouched frames',{timeout:60_000},async()=>{
+  const {opts,receipt}=await fixture()
+  const original=run+'/report.json',report=json(file(original))
+  const meta={folder:'audit-a',run:basename(run),originalHash:hash(original),planHash:hash(run+'/plan.json'),
+    indexHash:hash(run+'/index.json')}
+  const path=run+'/audit-a/report.json'
+  const renew=async(change:Partial<typeof meta>)=>{
+    write(path,{...report,reissue:{...meta,...change}})
+    write('renew.json',{...receipt,reportHash:hash(path)})
+    return createCatalog({...opts,reissue:'audit-a',reason:'调整版式',qa:['renew.json']})
+  }
+  const valid=await renew({})
+  expect(valid.entries[0].author[0]).toMatchObject({result:'通过',reportHash:hash(path),
+    reissue:{originalHash:meta.originalHash,originalResult:'通过'}})
+  expect(valid.entries[0].independent[0].result).toBe('通过')
+  for(const field of Object.keys(meta)){
+    const row=(await renew({[field]:'other'})).entries[0]
+    expect(row.author[0].result).toBe('阻塞')
+    expect(row.independent[0].result).toBe('阻塞')
+  }
+  const ready=await renew({})
+  write('evidence/replay-fixture-0/case-1.frames.json',{execution:'changed'})
+  await expect(ready.verify(key,true)).rejects.toThrow('原始证据变化')
+  expect((await renew({})).entries[0].author[0].result).toBe('阻塞')
+  write(original,file(path))
+  expect((await createCatalog(opts)).entries[0].author[0].result).toBe('阻塞')
 })

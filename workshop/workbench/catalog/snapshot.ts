@@ -2,19 +2,19 @@ import {existsSync,mkdirSync,writeFileSync} from 'node:fs'
 import {dirname,resolve} from 'node:path'
 import {validate} from '../../contracts/validate'
 import {validateArt} from '../../contracts/art'
-import {production} from '../../tools/production'
+import {production,verifyDelivery} from '../../tools/production'
 import {releaseFiles} from '../../tools/publish'
 import type {Approval} from '../../tools/approval'
 import {file,json,manifest,sha,tree} from './manifest'
 
 export type Revision=Awaited<ReturnType<typeof snapshot>>
-export async function snapshot(levels:string,id:string,revision:number,draft=false) {
+export async function snapshot(levels:string,id:string,revision:number,draft=false,catalog?:string) {
   if(!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}$/.test(id)||!Number.isSafeInteger(revision)||revision<1)
     throw Error('E_ID 关卡或修订格式无效')
   const dir=resolve(levels,id,String(revision)), prefix='levels/'+id+'/'+revision+'/'
   // The experiment is registered explicitly, without authored solutions.
   const experiment=id==='interaction'&&revision===3
-  const check=experiment||draft?undefined:await production('validate',['--dir',dir])
+  const check=experiment||draft?undefined:catalog?verifyDelivery(dir,{catalog}).info:await production('validate',['--dir',dir])
   if(check&&(!('id' in check)||check.id!==id||check.revision!==revision))throw Error('E_REF 生产版本不符')
   const data=new Map<string,Buffer>()
   function read(name:string){
@@ -42,7 +42,8 @@ export async function snapshot(levels:string,id:string,revision:number,draft=fal
   const cover=draft&&!existsSync(resolve(dir,'preview.webp'))?undefined:read('preview.webp')
   if(cover&&(cover.subarray(0,4).toString()!=='RIFF'||cover.subarray(8,12).toString()!=='WEBP'))
     throw Error('E_IMAGE preview.webp 封面不可读')
-  return {id,revision,level,art,data,cover,links,source:check&&'hash' in check?check.hash:'',
+  const delivery=check&&'files' in check?Object.fromEntries(check.files.map(f=>[f.name,f.sha256])):undefined
+  return {id,revision,level,art,data,cover,links,delivery,source:check&&'hash' in check?check.hash:'',
     content:manifest(data),coverHash:cover?sha(cover):''}
 }
 

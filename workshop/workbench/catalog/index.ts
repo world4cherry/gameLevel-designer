@@ -9,6 +9,8 @@ import {archive,pin,snapshot,type Revision} from './snapshot'
 import {approvedScope,attachReceipt,chronologicalRuns,type ApprovedOptions} from './approved'
 import {loadApproval} from '../../tools/approval'
 import {attachAuthors} from './author'
+import {attachProduction} from './production'
+import {verifyReview} from '../../tools/handoff-approval'
 
 interface Config extends ApprovedOptions {
   archiveDir:string
@@ -28,7 +30,8 @@ function detail(data:Revision,entry:Entry) {
   return {'版本':{内容:entry.contentHash,播放器:entry.playerHash,封面:entry.coverHash},
     '参数':settings,'规则':{winCondition,onWin},'对象':named(objects,'id'),'检测区':named(zones,'id'),
     '导航':entry.submission?{默认:entry.submission.defaultKey,顺序:data.links}:navigation??[],
-    '资源':named(assets,'id'),'外观':style,'模型':models??[]}
+    '资源':named(assets,'id'),'外观':style,'模型':models??[],
+    ...(entry.submission?.delivery?{'交付文件':data.delivery,'交付摘要':data.source}:{})}
 }
 function diffObjects(a:object,b:object){
   const changes:Change[]=[]
@@ -87,6 +90,7 @@ function issue(error:unknown){
 async function loadCatalog({archiveDir,runs,qa,levels='../production/levels',sourceCommit,drafts=[],
   playerDir='dist',observeDir='dist-test',...options}:Config) {
   const approved=approvedScope(options,runs,qa,drafts)
+  const catalog=approved?.a.dataRef.startsWith('H10-')?resolve(approved.root,'art-review/catalog'):undefined
   if(approved){
     runs=chronologicalRuns(runs)
     levels=resolve(approved.root,'production/levels')
@@ -132,7 +136,7 @@ async function loadCatalog({archiveDir,runs,qa,levels='../production/levels',sou
         continue
       }
       const draft=group==='draft'
-      const item=await snapshot(draftRoots.get(key)??levels,id,revision,draft)
+      const item=await snapshot(draftRoots.get(key)??levels,id,revision,draft,catalog)
       if(approved){
         const m=approved.a.members.find(m=>m.key===key)!
         if(m.content!==item.content.hash||m.delivery!==item.source||m.cover!==item.coverHash||m.seed!==item.level.seed)
@@ -210,6 +214,7 @@ async function loadCatalog({archiveDir,runs,qa,levels='../production/levels',sou
       for(const e of entries)e.independent.push(report)
     }
   }
+  const bindings=approved&&catalog?attachProduction(approved,options.registry,entries,images):undefined
   function find(key:string){
     const revision=items.get(key),entry=entries.find(e=>e.key===key)
     if(!revision||!entry)throw Error('未找到可用版本')
@@ -223,10 +228,14 @@ async function loadCatalog({archiveDir,runs,qa,levels='../production/levels',sou
   async function verify(key:string,checkReports=false){
     const {entry,revision}=find(key)
     verifySite()
-    if(approved)loadApproval(approved.id)
-    const fresh=await snapshot(draftRoots.get(key)??levels,entry.id,entry.revision,entry.group==='draft')
+    if(approved){
+      if(catalog)verifyReview(approved.id)
+      else loadApproval(approved.id)
+    }
+    const fresh=await snapshot(draftRoots.get(key)??levels,entry.id,entry.revision,entry.group==='draft',catalog)
     if(fresh.content.hash!==entry.contentHash||fresh.source!==revision.source||fresh.coverHash!==entry.coverHash)
       throw Error('原始版本变化，请重新登记')
+    bindings?.get(key)?.()
     if(checkReports){
       if(observeHash&&manifest(tree(observeDir)).hash!==observeHash)throw Error('观测构建变动')
       for(const check of checks.get(key)!)check()
@@ -244,21 +253,32 @@ async function loadCatalog({archiveDir,runs,qa,levels='../production/levels',sou
 
 export async function createCatalog(config:Config){
   const {find,...current}=await loadCatalog(config)
-  if(config.compare===undefined)return current
+  const priors=new Map<string,Awaited<ReturnType<typeof loadCatalog>>>()
   // A separate archive keeps historical files and links out of the live site.
   // Only expose matching IDs to the UI. It never registers a comparison batch.
-  const prior=await loadCatalog({approved:config.compare,archiveDir:config.archiveDir,runs:[],qa:[]})
   for(const e of current.entries){
+    const parent=e.submission?.handoff?.parent
+    if(parent&&config.compare&&parent.approval!==config.compare)throw Error('E_SCOPE 对照与任务父批准号不符')
+    const id=parent?.approval??config.compare
+    if(!id)continue
+    if(!priors.has(id))priors.set(id,await loadCatalog({approved:id,archiveDir:config.archiveDir,runs:[],qa:[]}))
+    const prior=priors.get(id)!
     const old=prior.entries.find(v=>v.id===e.id)
+    if(parent&&(old?.key!==parent.key||old.submission?.delivery!==parent.hash))throw Error('E_SCOPE 父交付不符')
     if(!old)continue
-    e.comparison={id:config.compare,key:old.key,title:old.title,siteHash:prior.siteHash,
+    e.comparison={id,key:old.key,title:old.title,siteHash:prior.siteHash,
       playerHash:old.playerHash,contentHash:old.contentHash,reviews:[]}
   }
+  if(!priors.size)return current
   if(!current.entries.some(e=>e.comparison))throw Error('E_SCOPE 对照快照未包含同 ID 关卡')
-  return {...current,diff(from:string,to:string){
+  return {...current,async verify(key:string,checkReports=false){
+    const parent=find(key).entry.submission?.handoff?.parent
+    if(parent)await priors.get(parent.approval)!.verify(parent.key)
+    await current.verify(key,checkReports)
+  },diff(from:string,to:string){
     const next=find(to)
     if(next.entry.comparison?.key!==from)throw Error('仅支持已登记的同关对照')
-    const previous=prior.find(from)
+    const previous=priors.get(next.entry.comparison.id)!.find(from)
     return diffObjects(detail(previous.revision,previous.entry),detail(next.revision,next.entry))
   }}
 }

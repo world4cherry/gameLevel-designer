@@ -3,8 +3,8 @@ import {createHash} from 'node:crypto'
 import {mkdtempSync,rmSync,readFileSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
-import {createStore} from './store'
-import type {Decision,Entry} from '../shared/types'
+import {createStore,readRecorded} from './store'
+import type {Decision,Entry,Experience,Submission} from '../shared/types'
 
 let root:string
 beforeEach(()=>{root=mkdtempSync(join(tmpdir(),'r09-store-'))})
@@ -230,4 +230,83 @@ it('never acknowledges a failed write and permits a retry after storage recovery
   rmSync(lock)
   await s.decide(d)
   expect(s.exportRecords(d.key).record.requestId).toBe(d.requestId)
+})
+
+function approved(e:Entry,id:string,parent:NonNullable<Submission['handoff']>['parent']=null):Entry{
+  const proof='author-'+e.key
+  const submission:Submission={id,dataRef:'H10-'+id,defaultKey:e.key,source:'base',range:'range',matrix:'matrix',
+    delivery:'delivery-'+e.key,observe:'observe',runs:[report],authors:[{...report,proof}],
+    handoff:{proof,parent,changes:'调整提示',attempt:'check',taskHash:'task',proposalHash:'proposal'}}
+  return {...e,group:'current',submission,selfchecks:[{...report,proof}]}
+}
+const openApproved=(entry:Entry)=>setup({entries:[entry]})
+it('links the exact hidden parent event, rejecting lookalike returns and request reuse',async()=>{
+  const old=approved(history,'old')
+  const first=openApproved(old)
+  const back={...sign(first,history.key),...rejection,requestId:'back'}
+  for(const requestId of ['_x','x'.repeat(97)])
+    await expect(first.decide({...back,requestId})).rejects.toThrow('退回事件编号')
+  await first.decide(back)
+  const other=openApproved({...old,author:[{...report,reportHash:'new-report'}]})
+  const later={...sign(other,history.key),...rejection,requestId:'other',comment:'不同批次的意见'}
+  await other.decide(later)
+  const parent={approval:'old',key:history.key,hash:old.submission!.delivery!,batch:back.batch,event:back.requestId,instruction:'公开意见'}
+  const child=(p:typeof parent)=>openApproved({...approved(current,'new',p),
+    comparison:{key:history.key,title:'原版',id:'old',playerHash:history.playerHash,contentHash:history.contentHash,
+      siteHash:'site',reviews:[]}})
+  for(const change of [{approval:'another'},{key:'L01@2'},{hash:'other'},{batch:later.batch},{event:later.requestId}]){
+    const wrong=child({...parent,...change})
+    expect(wrong.item(current.key).comparison?.reviews).toEqual([])
+    await expect(wrong.decide(sign(wrong))).rejects.toThrow()
+  }
+  const s=child(parent),d=sign(s)
+  expect(s.state().entries).toHaveLength(1)
+  expect(s.item(current.key).comparison?.reviews).toMatchObject([{batch:back.batch,requestId:back.requestId}])
+  expect(s.exportRecords(history.key,back.batch).record).toEqual(readRecorded(root,'演练',back.batch))
+  expect(()=>s.exportRecords(history.key,later.batch)).toThrow()
+  expect(()=>readRecorded(root,'正式',back.batch)).toThrow()
+  expect(()=>readRecorded(root,'演练','../'+back.batch)).toThrow()
+  await expect(s.decide({...d,requestId:back.requestId})).rejects.toThrow('请求编号')
+  await s.decide(d)
+  await s.decide(d)
+  expect(readRecorded(root,'演练',d.batch)).toMatchObject({previous:back.batch,submission:{handoff:{parent}},
+    roles:{selfcheck:'通过',integration:'通过',independent:'通过'}})
+  expect(readRecorded(root,'演练',back.batch)).toMatchObject({action:'退回',comment:back.comment})
+})
+
+it('reuses the approved batch across X-Y-X while invalidating the old writer during verification',async()=>{
+  const x=approved(current,'x'),y=approved(current,'y')
+  const first=setup({entries:[x],verify:async()=>{openApproved(y);openApproved(x)}})
+  const d=sign(first)
+  await expect(first.decide(d)).rejects.toThrow()
+  const fresh=openApproved(x)
+  expect(fresh.item(current.key)).toMatchObject({batch:d.batch,proof:d.proof,status:'待验收',reviews:[]})
+  await expect(fresh.decide({...d,expectedSeq:1})).rejects.toThrow()
+  await fresh.decide(d)
+  const other=openApproved(y)
+  expect(other.item(current.key)).toMatchObject({status:'待验收',reviews:[],archived:[{batch:d.batch}]})
+  expect(openApproved(x).item(current.key)).toMatchObject({status:'已签收',batch:d.batch})
+})
+
+it('blocks H10 without author evidence even with green integration and independent results',async()=>{
+  const x=approved(current,'x')
+  expect(()=>setup({mode:'正式',entries:[x]})).toThrow('仅供演练')
+  for(const e of [{...x,submission:{...x.submission!,handoff:undefined}},{...x,selfchecks:[]},
+    {...x,selfchecks:[{...report,proof:'other'}]},{...x,selfchecks:[{...x.selfchecks![0],actual:1}]}]){
+    const s=openApproved(e)
+    expect(s.item(current.key).blockers.join()).toContain('作者')
+    await expect(s.decide(sign(s))).rejects.toThrow()
+  }
+})
+
+it('keeps manual observations versioned, distinguishing zero from unknown',async()=>{
+  const s=setup(),d=sign(s)
+  const experience:Experience={key:d.key,source:'负责人手记',device:null,operations:2,attempts:1,undo:0,reset:null,
+    seconds:12.5,opinions:{理解目标:'明白',操作:null,挑战:null,公平:null,反馈:null,错误恢复:null,美术:null,完成体验:null}}
+  for(const change of [{key:'other'},{undo:-1},{operations:1.5},{seconds:Infinity},{opinions:{}},
+    {source:'估算'},{device:'a'.repeat(201)},{opinions:{...experience.opinions,美术:' '.repeat(4)}}])
+    await expect(s.decide({...d,experience:{...experience,...change} as Experience})).rejects.toThrow('手记')
+  await s.decide({...d,experience})
+  expect(readRecorded(root,'演练',d.batch).experience).toEqual(experience)
+  await expect(s.decide({...d,experience:{...experience,seconds:11}})).rejects.toThrow('重复请求')
 })
