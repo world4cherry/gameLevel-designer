@@ -1,6 +1,8 @@
 # gameLevel-designer · AI 互动游戏工坊
 
-**当前进度 · 任务计划修订 20**　4.1–4.6 已推送至 `c0a0898`。4.7 仅做既有样例的隔离工程演练，本轮改动待负责人确认。[正式版复评](reports/r11-clean-c0a0898.md) · [4.7 前次验收](reports/r11-stage47.md) · [L03 派发专项](reports/r11-l03-dispatch.md) · [拟提交清单](reports/r11-stage47-commits.md)。第五批、M0 收尾、C03、P01 冻结与新关制作暂缓。
+修订 21 · 2026-12-21 · 第四批已推送至 `c87a65f`。第五批仅提案，待负责人确认后启动。M0 收尾、C03、P01 冻结及新关制作暂缓。
+
+[正式版复测](reports/r11-clean-c87a65f.md) · [第四批复审](reports/r11-stage4-review.md) · [第五批需求与验收](19-第五批AI无答案独立制关验证需求与验收.md) · [分工与排期](20-第五批AI无答案独立制关验证工作计划.md)
 
 [第四批验收报告](reports/r11-stage44.md) · [证据索引](reports/r11-stage44.json) · [审批与恢复](workshop/tools/HANDOFF-APPROVAL.md) · [拟提交清单](reports/r11-stage44-commits.md)
 
