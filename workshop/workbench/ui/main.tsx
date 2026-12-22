@@ -1,3 +1,4 @@
+import {BatchDesk} from './batch'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -320,4 +321,4 @@ function Workspace({state,update,first}:{state:State,update:(state:State)=>void,
   </div>
 }
 
-createRoot(document.getElementById('root')!).render(location.hash==='#art-review'?<ArtDesk/>:<App/>)
+createRoot(document.getElementById('root')!).render(location.hash==='#batch-review'?<BatchDesk/>:location.hash==='#art-review'?<ArtDesk/>:<App/>)
