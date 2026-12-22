@@ -30,7 +30,39 @@ for(const [id,revision] of [['lab',1],['gallery',1]]){
   const page=await browser.newPage({viewport:{width:960,height:820}})
   page.setDefaultTimeout(14000)
   page.on('pageerror',e=>run.errors.push(String(e)))
-  page.on('request',r=>{ run.requests++; if(!/^http:\/\/127\.0\.0\.1:|^file:/.test(r.url()))run.errors.push('foreign URL '+r.url()) })
+  // GLB textures use browser-owned Blob URLs. Bind them to the actual
+  // preview/site origin, or to the specific exported offline document.
+  const origins=new Set()
+  const allowLocal=url=>{
+    const u=new URL(url)
+    assert.equal(u.protocol,'http:')
+    assert.equal(u.hostname,'127.0.0.1')
+    origins.add(u.origin)
+  }
+  allowLocal(p.url)
+  allowLocal(p.gameUrl)
+  let file
+  function allowed(url,parent){
+    const u=new URL(url)
+    if(u.protocol==='blob:'){
+      if(!/^blob:(?:null|http:\/\/127\.0\.0\.1:\d+)\/[a-f0-9-]{36}$/.test(url)||!parent)return false
+      const owner=new URL(parent)
+      return u.origin==='null'?owner.protocol==='file:'&&owner.pathname===file:
+        origins.has(u.origin)&&owner.origin===u.origin
+    }
+    return u.protocol==='file:'?u.host===''&&u.pathname===file:
+      u.protocol==='http:'&&origins.has(u.origin)
+  }
+  assert(!allowed('https://example.org/',p.url))
+  assert(!allowed('blob:null/00000000-0000-0000-0000-000000000000',p.url))
+  assert(!allowed('blob:'+new URL(p.url).origin+'/00000000-0000-0000-0000-000000000000','https://example.org/'))
+  run.localBlobs=0
+  page.on('request',r=>{
+    run.requests++
+    const url=r.url(),blob=url.startsWith('blob:')
+    if(!allowed(url,blob?r.frame().url():undefined))run.errors.push('foreign URL '+url)
+    else if(blob)run.localBlobs++
+  })
   page.on('response',r=>{ if(!r.ok())run.errors.push(r.status()+' '+r.url()) })
   const ready=async frame=>{
     await frame.locator('canvas[data-ready]').waitFor()
@@ -109,6 +141,7 @@ for(const [id,revision] of [['lab',1],['gallery',1]]){
     await ready(page)
     await win('preview')
     const offline=pathToFileURL(game.html).href
+    file=new URL(offline).pathname
     await page.goto(offline)
     const title=await ready(page)
     await win('offline')
@@ -121,6 +154,7 @@ for(const [id,revision] of [['lab',1],['gallery',1]]){
     server=spawn(process.execPath,[game.start],{stdio:['ignore','pipe','inherit']})
     const [port]=await once(server.stdout,'data')
     const site=port.toString().trim()
+    allowLocal(site)
     await scope(site)
     await page.goto(site)
     assert.equal(await ready(page),text)

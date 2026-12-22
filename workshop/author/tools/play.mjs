@@ -6,7 +6,10 @@ import {fileURLToPath} from 'node:url'
 import {serve} from './site.mjs'
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex')
-const parse = bytes => JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, ''))
+// Derived JSON writes -0 as 0. Normalize decoded values only, matching
+// production's layout comparison. The original buffers remain hash-bound.
+const parse = bytes => JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, ''),
+  (_,value)=>Object.is(value,-0)?0:value)
 const exists = path => lstatSync(path, {throwIfNoEntry:false})
 function regular(path) {
   const file = exists(path)

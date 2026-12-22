@@ -93,6 +93,15 @@ function checkCover(b:Buffer){
   if(!image)invalid()
 }
 
+// JSON.stringify serializes negative zero as zero. Keep the original bytes
+// for hashing and compare only the decoded layout coordinates semantically.
+function layoutValues(value:any):any{
+  if(Object.is(value,-0))return 0
+  if(Array.isArray(value))return value.map(layoutValues)
+  if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,layoutValues(v)]))
+  return value
+}
+
 function snapshot(dir:string,options?:Verification){
   const s=stat(dir)
   if(!s)fail('E_MISSING','dir',dir)
@@ -140,7 +149,7 @@ function snapshot(dir:string,options?:Verification){
     const art=json('art.json')
     check('art.json',()=>validateArt(art,level))
     const {assets,...layout}=art
-    if(!isDeepStrictEqual(json('layout.json'),layout))fail('E_REF','layout.json','differs from art.json')
+    if(!isDeepStrictEqual(layoutValues(json('layout.json')),layoutValues(layout)))fail('E_REF','layout.json','differs from art.json')
     parts=art.models?.reduce((n:number,m:{parts:unknown[]})=>n+m.parts.length,0)??0
     if(assets.length){
       checkLocation(dir,level,true)

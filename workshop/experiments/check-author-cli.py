@@ -31,6 +31,7 @@ def run(key):
  id,rev=key.split('@')
  work=out/'projects'/id
  src=source/'production'/'levels'/id/rev
+ payload_y=next(o['size'][1]/2 for o in read(src/'level.json')['objects'] if o['id']=='payload') if id=='gallery' else None
  first=call('create',id,'42')
  dst=out/first['path']
  if rev!='1':
@@ -43,7 +44,7 @@ def run(key):
    for steps in [d.get('steps',[]),*[c['steps'] for c in d.get('cases',[])]]:
     for step in steps:
      if 'x' in step:
-      step['world']=[(step.pop('x')-195)*9.5/390,0.6 if id=='lab' else 0.575,0]
+      step['world']=[(step.pop('x')-195)*9.5/390,0.6 if id=='lab' else payload_y,0]
       del step['y']
   write(dst/f,d)
  if id=='lab':

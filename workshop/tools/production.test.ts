@@ -195,6 +195,20 @@ it('E03 reports a missing or altered proof, altered catalogue and missing delive
   cpSync(gallery,dir,{recursive:true})
   expect(()=>verifyDelivery(dir,{draft:true})).toThrow(/E_MISSING.*\.glb/)
 })
+it('E03 accepts signed zero after JSON roundtrip but rejects a nonzero shift',async()=>{
+  const dir=join(tmp.path,'levels/gallery/1')
+  await run('init','--from',gallery,'--out',dir)
+  const file=join(dir,'layout.json'),layout=read(file),art=read(join(dir,'art.json'))
+  art.placements[0].position[1]=0
+  save(join(dir,'art.json'),art)
+  layout.placements[0].position[1]='signed-zero'
+  const input=JSON.stringify(layout)
+  writeFileSync(file,input.replace('"signed-zero"','-0.0'))
+  expect(()=>verifyDelivery(dir,{draft:true})).not.toThrow()
+  writeFileSync(file,input.replace('"signed-zero"','-1e-9'))
+  expect(()=>verifyDelivery(dir,{draft:true})).toThrow('differs from art.json')
+})
+
 it('E03 rejects stale layouts, duplicate asset IDs and untrusted conversion metadata',async()=>{
   const dir=join(tmp.path,'levels/gallery/1')
   await run('init','--from',gallery,'--out',dir)
