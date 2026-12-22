@@ -39,7 +39,7 @@ function todo(node:Detail):string{
     case 'still': return '等待物体停稳'
     case 'allReleased': return '请松手'
     case 'countInZone': return '调整区内数量　当前 '+node.actual
-    case 'eliminated': return '调整消灭数量　当前 '+node.actual
+    case 'eliminated': return '调整点中数量　当前 '+node.actual
     case 'stack': return '请叠稳物体'
     case 'row': return '请排成一行'
     case 'at': case 'angle': return '请调整摆放'

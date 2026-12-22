@@ -9,7 +9,7 @@ type Input={
   rail:boolean
   collection:boolean
 }
-const labels={place:'已归位',clear:'已移开',enter:'已入区',state:'已调好',eliminate:'已消灭',mixed:'已就位',stage:''}
+const labels={place:'已归位',clear:'已移开',enter:'已入区',state:'已调好',eliminate:'已点中',mixed:'已就位',stage:''}
 
 function instruction({guide,gesture}:Input){
   if(gesture==='pending')return '继续按住拿起'

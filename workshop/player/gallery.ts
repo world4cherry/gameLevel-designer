@@ -1,3 +1,4 @@
+import {sha256 as hash} from '@noble/hashes/sha2.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
@@ -5,7 +6,7 @@ import {validateArt} from '../contracts/art'
 import type {Sim,Level} from '../engine/world'
 import './gallery.css'
 import {setup,bindView,disposeTrees} from './stage'
-import {miniature,type Model} from './miniatures'
+import {miniature,railArrows,type Model} from './miniatures'
 import {resource} from './resources'
 import './collection.css'
 const el=(s:string)=>document.querySelector<HTMLElement>(s)!
@@ -45,7 +46,7 @@ export async function gallery(sim:Sim,level:Level,canvas:HTMLCanvasElement,signa
  await Promise.all(art.assets.map(async({id,sha256,bytes}:{id:string,sha256:string,bytes:number})=>{
   const resp=await resource('/models/'+sha256+'.glb',signal);if(!resp.ok)throw Error('模型不可用 '+id)
   const b=await resp.arrayBuffer()
-  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b))).map(v=>v.toString(16).padStart(2,'0')).join('')
+  const digest=Array.from(crypto.subtle?new Uint8Array(await crypto.subtle.digest('SHA-256',b)):hash(new Uint8Array(b))).map(v=>v.toString(16).padStart(2,'0')).join('')
   if(b.byteLength!==bytes||digest!==sha256)throw Error('模型校验失败 '+id)
   signal.throwIfAborted()
   const model=(await loader.parseAsync(b,'')).scene
@@ -82,6 +83,12 @@ export async function gallery(sim:Sim,level:Level,canvas:HTMLCanvasElement,signa
    }
   })
   const parent=p.bind?bodies[sim.items.findIndex(o=>o.s.id===p.bind)]:scene;parent.add(holder);visuals.push(holder)
+ }
+ // Keep the movement direction in the collider frame. The arrows follow
+ // the visual top and never replace the actual GLB as a grab surface.
+ for(const [i,{s,size}] of sim.items.entries()){
+  if(!s.behaviors?.some(b=>b.type==='drag'&&b.rail))continue
+  bodies[i].add(railArrows(bodies[i],size,!!s.physics.translations?.[2]))
  }
  const board=new T.Mesh(new RoundedBoxGeometry(8,.36,7,3,.16),new T.MeshStandardMaterial({color:palette.base,roughness:.85}));board.position.y=-.195;board.receiveShadow=true
  if(!art.models&&!sim.items.some((o,i)=>o.s.physics.type==='fixed'&&bodies[i].children.length)){

@@ -132,7 +132,7 @@ it('only credits tagged eliminations and rejects a disabled live target',()=>{
   const {sim,read}=start([clickable('a',-1),clickable('b',1)],{type:'eliminated',tag:'b',op:'==',value:1})
   expect(sim.click(sim.items[0])).toBe(true)
   expect(sim.click(sim.items[0])).toBe(false)
-  expect(read().hint).toBe('已消灭　0 / 1')
+  expect(read().hint).toBe('已点中　0 / 1')
   sim.items[1].body.setEnabled(false)
   sim.step()
   expect(read().progress).toBeNull()
@@ -144,7 +144,7 @@ it('only credits tagged eliminations and rejects a disabled live target',()=>{
   expect(read().hint).toContain('1 / 1')
   expect(sim.hold.events).toBe(0)
   sim.step()
-  expect(read().hint).toBe('已消灭　1 / 1')
+  expect(read().hint).toBe('已点中　1 / 1')
   expect(sim.hold.events).toBe(1)
 })
 

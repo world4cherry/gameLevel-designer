@@ -6,6 +6,7 @@
 |---|---|---|
 | three，含 GLTFLoader、RoundedBoxGeometry、BufferGeometryUtils | 0.187.0 | [MIT](three.txt) |
 | @dimforge/rapier3d-compat | 0.21.0 | [Apache-2.0](rapier3d-compat.txt) |
+| @noble/hashes | 2.0.1 | [MIT](noble-hashes.txt) |
 | ajv | 8.20.0 | [MIT](ajv.txt) |
 | fast-deep-equal | 3.1.3 | [MIT](fast-deep-equal.txt) |
 | fast-uri | 3.1.9 | [BSD-3-Clause](fast-uri.txt) |

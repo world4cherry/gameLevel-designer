@@ -144,6 +144,7 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
                          shadows:T.Object3D[]=[]) {
   const {gl,camera,scene}=stage
   const ray=new T.Raycaster()
+  const viewPoint=new T.Vector3()
   const moving:T.Object3D[]=[]
   scene.traverse(node=>{if(node.userData.flutter)moving.push(node)})
   const roots=new Map<T.Object3D,Item>(bodies.map((b,i)=>[b,sim.items[i]]))
@@ -177,6 +178,16 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
     let first:Item|undefined
     // A visible foreground decoration blocks selection. Hidden/dead items do not.
     for(const hit of ray.intersectObjects(visuals,true)){
+      // Raycaster distances are along the ray. Camera clipping uses view
+      // depth, which differs at the edges of a perspective projection.
+      const depth=-viewPoint.copy(hit.point).applyMatrix4(camera.matrixWorldInverse).z
+      if(depth<camera.near||depth>camera.far)continue
+      if(hit.object instanceof T.Mesh){
+        const materials=hit.object.material
+        const material=Array.isArray(materials)?materials[hit.face?.materialIndex??0]:materials
+        // Cozy glass still blocks the ray. Only skip undrawn surfaces.
+        if(!material?.visible||material.transparent&&material.opacity===0||material.opacity<material.alphaTest)continue
+      }
       let node:T.Object3D|null=hit.object
       let selected:Item|undefined
       while(node?.visible) {

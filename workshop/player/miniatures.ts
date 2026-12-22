@@ -7,6 +7,24 @@ type Part={shape:'box'|'ball'|'cylinder'|'cone'|'capsule'|'torus'|'ring',at:XYZ,
   rotation?:XYZ,radius?:number,tube?:number,flutter?:number,color:string}
 export type Model={bind?:string,parts:Part[]}
 
+// Called before the body receives its world pose. Include the placement's
+// pivot, offset and non-uniform scale when positioning the flat markings.
+export function railArrows(body:T.Object3D,[w,,d]:XYZ,vertical:boolean){
+  const top=new T.Box3().setFromObject(body,true).max.y
+  const along=vertical?d:w,cross=vertical?w:d,unit=Math.min(.34,cross*.38,along*.15)
+  const arrows=new T.Group()
+  const geometry=new T.PlaneGeometry(unit*.84,unit*.25).rotateX(-Math.PI/2)
+  const material=new T.MeshBasicMaterial({color:0xfffbe1})
+  for(const dir of [-1,1])for(const side of [-1,1]){
+    const a=new T.Mesh(geometry,material)
+    a.position.set(side*unit*.3,top+.008,dir*(along/2-unit))
+    a.rotation.y=dir*side*.66
+    arrows.add(a)
+  }
+  if(!vertical)arrows.rotation.y=Math.PI/2
+  return arrows
+}
+
 function solid(p:Part){
   const [w,h,d]=p.size
   switch(p.shape){

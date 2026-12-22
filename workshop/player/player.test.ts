@@ -1,5 +1,6 @@
 import {afterEach,expect,it,vi} from 'vitest'
-import {Box3,BoxGeometry,Group,Mesh,MeshStandardMaterial,OrthographicCamera,Ray,Scene,Texture,Vector3} from 'three'
+import {Box3,BoxGeometry,Group,Mesh,MeshStandardMaterial,OrthographicCamera,PerspectiveCamera,Ray,Scene,Texture,Vector3} from 'three'
+import {railArrows} from './miniatures'
 import {PlayClock} from './clock'
 import {bindView,checkPassage,disposeTrees,lerpPosition} from './stage'
 import {controls} from './input'
@@ -90,6 +91,72 @@ it('respects occluding decorations and ignores a hidden parent while ray picking
   expect(ui.pick(center)).toBe(item)
   body.visible=false
   expect(ui.pick(center)).toBeUndefined()
+  disposeTrees([scene])
+})
+
+it('keeps visible glass in front, excluding hidden materials, fully transparent faces and clipped geometry',()=>{
+  vi.stubGlobal('innerWidth',400)
+  vi.stubGlobal('innerHeight',400)
+  const camera=new PerspectiveCamera(90,1,1,10)
+  camera.updateMatrixWorld()
+  const scene=new Scene()
+  // At this oblique angle the ray travels farther than camera.far to
+  // reach the target. Its view depth is still inside the frustum.
+  const body=new Mesh(new BoxGeometry(24,1,1),new MeshStandardMaterial())
+  body.position.z=-9.5
+  const cover=new Mesh(new BoxGeometry(8,1,.2),new MeshStandardMaterial({transparent:true,opacity:.18}))
+  cover.position.z=-2
+  scene.add(body,cover)
+  scene.updateMatrixWorld()
+  const item={s:{id:'behind'}}
+  const ui=bindView({camera,scene} as Parameters<typeof bindView>[0],
+    {items:[item]} as Parameters<typeof bindView>[1],[body],[cover,body])
+  const point={clientX:350,clientY:200}
+  expect(ui.pick(point)).toBeUndefined()
+  cover.material.visible=false
+  expect(ui.pick(point)).toBe(item)
+  cover.material.visible=true
+  cover.material.opacity=0
+  expect(ui.pick(point)).toBe(item)
+  cover.material.opacity=.18
+  cover.position.z=-.8
+  scene.updateMatrixWorld()
+  expect(ui.pick(point)).toBe(item)
+  body.position.z=-11
+  scene.updateMatrixWorld()
+  expect(ui.pick(point)).toBeUndefined()
+  disposeTrees([scene])
+})
+
+it.each([true,false])('anchors rail marks to the scaled visual while picking the underlying surface, vertical=%s',vertical=>{
+  vi.stubGlobal('innerWidth',400)
+  vi.stubGlobal('innerHeight',400)
+  const camera=new OrthographicCamera(-2,2,2,-2,.1,30)
+  camera.position.set(0,8,2)
+  camera.lookAt(0,0,0)
+  camera.updateMatrixWorld()
+  const block=new Mesh(new BoxGeometry(1,1,1),new MeshStandardMaterial())
+  block.position.y=-.055
+  block.scale.set(1,.37,2.375)
+  if(!vertical)block.rotation.y=Math.PI/2
+  const body=new Group().add(block)
+  const marks=railArrows(body,vertical?[1,.37,2.375]:[2.375,.37,1],vertical)
+  body.add(marks)
+  const scene=new Scene().add(body)
+  scene.updateMatrixWorld()
+  const item={s:{id:'plank'}}
+  const ui=bindView({camera,scene} as Parameters<typeof bindView>[0],
+    {items:[item]} as Parameters<typeof bindView>[1],[body],[block])
+  expect(marks.children).toHaveLength(4)
+  for(const mark of marks.children){
+    const p=mark.getWorldPosition(new Vector3())
+    expect(p.y).toBeCloseTo(.13+.008,6)
+    expect(Math.abs(vertical?p.z:p.x)).toBeGreaterThan(.8)
+    p.project(camera)
+    const hit=new Vector3()
+    expect(ui.pick({clientX:200*(1+p.x),clientY:200*(1-p.y)},hit)).toBe(item)
+    expect(hit.y).toBeCloseTo(.13,6)
+  }
   disposeTrees([scene])
 })
 
@@ -187,6 +254,18 @@ it('rejects releases when the pressed object moved away or became occluded',()=>
   ui.pick=()=>({...item,s:{...item.s,id:'foreground'}})
   pointer('pointerup')
   expect(sim.click).not.toHaveBeenCalled()
+  controller.abort()
+})
+
+it('rejects a captured click released past the canvas edge even over the same projected surface',()=>{
+  const {sim,pointer,controller,canvas}=fixture(false)
+  Object.assign(canvas,{getBoundingClientRect:()=>({left:0,top:0,right:400,bottom:800,width:400,height:800})})
+  pointer('pointerdown',397)
+  pointer('pointerup',401)
+  expect(sim.click).not.toHaveBeenCalled()
+  pointer('pointerdown',397)
+  pointer('pointerup',399)
+  expect(sim.click).toHaveBeenCalledOnce()
   controller.abort()
 })
 

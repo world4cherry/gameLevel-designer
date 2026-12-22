@@ -2,6 +2,21 @@ import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import type {Sim,Level} from '../engine/world'
 import {setup,bindView} from './stage'
+import shapes from './cozy-shapes.json'
+
+// Geometry-only Cozy parts, embedded so the bare prefab preview still works offline.
+function cozy(key:keyof typeof shapes,w:number,h:number,d:number){
+ const data=shapes[key]
+ const unpack=(s:string)=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.BufferAttribute(new Float32Array(unpack(data.position)),3))
+ g.setIndex(new T.BufferAttribute(new Uint16Array(unpack(data.index)),1))
+ g.center()
+ const size=g.boundingBox!.getSize(new T.Vector3())
+ g.scale(w/size.x,h/size.y,d/size.z)
+ g.computeVertexNormals()
+ return g
+}
 export function view(sim:Sim,level:Level,canvas:HTMLCanvasElement,signal:AbortSignal){
  const stage=setup(canvas,level,signal)
  const {scene}=stage
@@ -16,28 +31,8 @@ export function view(sim:Sim,level:Level,canvas:HTMLCanvasElement,signal:AbortSi
   const book=s.prefab==='book@1'
   const cylinder=s.physics.collider?.shape==='cylinder'
   const body=mesh(cylinder?new T.CylinderGeometry(w/2,w/2,h,24):
-    radius?new T.IcosahedronGeometry(radius,2):box(w,h,d,book ? .022 : .19),s.color??(base?'#ffefc6':'#ff784e'))
-  if(book){
-   const page=mesh(box(w*.97,h*.7,d*.94,.01),'#fff3ce',body)
-   page.position.x=w*.03
-   mesh(box(w*.5,h*.02,d*.12,.003),'#f5d693',body).position.set(0,h*.5,-d*.21)
-  }else if(base){
-   mesh(box(w+.05,.36,d+.05,.15),'#267979',body).position.y=-h/2-.1
-   for(const i of [-1,1])for(const j of [-1,1]){
-    const peg=mesh(new T.CylinderGeometry(.086,.086,.04,8),'#bf935c',body);peg.position.set(i*(w/2-.38),h/2,j*(d/2-.38))
-   }
-  }else{
-   const outline=new T.Mesh(body.geometry,new T.MeshBasicMaterial({color:0x783b32,side:T.BackSide}));outline.scale.setScalar(1.036);body.add(outline)
-   if(radius && !level.scene.title && !level.scene.task){
-    // Tiny face mounted on the visible hemisphere.
-    const face=new T.Group();face.rotation.x=-.915;body.add(face)
-    for(const sign of [-1,1]){
-     const eye=mesh(new T.SphereGeometry(radius*.085,8,6),'#472332',face);eye.scale.y=1.42;eye.position.set(sign*.29*radius,.06*radius,.95*radius)
-    }
-    const smile=mesh(new T.TorusGeometry(.14*radius,.033*radius,5,12,Math.PI),'#472332',face);smile.rotation.z=Math.PI;smile.position.set(0,-radius*.08,radius*.99)
-    const glint=mesh(new T.SphereGeometry(.11*radius,8,5),'#fff4c4',face);glint.position.set(-radius*.4,radius*.51,radius*.76)
-   }
-  }
+    cozy(radius?'sphere':base?'tile':book?'book':'block',w,h,d),s.color??(base?'#ffefc6':'#ff784e'))
+  if(book)mesh(cozy('pages',w*.976,h*.84,d*.974),'#fff3ce',body)
   const shadow=new T.Mesh(new T.CircleGeometry(w*.55,32),new T.MeshBasicMaterial({color:0x5e3931,transparent:true,opacity:base?0:.22,depthWrite:false}));shadow.rotation.x=-Math.PI/2;scene.add(shadow)
   return {body,shadow}
  })

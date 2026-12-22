@@ -7,7 +7,7 @@
     "release:author": "node tools/release-author.mjs",
     "workshop": "tsx tools/workshop.ts",
     "operator-kit": "node tools/operator-kit.mjs",
-    "test": "vitest run",
+    "test": "vitest run --exclude **/.cache/**",
     "test:browser": "node tools/basics.mjs",
     "build": "vite build && vite build --mode observe --outDir dist-test",
     "check": "tsc --noEmit",
@@ -24,6 +24,7 @@
   "type": "module",
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",
+    "@noble/hashes": "2.0.1",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "ajv": "8.20.0",

@@ -330,7 +330,11 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
       effects.play('drop')
       if(item.locked) effects.burst(e.clientX,e.clientY)
     }else if(item.click&&Math.hypot(x-e.clientX,y-e.clientY)<=10){
-      if(ui.pick(e)!==item){
+      // Pointer capture can deliver a release just outside the canvas.
+      // A projected triangle beyond the visible edge is not a tap target.
+      const rect=canvas.getBoundingClientRect?.()
+      const outside=rect&&(e.clientX<rect.left||e.clientX>=rect.right||e.clientY<rect.top||e.clientY>=rect.bottom)
+      if(outside||ui.pick(e)!==item){
         if(item.alive&&item.wander&&item.click.action==='eliminate')missUntil=performance.now()+800
       }else if(sim.click(item)){
         effects.play('hit')
