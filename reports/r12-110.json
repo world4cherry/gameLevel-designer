@@ -1,0 +1,1228 @@
+{
+  "build": {
+    "schemaVersion": 1,
+    "version": "1.1.0-rc.1",
+    "state": "engineering-candidate",
+    "origin": {
+      "branch": "main",
+      "commit": "919964f3817361acdcc29d435f33950630e69e41",
+      "dirty": true,
+      "inputs": "1f12d894bffda37d82595abcd5168e8bdb15b08b8542f0e54166bb4a541c0b0e",
+      "lock": "74bc04b895e0b3f9360680c17685c97a4ccd8b5d6985dc93d829cb305443a197"
+    },
+    "node": "v24.16.0",
+    "npm": "npm/11.13.0 node/v24.16.0 win32 x64 workspaces/false",
+    "platform": "win32",
+    "arch": "x64",
+    "zlib": "1.3.1-e00f703",
+    "sha256": "9ddea98e01836e4f9183a85b54f02ac7288d05b42f08b434772de68962371fd9",
+    "bytes": 20674720,
+    "files": 997,
+    "players": {
+      "release": "eb5955c51acb5c30f5bf6f5674a72d95f6122dcd46dc96d620d833f5ce97b885",
+      "observe": "19dbcf79c3f09467d26524430697476ef144e0d037711d679add31de7e25b181"
+    },
+    "audit": {
+      "assets": 739,
+      "models": 739,
+      "bytes": 27802192
+    },
+    "protocols": "544225fc3a5b4de0bb92d5da118f4e68b3b2fb9a50aeb74b4926cc8d73a7ee49",
+    "authorLock": "e76d38828a52f7e0762237067a73b66311254306cf4eec5092ccac246b1fa908",
+    "pins": "c7e4cbf6816f6ed614480e26761211f283091b623af9a9c5c049b3afea78d904",
+    "contents": "6f5f505a47d1866e5c7098ececfb48adace8708619cb010e32c1db99c0b036e3"
+  },
+  "overlays": {
+    "workshop/author/AGENTS.md.template": "f6da5e4ad5d5467d379e31272244b22fa9af6aeed0cc278ede4fa86626eccf01",
+    "workshop/author/README.md": "229242ba1d8553a128c1b22cf3adaf3d86d9cf03df502cf032c9de1759688c02",
+    "workshop/author/docs/EXPORT.md": "cc02d31652544a2be37919d68472783dd14e43f2b02e23790aa1e0759bc654f4",
+    "workshop/author/docs/INTERACTION.md": "ae8bd2261cbbe9e963833dd1ae67d309b9ab48f1f8eff09697a9bb0e57cb26a4",
+    "workshop/author/docs/QUICKSTART.md": "e46a8a4a3b392364e945c9cffb4a11d1ba50e148e2aa133396b3dc4cf064b117",
+    "workshop/author/tests/author.test.mjs.template": "3d822a466ac3e51eebc7d4c6d6ed2fda122ecad9676932dc35a65354d6fa3817",
+    "workshop/author/tools/level.mjs": "dd2399e5c954093450cf1a070bd9225bbbd31189b7f76776616f1adaf3daa899",
+    "workshop/author/tools/pack.mjs": "de488d84f513285cf90b06e5d4f1c625f4c1f3acad8a27245beb23ff6ce02cf0",
+    "workshop/engine/world.ts": "4cc8c268a7ea6e08b3f79264d6a5abe767a3ef33a1a4ff6febbf629edae20d6d",
+    "workshop/player/debug-view.ts": "67ec2901d2f7802c2eef7972e81e139cd09b33e0b627db4165fc21abf3019a4e",
+    "workshop/player/gallery.ts": "aec5cdc81887ee5a2f3c11ce5149df1dc1349288cbbaa5048fc90c6d4790b773",
+    "workshop/player/input.ts": "b79fc6fb39ff97901824c70a8d9ec5a7df5def3d721b59656a6beece6ca0d97d",
+    "workshop/player/main.ts": "1099cef6c1cd7a65418f373d3bb4aa52b5243a6a9f9bfe98e93295e535b6e1d9",
+    "workshop/player/stage.ts": "fb3ef23fb2e06ae24c53423507c5ba269b38f1ab9d570ee57d8468e9f20bd164",
+    "workshop/tools/author-diagnosis.ts": "f4c38d86989356a131853bd01342072b29b7fc77934f8d858ecddb3361280e00",
+    "workshop/tools/author-kit.ts": "ba3bcb4a50f078675871261b98be62f26cedc61f7f69ccd5c273ff292ed208d3",
+    "workshop/tools/kit-inspection.ts": "192f61c296b5a0fe96f68f19bd20c9674ef6f6f0e9c7a2bc5de20733fa796544",
+    "workshop/tools/layout-assist.test.ts": "0cdee278cb15c30960aca02ca501e78f6670900625328f2eb3fcffc9fbb96efb",
+    "workshop/tools/layout-assist.ts": "e9d3f28f0bac60d3d485b0edd62504b5f006bfd93e1f742211b2936b7204a620",
+    "workshop/tools/layout-geometry.ts": "0df75f6b40e109638833dd3985d3778b50e4daa6479ada1ebeae92fb83d391c0",
+    "workshop/tools/release-catalog.mjs": "3706a72174165de38d9b093648668e993d5de69dddac8e9b1c76d422e64fb89f",
+    "workshop/tools/replay-browser.test.ts": "67359ec8ce3e64f1ce8eecd42f4971eaf0a95c7bb8810ed9029cc516bf7c6562",
+    "workshop/tools/replay-browser.ts": "a3f6b3a3318a3f2b2f4d8397143e9dc1dbd89249ba0260a155d0c4f5b1a77f3d",
+    "workshop/tools/replay.ts": "18483b291182a95b4126b4bb68e9cf8937fc5e1f32824d714dc4228ea00ba08b",
+    "workshop/workbench/server.ts": "058c91ff8bfc9096dfbb9b1a9ed5dc1bf64e7008c5a3d1a4beaa3af1d10cfe11",
+    "workshop/workbench/start.ts": "5eeab2867efb92f722ae77da5be0b50fa59b8452dbd5b00b8d79caa0d1c24c89",
+    "workshop/workbench/ui/main.tsx": "19c468142497c04223c0dd91436244219e0eeeeb4d21a4aab0082377cfa7a5eb",
+    "workshop/R12-110.md": "62539654c147248c0744405f7324370028302e61d04b574f2305c74b810d8c99",
+    "workshop/author/docs/VISUAL-QUALITY.md": "cfc496936ad72ee13789a76803e1c0d48426e6ca517bac7dd6083586caad3d16",
+    "workshop/experiments/check-author-110.mjs": "6e9e1da289080e848ea160b4016a4d5a02bf0b4203620fc499c2757fc5457ebb",
+    "workshop/player/camera-projection.ts": "a2f8286890b238df6eeebacf5797d9b53ff239b47de9d85632b87e11fa471bb4",
+    "workshop/player/visual-session.ts": "5c173621b913e8335f95b5e3b8167b537f386693ff923e1cf2765c528515a37e",
+    "workshop/tools/author-quality.ts": "a3b2b5e0bd2934261f0b69c42c6113d3a5dfe5cd0fbd4ee9a57ba4d96aa54e16",
+    "workshop/tools/input-diagnosis.test.ts": "cda99831d09beb390237feb6a1736cd24aebcb070fd67ab051c66867754df2ea",
+    "workshop/tools/input-diagnosis.ts": "e71428bb2c28948de1d2c791962a4aa47323867b2eb76f04059ab748455c8c33",
+    "workshop/tools/visual-picks.ts": "668569bd9d5f02e6c6dbc4bb7c78ac47b5d3e511e3736ce1c80ac59bf51197f0",
+    "workshop/tools/visual-quality-geometry.ts": "8b7d08ca5e0cc304340c6e9920eab12806f356b898a925178aaa4ad325914fb8",
+    "workshop/tools/visual-quality-plan.ts": "b53e8d75b0e63c5d8bcf078d9c5ef9423e5b6ae280761cd05c898c7c6748fb07",
+    "workshop/tools/visual-quality.test.ts": "b10c945221db6534d832d48a945ba529c16d51462c7e25029b2518a0f68609df",
+    "workshop/tools/visual-quality.ts": "a50257d1f602d645f7d15c218c02e3189f7da4ad252c2352f2126e9f10a9884d",
+    "workshop/tools/visual-views-audit.ts": "16f5620a6077cca66d8ea72a92647c26ca6aae330074c4dc85096fe0f50b4e99",
+    "workshop/tools/visual-views-probe.ts": "0ec2d46353369adc8f64fdff164be753f0411c1e8763c874f274e2592ddae8b6",
+    "workshop/tools/visual-views.test.ts": "64383c0c2fc38b5f646ce7c9ff8468e4c17f24e37e27899fd5acd9ace38e8be3",
+    "workshop/tools/visual-views.ts": "7ebb7b492ac8d952ff33c1d4670e1e1b44eb5f7c0b5df8c0729952149cd6e5bf",
+    "workshop/workbench/art/review.test.ts": "373229f168d001374a2d315a3a3b4cc32d2de3c95980bc0aa63bb5bc792e3445",
+    "workshop/workbench/art/review.ts": "c5b68f06708b5fd4bc095370c7e2e8554946f40092242caf94ad5de7484fb2c7",
+    "workshop/workbench/art/server.ts": "994cbb71b3ae1aa839d9d3cefcf84c712f3655deef035812cad202c12cee3768",
+    "workshop/workbench/ui/art.css": "fe1570b5dbdfc947485a6db143e3f7485c65ae238d23c5daa06a3c5a47a16657",
+    "workshop/workbench/ui/art.tsx": "0f1cf6a268a449fefa6de50b14307bda96c4c501c1c9d76f87bd22b404d4d326"
+  },
+  "archive": {
+    "entries": 997,
+    "contents": 996,
+    "fixed": 976,
+    "localLinks": 76,
+    "repackedEqual": true
+  },
+  "mainTests": {
+    "ordinary": {
+      "passed": 978,
+      "skipped": 6
+    },
+    "observe": {
+      "passed": 985,
+      "skipped": 0
+    }
+  },
+  "publicReplay": {
+    "approved": {
+      "suite": "suite-1797916167297-639PZx",
+      "cases": 41,
+      "stats": {
+        "rawFiles": 213,
+        "frames": 18837,
+        "draws": 20558,
+        "inputs": 2536,
+        "dispatch": 2536,
+        "settlements": 21,
+        "offset": 3
+      },
+      "hashes": {
+        "plan.json": "51834295e02f917c4c4722da0d34ac88b2c91d5f5a4c3de014ddcabff487c088",
+        "index.json": "20059b10f757504d03fd5b0c452d84494f1c9e967a4e3b271cc2e64365b83503",
+        "run.tsv": "5e4f1a595d3a689a30e61738549a4923e31c7858feb5f2670386ecc5e459aad1",
+        "report.json": "af3df6a23999c0de2a3a507d4ba46ab111859da6f3395f91c3df5b0ae90eb841",
+        "report.md": "5f0299b902f98e4c815803e294d93df3bbc8ce713ff342878c9a61e539a33567"
+      }
+    },
+    "history": {
+      "suite": "suite-1797915263552-gTjZfE",
+      "cases": 104,
+      "stats": {
+        "rawFiles": 396,
+        "frames": 33576,
+        "draws": 35211,
+        "inputs": 3389,
+        "dispatch": 3395,
+        "settlements": 24,
+        "offset": 0
+      },
+      "hashes": {
+        "plan.json": "5d530671dac86e4840e0e3603cbdd97263654dbdc8dcc16b8b44b67d141ec73b",
+        "index.json": "20d462af699822557e86b402a6c1d696a43f1f194521e81466236003cdeae758",
+        "run.tsv": "98b7dadee2bfe4a7192c0d614783875f198358a2c09a13a3cbc20e670e65ea50",
+        "report.json": "7224e0ddc3763a225126b9b7bfb1ebfd04e2285642a2d5e654e3cd2426e3da9b",
+        "report.md": "9c2b4b8b3ab9753b55af0330a9a1738c15ad8ebadfb22a8d612cd98e56fe38c8"
+      }
+    },
+    "lab": {
+      "suite": "suite-1797915968148-s1pggG",
+      "cases": 18,
+      "stats": {
+        "rawFiles": 66,
+        "frames": 3651,
+        "draws": 3719,
+        "inputs": 212,
+        "dispatch": 212,
+        "settlements": 4,
+        "offset": 0
+      },
+      "hashes": {
+        "plan.json": "dec71c3daa639dfef20d361a2e38083beafa39f8efb380789f94d4aa226e8b29",
+        "index.json": "ae70a5ab37ea5028e5d82222a5f9ab6c070c7e998f99730bb40965a0d8c19696",
+        "run.tsv": "f3715dfff936e123c4f8a51023dc9756ed68deff62f65789fd9390a820068d2e",
+        "report.json": "5a35c4dcbbea7c21cdc931288038932325c547da34b407721efa7de0baf3796a",
+        "report.md": "5b706b3f24248716c3b2a568e47bc8930acc2d8f53c07c44974390824239e099"
+      }
+    },
+    "gallery": {
+      "suite": "suite-1797916045406-VPh2nb",
+      "cases": 24,
+      "stats": {
+        "rawFiles": 162,
+        "frames": 5170,
+        "draws": 5370,
+        "inputs": 276,
+        "dispatch": 276,
+        "settlements": 12,
+        "offset": 0
+      },
+      "hashes": {
+        "plan.json": "546c9e3797c861ad9bcbe7b453eaef1c1b80ec155b55cafcb31af8a9f95cac70",
+        "index.json": "d4751b6edc914dd31541723f4ff27183f5543658e9fde790c5d1f809a32ccaeb",
+        "run.tsv": "74b291e17528ae9ed3e40962bb285e49a95ae24e12a5c3b75c9f5bb338ddef64",
+        "report.json": "cd0c201764b8911fcc286fa2dadc864c102a6f306506bc517efb2faacab84755",
+        "report.md": "e470318a0842df2aadfcd01148ca4b64dce7eaf59b84a5a7e7dec149910dd397"
+      }
+    },
+    "touch": {
+      "count": 90,
+      "stats": {
+        "frames": 6968,
+        "draws": 8129,
+        "inputs": 360,
+        "dispatch": 360,
+        "settlements": 90,
+        "offset": 45
+      },
+      "logs": "34d23bbf57bdc1a7e2961e184c6f48346bdd4ac8e9d800354cfb0936a761b179",
+      "history": [
+        {
+          "group": 1,
+          "start": "2026-12-22T13:16:56.0527137+08:00",
+          "finish": "2026-12-22T13:18:01.6103492+08:00",
+          "status": 0
+        },
+        {
+          "group": 2,
+          "start": "2026-12-22T13:18:16.6249515+08:00",
+          "finish": "2026-12-22T13:19:22.2752398+08:00",
+          "status": 0
+        },
+        {
+          "group": 3,
+          "start": "2026-12-22T13:19:37.2838399+08:00",
+          "finish": "2026-12-22T13:20:43.6188671+08:00",
+          "status": 0
+        },
+        {
+          "group": 4,
+          "start": "2026-12-22T13:20:58.6217875+08:00",
+          "finish": "2026-12-22T13:22:04.6886962+08:00",
+          "status": 0
+        },
+        {
+          "group": 5,
+          "start": "2026-12-22T13:22:19.6970274+08:00",
+          "finish": "2026-12-22T13:23:26.1028433+08:00",
+          "status": 0
+        }
+      ],
+      "preflight": [
+        {
+          "browser": "159.0.4402.72",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "inputs": 0,
+          "lag": 1.9000000059604645,
+          "interval": 17.799999982118607
+        },
+        {
+          "browser": "159.0.4402.72",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "inputs": 0,
+          "lag": 2.5999999940395355,
+          "interval": 17.700000017881393
+        },
+        {
+          "browser": "159.0.4402.72",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "inputs": 0,
+          "lag": 3.5999999940395355,
+          "interval": 17.80000001192093
+        }
+      ]
+    },
+    "publicPlan": "f300f72724a57965f0eb30e9d57ae9e31a1de90ab0bbe7116afc690353a7dc3b",
+    "script": "92b5f97f7acec122e1fb0ec89c4472c0c893439603a87d830a6ee2dc0e825d4b",
+    "seal": "0215f0cf903f1385258301c4973cdd7e1c4e666a06a577523370d38d38a853e6",
+    "approval": "444b90c06f146d44bed0b161f54208e6db7dc678f235fe0119a83090f16b5b03",
+    "distinct": 277,
+    "receiptSha256": "e8e2f9eebe523e1e7f81291c7332fe0c3ea3b291a33276435d4bba944b22efe6",
+    "summarySha256": "e3f019a720bfe0dfde40eb80373a37533e09f5843c7edf3fb3bb6757772505de",
+    "sealedBefore": [
+      "approved",
+      "touch"
+    ],
+    "privateScope": false
+  },
+  "cli": {
+    "commands": 71,
+    "expectedRejections": 15,
+    "checks": [
+      {
+        "key": "lab@1",
+        "cases": 8,
+        "effectiveKitHash": "82344297d20bc355821cac7a5b74e1f9395205be7118abdfb6ab83431d278b03",
+        "summaryHash": "cf88ea6dfc2f6143036de07366ced88a9f665981a572fbac98e3a2c25d5a073a",
+        "modes": {
+          "mouse": [
+            "idle",
+            "edge",
+            "held",
+            "solve"
+          ],
+          "touch": [
+            "idle",
+            "edge",
+            "held",
+            "solve"
+          ]
+        }
+      },
+      {
+        "key": "lab@1",
+        "cases": 8,
+        "effectiveKitHash": "82344297d20bc355821cac7a5b74e1f9395205be7118abdfb6ab83431d278b03",
+        "summaryHash": "238e49afa43dec08dbc1da0f4d6b47e71d38efddfaa973c98ebcf51ce9da6013",
+        "modes": {
+          "mouse": [
+            "idle",
+            "edge",
+            "held",
+            "solve"
+          ],
+          "touch": [
+            "idle",
+            "edge",
+            "held",
+            "solve"
+          ]
+        }
+      },
+      {
+        "key": "gallery@1",
+        "cases": 4,
+        "effectiveKitHash": "cfd64a711f7e5265f93cb879215a688e2997c8120d830cf0cd8b141fba397a62",
+        "summaryHash": "780787487b3352b5040ffd822166f6b3fbddab32c35b55adc43b13a194f421b2",
+        "modes": {
+          "mouse": [
+            "held",
+            "solve"
+          ],
+          "touch": [
+            "held",
+            "solve"
+          ]
+        }
+      },
+      {
+        "key": "L01@6",
+        "cases": 8,
+        "effectiveKitHash": "cfd64a711f7e5265f93cb879215a688e2997c8120d830cf0cd8b141fba397a62",
+        "summaryHash": "c80c7c377ae80ec57c0f3e5957cb8b8d450d8dd6f7dd1eea61879d25f0209de0",
+        "modes": {
+          "mouse": [
+            "missing-mug",
+            "misaligned-row",
+            "held-mug",
+            "solve"
+          ],
+          "touch": [
+            "missing-mug",
+            "misaligned-row",
+            "held-mug",
+            "solve"
+          ]
+        }
+      },
+      {
+        "key": "L02@6",
+        "cases": 10,
+        "effectiveKitHash": "cfd64a711f7e5265f93cb879215a688e2997c8120d830cf0cd8b141fba397a62",
+        "summaryHash": "7b81dee4504ab614c5aff1beede2c4510e44ac150affc8b0f0126d0c58a11ea1",
+        "modes": {
+          "mouse": [
+            "blocked-car",
+            "partial-clear",
+            "held-rock",
+            "return-before-clear",
+            "solve"
+          ],
+          "touch": [
+            "blocked-car",
+            "partial-clear",
+            "held-rock",
+            "return-before-clear",
+            "solve"
+          ]
+        }
+      },
+      {
+        "key": "L03@6",
+        "cases": 8,
+        "effectiveKitHash": "cfd64a711f7e5265f93cb879215a688e2997c8120d830cf0cd8b141fba397a62",
+        "summaryHash": "3c592f68e70c4840a5f373c6d929385b4eef075be26fd40e3b9500d0e336624b",
+        "modes": {
+          "mouse": [
+            "background",
+            "one-only",
+            "same-spot",
+            "solve"
+          ],
+          "touch": [
+            "background",
+            "one-only",
+            "same-spot",
+            "solve"
+          ]
+        }
+      }
+    ],
+    "exports": {
+      "lab@1": "25712a046c73dd744c2fbe745470441a3f891a98977e086b235a480b525f37c9",
+      "gallery@1": "323934a330fd75fa3b59a54f83b2245e5e19f366bfaf6d6d1c89391da5104e7a",
+      "L01@6": "9670c2b98ddc9080543f6e81d7267efac983ee837268b1d85f8d2ac777fe3e35",
+      "L02@6": "cd170c9eee943622c9cf7872b891cb070988f96e0e286a53c6fe3d955c8b4c99",
+      "L03@6": "3b5b3c37098e633536272a4bb69feb1b388149a89528be0ef53eefc67217b7c5"
+    },
+    "sourceTests": 8,
+    "archiveTests": 8,
+    "kitHash": "cfd64a711f7e5265f93cb879215a688e2997c8120d830cf0cd8b141fba397a62",
+    "captures": {
+      "lab@1": [
+        {
+          "layout-390x844.png": "fb928c280d10da51d1d0c50fcab483bb88afec06cb6b01a2f78e18813065be22",
+          "overlay-390x844.png": "22a69ed57670faaa1c9ce283fcd79e05705a390cc174e1bab485be25286d334e",
+          "layout-360x800.png": "f36926d2b5db721807605d7f298ebfddb3dcebb010e7b87c007be5de5b6c2bc9",
+          "overlay-360x800.png": "e9707c549ba08cd896e49dafcde7be52685cf8e0cde3010da50afabd706ea236",
+          "layout-430x932.png": "503c820d8463a6c72df0c65aae6794a731bad2f0da02fedfaa9fe2305256bee1",
+          "overlay-430x932.png": "5024dc0daa6990e8c9f0a0b3531d9d5fd31cffddd9d092713f8135d51b76189e",
+          "layout-1280x720.png": "8f6ddff1847410008c08d96cf6c5bf96666b52b949c6397fe6c3c272d5d64364",
+          "overlay-1280x720.png": "aa50380714ddd3ef3e995cdde5f6d1e27c8534d94effd72d1b66b0c3869180d3"
+        },
+        {
+          "layout-390x844.png": "fb928c280d10da51d1d0c50fcab483bb88afec06cb6b01a2f78e18813065be22",
+          "overlay-390x844.png": "22a69ed57670faaa1c9ce283fcd79e05705a390cc174e1bab485be25286d334e",
+          "layout-360x800.png": "f36926d2b5db721807605d7f298ebfddb3dcebb010e7b87c007be5de5b6c2bc9",
+          "overlay-360x800.png": "e9707c549ba08cd896e49dafcde7be52685cf8e0cde3010da50afabd706ea236",
+          "layout-430x932.png": "503c820d8463a6c72df0c65aae6794a731bad2f0da02fedfaa9fe2305256bee1",
+          "overlay-430x932.png": "5024dc0daa6990e8c9f0a0b3531d9d5fd31cffddd9d092713f8135d51b76189e",
+          "layout-1280x720.png": "8f6ddff1847410008c08d96cf6c5bf96666b52b949c6397fe6c3c272d5d64364",
+          "overlay-1280x720.png": "aa50380714ddd3ef3e995cdde5f6d1e27c8534d94effd72d1b66b0c3869180d3"
+        }
+      ],
+      "gallery@1": [
+        {
+          "layout-390x844.png": "5ea21283bbf89e9481d4868e07f1d21a1bb558abe4cce7c910df6da65cc31d27",
+          "overlay-390x844.png": "ceda0d8dbd9ac15ff4662d0bf05d6e475ef2f5c63d6e13f34c71f55c47aa917d",
+          "layout-360x800.png": "7d38ede2037f1ab96f9e2258479cbc7a2c36fd945b4db048211eb6397cb19146",
+          "overlay-360x800.png": "13692c1b17588640b5a5b1c1784904b6205653058821c6545bc40bb521bf2019",
+          "layout-430x932.png": "382825c08a5b587e1990a3f01778fdae6449d4c6379861c42f0269b9dd44bf19",
+          "overlay-430x932.png": "28fd39e3ef722f591af8648c143544e83a54b3cabb0951d6b438a214f994924d",
+          "layout-1280x720.png": "3c4a032422d3b98fb293f358a57c90d760ea5739653c8e80b93558e1e3148b17",
+          "overlay-1280x720.png": "7d0d9cec8d290fa74d760048b9b1eb9cda68d01db6c2faede9a6c8dec86b9fce"
+        }
+      ],
+      "L01@6": [
+        {
+          "layout-390x844.png": "e9fb935c2ec189544027e91b577d0b15fb7350883ff42e401a8f4cd88a344d5d",
+          "overlay-390x844.png": "3e95f86a00f3ca823a91e9a8433c42044100101848cd6c70058b4a2a0ac0ca9b",
+          "layout-360x800.png": "265326f79076be08c3205e512a0cd57009ec2531b25dcf245d135ac559cc21c7",
+          "overlay-360x800.png": "0f63d2daf8eb2a1fecc53d23f72715b2c2928a2d13de09a9b07f8c7125714210",
+          "layout-430x932.png": "9042fa3d13e11ef37cc27ce296d23f422148d5f92c93d6dc1a1186aef14258ba",
+          "overlay-430x932.png": "ff0c08fdb147b087602153656c2cb87ed8878540709343e12fd8be2b9e445402",
+          "layout-1280x720.png": "6bccff541155da110f349626be21844eac310c0496b5979199b8a59e151b77cf",
+          "overlay-1280x720.png": "2fb07afe7cedb50ab7ee5e2be4a110762cb4e632afa3aea142134737ea8b4209"
+        }
+      ],
+      "L02@6": [
+        {
+          "layout-390x844.png": "033067870254c248847806d3395c575d2ec40887e5f01b286a4d45b732535f98",
+          "overlay-390x844.png": "3e66a614b346f3d3d16144ddf796ee324cf2a2e25b819b0a4d57c0a819dc84b5",
+          "layout-360x800.png": "c30b03fa0d074c1907630ce1fed542b1f8668f5ae3aaf04602373f33f8c54496",
+          "overlay-360x800.png": "73c7ad8bc24dd67ac8a869fa9cb9470766271879ccb40825c5b689eab69f43e2",
+          "layout-430x932.png": "a0e46935d35ec5bb9d8e1ac3f5196c5e091739c4881a1ff5183afcf7d3e09a4a",
+          "overlay-430x932.png": "9616afd69867dc6a5e6e3989cf8fe1fcc015fe5cf326fd2c64305ce45df8ae9c",
+          "layout-1280x720.png": "bcf7b4145ffc543e3acdfc1f413e0cf655f3893815729bd15e1fc383785611f2",
+          "overlay-1280x720.png": "9ace329738bc48638fe1986d3931d99bc35ff2cdfb008da70667de56e5ffa87e"
+        }
+      ],
+      "L03@6": [
+        {
+          "layout-390x844.png": "c5ff9999f720a20d1c8f1d6d602daa1537841a6acfd4a4507df08266229e73c2",
+          "overlay-390x844.png": "150530508c828fe418d16e8ea39239ebc893da7fcb031e96eb3fa22591498de1",
+          "layout-360x800.png": "9b44a3350d70edef3c7a513fd9ddd106a7f8cddb4b55711481fc920038e29c11",
+          "overlay-360x800.png": "29d56b7c8f585ee9273da3fd096930e78961f007251d58c34fe1676f5272dd7e",
+          "layout-430x932.png": "74cabee9d28a6029e83c3aa5a42612b0a67d8959b96e12c61ad152ceb36dceb6",
+          "overlay-430x932.png": "87c5cab2de768bfe0140cf357843322c958e9b5c6d2d7c48bd8a703d66682c71",
+          "layout-1280x720.png": "82993c4af1b068b65afe2a5d29a2ffffb9ec36de023f3d2c61e0f54a9b948f90",
+          "overlay-1280x720.png": "4ad5d96d2f211df1fe0f98edff1f1c4d3d23f883cb6197b5f4f2d5ba55d05cce"
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "lab",
+      "revision": 1,
+      "requests": 51,
+      "nofiles": 20,
+      "publicBytes": 1,
+      "events": [
+        "preview",
+        "offline",
+        "site"
+      ],
+      "errors": [],
+      "sizes": [
+        "390 × 844",
+        "360 × 800",
+        "430 × 932",
+        "1280 × 720"
+      ]
+    },
+    {
+      "id": "gallery",
+      "revision": 1,
+      "requests": 147,
+      "nofiles": 20,
+      "publicBytes": 9,
+      "events": [
+        "preview",
+        "offline",
+        "site"
+      ],
+      "errors": [],
+      "sizes": [
+        "390 × 844",
+        "360 × 800",
+        "430 × 932",
+        "1280 × 720"
+      ]
+    }
+  ],
+  "checks": {
+    "build-run.txt": [
+      "types2",
+      "build2",
+      "desk-build2",
+      "ordinary2",
+      "observe2"
+    ],
+    "suite-run.txt": [
+      "approval",
+      "verify",
+      "publish",
+      "restore",
+      "operator",
+      "history",
+      "lab",
+      "gallery",
+      "approved"
+    ],
+    "additional-run.txt": [
+      "author-cli",
+      "player",
+      "basics",
+      "observe-check",
+      "drag",
+      "restart",
+      "desk",
+      "site",
+      "ux",
+      "interaction",
+      "portable1",
+      "portable2",
+      "offline"
+    ],
+    "internal-outcomes.log": [
+      "preflight",
+      "author list object 书本",
+      "choose $QA\\operator\\catalog\\plan.json",
+      "source lab@1",
+      "source gallery@1",
+      "author refs data/levels/lab/1/level.json",
+      "validate Level data/levels/gallery/1/level.json",
+      "author refs data/levels/gallery/1/level.json",
+      "compose data/levels/gallery/1",
+      "compose data/levels/gallery/1 --check",
+      "draft lab@1",
+      "draft gallery@1",
+      "cover lab@1",
+      "check lab@1 E03",
+      "cover gallery@1",
+      "check gallery@1 E03",
+      "usage lab@1 gallery@1"
+    ]
+  },
+  "logSha256": {
+    "additional-run.txt": "4f3553419a26f27d1bd2f84ecf85a3928677372f7df3736b0da16c7070bcff3a",
+    "approval.log": "f5caf45795c2a50f7befd0fea077c36b9c71d2d508245afe92107778c7b20e19",
+    "approved.log": "c923a31f3d3d99ef894c5ece444dee09895f75ae108ebdeb27b1ddc93c29eed3",
+    "audit.log": "b335705269967b45841083478917488e2c81bf82358b059d87360fbf580de2d1",
+    "basics.log": "c55e47f6931d5cd31b28690ba6ef60625355bdb356c0167d0665f4c356b67777",
+    "build-run.txt": "8e683ca3d74a2fdf003b59ecdbb0be991c1f1bd2e1c4a6b06da962869096b007",
+    "build2.log": "20067cb001caa1f09201e3d89ed8e1bc242a96956f6c38272d3029310cbc7809",
+    "ci-source_A.log": "ad012ba34538b61ca640dac7d67429b3b214b945bf95332d177e0b950d5c4ebb",
+    "ci-src.log": "d47021ba07f651940bba2aa78a3b79b201d7caf3da089b6a710c9e505b9a4418",
+    "ci-重建 B.log": "ad012ba34538b61ca640dac7d67429b3b214b945bf95332d177e0b950d5c4ebb",
+    "cli.log": "dd47c618c28bc559c3a915412a7ba4982ee77f4134d094c94581b52317e8bbf3",
+    "clone-source_A.log": "99ae602825b84ca767defed52a5c3950fb081479ab2fa0e1c8e210aabf35755b",
+    "clone-src.log": "ce4731187cce7b0c6a76733e45bbe5000447e30013806974409c039d51302b9d",
+    "clone-重建 B.log": "1dd1d00fc49559b237f06d021d4c887e4625041408c9c9adb24df2df9653f6bf",
+    "desk-build2.log": "b0ca634b673a454c5ff540b1f6b99f25261a9b1e54cc35bf69f411c7f3807701",
+    "desk.log": "d3da2cb40e04afbd8fdd1975e8d070fac1af28590437665e5b972f07d0df576b",
+    "drag.log": "ee162fbb5cdb190ed74dfa3b2c645041a447970d210d547d28ecc0fed04df073",
+    "final2-A.log": "be052800470be7d9b6ed30da3fb7408fad15d480e7772cd008133a918ada6bfe",
+    "final2-B.log": "e17f798deee2ecbe1ab9a456a11a24c0047724a35a242b86897ee6874ad7eaa6",
+    "gallery.log": "a211264daecf2c04fb53d585a275472822459967d4fbc79c73c2afaa264d1e15",
+    "group-3.log": "9863df359032236c131a294cce8099dd606934bcc5961e72bcefe3abf7d8f2d7",
+    "group-4.log": "9863df359032236c131a294cce8099dd606934bcc5961e72bcefe3abf7d8f2d7",
+    "group-5.log": "9863df359032236c131a294cce8099dd606934bcc5961e72bcefe3abf7d8f2d7",
+    "group-6.log": "9863df359032236c131a294cce8099dd606934bcc5961e72bcefe3abf7d8f2d7",
+    "group-7.log": "9863df359032236c131a294cce8099dd606934bcc5961e72bcefe3abf7d8f2d7",
+    "history.log": "8015c6719d114e7dc4d700145ece27b2b3160b362a613e6c4af01d6d9f34c511",
+    "interaction.log": "50c71ce5ea81e0e84c52c8aa4da71f2ddbdf6770ec1ca988d80433ad4fbc92e9",
+    "internal-outcomes.log": "3abdb238487a5c8f1ad8070a3d9701e493910df894f7c71b4a3fe8ebe7c4dcdd",
+    "internal.log": "5a2cb0f97756b520c4050b50a094fa94a9fa45c06567e5319e6264e065bb8fc9",
+    "lab.log": "83d590abbe17e68fcb481089191d60e0ba27adb0b4549847044ad74356bf7cd6",
+    "observe-check.log": "a2a8d58d395412aca0b46510ddc57a1edef23eb3e5b9064b43e2efd6cd38649c",
+    "observe2.log": "6b35a7faea35f83e6df6fc3623f83486a08fa33edb749cd50a357a80bea64298",
+    "offline.log": "d64dc70de098bd95a93fc920e345e4cfd392b3b3658ed829a68b885651777c6e",
+    "operator.log": "e1709509bde5d171d42b184d100c7bac31d1b01de83df8f24ac777e1bdfc634c",
+    "ordinary2.log": "c39bc1a70398c11f19335a9e3eca811979fbc482b12e1126442f20aa538bcb81",
+    "overlay.txt": "7ab90f928a351b62064cf0be3b5a0606622b7547376812b7ca0002ec665cf98e",
+    "player.log": "c44e85d08d039ffd70e55e141a4568dc60344e6fee822c74b7f1caff36e3fb30",
+    "portable1.log": "147142cc0a89305b3678166600922b24a4d6662c87543dfd04dedbbdaf2c462f",
+    "portable2.log": "0e0f24b70d2507c78252b88fc16d17c0532861f20f50047f98af86c09184506d",
+    "probe-110.log": "e040dc01acacf065ff1f9f1a16fc5eaa65e1d1c4d05a65bdb50c274e50602a4f",
+    "publish.log": "aaeffe9b52f8d8bef6a9b496172f1abfc1b68026fc71b99dc412378150ceefa7",
+    "repack-check.log": "44c11634f605c854f43ec02d3c010e4a68405c8d368b1c0a211094df53408808",
+    "restart.log": "d4b25e680269798364f2bdeec6ffc2ce8af43e358d738085c1b4e4803eae3cc6",
+    "restore-ci.log": "d47021ba07f651940bba2aa78a3b79b201d7caf3da089b6a710c9e505b9a4418",
+    "restore-verify.log": "142fa0dc99ac811b9e0571df1ee9da3cd0bcffab84457a1121ef5f3d0fb3aacb",
+    "restore.log": "adbbb1771cf1efbdff2daa26cf7c9919d202e78e874cd7cff98d11c6ea72df0b",
+    "site-reference.log": "02057d7c3746d2ed0c55dca1565ec1d4826c4f5790a88afd0eea3615c993d054",
+    "site.log": "10032bd0eaa536dcfbb58165ae986e3a4bf945936e7182ab5b69914ec4104d62",
+    "source-ci.log": "71f9a26f12815c2a05a6a3dec5cbd10b485093c0fd45e6806845be827fa2b2eb",
+    "source-create.log": "c2b903dd3459ad9477de4920cd0f5d5d1533caa2f03e59d8f08b58ee776a799d",
+    "source-diagnose.log": "47c67fcae4057990d97d2428fd440fa8f4206098888f0184477187c039360637",
+    "source-doctor.log": "0a9afb4c829ad936234177a3e85d44ef256745cb5229ecc8c8687c9bb00a5db4",
+    "source-list.log": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "source-negative.log": "58f42b17b099bfbb97ce2f2ec3008d41fbf104894c95ccbc6083033224735b2b",
+    "source-repack.log": "3cda2a724880d82ed9784482af32c986fed3f63c3fedc637ee451d4a7f36f31c",
+    "source-revise.log": "f7a42fc92ec845c74ab3b4fd47e5cf05869ab787e245440427894278c665d02c",
+    "source-test.log": "c02d180bace88d4be3921d5e9a7f34c9249b6428a904f087cb94dfae2d2667a7",
+    "suite-run.txt": "67d38e9cb35e3d0f73a7e7e3b15169a60615fd5792f443dcc6cd51912cc66ac2",
+    "touch-90/mask.log": "4a8d7c1bf1f70fd24d4a1e6f8a2905d291a66cd91d65153c6c376c4e65bb9a24",
+    "touch-90/preflight.json": "b0e804bd453c5098fdc1d65cfb9871f32ff2c805b5f0140febe96cd9cdb9658f",
+    "touch-90/reg-touch-1.log": "25994c4c69346335c96e5ae04ca94f1b39f82243bff66e944a13c145d432324c",
+    "touch-90/reg-touch-2.log": "cad654e455a91c84b960d193da00d04fcde065fe390342f0fdd2a335dc60a640",
+    "touch-90/reg-touch-3.log": "44e62fba8582638f7bbac6f6db4a76301f5e557cc3a375ca878255b44611c234",
+    "touch-90/reg-touch-4.log": "f167e986de478c299f6bf5adfaeab1b973913777b1c862cb61d5af44025420ac",
+    "touch-90/reg-touch-5.log": "b3863cea0e8998637b1f2a34e676def6b60af5fb69191e0659e3c6f57c40a353",
+    "touch-90/run-history.jsonl": "90d0c3bdd1d21e89cd624e58e5c625f589893d9da55c9a0a413a8266af7f812e",
+    "touch-current.ps1": "5eac2eec271bda26572270995400ca0b4a3e42f60822c2a3918f770cd4dcdf51",
+    "touch-start.log": "3d5f541b462541ee404e81d0ffa119097ebd94b7cf5517e5abef360a7cb4b8c3",
+    "types2.log": "9863df359032236c131a294cce8099dd606934bcc5961e72bcefe3abf7d8f2d7",
+    "ux.log": "edf8b1964a1b7258925c68b73e7f22822f65860eda4e43b2be3b923a33f469c2",
+    "verify.log": "142fa0dc99ac811b9e0571df1ee9da3cd0bcffab84457a1121ef5f3d0fb3aacb",
+    "zip-tests.log": "851d2fbeb4df20c30dfd0709ecc14ccb1c6458743b65cb4036b7861640892943",
+    "zipverify.log": "388c9fd42fbd83e0980b2e8ab1beefc4c9180e7f03be78c70767097d16c6f2da",
+    "解压验收 R12-cli.json": "b74a3465f36fa762867717bd40a35ec34388ed3b441a3e186056f7b4327ea4f7"
+  },
+  "integration": {
+    "zip": "9ddea98e01836e4f9183a85b54f02ac7288d05b42f08b434772de68962371fd9",
+    "commands": [
+      {
+        "op": "create",
+        "key": "lab",
+        "exit": 0,
+        "expected": null,
+        "success": true
+      },
+      {
+        "op": "fit",
+        "key": "lab@1",
+        "exit": 0,
+        "expected": null,
+        "success": true
+      },
+      {
+        "op": "fit",
+        "key": "lab@1",
+        "exit": 0,
+        "expected": null,
+        "success": true
+      },
+      {
+        "op": "visual",
+        "key": "lab@1",
+        "exit": 0,
+        "expected": null,
+        "success": true
+      },
+      {
+        "op": "visual",
+        "key": "lab@1",
+        "exit": 1,
+        "expected": "E_VISUAL",
+        "success": true
+      },
+      {
+        "op": "inputs",
+        "key": "lab@1",
+        "exit": 1,
+        "expected": "E_INTENT",
+        "success": true
+      },
+      {
+        "op": "inputs",
+        "key": "lab@1",
+        "exit": 0,
+        "expected": null,
+        "success": true
+      },
+      {
+        "op": "visual",
+        "key": "lab@1",
+        "exit": 0,
+        "expected": null,
+        "success": true
+      },
+      {
+        "op": "cover",
+        "key": "lab@1",
+        "exit": 0,
+        "expected": null,
+        "success": true
+      },
+      {
+        "op": "review-art",
+        "key": "lab@1",
+        "exit": 0,
+        "expected": null,
+        "success": true
+      },
+      {
+        "op": "review-art",
+        "key": "lab@1",
+        "exit": 1,
+        "expected": "E_MISSING",
+        "success": true
+      },
+      {
+        "op": "check",
+        "key": "lab@1",
+        "exit": 0,
+        "expected": null,
+        "success": true
+      },
+      {
+        "op": "review-art",
+        "key": "lab@1",
+        "exit": 0,
+        "expected": null,
+        "success": true
+      },
+      {
+        "op": "verified",
+        "key": "lab@1",
+        "exit": 0,
+        "expected": null,
+        "success": true
+      },
+      {
+        "op": "verified",
+        "key": "lab@1",
+        "exit": 1,
+        "expected": "E_STALE",
+        "success": true
+      },
+      {
+        "op": "export",
+        "key": "lab@1",
+        "exit": 1,
+        "expected": "E_STALE",
+        "success": true
+      },
+      {
+        "op": "check",
+        "key": "lab@1",
+        "exit": 1,
+        "expected": "E_REPLAY",
+        "success": true
+      },
+      {
+        "op": "diagnose",
+        "key": "lab@1",
+        "exit": 0,
+        "expected": null,
+        "success": true
+      },
+      {
+        "op": "verified",
+        "key": "lab@1",
+        "exit": 1,
+        "expected": "E_STALE",
+        "success": true
+      },
+      {
+        "op": "check",
+        "key": "lab@1",
+        "exit": 0,
+        "expected": null,
+        "success": true
+      },
+      {
+        "op": "export",
+        "key": "lab@1",
+        "exit": 0,
+        "expected": null,
+        "success": true
+      },
+      {
+        "op": "revise",
+        "key": "lab@1",
+        "exit": 0,
+        "expected": null,
+        "success": true
+      },
+      {
+        "op": "create",
+        "key": "gallery",
+        "exit": 0,
+        "expected": null,
+        "success": true
+      },
+      {
+        "op": "compose",
+        "key": "gallery@1",
+        "exit": 0,
+        "expected": null,
+        "success": true
+      },
+      {
+        "op": "create",
+        "key": "L02",
+        "exit": 0,
+        "expected": null,
+        "success": true
+      },
+      {
+        "op": "compose",
+        "key": "L02@6",
+        "exit": 0,
+        "expected": null,
+        "success": true
+      }
+    ],
+    "decisions": [
+      {
+        "label": "退回",
+        "accept": false,
+        "seq": 0,
+        "status": "待复核"
+      },
+      {
+        "label": "退回",
+        "accept": true,
+        "seq": 1,
+        "status": "已退回"
+      },
+      {
+        "label": "确认样板",
+        "accept": true,
+        "seq": 2,
+        "status": "已确认"
+      }
+    ],
+    "ok": true,
+    "images": 32,
+    "tamperRefused": [
+      "view",
+      "report",
+      "seed"
+    ],
+    "reopen": true,
+    "pickEvidence": 6,
+    "missingFilesRefused": 4,
+    "probes": [
+      {
+        "key": "gallery@1",
+        "attempt": "1797915238386-1JzslR",
+        "models": 7,
+        "subjects": [
+          "payload"
+        ],
+        "views": 10,
+        "browser": "159.0.4402.72",
+        "viewHash": "afcd05c3f359f4e15260e3f912a160ac40939eae9a7ece17fa0635ac2236f4c1",
+        "states": [
+          {
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "before": "0f36047d6ab88e548a11625a203e9702baa082df3b69979749b67f84a2c02aa2",
+            "after": "0f36047d6ab88e548a11625a203e9702baa082df3b69979749b67f84a2c02aa2"
+          },
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            },
+            "before": "afb1a74609c6360a8969c2de192faf8cb7fbd3180c9c96d9571b6693bbe3b083",
+            "after": "afb1a74609c6360a8969c2de192faf8cb7fbd3180c9c96d9571b6693bbe3b083"
+          },
+          {
+            "viewport": {
+              "width": 360,
+              "height": 800
+            },
+            "before": "65b4128bea154c846b6637b2e5935530717333552c00aabb9f09f9aa09c66c80",
+            "after": "65b4128bea154c846b6637b2e5935530717333552c00aabb9f09f9aa09c66c80"
+          },
+          {
+            "viewport": {
+              "width": 430,
+              "height": 932
+            },
+            "before": "21ee93c6a7877858abc674844897ffeba21cb58978c58fc8d41ebccb9ba2974a",
+            "after": "21ee93c6a7877858abc674844897ffeba21cb58978c58fc8d41ebccb9ba2974a"
+          },
+          {
+            "viewport": {
+              "width": 768,
+              "height": 768
+            },
+            "before": "e678a766f995b4714b8986ce5e41ed35cff7f102dea9194b1af69f714e834d45",
+            "after": "e678a766f995b4714b8986ce5e41ed35cff7f102dea9194b1af69f714e834d45"
+          }
+        ],
+        "angles": [],
+        "releaseIsolated": true,
+        "normalObserverIsolated": true
+      },
+      {
+        "key": "L02@6",
+        "attempt": "1797915255599-TE8qxD",
+        "models": 0,
+        "subjects": [
+          "train"
+        ],
+        "views": 14,
+        "browser": "159.0.4402.72",
+        "viewHash": "ea52d51567f076479b22d96612553f48013ec28214ac74bbb43f78a66d0ac70b",
+        "states": [
+          {
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "before": "bfe51e99ba7f13f852d219741dff65d616d083a8048b636523dc3dec9a775ff9",
+            "after": "bfe51e99ba7f13f852d219741dff65d616d083a8048b636523dc3dec9a775ff9"
+          },
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            },
+            "before": "4614cf13bb3e0cd5bba9bd4a4b4a29613cab91ddac65fc124902a5974f0546ee",
+            "after": "4614cf13bb3e0cd5bba9bd4a4b4a29613cab91ddac65fc124902a5974f0546ee"
+          },
+          {
+            "viewport": {
+              "width": 360,
+              "height": 800
+            },
+            "before": "778f9aedd00f274e6f97ae8a6080749a056ef040d66fb93f375c5349986789db",
+            "after": "778f9aedd00f274e6f97ae8a6080749a056ef040d66fb93f375c5349986789db"
+          },
+          {
+            "viewport": {
+              "width": 430,
+              "height": 932
+            },
+            "before": "7870c2f64c3fe65d982c8a72d598910b8fcf409c2cb99ff3e6721050966e4a25",
+            "after": "7870c2f64c3fe65d982c8a72d598910b8fcf409c2cb99ff3e6721050966e4a25"
+          },
+          {
+            "viewport": {
+              "width": 768,
+              "height": 768
+            },
+            "before": "3768e8a7e4a04db7c67b6056b7300d264aaf92421e3eb371563388ee46c8dffe",
+            "after": "3768e8a7e4a04db7c67b6056b7300d264aaf92421e3eb371563388ee46c8dffe"
+          }
+        ],
+        "angles": [
+          {
+            "yaw": 35,
+            "pitch": 85,
+            "zoom": 1.15
+          }
+        ],
+        "releaseIsolated": true,
+        "normalObserverIsolated": true
+      }
+    ]
+  },
+  "integrationHash": "6695d9835370f6c8865953d031added034745014858dc74da773645271d3d484",
+  "externalComparison": {
+    "diagnosis": {
+      "cases": 11,
+      "wrong-object": 8,
+      "outside-viewport": 3
+    },
+    "slab": {
+      "gap": 0.0567,
+      "levels": {
+        "13": 8,
+        "14": 8,
+        "17": 10
+      }
+    },
+    "offlineOnly": true
+  },
+  "verifiedTraces": {
+    "queueQuantiles": "Sorted times in ms. Zero-based rank floor(n/2) for median, floor(0.95*(n-1)) for P95.",
+    "public": {
+      "timed": 126,
+      "traces": 277,
+      "events": 6779,
+      "gestures": 776,
+      "pending": 0,
+      "tracesWithRisk": 261,
+      "receipts": 6773,
+      "risks": {
+        "dispatch-delay": 5527,
+        "no-hit": 20
+      },
+      "unmatched": [
+        [
+          "L02",
+          1,
+          "outside-reset",
+          "mouse",
+          7,
+          "unmatched-move"
+        ],
+        [
+          "L02",
+          1,
+          "outside-reset",
+          "touch",
+          7,
+          "unmatched-move"
+        ],
+        [
+          "L02",
+          2,
+          "outside-reset",
+          "mouse",
+          7,
+          "unmatched-move"
+        ],
+        [
+          "L02",
+          2,
+          "outside-reset",
+          "touch",
+          7,
+          "unmatched-move"
+        ],
+        [
+          "L02",
+          3,
+          "outside-reset",
+          "mouse",
+          7,
+          "unmatched-move"
+        ],
+        [
+          "L02",
+          3,
+          "outside-reset",
+          "touch",
+          7,
+          "unmatched-move"
+        ]
+      ],
+      "byDevice": {
+        "mouse-down": {
+          "n": 289,
+          "queueMedianMs": 3.4,
+          "queueP95Ms": 6.3,
+          "late": 4
+        },
+        "mouse-move": {
+          "n": 2550,
+          "queueMedianMs": 11.6,
+          "queueP95Ms": 17.3,
+          "late": 1859
+        },
+        "mouse-up": {
+          "n": 271,
+          "queueMedianMs": 0.7,
+          "queueP95Ms": 4.4,
+          "late": 1
+        },
+        "touch-down": {
+          "n": 487,
+          "queueMedianMs": 31.3,
+          "queueP95Ms": 37.8,
+          "late": 487
+        },
+        "touch-move": {
+          "n": 2707,
+          "queueMedianMs": 49.7,
+          "queueP95Ms": 51.3,
+          "late": 2707
+        },
+        "touch-up": {
+          "n": 469,
+          "queueMedianMs": 31.7,
+          "queueP95Ms": 39.5,
+          "late": 469
+        }
+      },
+      "root": "fcd6310d3fbaad3dfbcf443f9a7c3a5a59cd8f540eb1856ab71da75bb7613326"
+    },
+    "author": {
+      "timed": 34,
+      "traces": 46,
+      "events": 1742,
+      "gestures": 156,
+      "pending": 0,
+      "tracesWithRisk": 38,
+      "receipts": 1742,
+      "risks": {
+        "dispatch-delay": 1005,
+        "no-hit": 4
+      },
+      "unmatched": [],
+      "byDevice": {
+        "mouse-down": {
+          "n": 78,
+          "queueMedianMs": 3.6,
+          "queueP95Ms": 5.4,
+          "late": 0
+        },
+        "mouse-move": {
+          "n": 720,
+          "queueMedianMs": 9.4,
+          "queueP95Ms": 17.9,
+          "late": 134
+        },
+        "mouse-up": {
+          "n": 73,
+          "queueMedianMs": 0.6,
+          "queueP95Ms": 0.9,
+          "late": 0
+        },
+        "touch-down": {
+          "n": 78,
+          "queueMedianMs": 29.9,
+          "queueP95Ms": 39,
+          "late": 78
+        },
+        "touch-move": {
+          "n": 720,
+          "queueMedianMs": 46.8,
+          "queueP95Ms": 53.5,
+          "late": 720
+        },
+        "touch-up": {
+          "n": 73,
+          "queueMedianMs": 31.2,
+          "queueP95Ms": 34.8,
+          "late": 73
+        }
+      },
+      "root": "ed76f04c0c53c97c722658e10ebb58ce7965e2012aeb0727598351783300ec9e"
+    },
+    "views": [
+      {
+        "project": "gallery",
+        "pairs": 10,
+        "hash": "afcd05c3f359f4e15260e3f912a160ac40939eae9a7ece17fa0635ac2236f4c1"
+      },
+      {
+        "project": "L02",
+        "pairs": 14,
+        "hash": "ea52d51567f076479b22d96612553f48013ec28214ac74bbb43f78a66d0ac70b"
+      },
+      {
+        "project": "lab",
+        "pairs": 16,
+        "hash": "f8213ceb146b9ac683d0ecc541c1116151a2006ff07b400ba401ba5f5efefa45"
+      },
+      {
+        "project": "lab",
+        "pairs": 16,
+        "hash": "1e92e8d5e6ab1b341ff16943238cce6c6a9a29b9d8f758781b1b190b07cc737a"
+      }
+    ],
+    "recovery": [
+      {
+        "summary": "98739ea29b41622355ca0e490aa4d7aa4d64b6923b47a2175a0489bfb7d2d4d9",
+        "passCount": 8,
+        "failures": [],
+        "case7Window": {
+          "requestedMs": 1000,
+          "durationMs": 1020.8631000000023,
+          "receiptMs": 1004.2999999821186,
+          "startTick": 196,
+          "endTick": 257,
+          "settlements": 0,
+          "firstSettlement": null,
+          "complete": true
+        }
+      },
+      {
+        "summary": "d6178ce68e00c172679d046fe9efdb71c84525ceea738124ac3c8d1ed2399078",
+        "passCount": 6,
+        "failures": [
+          "unexpected-movement",
+          "unexpected-movement"
+        ],
+        "case7Window": {
+          "requestedMs": 1000,
+          "durationMs": 1016.420299999998,
+          "receiptMs": 1000.3000000119209,
+          "startTick": 176,
+          "endTick": 237,
+          "settlements": 0,
+          "firstSettlement": null,
+          "complete": true
+        }
+      },
+      {
+        "summary": "2dfe6a6962a0df533920d58401af9b134c7e21940478113c59e9d4377316d0b2",
+        "passCount": 8,
+        "failures": [],
+        "case7Window": {
+          "requestedMs": 1000,
+          "durationMs": 1021.5200999999979,
+          "receiptMs": 1004.8000000119209,
+          "startTick": 194,
+          "endTick": 255,
+          "settlements": 0,
+          "firstSettlement": null,
+          "complete": true
+        }
+      }
+    ],
+    "art": "09851574f801913ce108b6c2757a4207f57c47d088b85032a642bad18443869a"
+  }
+}
