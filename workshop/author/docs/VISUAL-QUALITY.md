@@ -10,12 +10,12 @@
 
 ```json
 {
-  "category": "家具",
-  "style": "low-poly",
-  "size": [1.2, 0.75, 0.7],
-  "space": [0.8, 0.9, 1.4],
-  "maxBytes": 120000,
-  "maxTriangles": 3000,
+  "category": "玩具熊",
+  "style": "cozy",
+  "size": [0.22, 0.32, 0.225],
+  "space": [0.3, 0.4, 0.3],
+  "maxBytes": 400000,
+  "maxTriangles": 50000,
   "tolerance": 0.1,
   "yaw": 90
 }

@@ -12,7 +12,7 @@ function check(ok,code='E_SCOPE'){
 }
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)
 const shape=(req,...keys)=>check(object(req)&&Object.keys(req).sort().join(' ')===[...keys,'op'].sort().join(' '), 'E_REQUEST')
-const publicFile=/^(?:(?:AUTHOR|DELIVERY|INPUT|LAYOUT)\.md|(?:task|kit|candidates)\.json|contracts\/(?:registry|[\w-]+\.schema)\.json|catalog\/(?:assets|approved|pins)\.json|[\w-]+-license\.txt|(?:quaternius|polyhaven)\/(?:source\.json|License\.txt|files\.json))$/
+const publicFile=/^(?:(?:AUTHOR|DELIVERY|INPUT|LAYOUT)\.md|(?:task|kit)\.json|contracts\/(?:registry|[\w-]+\.schema)\.json|catalog\/(?:assets|approved|pins|grab3d)\.json)$/
 const notes=['selfcheck/design.json','selfcheck/layout-plan.json','selfcheck/choose.json']
 const sources=['level.json','solution.json','acceptance.json','layout.json']
 const maxBytes=16*1024*1024
@@ -93,7 +93,7 @@ export function handler(kit,work,task){
     if(op!=='list')check(visible(path),'E_PATH')
     const file=zone==='public'?locate(kit,parts.slice(1)):locate(work,parts,op==='write')
     if(op==='list'){
-      const directories=['public','public/contracts','public/catalog','public/quaternius','public/polyhaven']
+      const directories=['public','public/contracts','public/catalog']
       if(parent)directories.push('public/parent','public/parent/levels','public/'+parent.split('/').slice(0,3).join('/'),'public/'+parent.slice(0,-1))
       check(zone!=='public'||directories.includes(path),'E_PATH')
       return {entries:readdirSync(file).filter(name=>{

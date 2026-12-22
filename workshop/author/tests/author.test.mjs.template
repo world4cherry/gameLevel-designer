@@ -26,7 +26,7 @@ function run(expected,...params){
 const id='unit-scratch',project=join(cwd,'projects',id)
 const file=path=>join(project,path)
 test('空目录离线静态预检与素材核对',()=>{
-  assert.equal(run(null,'doctor','--static').audit.models,739)
+  assert.equal(run(null,'doctor','--static').audit.models,499)
 })
 test('查询、能力缺口与组合错误',()=>{
   assert.ok(run(null,'capabilities','rule').length)

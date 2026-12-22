@@ -49,7 +49,7 @@ node $run draft gallery@1
 
 `preflight` 检查清单、Node、素材与证明，显示剩余空间并实际启动无头浏览器。`preflight --static` 跳过浏览器，只供静态排障。每条命令重查只读包。协议和目录在 `contracts`，用 `author list` 查看已装配能力，`author refs` 查看具体引用和依赖。选材命令只示范公共查询，禁止用其输出覆盖样例布局。
 
-`source` 只复制三份协议源文件，模型样例另带 `layout.json`。模型取自 `catalog/objects`，按 `catalog/assets.json` 的 ID、版本、来源、单位、尺寸、中心、许可和输入输出摘要核对。`proof` 路径以 `catalog` 为起点。`catalog/pins.json` 记录批准目录、转换记录和许可文件的摘要。Kenney 归档原件不随包分发，原始 GLB 摘要依据受保护的转换记录核对。输出模型逐个重算并检查内嵌依赖。实际摆放、旋转、缩放和枢轴见布局，物理体与偏移见 Level，建议碰撞形状仅用于选材。
+`source` 只复制三份协议源文件，模型样例另带 `layout.json`。模型取自 `catalog/objects`，按 `catalog/assets.json` 的 ID、版本、来源、单位、尺寸、中心、许可和输入输出摘要核对。`proof` 路径以 `catalog` 为起点。`catalog/pins.json` 记录批准目录、转换记录和许可文件的摘要。Grab3D 归档原件不随包分发，原始 GLB 摘要依据受保护的转换记录核对。输出模型逐个重算并检查内嵌依赖。实际摆放、旋转、缩放和枢轴见布局，物理体与偏移见 Level，建议碰撞形状仅用于选材。
 
 两份草稿均无封面和最终清单。可任选以下一条预览，在浏览器打开打印的草稿外框网址，核对单关导航、交互和重开后按 Ctrl+C 退出。手动中止会保留启动记录。无人值守可直接使用下一步 `cover`，该命令也会自启隔离预览。
 

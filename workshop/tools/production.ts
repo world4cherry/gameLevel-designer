@@ -114,7 +114,7 @@ function snapshot(dir:string,options?:Verification){
   if(options?!options.draft:!withPreview||withPreview.has(key)){
     if(!data.get('preview.webp')?.length)fail('E_MISSING','preview.webp',dir+' capture release screenshot')
   }
-  if(options&&data.has('preview.webp'))checkCover(data.get('preview.webp')!)
+  if(data.has('preview.webp'))checkCover(data.get('preview.webp')!)
   if((options?!options.draft:!formal||formal.has(key))&&!data.get('resources.json')?.length)
     fail('E_MISSING','resources.json',dir+' generate manifest after capture')
   const solution=json('solution.json'),acceptance=json('acceptance.json')
@@ -154,22 +154,24 @@ function snapshot(dir:string,options?:Verification){
     }
   }else if(data.has('art.json')||data.has('layout.json'))fail('E_REF','level.json/scene/art','missing art reference')
   const files=Array.from(data,([name,b])=>fileInfo(name,b))
+  // view.ts embeds the Cozy meshes in the player. Gallery layouts instead
+  // supply their own GLBs and/or procedural parts. Never charge an embedded
+  // mesh as a per-level external model.
+  const embedded=!level.scene.art&&level.objects.some(o=>o.physics.collider?.shape!=='cylinder'||o.prefab==='book@1')
   const resources={schemaVersion:1,levelId:level.id,revision:level.revision,seed:level.seed,
-    source:externalAssets.length?'catalog/assets.json':'工坊原创程序化几何',
-    license:externalAssets.length?'CC0-1.0':'LicenseRef-Workshop-Internal',externalAssets,
+    source:externalAssets.length?'catalog/assets.json':embedded?'Grab3D Cozy · 播放器内置网格（catalog/assets.json）':'工坊原创程序化几何',
+    license:externalAssets.length||embedded?'CC0-1.0':'LicenseRef-Workshop-Internal',externalAssets,
     unit:'m',axes:'XYZ, +Y up',origin:'world or bound body center',colliders:'level.json',parts,
     files:files.filter(f=>f.name!=='resources.json').map(f=>({...f,runtime:['level.json','art.json'].includes(f.name)}))}
   if(data.has('resources.json')){
     const manifest=json('resources.json')
     verifyResources(manifest,files,level,parts)
-    if(options){
-      // Existing v1 manifests use a different file order. Validate all other
-      // fields, including the exact approved conversion and licence references.
-      const actual={...manifest,files:[...manifest.files].sort((a,b)=>a.name<b.name?-1:1)}
-      for(const name of new Set([...Object.keys(resources),...Object.keys(actual)]))
-        if(!isDeepStrictEqual(actual[name],resources[name as keyof typeof resources]))
-          fail('E_REF','resources.json/'+name,'stale or unapproved field, regenerate manifest')
-    }
+    // Only file order varies in v1. The operator commands (without options)
+    // must check the same provenance and licence fields as author intake.
+    const actual={...manifest,files:[...manifest.files].sort((a,b)=>a.name<b.name?-1:1)}
+    for(const name of new Set([...Object.keys(resources),...Object.keys(actual)]))
+      if(!isDeepStrictEqual(actual[name],resources[name as keyof typeof resources]))
+        fail('E_REF','resources.json/'+name,'stale or unapproved field, regenerate manifest')
   }
   // Same sorted, relative, LF-terminated digest as tools/hash.mjs. External
   // GLBs are content-addressed in art.json and verified independently above.

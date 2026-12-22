@@ -1,6 +1,6 @@
 # 从素材库选模型
 
-在工具包根目录运行。离线查询无需访问来源网站。使用基础预制体即可表达玩法时，可跳过模型组合，直接按[关卡格式](LEVEL-FORMAT.md)编写。
+在工具包根目录运行。离线查询无需访问来源网站。可见物件优先选用 Cozy 模型。基础预制体用于物理草稿，按[关卡格式](LEVEL-FORMAT.md)编写。
 
 ## 1. 搜索名称和标签
 
@@ -13,14 +13,25 @@ node tools/level.mjs assets chair
 
 | 包 | 件数 | 内容 |
 |---|---:|---|
-| kenney-food | 200 | 餐饮与厨房 |
-| kenney-furniture | 140 | 家具与室内物品 |
-| kenney-marble | 162 | 轨道和游乐设施组件 |
-| kenney-train | 103 | 铁路与交通设施 |
-| quaternius | 123 | 低多边形家居 |
-| polyhaven | 11 | 写实桌面物品 |
+| cozy-home | 46 | 家居 |
+| cozy-kids-room-toys | 39 | 儿童房玩具 |
+| cozy-bathroom | 28 | 卫浴 |
+| cozy-kitchen-food | 51 | 厨房食品 |
+| cozy-cafe | 30 | 咖啡烘焙 |
+| grab3d | 1 | 独立作品 |
+| cozy-cars | 30 | 汽车 |
+| cozy-vehicles | 36 | 车辆 |
+| cozy-retro-cars | 30 | 复古汽车 |
+| cozy-downtown-city | 30 | 城市街区 |
+| cozy-mechanical-parts | 30 | 机械零件 |
+| cozy-factory-automation | 30 | 工厂自动化 |
+| cozy-alchemy | 30 | 魔法炼金 |
+| cozy-animals | 30 | 动物 |
+| cozy-fairy-village | 30 | 童话村庄 |
+| cozy-japanese-garden | 9 | 日式庭院 |
+| cozy-parts | 19 | 拆分部件 |
 
-六包共 739 个不同模型，原始运行副本合计 27,802,192 字节。风格值为 `low-poly` 或 `pbr`。标签只用于检索，仍需看实物和碰撞图。各包作者和许可见[素材许可](../licenses/ASSETS.md)。
+17 个来源去重后为 480 件，另含 19 个部件。499 个运行模型合计 347,574,788 字节。风格为 `cozy`。标签只用于检索，仍需看实物和碰撞图。各包作者和许可见[素材许可](../licenses/ASSETS.md)。
 
 ## 2. 在预算内选型
 
@@ -28,9 +39,9 @@ node tools/level.mjs assets chair
 
 ```json
 {
-  "style": "low-poly",
-  "pack": "kenney-furniture",
-  "maxBytes": 100000,
+  "style": "cozy",
+  "pack": "cozy-home",
+  "maxBytes": 2000000,
   "slots": [
     {
       "keywords": ["家具", "chair"],
@@ -70,4 +81,4 @@ node tools/level.mjs choose projects/my-game/selfcheck/choose.json
 | `E_HASH`、`E_LICENSE`、`E_PROOF` | 停止使用相关资源，核对完整安装来源和对应版本，保留失败记录 |
 | `E_REF`、`E_MISSING` | 检查 `bind`、模型 ID、重复绑定和漏绑的交互对象 |
 
-若现有模型都不匹配，可组合程序化几何或记录素材缺口。不要编辑公共目录、原模型、许可或校验摘要。
+若没有同款，先查可独立使用的同风格近似物件和拆分部件，确认替代后同步修改文案。保留交互提示和碰撞调试，仍有缺口时注明需要补充的素材。不要编辑公共目录、原模型、许可或校验摘要。

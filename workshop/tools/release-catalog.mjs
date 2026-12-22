@@ -8,7 +8,7 @@ import {tsImport} from 'tsx/esm/api'
 const documents=['ASSETS','CAPABILITIES','EXPORT','INTERACTION','LAYOUT','LEVEL-DESIGN',
   'LEVEL-FORMAT','LIMITATIONS','QUICKSTART','TESTING','TROUBLESHOOTING','VISUAL-QUALITY']
 const notices=['ajv','esbuild','fast-deep-equal','fast-uri','json-schema-traverse',
-  'rapier3d-compat','require-from-string','three','vite']
+  'noble-hashes','rapier3d-compat','require-from-string','three','vite']
 const templates=['AGENTS.md','tests/author.test.mjs']
 const files=['.gitattributes','.gitignore','package.json','package-lock.json','README.md',...templates,
   ...documents.map(n=>'docs/'+n+'.md'),'licenses/ASSETS.md','licenses/LIBRARIES.md',
@@ -18,9 +18,7 @@ export const authorFiles=Object.freeze(Object.fromEntries(files.map(name=>
   [name,'author/'+name+(templates.includes(name)?'.template':'')])))
 
 const {auditCatalog,digest}=await tsImport('./intake-assets.ts',import.meta.url)
-const proofs=['assets.json','approved.json','../candidates.json',
-  ...['food','furniture','marble','train'].map(n=>'../'+n+'-kit-license.txt'),
-  '../polyhaven/source.json','../quaternius/source.json','../quaternius/files.json','../quaternius/License.txt']
+const proofs=['assets.json','approved.json','grab3d.json']
 
 function file(path){
   const stat=lstatSync(path)
@@ -56,6 +54,6 @@ export function buildCatalog(out){
     put(name,file(resolve(source,name)))
   }
   const audit=auditCatalog(dest)
-  assert.deepEqual(audit,{assets:739,models:739,bytes:27802192},'E_CATALOG approved release scope')
+  assert.deepEqual(audit,{assets:499,models:499,bytes:347574788},'E_CATALOG approved release scope')
   return audit
 }
