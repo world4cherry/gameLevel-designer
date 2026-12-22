@@ -1,3 +1,4 @@
+declare const __AUTHOR_KIT__:boolean
 import {readFileSync,writeFileSync,existsSync,mkdirSync} from 'node:fs'
 import {join,resolve} from 'node:path'
 import {createHash} from 'node:crypto'
@@ -6,8 +7,8 @@ import {validateArt} from '../contracts/art'
 import {composeDraft} from './kit-compose'
 const json=(p:string)=>JSON.parse(readFileSync(p,'utf8').replace(/^\uFEFF/,''))
 const [dir,mode,...extra]=process.argv.slice(2)
-if(!dir||mode && mode!=='--check'||extra.length)throw Error('tsx tools/compose.ts <level directory> [--check]')
-const root=process.env.CATALOG || '../art-review/catalog',index=json(root+'/assets.json').assets
+if(!dir||mode && mode!=='--check'||extra.length)throw Error((typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__?'node tools/compose.mjs <level directory> [--check]':'tsx tools/compose.ts <level directory> [--check]'))
+const root=process.env.CATALOG || (typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__?'catalog':'../art-review/catalog'),index=json(root+'/assets.json').assets
 const level=json(join(dir,'level.json')),layout=json(join(dir,'layout.json'))
 validate('Level',level)
 if(level.scene.art!=='art@1')throw Error('Level /scene/art E_REF')
@@ -37,7 +38,7 @@ function save(file:string,bytes:Buffer){
  else writeFileSync(file,bytes,{flag:'wx'})
 }
 const data=Buffer.from(JSON.stringify(art,null,2)+'\n')
-if(process.env.H10_COMPOSE&&mode!=='--check'){
+if(!(typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__)&&process.env.H10_COMPOSE&&mode!=='--check'){
  composeDraft(process.cwd(),dir,level,json(process.env.H10_COMPOSE),process.env.ATTEMPT!,process.env.KIT_HASH!,data,files)
 }else{
  if(mode!=='--check')mkdirSync(storage,{recursive:true})

@@ -1,3 +1,4 @@
+declare const __AUTHOR_KIT__:boolean
 import {createHash} from 'node:crypto'
 import {lstatSync,mkdirSync,readdirSync,readFileSync,realpathSync,writeFileSync} from 'node:fs'
 import {basename,dirname,isAbsolute,join,relative,resolve,sep} from 'node:path'
@@ -8,8 +9,10 @@ import type {Level} from '../engine/types'
 import suites from './suites.json'
 import {approvedCatalog} from './intake-assets'
 
-const formal=new Set([...suites.current,...suites.history])
-const withPreview=new Set([...formal,...suites.lab,...suites.gallery,...suites.sample])
+// Only the operator supports the legacy suite-specific defaults. In the
+// author bundle every completed draft needs its own capture and manifest.
+const formal=typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__?null:new Set([...suites.current,...suites.history])
+const withPreview=typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__?null:new Set([...formal!,...suites.lab,...suites.gallery,...suites.sample])
 const allowedFiles=new Set(['level.json','solution.json','acceptance.json','preview.webp',
   'layout.json','art.json','resources.json'])
 const sha=(data:Buffer|string)=>createHash('sha256').update(data).digest('hex')
@@ -108,16 +111,21 @@ function snapshot(dir:string,options?:Verification){
   check('level.json',()=>validate('Level',level))
   checkLocation(dir,level,false)
   const key=level.id+'@'+level.revision
-  if(options?!options.draft:withPreview.has(key)){
+  if(options?!options.draft:!withPreview||withPreview.has(key)){
     if(!data.get('preview.webp')?.length)fail('E_MISSING','preview.webp',dir+' capture release screenshot')
   }
   if(options&&data.has('preview.webp'))checkCover(data.get('preview.webp')!)
-  if((options?!options.draft:formal.has(key))&&!data.get('resources.json')?.length)
+  if((options?!options.draft:!formal||formal.has(key))&&!data.get('resources.json')?.length)
     fail('E_MISSING','resources.json',dir+' generate manifest after capture')
   const solution=json('solution.json'),acceptance=json('acceptance.json')
   check('solution.json',()=>validate('Solution',solution,level))
   check('acceptance.json',()=>validate('Acceptance',acceptance,level))
-  if(acceptance.cases[0].source!=='author')fail('E_SOURCE','acceptance.json/cases/0/source','author only')
+  if(typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__){
+    if(acceptance.cases.some((c:{source:string})=>c.source!=='author'))
+      fail('E_SOURCE','acceptance.json/cases','author only')
+    if(!acceptance.cases.some((c:{expected:{settlements:number}})=>c.expected.settlements===0))
+      fail('E_NEGATIVE','acceptance.json/cases','at least one author case must expect zero settlements')
+  }else if(acceptance.cases[0].source!=='author')fail('E_SOURCE','acceptance.json/cases/0/source','author only')
   const ids=new Set(level.objects.map(o=>o.id))
   for(const [i,c] of acceptance.cases.entries()){
     for(const key of Object.keys(c.expected.raw)){
@@ -136,7 +144,7 @@ function snapshot(dir:string,options?:Verification){
     parts=art.models?.reduce((n:number,m:{parts:unknown[]})=>n+m.parts.length,0)??0
     if(assets.length){
       checkLocation(dir,level,true)
-      const catalog=approvedCatalog(resolve(options?.catalog||process.env.CATALOG||'../art-review/catalog'))
+      const catalog=approvedCatalog(resolve(options?.catalog||process.env.CATALOG||(typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__?'catalog':'../art-review/catalog')))
       for(const [i,asset] of assets.entries()){
         check('art.json/assets/'+i+' '+asset.id,()=>externalAssets.push(catalog.verify(asset)))
         const name=asset.sha256+'.glb',model=bytes(resolve(dir,'../../../models',name))

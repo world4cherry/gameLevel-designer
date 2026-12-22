@@ -1,3 +1,4 @@
+declare const __AUTHOR_KIT__:boolean
 import {capabilities, ContractError} from './validate'
 
 type RecordOfCapability = ReturnType<typeof capabilities>[number]
@@ -86,7 +87,7 @@ export function searchCapabilities(category='*',term=''){
   return {category,term,results,categories,
     check:'author refs 检查完整 Level，再执行双输入自检。组合候选需要核对实际状态和反馈。',
     ...(!results.length&&{status:'缺失',next:
-      '先按类别 author list 列举，也可查相邻词（拖动、区域、状态检查、保持）。仍缺失时提交原需求与已试关键词给基座组复核。'})}
+      (typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__?'先按类别 author list 列举，也可查相邻词（拖动、区域、状态检查、保持）。仍缺失时记录原需求、已试关键词与可行替代方案，向维护者反馈。':'先按类别 author list 列举，也可查相邻词（拖动、区域、状态检查、保持）。仍缺失时提交原需求与已试关键词给基座组复核。')})}
 }
 
 // Same-object descriptor closure. Level validation remains authoritative for
@@ -155,8 +156,8 @@ export function assessDesign(value:unknown){
     for(const ref of refs)for(const issue of inspectCombination([ref]).issues)issues.push(id+' '+issue)
     return {id,scope,refs}
   })
-  const advice=category==='C'?'停止并报告核心变更':category==='B'?'提交基座组另审通用扩展':
-    issues.length?'先澄清或补证':'纯数据候选，仍需集成者核定'
+  const advice=category==='C'?'停止并报告核心变更':category==='B'?(typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__?'记录能力缺口，向维护者反馈':'提交基座组另审通用扩展'):
+    issues.length?'先澄清或补证':(typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__?'可开始数据制关，交付前完成画面检查和双端自测':'纯数据候选，仍需集成者核定')
   return {task:value.task,key:value.key,catalog:value.catalog,goals,
     proposal:category==='A'&&issues.length?'待核定':category,issues,advice}
 }

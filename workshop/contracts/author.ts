@@ -1,3 +1,4 @@
+declare const __AUTHOR_KIT__:boolean
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
@@ -78,7 +79,7 @@ if (/\/author\.(ts|mjs|js)$/.test(import.meta.url) && process.argv[1] && pathToF
       if(report.issues.length)process.exitCode=1
     }
     else if (op==='assets'&&a&&!b){
-      const catalog=resolve(process.env.CATALOG??'../art-review/catalog','assets.json')
+      const catalog=resolve(process.env.CATALOG??(typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__?'catalog':'../art-review/catalog'),'assets.json')
       console.log(JSON.stringify(searchAssets(json(catalog).assets,a),null,2))
     }
     else if (op==='assess'&&a&&!b){
