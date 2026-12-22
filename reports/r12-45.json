@@ -1,0 +1,1979 @@
+{
+  "schemaVersion": 1,
+  "root": ".cache/R12-45",
+  "scope": "R12 4.4–4.5, WSL2 Ubuntu static + Windows Edge local WebGL, drill only",
+  "release": {
+    "clean": {
+      "schemaVersion": 1,
+      "version": "1.2.0-rc.5",
+      "state": "built-pending-review",
+      "origin": {
+        "branch": "main",
+        "commit": "37f9d0aae492eb9bf21a6ed0c6dea276a45b23ac",
+        "dirty": false,
+        "inputs": "c4475a789c60ed399ee35e99de17b6234bfb9a988b4d24817fa6cdbbc926e484",
+        "lock": "ee3a34e7a7d75f49358a15629968bae78186c3c6680644a77398f738c1c430ad"
+      },
+      "node": "v24.16.0",
+      "npm": "npm/11.13.0 node/v24.16.0 win32 x64 workspaces/false",
+      "platform": "win32",
+      "arch": "x64",
+      "zlib": "1.3.1-e00f703",
+      "sha256": "84fc92c76981eed8122b5842255c95c13d4a3e2640c3853a89086d5e1659eae1",
+      "bytes": 196189476,
+      "files": 754,
+      "players": {
+        "release": "0968e02dadd4fea2a67d046915fb7e200fff9702fe8e3c8bb00483b4e6ecc484",
+        "observe": "307330d9678fd9719d1707f77e435ffdf7a1c3c9c75114f1e0a2fe518233dc25"
+      },
+      "audit": {
+        "assets": 499,
+        "models": 499,
+        "bytes": 347574788
+      },
+      "protocols": "544225fc3a5b4de0bb92d5da118f4e68b3b2fb9a50aeb74b4926cc8d73a7ee49",
+      "authorLock": "3dc6eafbbfb1cdc53c2ab6411d39ed696ad0710f9b1eccf3be8d0cc9fb3b4739",
+      "pins": "8213fd99a31cd9fcbec26a90e40d4da84ccb00b81e48c49fe37a5bf09efec6e0",
+      "contents": "8e3cdc8a7442b766a3318af84e44e5d1d0a0c2cfc90fd25f413a094ca7fa6810"
+    },
+    "candidate": {
+      "schemaVersion": 1,
+      "version": "1.2.0-rc.6",
+      "state": "engineering-candidate",
+      "origin": {
+        "branch": "main",
+        "commit": "37f9d0aae492eb9bf21a6ed0c6dea276a45b23ac",
+        "dirty": true,
+        "inputs": "d2cec09e04a77e432fa02386a6c4240efcabd7746ec90a881d80c62f740041c7",
+        "lock": "ee3a34e7a7d75f49358a15629968bae78186c3c6680644a77398f738c1c430ad"
+      },
+      "node": "v24.16.0",
+      "npm": "npm/11.13.0 node/v24.16.0 win32 x64 workspaces/false",
+      "platform": "win32",
+      "arch": "x64",
+      "zlib": "1.3.1-e00f703",
+      "sha256": "d2699c6d5dea22df60fe7e6c7eb4aad18960def39bf2b2e20dccd09b6b24ab19",
+      "bytes": 196189611,
+      "files": 754,
+      "players": {
+        "release": "0968e02dadd4fea2a67d046915fb7e200fff9702fe8e3c8bb00483b4e6ecc484",
+        "observe": "307330d9678fd9719d1707f77e435ffdf7a1c3c9c75114f1e0a2fe518233dc25"
+      },
+      "audit": {
+        "assets": 499,
+        "models": 499,
+        "bytes": 347574788
+      },
+      "protocols": "544225fc3a5b4de0bb92d5da118f4e68b3b2fb9a50aeb74b4926cc8d73a7ee49",
+      "authorLock": "affeb28fbc6534f748a23ebeedce3ff09a7e2a576218caf989208c7bcc1b1fa9",
+      "pins": "8213fd99a31cd9fcbec26a90e40d4da84ccb00b81e48c49fe37a5bf09efec6e0",
+      "contents": "6df12f18ef23e5a0b79c7f4c60aea57dffdd56889a0602b1409766f1c7b6b272"
+    },
+    "builds": [
+      {
+        "file": "candidate/build.json",
+        "sha256": "e1d4e28d07a6ee9390e4b71fac86a278079e1e771f557b7eee9966c7c2ee25cb",
+        "inputs": "6a842872a3e5659f0ef3e7f1c9cfedaba31931bac25994382d0f1cc47b81b7fd"
+      },
+      {
+        "file": "mirror/build.json",
+        "sha256": "0d4cf73ae66aac68f81f7e0b56ae0306fbac78e7ec52f20e1fcfa546e42eec3a",
+        "inputs": "2f26f58436cb2c6e2fb0a172de9aeaed65de96e3402314b7f8382ec667cf5629"
+      },
+      {
+        "file": "matched/build.json",
+        "sha256": "2bbd52152b2474c98548cc76afcbd4a918ca39c199cd8121acf85f22f1a43a30",
+        "inputs": "89bd34a54665ceea997b93b199cc6768f4488cdd9ed327ad17aaf947de481fdb"
+      },
+      {
+        "file": "integrated/build.json",
+        "sha256": "2bbd52152b2474c98548cc76afcbd4a918ca39c199cd8121acf85f22f1a43a30",
+        "inputs": "89bd34a54665ceea997b93b199cc6768f4488cdd9ed327ad17aaf947de481fdb"
+      },
+      {
+        "file": "deskFinal/build.json",
+        "sha256": "a49ebf992db83910943d7744e4135a837df85d5e0debd2dcb2843a6bb640fe3b",
+        "inputs": "d2cec09e04a77e432fa02386a6c4240efcabd7746ec90a881d80c62f740041c7"
+      },
+      {
+        "file": "deskTwin/build.json",
+        "sha256": "a49ebf992db83910943d7744e4135a837df85d5e0debd2dcb2843a6bb640fe3b",
+        "inputs": "d2cec09e04a77e432fa02386a6c4240efcabd7746ec90a881d80c62f740041c7"
+      }
+    ]
+  },
+  "tests": {
+    "default": "1102 passed | 6 skipped (1108)",
+    "observe": "1109 passed (1109)",
+    "deskDefault": "1137 passed | 6 skipped (1143)",
+    "deskObserve": "1144 passed (1144)",
+    "deskTarget": "60 passed (60)",
+    "finalTarget": "62 passed (62)",
+    "finalDefault": "1139 passed | 6 skipped (1145)",
+    "finalObserve": "1146 passed (1146)",
+    "basics": {
+      "file": "stage/workshop/evidence/basics-1797939761796/results.json",
+      "sha256": "20af92b203328e1f0dd019df90f4313d61ab76d114e3cb9a574875eda7923e53",
+      "count": 26
+    },
+    "legacy": {
+      "file": "stage/workshop/evidence/desk-browser-tOn7ya/results.json",
+      "sha256": "8b5f6afee557ecc7e983a707dac89da52ec7dbdb372176161011dde4c50ef874",
+      "checks": [
+        "catalog",
+        "stale-clipboard",
+        "diagnostics",
+        "delayed-response-mouse",
+        "settle-reset-mouse",
+        "viewports-navigation",
+        "rehearsal-return-sign-export",
+        "20-rounds",
+        "rehearsal-after-20",
+        "delayed-response-touch",
+        "settle-reset-touch",
+        "touch",
+        "share-loopback-only"
+      ],
+      "rounds": 20
+    },
+    "x43": {
+      "file": "x43/summary.json",
+      "sha256": "dc31035b6319ce5b02844bc4c5e475f4741e2c5bd0fffc09a1bf35b3d875183a",
+      "ok": true,
+      "events": 29,
+      "rejected": 9,
+      "contents": "6df12f18ef23e5a0b79c7f4c60aea57dffdd56889a0602b1409766f1c7b6b272",
+      "states": {
+        "first": "paused",
+        "resumed": "failed",
+        "fixed": "complete",
+        "loss": "review",
+        "changed": "failed"
+      }
+    },
+    "holds": {
+      "file": "round2/holds-qDT8hE/result.json",
+      "sha256": "97b2d51c1f43dbeaaa89e1e63a243b06d8d3fba518c25232211abd68e2b474b4",
+      "isolated": true,
+      "attempts": [
+        [
+          {
+            "status": "failed",
+            "phase": "environment",
+            "code": "E_BROWSER_MISSING"
+          }
+        ],
+        [
+          {
+            "status": "failed",
+            "phase": "environment",
+            "code": "E_BROWSER_MISSING"
+          }
+        ]
+      ]
+    }
+  },
+  "suites": {
+    "history": {
+      "file": "src/workshop/evidence/suite-1797938280848-nPiozM/report.json",
+      "sha256": "5551b2ea2990b1199051329de58fd4430289851b4db01aff07a527bfcf5ccb68",
+      "scope": "history",
+      "manifest": "ae7dd1b251d6b31c4a02bea20770981dc4301726c7afd4080720fbdf482bcc9b",
+      "count": 104,
+      "passed": 104,
+      "build": "f96bfdd2df585866a1b44557c466af14e9382025316179cd9084aff8cdf91649",
+      "errors": []
+    },
+    "gallery": {
+      "file": "src/workshop/evidence/suite-1797939048202-FeDZZQ/report.json",
+      "sha256": "86f60939f43e6337ad83e89458fe003a3d87d1197a74aaa263a26b8274399ad7",
+      "scope": "gallery",
+      "manifest": "277eba9fef276f9e3d8dc32ecb8598bf634e16b941c2a68051b2284953776aba",
+      "count": 24,
+      "passed": 24,
+      "build": "f96bfdd2df585866a1b44557c466af14e9382025316179cd9084aff8cdf91649",
+      "errors": []
+    },
+    "lab": {
+      "file": "src/workshop/evidence/suite-1797939179019-bDhN5C/report.json",
+      "sha256": "cf16d3fda50a3663083c4c4c3269fd358e6371d19edbe1539de36422e2747b1a",
+      "scope": "lab",
+      "manifest": "f31981f3816d7c09554df337a07a98bec50542a0e20c4c53d57971c05fd6e78e",
+      "count": 18,
+      "passed": 18,
+      "build": "f96bfdd2df585866a1b44557c466af14e9382025316179cd9084aff8cdf91649",
+      "errors": []
+    },
+    "current": {
+      "file": "src/workshop/evidence/suite-1797939257595-De2KVG/report.json",
+      "sha256": "849f00d568c9c214eaab2519c99fe7ae715f4ea46853ad2d25337b74f12221dc",
+      "scope": "current",
+      "manifest": "f9b181caa670c72b57319d2ceeb7d0f9c8499e33706ecf8c41e6166d53f0d7b7",
+      "count": 41,
+      "passed": 40,
+      "build": "f96bfdd2df585866a1b44557c466af14e9382025316179cd9084aff8cdf91649",
+      "errors": [
+        "E_RUN evidence/replay-1797939667510-AykWgu",
+        "E_CASE evidence/replay-1797939667510-AykWgu/case-1.json"
+      ]
+    },
+    "current2": {
+      "file": "src/workshop/evidence/suite-1797939724886-ra9Xxj/report.json",
+      "sha256": "0e2c6d2c7506760761151763686d93c71905ade61306c74d59a3d74c3b61d3aa",
+      "scope": "current",
+      "manifest": "f9b181caa670c72b57319d2ceeb7d0f9c8499e33706ecf8c41e6166d53f0d7b7",
+      "count": 41,
+      "passed": 41,
+      "build": "f96bfdd2df585866a1b44557c466af14e9382025316179cd9084aff8cdf91649",
+      "errors": []
+    }
+  },
+  "initialOffsetFailure": {
+    "file": "src/workshop/evidence/replay-1797939667510-AykWgu/case-1.first-error.json",
+    "sha256": "5a5ea57f612df0d571cf5bd789a3abc20a4d6d6fc5cf48d9edc6515173af6ff1",
+    "error": "E_OFFSET",
+    "risks": [
+      {
+        "step": 1,
+        "receipt": 1,
+        "tick": 46,
+        "reason": "dispatch-delay",
+        "detail": {
+          "queueMs": 30.5,
+          "deliveryMs": null
+        }
+      },
+      {
+        "step": 1,
+        "receipt": 2,
+        "tick": 46,
+        "reason": "dispatch-delay",
+        "detail": {
+          "queueMs": 33.5,
+          "deliveryMs": null
+        }
+      }
+    ],
+    "expected": "fly-left",
+    "hit": "fly-left",
+    "center": [
+      119.71000959002782,
+      446.32939096733327
+    ],
+    "point": [
+      125.0789566040039,
+      447.74505615234375
+    ],
+    "actions": [
+      {
+        "tick": 47,
+        "id": "fly-left",
+        "type": "eliminate"
+      }
+    ]
+  },
+  "touchWindows": [
+    {
+      "file": "touch-45/preflight.json",
+      "sha256": "b2f7d30dcb9caab4a215023bbf9362ff1c19517d8712db47d85a10d662b329ab",
+      "pass": true,
+      "probes": [
+        {
+          "lag": 3.399999976158142,
+          "interval": 16.69999998807907,
+          "visibility": "visible",
+          "browser": "159.0.4402.72",
+          "inputs": 0
+        },
+        {
+          "lag": 3.300000011920929,
+          "interval": 16.69999998807907,
+          "visibility": "visible",
+          "browser": "159.0.4402.72",
+          "inputs": 0
+        },
+        {
+          "lag": 5.199999988079071,
+          "interval": 16.600000023841858,
+          "visibility": "visible",
+          "browser": "159.0.4402.72",
+          "inputs": 0
+        }
+      ],
+      "groups": [
+        {
+          "group": 1,
+          "start": "2026-12-22T19:50:08.4414845+08:00",
+          "finish": "2026-12-22T19:51:40.2042649+08:00",
+          "status": 1,
+          "zero": 9,
+          "shift": 6,
+          "counts": {
+            "dispatch": 64,
+            "received": 64,
+            "settled": 15
+          },
+          "file": "src/workshop/evidence/m1-touch-oPljFq/index.json",
+          "sha256": "5b76c347a57b430caf4b90985113803f4800e30153198b65815f781bbf3b134f",
+          "passed": 15,
+          "failed": [
+            {
+              "round": 2,
+              "seed": 42,
+              "offset": 4,
+              "path": "evidence/replay-1797940250478-vMUVtI",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797940250478-vMUVtI/case-1.first-error.json",
+                "sha256": "a225dd6915943a4f46b4444b1da704bf700a3b24a8fe2d221b73b541379415c2"
+              },
+              "sample": {
+                "reason": "post-correction",
+                "tick": 63,
+                "received": 64,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  143.81656056358702,
+                  456.03441243123876
+                ],
+                "actual": [
+                  149.22940063476562,
+                  454.4506530761719
+                ],
+                "queueMs": 30.8
+              }
+            },
+            {
+              "round": 2,
+              "seed": 43,
+              "offset": 4,
+              "path": "evidence/replay-1797940260513-75QWiH",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797940260513-75QWiH/case-1.first-error.json",
+                "sha256": "dc9aca7c89bb1c2ee80170280d78d5e28da8194382d49773b8d4a126e7baba11"
+              },
+              "sample": {
+                "reason": "no-window",
+                "tick": 103,
+                "received": null,
+                "hit": null,
+                "expectedCenter": null,
+                "actual": null,
+                "queueMs": null
+              }
+            },
+            {
+              "round": 3,
+              "seed": 43,
+              "offset": 4,
+              "path": "evidence/replay-1797940288682-MwVbZB",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797940288682-MwVbZB/case-1.first-error.json",
+                "sha256": "4431c53818c3a60c37fb1e4751fa73dee57b10abcd2e3fc983b27d172d1f3b4d"
+              },
+              "sample": {
+                "reason": "post-correction",
+                "tick": 42,
+                "received": 43,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  87.43845712570916,
+                  398.0888001096273
+                ],
+                "actual": [
+                  93.06214141845703,
+                  399.287109375
+                ],
+                "queueMs": 31.3
+              }
+            }
+          ]
+        },
+        {
+          "group": 2,
+          "start": "2026-12-22T19:51:55.2452481+08:00",
+          "finish": "2026-12-22T19:53:08.3392732+08:00",
+          "status": 1,
+          "zero": 9,
+          "shift": 6,
+          "counts": {
+            "dispatch": 64,
+            "received": 64,
+            "settled": 15
+          },
+          "file": "src/workshop/evidence/m1-touch-J8Yuvf/index.json",
+          "sha256": "4ad846e6f490de0e54b9c4547c27ef0ab8d5d6947f9a2bb7b60b8aecc93093ad",
+          "passed": 15,
+          "failed": [
+            {
+              "round": 2,
+              "seed": 42,
+              "offset": 4,
+              "path": "evidence/replay-1797940344157-BxMMIJ",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797940344157-BxMMIJ/case-1.first-error.json",
+                "sha256": "a5dca9a35af60a21a6857e43419370c5b5fd936680142af8724aef741b51ab5d"
+              },
+              "sample": {
+                "reason": "post-correction",
+                "tick": 45,
+                "received": 46,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  119.71000959002782,
+                  446.32939096733327
+                ],
+                "actual": [
+                  125.0789566040039,
+                  447.74505615234375
+                ],
+                "queueMs": 32.1
+              }
+            },
+            {
+              "round": 3,
+              "seed": 43,
+              "offset": 4,
+              "path": "evidence/replay-1797940375798-mBVGnm",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797940375798-mBVGnm/case-1.first-error.json",
+                "sha256": "c90366fd49391b66ea92772855af22dcc3e2f41fda81bf409b98bd62ed15b761"
+              },
+              "sample": {
+                "reason": "post-correction",
+                "tick": 90,
+                "received": 92,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  162.4052323613848,
+                  453.04452584959097
+                ],
+                "actual": [
+                  170.9988555908203,
+                  456.8064270019531
+                ],
+                "queueMs": 31.1
+              }
+            },
+            {
+              "round": 3,
+              "seed": 44,
+              "offset": 4,
+              "path": "evidence/replay-1797940384740-jaxNfe",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797940384740-jaxNfe/case-1.first-error.json",
+                "sha256": "107a79c135673ba40f43a1d6135938c5df92609fd514ec040fec4db673991c4c"
+              },
+              "sample": {
+                "reason": "no-window",
+                "tick": 102,
+                "received": null,
+                "hit": null,
+                "expectedCenter": null,
+                "actual": null,
+                "queueMs": null
+              }
+            }
+          ]
+        },
+        {
+          "group": 3,
+          "start": "2026-12-22T19:53:23.3442836+08:00",
+          "finish": "2026-12-22T19:54:37.8621612+08:00",
+          "status": 1,
+          "zero": 9,
+          "shift": 5,
+          "counts": {
+            "dispatch": 60,
+            "received": 60,
+            "settled": 14
+          },
+          "file": "src/workshop/evidence/m1-touch-ySXUyb/index.json",
+          "sha256": "ab65e320484b4ed5cbedb7b0e994ffaaa0e40b4b2b0041a25ed29117dca5aa80",
+          "passed": 14,
+          "failed": [
+            {
+              "round": 1,
+              "seed": 42,
+              "offset": 4,
+              "path": "evidence/replay-1797940409348-aHwAm7",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797940409348-aHwAm7/case-1.first-error.json",
+                "sha256": "f013482eafb995c3ac83a0eeb55c6c229072840fef36f2b0d75af854a0440d41"
+              },
+              "sample": {
+                "reason": "no-window",
+                "tick": 102,
+                "received": null,
+                "hit": null,
+                "expectedCenter": null,
+                "actual": null,
+                "queueMs": null
+              }
+            },
+            {
+              "round": 2,
+              "seed": 43,
+              "offset": 4,
+              "path": "evidence/replay-1797940443303-baJJyx",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797940443303-baJJyx/case-1.first-error.json",
+                "sha256": "0bc8902dbd34b1c26d156d5b4ed15354139c81e2a1fb4e25df5f19633866691e"
+              },
+              "sample": {
+                "reason": "post-correction",
+                "tick": 90,
+                "received": 91,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  163.80220969518027,
+                  454.4472181444536
+                ],
+                "actual": [
+                  170.9988555908203,
+                  456.8064270019531
+                ],
+                "queueMs": 32.4
+              }
+            },
+            {
+              "round": 3,
+              "seed": 43,
+              "offset": 4,
+              "path": "evidence/replay-1797940467066-JygQ5V",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797940467066-JygQ5V/case-1.first-error.json",
+                "sha256": "c72bb7eeed4a274518932e67ac47105c217048b6ce69f1bd970dc5bfa3950fc1"
+              },
+              "sample": {
+                "reason": "post-correction",
+                "tick": 90,
+                "received": 92,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  162.4052323613848,
+                  453.04452584959097
+                ],
+                "actual": [
+                  170.9988555908203,
+                  456.8064270019531
+                ],
+                "queueMs": 32.8
+              }
+            },
+            {
+              "round": 3,
+              "seed": 44,
+              "offset": 4,
+              "path": "evidence/replay-1797940474575-env2e6",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797940474575-env2e6/case-1.first-error.json",
+                "sha256": "372d1a21ff2d16cd83fdc8e078623e823c21c0b529ce2f297751170c2f9f09df"
+              },
+              "sample": {
+                "reason": "no-window",
+                "tick": 101,
+                "received": null,
+                "hit": null,
+                "expectedCenter": null,
+                "actual": null,
+                "queueMs": null
+              }
+            }
+          ]
+        },
+        {
+          "group": 4,
+          "start": "2026-12-22T19:54:52.8879856+08:00",
+          "finish": "2026-12-22T19:56:07.0226519+08:00",
+          "status": 1,
+          "zero": 9,
+          "shift": 8,
+          "counts": {
+            "dispatch": 70,
+            "received": 70,
+            "settled": 17
+          },
+          "file": "src/workshop/evidence/m1-touch-nR3hY6/index.json",
+          "sha256": "940f6558f43fa07e235a27ae5673f8670f3bec9e4b2ebe625191ddf07e38ea09",
+          "passed": 17,
+          "failed": [
+            {
+              "round": 1,
+              "seed": 43,
+              "offset": 4,
+              "path": "evidence/replay-1797940505659-urN06W",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797940505659-urN06W/case-1.first-error.json",
+                "sha256": "9fe77d0c1b28d947d19efd10d2084bde34e3a882e56bef87993d27e390759538"
+              },
+              "sample": {
+                "reason": "post-correction",
+                "tick": 90,
+                "received": 92,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  162.4052323613848,
+                  453.04452584959097
+                ],
+                "actual": [
+                  170.9988555908203,
+                  456.8064270019531
+                ],
+                "queueMs": 34.3
+              }
+            }
+          ]
+        },
+        {
+          "group": 5,
+          "start": "2026-12-22T19:56:22.0463319+08:00",
+          "finish": "2026-12-22T19:57:42.4381025+08:00",
+          "status": 1,
+          "zero": 9,
+          "shift": 7,
+          "counts": {
+            "dispatch": 68,
+            "received": 68,
+            "settled": 16
+          },
+          "file": "src/workshop/evidence/m1-touch-kBHuP2/index.json",
+          "sha256": "9e6c4cc2ea29650a55c7fd4ad7dfaae6080bcba905f6bf716fc24f4c82a53dd6",
+          "passed": 16,
+          "failed": [
+            {
+              "round": 1,
+              "seed": 43,
+              "offset": 4,
+              "path": "evidence/replay-1797940594550-U9etyp",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797940594550-U9etyp/case-1.first-error.json",
+                "sha256": "25d9c52129a0df03cb91a97609caf45935e9bb7e140403afc14a92408f90850e"
+              },
+              "sample": {
+                "reason": "post-correction",
+                "tick": 42,
+                "received": 43,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  87.43845712570916,
+                  398.0888001096273
+                ],
+                "actual": [
+                  93.06214141845703,
+                  399.287109375
+                ],
+                "queueMs": 31.9
+              }
+            },
+            {
+              "round": 3,
+              "seed": 42,
+              "offset": 4,
+              "path": "evidence/replay-1797940636862-CH3sQh",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797940636862-CH3sQh/case-1.first-error.json",
+                "sha256": "4085eec358c8c535294228b6c73e2078758f8c5000668472be976f15b51164ba"
+              },
+              "sample": {
+                "reason": "post-correction",
+                "tick": 47,
+                "received": 48,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  122.44790864369224,
+                  449.1607019915735
+                ],
+                "actual": [
+                  127.81685638427734,
+                  450.57635498046875
+                ],
+                "queueMs": 31.7
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "touch-45b/preflight.json",
+      "sha256": "81c4b72d384591524a97d466f2b1693735560ba5c4054bb264dd2257051e7772",
+      "pass": true,
+      "probes": [
+        {
+          "lag": 2.2999999821186066,
+          "interval": 16.599999994039536,
+          "visibility": "visible",
+          "browser": "159.0.4402.72",
+          "inputs": 0
+        },
+        {
+          "lag": 3.199999988079071,
+          "interval": 16.600000023841858,
+          "visibility": "visible",
+          "browser": "159.0.4402.72",
+          "inputs": 0
+        },
+        {
+          "lag": 2.7000000178813934,
+          "interval": 16.69999998807907,
+          "visibility": "visible",
+          "browser": "159.0.4402.72",
+          "inputs": 0
+        }
+      ],
+      "groups": [
+        {
+          "group": 1,
+          "start": "2026-12-22T19:59:20.2742285+08:00",
+          "finish": "2026-12-22T20:00:50.3821158+08:00",
+          "status": 1,
+          "zero": 9,
+          "shift": 6,
+          "counts": {
+            "dispatch": 66,
+            "received": 66,
+            "settled": 15
+          },
+          "file": "src/workshop/evidence/m1-touch-gXplF6/index.json",
+          "sha256": "c031b1c663191cc96497951cfcd8e76341859e54f23e2ee8a743c9913591b600",
+          "passed": 15,
+          "failed": [
+            {
+              "round": 1,
+              "seed": 42,
+              "offset": 4,
+              "path": "evidence/replay-1797940765164-t334kD",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797940765164-t334kD/case-1.first-error.json",
+                "sha256": "6b22c9403e72b78cc7023bf8ad12fffb6b8928f4dae73bac02963d2a5e61e803"
+              },
+              "sample": {
+                "reason": "post-correction",
+                "tick": 45,
+                "received": 46,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  119.71000959002782,
+                  446.32939096733327
+                ],
+                "actual": [
+                  125.0789566040039,
+                  447.74505615234375
+                ],
+                "queueMs": 30.4
+              }
+            },
+            {
+              "round": 1,
+              "seed": 43,
+              "offset": 4,
+              "path": "evidence/replay-1797940773338-u4yCIC",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797940773338-u4yCIC/case-1.first-error.json",
+                "sha256": "d66a1cfd3db329f033f054976b78409e5e1515055a21a3fcbef48a81477ef7a7"
+              },
+              "sample": {
+                "reason": "steady",
+                "tick": 100,
+                "received": 103,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  147.03847922976055,
+                  437.6149219444687
+                ],
+                "actual": [
+                  152.43545532226562,
+                  439.0176086425781
+                ],
+                "queueMs": 32.6
+              }
+            },
+            {
+              "round": 2,
+              "seed": 42,
+              "offset": 4,
+              "path": "evidence/replay-1797940796532-hcxiO4",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797940796532-hcxiO4/case-1.first-error.json",
+                "sha256": "7e265d4862bb6674e7a9bb821b5cdbae578d5ba14bd53d01f3c502d05d075c92"
+              },
+              "sample": {
+                "reason": "measured-pair",
+                "tick": 70,
+                "received": 71,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  153.70646030183823,
+                  444.9481401531786
+                ],
+                "actual": [
+                  159.1193084716797,
+                  443.3643798828125
+                ],
+                "queueMs": 30.1
+              }
+            }
+          ]
+        },
+        {
+          "group": 2,
+          "start": "2026-12-22T20:01:05.4084491+08:00",
+          "finish": "2026-12-22T20:02:19.0201780+08:00",
+          "status": 1,
+          "zero": 9,
+          "shift": 8,
+          "counts": {
+            "dispatch": 70,
+            "received": 70,
+            "settled": 17
+          },
+          "file": "src/workshop/evidence/m1-touch-XmKL7H/index.json",
+          "sha256": "2816067ebf15771b1628f510c4918bf779bb03be3810fb1a0f4dc942d43d709a",
+          "passed": 17,
+          "failed": [
+            {
+              "round": 1,
+              "seed": 43,
+              "offset": 4,
+              "path": "evidence/replay-1797940878956-p4gOAG",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797940878956-p4gOAG/case-1.first-error.json",
+                "sha256": "bb003612827becd48dbf7486669bf7aaf8a1453572f0ae0d514577dd360cccb7"
+              },
+              "sample": {
+                "reason": "post-correction",
+                "tick": 40,
+                "received": 41,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  84.19108860076419,
+                  395.6921623675888
+                ],
+                "actual": [
+                  89.81477355957031,
+                  396.8904724121094
+                ],
+                "queueMs": 34.5
+              }
+            }
+          ]
+        },
+        {
+          "group": 3,
+          "start": "2026-12-22T20:02:34.0277790+08:00",
+          "finish": "2026-12-22T20:03:57.3962216+08:00",
+          "status": 1,
+          "zero": 8,
+          "shift": 3,
+          "counts": {
+            "dispatch": 52,
+            "received": 52,
+            "settled": 11
+          },
+          "file": "src/workshop/evidence/m1-touch-8hmLgb/index.json",
+          "sha256": "14fbc5b3844805962d7c528396ec86d44ae474ea3af30025e7020f4c73feb379",
+          "passed": 11,
+          "failed": [
+            {
+              "round": 1,
+              "seed": 42,
+              "offset": 4,
+              "path": "evidence/replay-1797940959506-iayVwm",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797940959506-iayVwm/case-1.first-error.json",
+                "sha256": "250caedbf8238cb3c9d9600bf5d7912b072c5d556d2a0b0a7a04147bb600f762"
+              },
+              "sample": {
+                "reason": "post-correction",
+                "tick": 45,
+                "received": 48,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  122.44790864369224,
+                  449.1607019915735
+                ],
+                "actual": [
+                  125.0789566040039,
+                  447.74505615234375
+                ],
+                "queueMs": 33.6
+              }
+            },
+            {
+              "round": 1,
+              "seed": 43,
+              "offset": 4,
+              "path": "evidence/replay-1797940969725-Il7xME",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797940969725-Il7xME/case-1.first-error.json",
+                "sha256": "102eabae275868c696cf923ce717f039dc697846674a40fd36f09a8399ff544a"
+              },
+              "sample": {
+                "reason": "no-window",
+                "tick": 126,
+                "received": null,
+                "hit": null,
+                "expectedCenter": null,
+                "actual": null,
+                "queueMs": null
+              }
+            },
+            {
+              "round": 2,
+              "seed": 43,
+              "offset": 0,
+              "path": "evidence/replay-1797940994941-iLLLt4",
+              "exit": 1,
+              "error": "listen EACCES",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797940994941-iLLLt4/summary.json",
+                "sha256": "f1005272db825ae96e7cfbe30a932bd4e6964afed26978acff90c31244af0a73"
+              }
+            },
+            {
+              "round": 2,
+              "seed": 44,
+              "offset": 4,
+              "path": "evidence/replay-1797941005850-fjxqCz",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797941005850-fjxqCz/case-1.first-error.json",
+                "sha256": "9def56fd79d43f53461f0e868df58603e90f2a3ee8f4864d8b19b4efd335cc3c"
+              },
+              "sample": {
+                "reason": "no-window",
+                "tick": 103,
+                "received": null,
+                "hit": null,
+                "expectedCenter": null,
+                "actual": null,
+                "queueMs": null
+              }
+            },
+            {
+              "round": 3,
+              "seed": 42,
+              "offset": 4,
+              "path": "evidence/replay-1797941015720-xNKbLk",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797941015720-xNKbLk/case-1.first-error.json",
+                "sha256": "de56ed0af3ca66bb7a9d8ce37cba901b01158a728abd06f9d3d7bc59ae919eee"
+              },
+              "sample": {
+                "reason": "post-correction",
+                "tick": 47,
+                "received": 48,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  122.44790864369224,
+                  449.1607019915735
+                ],
+                "actual": [
+                  127.81685638427734,
+                  450.57635498046875
+                ],
+                "queueMs": 27.3
+              }
+            },
+            {
+              "round": 3,
+              "seed": 43,
+              "offset": 4,
+              "path": "evidence/replay-1797941024383-iwDGe0",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797941024383-iwDGe0/case-1.first-error.json",
+                "sha256": "47f60482d59db4cf8e21566172b45f39ba552c8010692f763d190ac8296cf811"
+              },
+              "sample": {
+                "reason": "post-correction",
+                "tick": 90,
+                "received": 92,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  162.4052323613848,
+                  453.04452584959097
+                ],
+                "actual": [
+                  170.9988555908203,
+                  456.8064270019531
+                ],
+                "queueMs": 30.1
+              }
+            },
+            {
+              "round": 3,
+              "seed": 44,
+              "offset": 4,
+              "path": "evidence/replay-1797941034089-irHLiC",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797941034089-irHLiC/case-1.first-error.json",
+                "sha256": "4d6fc56154ddec136475b2e28f6177dd155f67b027503becc4d6a6d1a423f627"
+              },
+              "sample": {
+                "reason": "post-correction",
+                "tick": 64,
+                "received": 65,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  87.8834385342068,
+                  472.1833556838291
+                ],
+                "actual": [
+                  89.60102844238281,
+                  472.3448181152344
+                ],
+                "queueMs": 27.5
+              }
+            }
+          ]
+        },
+        {
+          "group": 4,
+          "start": "2026-12-22T20:04:12.4026713+08:00",
+          "finish": "2026-12-22T20:05:37.6528719+08:00",
+          "status": 1,
+          "zero": 9,
+          "shift": 6,
+          "counts": {
+            "dispatch": 66,
+            "received": 66,
+            "settled": 15
+          },
+          "file": "src/workshop/evidence/m1-touch-DwVzOG/index.json",
+          "sha256": "3bb4055a83208cf01b6c01558dff5f62cfeb216241b014293b5522ac254917a9",
+          "passed": 15,
+          "failed": [
+            {
+              "round": 2,
+              "seed": 42,
+              "offset": 4,
+              "path": "evidence/replay-1797941087939-dcnHYT",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797941087939-dcnHYT/case-1.first-error.json",
+                "sha256": "3de38e9f7e7f0d667db3bc29e26338663183a728b175086eb6a829211e5e1d9f"
+              },
+              "sample": {
+                "reason": "post-correction",
+                "tick": 68,
+                "received": 69,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  150.88077817644393,
+                  448.1156438187276
+                ],
+                "actual": [
+                  156.2936248779297,
+                  446.5318908691406
+                ],
+                "queueMs": 31.9
+              }
+            },
+            {
+              "round": 2,
+              "seed": 44,
+              "offset": 4,
+              "path": "evidence/replay-1797941105920-6jS2nH",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797941105920-6jS2nH/case-1.first-error.json",
+                "sha256": "7785cf5143eda3674f55ca12b2696f26e2ed23f62479655060a7f03186bd2a46"
+              },
+              "sample": {
+                "reason": "post-correction",
+                "tick": 64,
+                "received": 67,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  83.3186204092843,
+                  472.5062714130775
+                ],
+                "actual": [
+                  89.60102844238281,
+                  472.3448181152344
+                ],
+                "queueMs": 54
+              }
+            },
+            {
+              "round": 3,
+              "seed": 43,
+              "offset": 4,
+              "path": "evidence/replay-1797941124358-JoTCVG",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797941124358-JoTCVG/case-1.first-error.json",
+                "sha256": "b149bfbb43fe1dd0dd02d62fa5c1b421a78b1d159ef72a428536222d62da35c8"
+              },
+              "sample": {
+                "reason": "post-correction",
+                "tick": 90,
+                "received": 92,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  162.4052323613848,
+                  453.04452584959097
+                ],
+                "actual": [
+                  170.9988555908203,
+                  456.8064270019531
+                ],
+                "queueMs": 29.6
+              }
+            }
+          ]
+        },
+        {
+          "group": 5,
+          "start": "2026-12-22T20:05:52.6643573+08:00",
+          "finish": "2026-12-22T20:07:19.1380156+08:00",
+          "status": 1,
+          "zero": 9,
+          "shift": 6,
+          "counts": {
+            "dispatch": 64,
+            "received": 64,
+            "settled": 15
+          },
+          "file": "src/workshop/evidence/m1-touch-W6tzl1/index.json",
+          "sha256": "16f45c3efae3a764e64081d3fc577d010684aa66d5fe0122b8b2e0c89f1d1dfb",
+          "passed": 15,
+          "failed": [
+            {
+              "round": 1,
+              "seed": 44,
+              "offset": 4,
+              "path": "evidence/replay-1797941177859-SMvXva",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797941177859-SMvXva/case-1.first-error.json",
+                "sha256": "b76e73038b8e932300586065420de46b587df2cd337fcd25169098c775f22f03"
+              },
+              "sample": {
+                "reason": "post-correction",
+                "tick": 63,
+                "received": 64,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  90.16584759666804,
+                  472.0218970318183
+                ],
+                "actual": [
+                  91.88343811035156,
+                  472.183349609375
+                ],
+                "queueMs": 35.0
+              }
+            },
+            {
+              "round": 2,
+              "seed": 42,
+              "offset": 4,
+              "path": "evidence/replay-1797941186750-H8fXx7",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797941186750-H8fXx7/case-1.first-error.json",
+                "sha256": "55d55ed07911b01621281c5926aaddd4a4f5c73b3b5eb0ab4c20983f1e90490f"
+              },
+              "sample": {
+                "reason": "post-correction",
+                "tick": 70,
+                "received": 73,
+                "hit": "fly-left",
+                "expectedCenter": [
+                  156.53214242723254,
+                  441.78063648762964
+                ],
+                "actual": [
+                  159.1193084716797,
+                  443.3643798828125
+                ],
+                "queueMs": 30.6
+              }
+            },
+            {
+              "round": 2,
+              "seed": 43,
+              "offset": 4,
+              "path": "evidence/replay-1797941195858-U69o3s",
+              "exit": 1,
+              "error": "E_OFFSET",
+              "trace": {
+                "file": "src/workshop/evidence/replay-1797941195858-U69o3s/case-1.first-error.json",
+                "sha256": "573b856bbfa4f3ce633b25623114b8f5bc264602231e4fbc715276b3d17b8c8b"
+              },
+              "sample": {
+                "reason": "no-window",
+                "tick": 101,
+                "received": null,
+                "hit": null,
+                "expectedCenter": null,
+                "actual": null,
+                "queueMs": null
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "chain": {
+    "submit": {
+      "file": "round2/run/submit-rVLE7t/summary.json",
+      "sha256": "d1b78ede53c6b3a6cbaed0784c5b71c869c258e5215c98118681c11781c81abb",
+      "node": "v24.16.0",
+      "platform": "linux",
+      "ok": true,
+      "commands": 7,
+      "author": {
+        "host": {
+          "node": "v24.16.0",
+          "platform": "linux",
+          "arch": "x64"
+        },
+        "blocked": {
+          "stage": "browser",
+          "code": "E_BROWSER_MISSING"
+        },
+        "graphics": "pending"
+      },
+      "pin": "be4f532dc609d01c2980633b32a10fe9efa0ebbf1ad498b4724704cdc1d5d4f4"
+    },
+    "repair": {
+      "file": "round2/run/repair-IvR8Ne/summary.json",
+      "sha256": "75d641bfc905cb2aee865059ad125708a7cd279df2c78e1ff72e6ed22026035d",
+      "node": "v24.16.0",
+      "platform": "linux",
+      "ok": true,
+      "commands": 5,
+      "author": {
+        "host": {
+          "node": "v24.16.0",
+          "platform": "linux",
+          "arch": "x64"
+        },
+        "blocked": {
+          "stage": "browser",
+          "code": "E_BROWSER_MISSING"
+        },
+        "graphics": "pending"
+      },
+      "pin": "2521cf79e6094d1aa2aff8477e2ee3946c91ba7d28c3635ff082177eeecb7dbd",
+      "feedback": "9cb02d63f5f976b477c461a5e8a7ccc4812603eb3500d1312c76a96e0ea7a583"
+    },
+    "export": {
+      "file": "round2/run/export-z5IGf3/summary.json",
+      "sha256": "fc58d7f7d0e5469e809fcc6b1c72dfad8f7fe1703c856dbb804f5ba186944341",
+      "node": "v24.16.0",
+      "platform": "win32",
+      "ok": true,
+      "commands": 8,
+      "opened": [
+        {
+          "label": "preview",
+          "title": "互动挑战",
+          "win": true,
+          "restart": true,
+          "screenshot": "007c97c9972b3ed244b200ea9641bd8550f0f2328ca7017a9823571416ce7f43"
+        },
+        {
+          "label": "offline",
+          "title": "互动挑战",
+          "win": true,
+          "restart": true,
+          "screenshot": "007c97c9972b3ed244b200ea9641bd8550f0f2328ca7017a9823571416ce7f43"
+        },
+        {
+          "label": "site",
+          "title": "互动挑战",
+          "win": true,
+          "restart": true,
+          "screenshot": "007c97c9972b3ed244b200ea9641bd8550f0f2328ca7017a9823571416ce7f43"
+        }
+      ],
+      "preserved": true,
+      "checkedKitFiles": 754,
+      "game": {
+        "file": "round2/run/export-z5IGf3/game/manifest.json",
+        "sha256": "9cadd53c5d115407bd04bd6e4508719cac172d034d802d23e1057a5c737667de"
+      },
+      "attempts": [
+        {
+          "receipt": "fb31c6472b95ad58841bd3cf69c480e4af1569079506991b00a6fdf7d5e15ff3",
+          "host": {
+            "node": "v24.16.0",
+            "platform": "win32",
+            "arch": "x64"
+          },
+          "edge": "159.0.4402.72",
+          "renderer": "hardware"
+        },
+        {
+          "receipt": "eb0883d1fda74add77cddec2cecd1c7d8aa8db25717d0d8e2b0e57e04b18490d",
+          "host": {
+            "node": "v24.16.0",
+            "platform": "win32",
+            "arch": "x64"
+          },
+          "edge": "159.0.4402.72",
+          "renderer": "hardware"
+        },
+        {
+          "receipt": "e5c249bafe40f80a9e4bfc509c4f822b0f2db1bbd8260a3cd86a5fb5cf04f5af",
+          "host": {
+            "node": "v24.16.0",
+            "platform": "win32",
+            "arch": "x64"
+          },
+          "edge": "159.0.4402.72",
+          "renderer": "hardware"
+        }
+      ]
+    },
+    "feedback": {
+      "file": "round2/run/feedback.json",
+      "sha256": "9cb02d63f5f976b477c461a5e8a7ccc4812603eb3500d1312c76a96e0ea7a583",
+      "data": {
+        "schemaVersion": 1,
+        "status": "failed",
+        "losses": 0,
+        "passed": 1,
+        "failed": 1,
+        "remaining": 1,
+        "items": [
+          {
+            "index": 1,
+            "status": "passed",
+            "loss": false,
+            "attempts": 1,
+            "latest": {
+              "status": "passed"
+            }
+          },
+          {
+            "index": 2,
+            "status": "failed",
+            "loss": false,
+            "attempts": 1,
+            "firstFailure": {
+              "status": "failed",
+              "phase": "check",
+              "code": "E_CHECK"
+            },
+            "latest": {
+              "status": "failed",
+              "phase": "check",
+              "code": "E_CHECK"
+            }
+          }
+        ]
+      }
+    },
+    "desk-original": {
+      "file": "round2/desk-original-JS5OO6/result.json",
+      "sha256": "4f5492b5684301bba9c7bb15ff40b0796b69a8e701b76f74c451741ddf6c1c7d",
+      "actions": [
+        {
+          "action": "run",
+          "status": [
+            [
+              "original",
+              "paused",
+              "limit",
+              [
+                "passed",
+                "pending"
+              ]
+            ]
+          ],
+          "events": 0
+        },
+        {
+          "action": "resume",
+          "status": [
+            [
+              "original",
+              "failed",
+              null,
+              [
+                "passed",
+                "failed"
+              ]
+            ]
+          ],
+          "events": 0
+        },
+        {
+          "action": "return",
+          "status": [
+            [
+              "original",
+              "failed",
+              null,
+              [
+                "passed",
+                "failed"
+              ]
+            ]
+          ],
+          "events": 1
+        }
+      ],
+      "images": [
+        {
+          "file": "round2/desk-original-JS5OO6/failures.png",
+          "sha256": "5e84d2e45c12e235f201ba09896e6cc5153cea714ebfee5b5d67389a5f03e388"
+        },
+        {
+          "file": "round2/desk-original-JS5OO6/paused.png",
+          "sha256": "115352695c3ee2a47b1f47949a1ec644ee3d3563939d04bb89ab384be5abdbf5"
+        }
+      ]
+    },
+    "desk-repair": {
+      "file": "round2/desk-repair-rWyzlt/result.json",
+      "sha256": "cb5116c2a2bb6f997831c9f932835aa9b0b2b069a1bab21be404ad190efd86f7",
+      "actions": [
+        {
+          "action": "run",
+          "status": [
+            [
+              "original",
+              "failed",
+              null,
+              [
+                "passed",
+                "failed"
+              ]
+            ],
+            [
+              "repair",
+              "complete",
+              null,
+              [
+                "passed"
+              ]
+            ]
+          ],
+          "events": 1
+        },
+        {
+          "action": "approve",
+          "status": [
+            [
+              "original",
+              "failed",
+              null,
+              [
+                "passed",
+                "failed"
+              ]
+            ],
+            [
+              "repair",
+              "complete",
+              null,
+              [
+                "passed"
+              ]
+            ]
+          ],
+          "events": 2
+        },
+        {
+          "action": "reopen",
+          "status": [
+            [
+              "original",
+              "failed",
+              null,
+              [
+                "passed",
+                "failed"
+              ]
+            ],
+            [
+              "repair",
+              "complete",
+              null,
+              [
+                "passed"
+              ]
+            ]
+          ],
+          "events": 3
+        },
+        {
+          "action": "approve",
+          "status": [
+            [
+              "original",
+              "failed",
+              null,
+              [
+                "passed",
+                "failed"
+              ]
+            ],
+            [
+              "repair",
+              "complete",
+              null,
+              [
+                "passed"
+              ]
+            ]
+          ],
+          "events": 4
+        },
+        {
+          "action": "check",
+          "old": "ce9cd774aee50cb53c1f67a3993a49d5f08f0f2bd668d1ba77b79baba5d16660",
+          "events": 4,
+          "retained": true
+        }
+      ],
+      "images": [
+        {
+          "file": "round2/desk-repair-rWyzlt/decisions.png",
+          "sha256": "e38b981d58534045e1c498bd42b1fe6e9549a6f98e2a8336db3673ae70b6000e"
+        },
+        {
+          "file": "round2/desk-repair-rWyzlt/history-1280.png",
+          "sha256": "2bdd2ee8750bf76dabe286d4608bde1268bf650aa9555bcc9d1f07a8f4e2bb9b"
+        },
+        {
+          "file": "round2/desk-repair-rWyzlt/history-360.png",
+          "sha256": "7827bd8a724acafec416870359ae0c3b1121bad53a3086f6addbeb11fa27a56c"
+        },
+        {
+          "file": "round2/desk-repair-rWyzlt/history-390.png",
+          "sha256": "0e8f8db93f68cd71365ada37d953ede10ca4744012e194ab959950d7a01f4535"
+        },
+        {
+          "file": "round2/desk-repair-rWyzlt/history-430.png",
+          "sha256": "14b253911fa534bef54ada240f6111eb723ad0dee487eb14902a3ab72842b187"
+        },
+        {
+          "file": "round2/desk-repair-rWyzlt/objects.png",
+          "sha256": "41676028d074bb4cc8389c8b19f4a0b13f00f25913872dae30918eb359c10f2c"
+        },
+        {
+          "file": "round2/desk-repair-rWyzlt/pictures.png",
+          "sha256": "dce1aa2e1532c533d8ca042e8efa9fa64e7bfe789d9004a5cc24c33bd4f775c6"
+        }
+      ]
+    },
+    "desk-verify": {
+      "file": "round2/desk-verify-1TwwKG/result.json",
+      "sha256": "ab3632abb672a285915448d0c2f687a77c6a79ed72333e1a80292cdc57dd61bb",
+      "actions": [
+        {
+          "action": "check",
+          "old": "ce9cd774aee50cb53c1f67a3993a49d5f08f0f2bd668d1ba77b79baba5d16660",
+          "events": 4,
+          "retained": true
+        }
+      ],
+      "images": [
+        {
+          "file": "round2/desk-verify-1TwwKG/decisions.png",
+          "sha256": "350f6afbc58ea93e8af3df20d158c3b97491e5b8cbbe62689bfe9946d8af417c"
+        },
+        {
+          "file": "round2/desk-verify-1TwwKG/history-1280.png",
+          "sha256": "5e2641bff927ca11b5c409c7d619cd1ec4e0323ccdbf7d4f9267e1a7b29e16eb"
+        },
+        {
+          "file": "round2/desk-verify-1TwwKG/history-360.png",
+          "sha256": "b7f9805e3883b0e1dafef08e1ecb4d0efeb72781eb23111a22e9e03b1d42c6bc"
+        },
+        {
+          "file": "round2/desk-verify-1TwwKG/history-390.png",
+          "sha256": "6c7c5cbb9b24b7441bb770855af092e9d2145f7b9b060a9d2014f0a17d65a9f5"
+        },
+        {
+          "file": "round2/desk-verify-1TwwKG/history-430.png",
+          "sha256": "b62d9c8f536abfb1da473ada17559a31a64c3f76d1364d11d7a2ad3b611278c1"
+        },
+        {
+          "file": "round2/desk-verify-1TwwKG/objects.png",
+          "sha256": "f7aedd313e9e38551f44e939355105edc05fe8854063865d4875e5166b40a93f"
+        },
+        {
+          "file": "round2/desk-verify-1TwwKG/pictures.png",
+          "sha256": "4a890003598a08c447aab0e4549e0463cc3fa668d3b45b401a5356fe814e5896"
+        }
+      ]
+    },
+    "items": [
+      {
+        "batch": "original",
+        "key": "lab@1",
+        "proof": "081d7047f0c2b7f2bc59ef8739207c972ebf7311fbb52dc0fe558929e5e7ea3f",
+        "sha256": "6c6be0720c5d56dd07e6b672cb2baf1c7d38a9535ee31eb734a92b2b061e884d",
+        "decision": "pending",
+        "axes": {
+          "technical": "passed",
+          "functional": "review",
+          "art": "review",
+          "experience": "pending",
+          "device": "pending",
+          "release": "blocked"
+        },
+        "history": [
+          {
+            "status": "passed"
+          }
+        ],
+        "issues": [
+          "有界面控件小于 44 CSS 像素，需复核触摸操作。",
+          "灰盒仅做布局筛查，正式美术待送审。"
+        ],
+        "objects": [
+          {
+            "id": "floor",
+            "label": "box@1",
+            "status": "passed",
+            "detail": "四尺寸布局未发现异常"
+          },
+          {
+            "id": "orb",
+            "label": "ball@1",
+            "status": "review",
+            "detail": "1280x720 初态 支承待核对 · 390x844 初态 支承待核对 · 360x800 初态 支承待核对 · 430x932 初态 支承待核对"
+          }
+        ],
+        "cases": [
+          {
+            "id": "idle",
+            "mode": "mouse",
+            "kind": "author",
+            "status": "passed",
+            "detail": "结算 0 次，预期 0 次"
+          },
+          {
+            "id": "edge",
+            "mode": "mouse",
+            "kind": "author",
+            "status": "passed",
+            "detail": "结算 0 次，预期 0 次"
+          },
+          {
+            "id": "held",
+            "mode": "mouse",
+            "kind": "author",
+            "status": "passed",
+            "detail": "结算 0 次，预期 0 次"
+          },
+          {
+            "id": "solve",
+            "mode": "mouse",
+            "kind": "solution",
+            "status": "passed",
+            "detail": "结算 1 次，预期 1 次"
+          },
+          {
+            "id": "idle",
+            "mode": "touch",
+            "kind": "author",
+            "status": "passed",
+            "detail": "结算 0 次，预期 0 次"
+          },
+          {
+            "id": "edge",
+            "mode": "touch",
+            "kind": "author",
+            "status": "passed",
+            "detail": "结算 0 次，预期 0 次"
+          },
+          {
+            "id": "held",
+            "mode": "touch",
+            "kind": "author",
+            "status": "passed",
+            "detail": "结算 0 次，预期 0 次"
+          },
+          {
+            "id": "solve",
+            "mode": "touch",
+            "kind": "solution",
+            "status": "passed",
+            "detail": "结算 1 次，预期 1 次"
+          }
+        ],
+        "pairs": 4
+      },
+      {
+        "batch": "original",
+        "key": "lab@2",
+        "proof": "ce9cd774aee50cb53c1f67a3993a49d5f08f0f2bd668d1ba77b79baba5d16660",
+        "sha256": "174a8c626c0facd89a8399f1089ff27fe6c1bb1479eb5c9d22e00e30704b2565",
+        "decision": "returned",
+        "axes": {
+          "technical": "failed",
+          "functional": "failed",
+          "art": "review",
+          "experience": "pending",
+          "device": "pending",
+          "release": "blocked"
+        },
+        "history": [
+          {
+            "status": "failed",
+            "phase": "check",
+            "code": "E_CHECK"
+          }
+        ],
+        "issues": [
+          "有界面控件小于 44 CSS 像素，需复核触摸操作。",
+          "灰盒仅做布局筛查，正式美术待送审。"
+        ],
+        "objects": [
+          {
+            "id": "floor",
+            "label": "box@1",
+            "status": "passed",
+            "detail": "四尺寸布局未发现异常"
+          },
+          {
+            "id": "orb",
+            "label": "ball@1",
+            "status": "review",
+            "detail": "1280x720 初态 支承待核对 · 390x844 初态 支承待核对 · 360x800 初态 支承待核对 · 430x932 初态 支承待核对"
+          }
+        ],
+        "cases": [
+          {
+            "id": "idle",
+            "mode": "mouse",
+            "kind": "author",
+            "status": "passed",
+            "detail": "结算 0 次，预期 0 次"
+          },
+          {
+            "id": "edge",
+            "mode": "mouse",
+            "kind": "author",
+            "status": "passed",
+            "detail": "结算 0 次，预期 0 次"
+          },
+          {
+            "id": "held",
+            "mode": "mouse",
+            "kind": "author",
+            "status": "passed",
+            "detail": "结算 0 次，预期 0 次"
+          },
+          {
+            "id": "solve",
+            "mode": "mouse",
+            "kind": "solution",
+            "status": "failed",
+            "detail": "E_INTENT · 输入步骤 1 应静止的物体发生移动 (unexpected-movement) · 结算 1 次，预期 1 次"
+          },
+          {
+            "id": "idle",
+            "mode": "touch",
+            "kind": "author",
+            "status": "passed",
+            "detail": "结算 0 次，预期 0 次"
+          },
+          {
+            "id": "edge",
+            "mode": "touch",
+            "kind": "author",
+            "status": "passed",
+            "detail": "结算 0 次，预期 0 次"
+          },
+          {
+            "id": "held",
+            "mode": "touch",
+            "kind": "author",
+            "status": "passed",
+            "detail": "结算 0 次，预期 0 次"
+          },
+          {
+            "id": "solve",
+            "mode": "touch",
+            "kind": "solution",
+            "status": "failed",
+            "detail": "E_INTENT · 输入步骤 1 应静止的物体发生移动 (unexpected-movement) · 结算 1 次，预期 1 次"
+          }
+        ],
+        "pairs": 4
+      },
+      {
+        "batch": "repair",
+        "key": "lab@3",
+        "proof": "f9fd04db4d98b4ec59a5c6f41a21a1162734a8d003b19396f3fce63792a3521f",
+        "sha256": "cfcf686f6ba371de59699ef7b638ba3be7893490f2bf20f371dac2e0a01701f3",
+        "decision": "approved",
+        "axes": {
+          "technical": "passed",
+          "functional": "passed",
+          "art": "review",
+          "experience": "pending",
+          "device": "pending",
+          "release": "blocked"
+        },
+        "history": [
+          {
+            "status": "passed"
+          }
+        ],
+        "issues": [
+          "有界面控件小于 44 CSS 像素，需复核触摸操作。",
+          "灰盒仅做布局筛查，正式美术待送审。"
+        ],
+        "objects": [
+          {
+            "id": "floor",
+            "label": "box@1",
+            "status": "passed",
+            "detail": "四尺寸布局未发现异常"
+          },
+          {
+            "id": "orb",
+            "label": "ball@1",
+            "status": "review",
+            "detail": "1280x720 初态 支承待核对 · 390x844 初态 支承待核对 · 360x800 初态 支承待核对 · 430x932 初态 支承待核对"
+          }
+        ],
+        "cases": [
+          {
+            "id": "idle",
+            "mode": "mouse",
+            "kind": "author",
+            "status": "passed",
+            "detail": "结算 0 次，预期 0 次"
+          },
+          {
+            "id": "edge",
+            "mode": "mouse",
+            "kind": "author",
+            "status": "passed",
+            "detail": "结算 0 次，预期 0 次"
+          },
+          {
+            "id": "held",
+            "mode": "mouse",
+            "kind": "author",
+            "status": "passed",
+            "detail": "结算 0 次，预期 0 次"
+          },
+          {
+            "id": "solve",
+            "mode": "mouse",
+            "kind": "solution",
+            "status": "passed",
+            "detail": "结算 1 次，预期 1 次"
+          },
+          {
+            "id": "idle",
+            "mode": "touch",
+            "kind": "author",
+            "status": "passed",
+            "detail": "结算 0 次，预期 0 次"
+          },
+          {
+            "id": "edge",
+            "mode": "touch",
+            "kind": "author",
+            "status": "passed",
+            "detail": "结算 0 次，预期 0 次"
+          },
+          {
+            "id": "held",
+            "mode": "touch",
+            "kind": "author",
+            "status": "passed",
+            "detail": "结算 0 次，预期 0 次"
+          },
+          {
+            "id": "solve",
+            "mode": "touch",
+            "kind": "solution",
+            "status": "passed",
+            "detail": "结算 1 次，预期 1 次"
+          }
+        ],
+        "pairs": 4
+      }
+    ],
+    "events": [
+      {
+        "file": "round2/desk-home/batch-drill-v1/00000001.json",
+        "sha256": "adf1f55c5f2bc67bc64fd00ab3409d24e9eb3344d22c9dfe1bb105b66a7b5c77"
+      },
+      {
+        "file": "round2/desk-home/batch-drill-v1/00000002.json",
+        "sha256": "b7c6baf6170459ac8b695fed0b8645267729a0e23a62f1c84819d5914c66bfbc"
+      },
+      {
+        "file": "round2/desk-home/batch-drill-v1/00000003.json",
+        "sha256": "b214689412460bd97767a984a286af589e22df30d875f8f256c351a9feb18a94"
+      },
+      {
+        "file": "round2/desk-home/batch-drill-v1/00000004.json",
+        "sha256": "dc4880aa256712d392eefd5f8252744586798a9d6dd3f20df182e0ac98ad4df5"
+      }
+    ]
+  },
+  "protection": {
+    "priorFilesSHA256": 39,
+    "reviewRecordsSHA256": 310,
+    "priorEvidenceSizeAndMtime": 14513,
+    "differences": 0
+  }
+}
