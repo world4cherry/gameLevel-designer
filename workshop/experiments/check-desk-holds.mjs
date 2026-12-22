@@ -1,7 +1,7 @@
 // Reproduce a returned revision between two limited runs, without opening a browser.
 // Use a new output and archive. Both deliberate browser failures must stay failures.
 import assert from 'node:assert/strict'
-import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs'
+import {readFileSync,writeFileSync,mkdtempSync,renameSync} from 'node:fs'
 import {resolve,join} from 'node:path'
 import {openBatch} from '../workbench/batch/review.ts'
 
@@ -43,9 +43,38 @@ assert.deepEqual(old.history,row.history)
 assert.deepEqual(old.events,returned.events)
 assert.equal(second.history[0].code,'E_BROWSER_MISSING')
 assert.deepEqual(resumed.feedback(first.id).items.map(x=>x.attempts),[1,1])
+// Only perturb the fresh test output created here. The registered plans,
+// real transfer packets and the user's review library remain untouched.
+const receipt=join(first.out,'volume-1','item-1','attempt-000001','result.json')
+const moved=join(local,'held-result.json')
+renameSync(receipt,moved)
+try{
+  const missing=resumed.state()
+  const held=missing.batches[0].rows[0]
+  assert.ok(held.loss)
+  assert.equal(held.decision,'returned')
+  assert.deepEqual(held.actions,[])
+  assert.equal(missing.batches[1].problem,undefined)
+}finally{renameSync(moved,receipt)}
+assert.deepEqual(resumed.state(),done)
+const brokenConfig=join(local,'unavailable.json')
+writeFileSync(brokenConfig,JSON.stringify({...data,batches:[first,{...repair,plan:join(local,'absent.json')}]}))
+const unavailable=await openBatch({home,config:brokenConfig,mode:'演练'})
+const linked=unavailable.state()
+assert.ok(linked.batches[1].problem)
+assert.deepEqual(linked.batches[0].rows[0].actions,[])
+const backup=join(local,'held-output')
+renameSync(first.out,backup)
+try{
+  const missing=resumed.state().batches[0]
+  assert.equal(missing.status,'blocked')
+  assert.equal(missing.canRun,false)
+  assert.equal(missing.canResume,false)
+}finally{renameSync(backup,first.out)}
+assert.deepEqual(resumed.state(),done)
 const formal=await openBatch({home,config,mode:'正式'})
 const independent=formal.state()
 assert.deepEqual(independent.events,[])
 assert.ok(independent.batches[1].problem)
-writeFileSync(join(local,'result.json'),JSON.stringify({head:row.proof,old,second,isolated:true},null,2))
+writeFileSync(join(local,'result.json'),JSON.stringify({head:row.proof,old,second,isolated:true,missingReceipt:true,missingPlan:true,missingOutput:true,restored:true},null,2))
 console.log(local)
