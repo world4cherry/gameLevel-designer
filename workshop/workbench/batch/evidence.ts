@@ -70,6 +70,7 @@ function checkReplayFiles(dir:string,prefix:string,stem:string,task:Task,test:an
       result.actual.settlements===actual.settlements&&
       result.actual.firstSettlementTick===actual.firstSettlementTick&&same({...result.actual.raw},actual.raw))
   }
+  return trace.diagnosis?.window?.complete
 }
 
 const reasons=new Map(Object.entries({
@@ -85,6 +86,11 @@ const reasons=new Map(Object.entries({
   'target-not-confirmed':'未确认命中目标','offset-mismatch':'偏移不符','execution':'执行异常'
 }))
 const technicalFailures=new Set(['E_OFFSET','E_BROWSER','E_LOAD','E_TRACE','E_SCREENSHOT','E_NETWORK','E_DISK'])
+// The driver keeps the first failure code, e.g. E_HIT before diagnosis
+// determines that no pointer event arrived. Only a valid execution can
+// establish a gameplay failure. Do not infer causes from free-form logs.
+const invalidInput=new Set(['outside-viewport','projection-depth','incomplete-window','inconsistent-ray',
+  'viewport-changed','dispatch-missing','receipt-missing','receipt-unmatched','cancelled'])
 function caseDetail(row:any,test:any){
   const notes:string[]=[]
   if(row.code){
@@ -139,11 +145,17 @@ function replay(project:string,packet:TransferInfo,kitHash:string,details:Detail
         item.status='passed'
       }else{
         expectValid(row.result==='失败'&&code(row.code))
-        item.status=technicalFailures.has(row.code)?'blocked':'failed'
+        item.status=technicalFailures.has(row.code)||invalidInput.has(row.inputReason)?'blocked':'failed'
       }
       item.detail=caseDetail(row,test)
       try{
-        checkReplayFiles(dir,prefix,stem,task,test)
+        const observed=checkReplayFiles(dir,prefix,stem,task,test)
+        // The driver may record the timeout before the diagnostic reports
+        // the incomplete window. Only negative cases require this window.
+        if(kind==='author'&&row.code==='E_TIMEOUT'&&observed===false){
+          item.status='blocked'
+          if(row.inputReason!=='incomplete-window')item.detail+=' · 观察时间不足 (incomplete-window)'
+        }
       }catch{
         item.status='blocked'
         item.detail=(row.code?item.detail+' · ':'')+'回放截图或帧记录无法核对'

@@ -6,6 +6,7 @@ import {crc32,deflateSync} from 'node:zlib'
 import {Matrix4} from 'three'
 import {verifyDelivery} from '../../tools/production'
 import {assistLayout} from '../../tools/layout-assist'
+import {diagnoseInput} from '../../tools/input-diagnosis'
 import {sha} from '../catalog/manifest'
 import {readEvidence,type TransferInfo} from './evidence'
 
@@ -145,6 +146,74 @@ it.each(['E_BROWSER','E_OFFSET'])('keeps %s separate from failed gameplay and ig
   if(failure==='E_OFFSET')expect(cases[3].detail).toContain('复验')
   expect(cases[7].status).toBe('failed')
   expect(JSON.stringify(cases)).not.toContain('private-answer')
+})
+
+it('blocks a missing pointer receipt even when the driver reports E_HIT, preserving a genuine wrong hit',()=>{
+  using tmp=temporary()
+  const {read,summary,run}=fixture(tmp.path,true)
+  const data=load(summary)
+  const file=join(run,'case-8.frames.json')
+  const trace=load(file)
+  trace.input=[]
+  trace.raw.received=0
+  trace.dispatch[0].step=0
+  save(file,trace)
+  const failure='E_HIT /steps/0/target expected orb, visible true, hit null'
+  const trial={id:'solve',kind:'solution',steps:[{type:'click' as const,target:'orb',durationMs:0,timeoutMs:1000}],observeMs:0}
+  const error=diagnoseInput(trace,trial,{width:390,height:844},failure).firstError!
+  expect(error.reason).toBe('receipt-missing')
+  for(const i of [4,8]){
+    const path=join(run,'case-'+i+'.json')
+    const test=load(path)
+    const reason=i===8?error.reason:'wrong-object'
+    Object.assign(data.cases[i-1],{code:'E_HIT',inputReason:reason,inputStep:0})
+    test.errorCode='E_HIT'
+    if(i===8){
+      test.input=trace.dispatch
+      test.actual.samples=[]
+      test.actual.firstInputError=error
+    }
+    save(path,test)
+  }
+  save(summary,data)
+  const {cases}=read().details
+  expect(cases[7].detail).not.toContain('回放截图或帧记录无法核对')
+  expect(cases[7]).toMatchObject({status:'blocked',detail:expect.stringMatching(/E_HIT.*receipt-missing/)})
+  expect(cases[3]).toMatchObject({status:'failed',detail:expect.stringMatching(/E_HIT.*wrong-object/)})
+})
+
+it('separates an invalid viewport input from a genuine movement failure',()=>{
+  using tmp=temporary()
+  const {read,summary,run}=fixture(tmp.path,true)
+  const data=load(summary),path=join(run,'case-4.json')
+  Object.assign(data.cases[3],{code:'E_INPUT',inputReason:'outside-viewport'})
+  save(summary,data)
+  save(path,{...load(path),errorCode:'E_INPUT'})
+  const {cases}=read().details
+  expect(cases[3]).toMatchObject({status:'blocked',detail:expect.stringMatching(/E_INPUT.*outside-viewport/)})
+  expect(cases[7]).toMatchObject({status:'failed',detail:expect.stringMatching(/E_INTENT.*unexpected-movement/)})
+})
+
+it('blocks author timeouts with an incomplete observation, not solution timeouts or functional failures',()=>{
+  using tmp=temporary()
+  const {read,summary,run}=fixture(tmp.path,true)
+  const data=load(summary)
+  const diagnosis=diagnoseInput(load(join(run,'case-1.frames.json')),
+    {kind:'author',id:'idle',steps:[],observeMs:100},{width:1280,height:720},'E_TIMEOUT /observeMs')
+  expect(diagnosis.firstError?.reason).toBe('timeout')
+  expect(diagnosis.issues.map(issue=>issue.reason)).toEqual(['timeout','incomplete-window'])
+  expect(diagnosis.window.complete).toBe(false)
+  for(const i of [1,2,3,4,5]){
+    const path=join(run,'case-'+i+'.json'),trace=join(run,'case-'+i+'.frames.json')
+    const code=i===5?'E_ASSERT':'E_TIMEOUT',reason=i===5?'settlement':'timeout'
+    Object.assign(data.cases[i-1],{result:'失败',code,inputReason:reason,inputStep:null})
+    save(path,{...load(path),result:'失败',errorCode:code,failures:[code]})
+    if(i!==3)save(trace,{...load(trace),diagnosis:i===1?diagnosis:{window:{complete:i===2}}})
+  }
+  save(summary,data)
+  const {cases}=read().details
+  expect(cases[0]).toMatchObject({status:'blocked',detail:expect.stringMatching(/E_TIMEOUT.*观察时间不足/)})
+  expect(cases.slice(1,5).map(c=>c.status)).toEqual(['failed','failed','failed','failed'])
 })
 
 it('separates the sample review from the outcome of a functional replay',()=>{
