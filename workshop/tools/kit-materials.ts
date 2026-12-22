@@ -15,7 +15,7 @@ const guides={'AUTHOR.md':'contracts/AUTHOR.md','DELIVERY.md':'tools/TASK-DELIVE
   'LAYOUT.md':'tools/LAYOUT.md','INPUT.md':'tools/INPUT.md'}
 // Manifests of the two unpacked Node runtime dependencies installed with npm ci.
 // Update only after reviewing the dependency change and its installed files.
-const dependencies={
+export const dependencies={
   'playwright':'037e856836e7b45c47e642169b8069700f1ca759c1d28af100efa78bab9110e0',
   'playwright-core':'da10ee8e584276bc2fe3519806da175aeceac89c284a71e7873043ded931c616'
 }

@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "release:author": "node tools/release-author.mjs",
     "workshop": "tsx tools/workshop.ts",
     "operator-kit": "node tools/operator-kit.mjs",
     "test": "vitest run",
