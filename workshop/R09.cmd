@@ -20,12 +20,18 @@ if not exist "node_modules\.bin\tsx.cmd" (
   call npm ci
   if errorlevel 1 goto failed
 )
+if not exist "node_modules\@noble\hashes\sha2.js" (
+  call npm ci
+  if errorlevel 1 goto failed
+)
+call node --import tsx tools/m1-review.mjs
+if errorlevel 1 goto failed
 call npm run build
 if errorlevel 1 goto failed
 call npm run desk:build
 if errorlevel 1 goto failed
-if exist "evidence\desk-independent.json" (
-  call npm run desk -- --local --open --qa evidence/desk-independent.json
+if exist "evidence\desk-cozy-independent.json" (
+  call npm run desk -- --local --open --qa evidence/desk-cozy-independent.json
 ) else (
   call npm run desk -- --local --open
 )

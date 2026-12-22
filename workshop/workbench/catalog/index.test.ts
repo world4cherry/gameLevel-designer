@@ -70,6 +70,7 @@ it('ignores legacy yard arguments without reading cached files or changing the o
 })
 
 it('keeps one bad candidate visible while the others remain playable and rejects same-revision substitution',async()=>{
+  cpSync('../production/models',resolve(tmp.path,'models'),{recursive:true})
   const levels=resolve(tmp.path,'levels')
   const folder=resolve(levels,'L01/6')
   cpSync('../production/levels/L01/6',folder,{recursive:true,filter:f=>!f.endsWith('preview.webp')})
@@ -85,6 +86,7 @@ it('keeps one bad candidate visible while the others remain playable and rejects
 })
 
 it('blocks navigation from a candidate to a registered historical version',async()=>{
+  cpSync('../production/models',resolve(tmp.path,'models'),{recursive:true})
   const levels=resolve(tmp.path,'levels')
   const folder=resolve(levels,'L01/6')
   cpSync('../production/levels/L01/6',folder,{recursive:true})

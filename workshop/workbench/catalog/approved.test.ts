@@ -13,15 +13,17 @@ import {startDesk} from '../server'
 import {shareHost} from '../share/host'
 import {createStore} from '../records/store'
 
+const catalog=resolve('../art-review/catalog')
 const source=resolve('../production/levels/L01/6')
 const run='evidence/suite-fixture',key='L01@6',groupDir='levels/L01/6/'
 let tmp:ReturnType<typeof mkdtempDisposableSync>
 beforeEach(()=>{
   tmp=mkdtempDisposableSync(resolve(tmpdir(),'approved-desk-'))
   // All relative reads (including the tools' approvalRoot) resolve to this copy.
+  vi.stubEnv('CATALOG',catalog)
   vi.spyOn(process,'cwd').mockReturnValue(tmp.path)
 })
-afterEach(()=>{vi.restoreAllMocks();tmp.remove()})
+afterEach(()=>{vi.unstubAllEnvs();vi.restoreAllMocks();tmp.remove()})
 function write(path:string,value:unknown){
   mkdirSync(dirname(resolve(path)),{recursive:true})
   writeFileSync(resolve(path),Buffer.isBuffer(value)||typeof value==='string'?value:JSON.stringify(value))
@@ -31,6 +33,7 @@ const success=(token:string)=>({token,result:'通过'})
 async function fixture(){
   write('dist-desk/index.html','desk')
   cpSync(source,resolve('input/production',groupDir),{recursive:true})
+  cpSync(resolve(source,'../../../models'),resolve('input/production/models'),{recursive:true})
   const item=await snapshot('input/production/levels','L01',6)
   const {seed,id,revision}=item.level,label=item.level.scene.title||id+' · '+revision
   const [first,...extra]=json(file(source+'/acceptance.json')).cases.map((c:any)=>c.id)

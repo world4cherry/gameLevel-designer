@@ -13,13 +13,15 @@ import {capabilityReferences} from '../../contracts/author'
 import {options,plan} from '../../tools/replay-core'
 import * as observation from '../../tools/trace-audit'
 
+const catalog=resolve('../art-review/catalog')
 const source=resolve('../production/levels/L01')
 let tmp:ReturnType<typeof mkdtempDisposableSync>
 beforeEach(()=>{
   tmp=mkdtempDisposableSync(resolve(tmpdir(),'desk-intake-'))
+  vi.stubEnv('CATALOG',catalog)
   vi.spyOn(process,'cwd').mockReturnValue(tmp.path)
 })
-afterEach(()=>{vi.restoreAllMocks();tmp.remove()})
+afterEach(()=>{vi.unstubAllEnvs();vi.restoreAllMocks();tmp.remove()})
 function write(path:string,value:unknown){
   mkdirSync(dirname(resolve(path)),{recursive:true})
   writeFileSync(resolve(path),Buffer.isBuffer(value)||typeof value==='string'?value:JSON.stringify(value))
@@ -27,6 +29,7 @@ function write(path:string,value:unknown){
 async function release(revision:number,level='L01'){
   const key=level+'@'+revision,path=resolve(source,'..',level,String(revision))
   cpSync(path,resolve('input/production/levels',level,String(revision)),{recursive:true})
+  cpSync(resolve(source,'../../models'),resolve('input/production/models'),{recursive:true})
   const item=await snapshot('input/production/levels',level,revision)
   const {seed,id}=item.level,label=item.level.scene.title||id+' · '+revision
   const negative=json(file(resolve(path,'acceptance.json'))).cases.map((c:any)=>c.id)
@@ -113,12 +116,14 @@ it('binds a relocated kit proposal without giving self-check credit to integrati
   // screenshot and simulated-world schema have their own observation tests.
   vi.spyOn(observation,'checkObservation').mockImplementation(()=>{})
   const cfg=await release(6),scope=approvedScope(cfg,[],[],[])!,a=scope.a
+  cpSync(resolve(source,'../../models'),resolve('input/production/models'),{recursive:true})
   const item=await snapshot(resolve(source,'..'),'L01',6)
   const {id,revision,seed}=item.level,key=id+'@'+revision,kitHash=sha('mock-kit')
   const path='data/levels/L01/6',attempt='selfcheck/1790000000000-check',cover='selfcheck/1789999999999-cover'
   const author=resolve('received'),dir='evidence/replay-fixture'
   const put=(p:string,value:unknown)=>write(resolve(author,p),value)
   cpSync(resolve(source,'6'),resolve(author,path),{recursive:true})
+  for(const [name,b] of item.data)if(name.startsWith('models/'))put('data/'+name,b)
   const data=tree(resolve(author,path))
   const files=[...data.keys()].sort().map(name=>({name,bytes:data.get(name)!.length,sha256:sha(data.get(name)!)}))
   const capture={kitHash,hash:item.source,attempt:'/operator/'+cover}

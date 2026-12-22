@@ -2,6 +2,7 @@ import {existsSync,mkdirSync,writeFileSync} from 'node:fs'
 import {dirname,resolve} from 'node:path'
 import {validate} from '../../contracts/validate'
 import {validateArt} from '../../contracts/art'
+import {approvedCatalog} from '../../tools/intake-assets'
 import {production,verifyDelivery} from '../../tools/production'
 import {releaseFiles} from '../../tools/publish'
 import type {Approval} from '../../tools/approval'
@@ -31,10 +32,13 @@ export async function snapshot(levels:string,id:string,revision:number,draft=fal
   if(draft&&!art)throw Error('E_MISSING art.json')
   if(art){
     validateArt(art,level)
+    const intake=(experiment||draft)&&art.assets.length
+      ?approvedCatalog(resolve(catalog??process.env.CATALOG??'../art-review/catalog')):undefined
     for(const asset of art.assets){
+      intake?.verify(asset)
       const name='models/'+asset.sha256+'.glb'
       const bytes=file(resolve(levels,'..',name))
-      if(experiment||draft||asset.bytes!==bytes.length||sha(bytes)!==asset.sha256) throw Error('E_HASH 模型不符')
+      if(asset.bytes!==bytes.length||sha(bytes)!==asset.sha256) throw Error('E_HASH 模型不符')
       data.set(name,bytes)
     }
   }

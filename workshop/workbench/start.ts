@@ -20,7 +20,7 @@ function port(s:string|undefined,n:number){
   return Number(s)
 }
 async function launch(){
-  const home=resolve(v.home??resolve(homedir(),v.approved!==undefined?'.gamelevel-review-r10':'.gamelevel-review'))
+  const home=resolve(v.home??resolve(homedir(),v.approved!==undefined?'.gamelevel-review-r10':'.gamelevel-review-cozy'))
   if(v['art-project']!==undefined||v['art-key']!==undefined||v['art-build']!==undefined){
     if(!v['art-key']||!v['art-project']||!v['art-build']||v['share-ip']||v.local||v.approved)
       throw Error('请同时指定 --art-key、--art-project 和 --art-build，美术复核只在本机开放')
@@ -41,7 +41,7 @@ async function launch(){
   if(v.local){
     if(v.approved!==undefined)throw Error('E_ARGS 本机旧版演练配置不能与 --approved 合用')
     if(v.formal)throw Error('本机体验入口仅供演练')
-    const path='evidence/desk-local.json'
+    const path='evidence/desk-cozy-local.json'
     if(!runs.length&&existsSync(path)){
       const profile=JSON.parse(readFileSync(path,'utf8'))
       if(!Array.isArray(profile.runs)||profile.runs.some((p:unknown)=>typeof p!=='string'||!/^evidence\/suite-[\w-]+$/.test(p)))

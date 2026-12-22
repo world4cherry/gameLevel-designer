@@ -95,7 +95,7 @@ const valueOf=(v:unknown):string=>{
 }
 const names:Record<Detail['type'],string>={
   all:'全部满足',any:'任一满足',not:'排除',hold:'连续保持',angle:'角度误差',at:'锚点距离',still:'静止',
-  targetsValid:'目标有效',allReleased:'全部松开',row:'并排',countInZone:'区内数量',eliminated:'已消灭',
+  targetsValid:'目标有效',allReleased:'全部松开',row:'并排',countInZone:'区内数量',eliminated:'已点中',
   predicate:'扩展规则',stack:'堆叠',compare:'比较',release:'松手',invalid:'无效对象'
 }
 function Rule({node,condition,choose}:{node:Detail;condition?:Level['winCondition'];choose:(id:string)=>void}){
@@ -139,7 +139,7 @@ function Properties({value,level,selected,choose,tag,filter}:{
       </select>
     </div>
     <dl>
-      <dt>物理状态</dt><dd>{!object.present?'缺失':!object.alive?'已消灭':object.resetting?'复位中':object.enabled?'有效':'已禁用'}
+      <dt>物理状态</dt><dd>{!object.present?'缺失':!object.alive?'已点中':object.resetting?'复位中':object.enabled?'有效':'已禁用'}
         {' · '}{value.visible[id]?'中心可见':'中心不可见'}</dd>
       <dt>位置 m</dt><dd>{coordinates(object.position)}</dd>
       <dt>旋转 °</dt><dd>{coordinates(object.rotation)}</dd>
