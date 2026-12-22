@@ -1,3 +1,4 @@
+declare const __AUTHOR_KIT__: boolean
 import {parseArgs} from 'node:util'
 import {readdirSync} from 'node:fs'
 import {resolve} from 'node:path'
@@ -34,7 +35,7 @@ export function options(args:string[]){
   const {values:v,positionals}=parseArgs({args,allowPositionals:true,options:{
     id:str,revision:str,seed:str,mode:str,levels:str,case:str,viewport:str,'timeout-ms':str,'offset-x':str,all:{type:'boolean'}
   }})
-  const levels=resolve(v.levels??process.env.LEVELS??'../production/levels')
+  const levels=resolve(v.levels??process.env.LEVELS??(typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__?'data/levels':'../production/levels'))
   const mode=v.mode??'touch',kind=v.case??'all'
   if(v.viewport!==undefined&&v.viewport!=='390x844')throw Error('E_RANGE /viewport')
   if(!['touch','mouse','both'].includes(mode)) throw Error('E_MODE /mode '+mode)
@@ -47,10 +48,10 @@ export function options(args:string[]){
     if(!revisions.length) throw Error('E_EMPTY /revision '+id)
     return revisions.map(rev=>select(id,rev))
   }) : named ? [select(v.id??'',v.revision??'')] :
-    (positionals.length?positionals:['1','2']).map(rev=>select('lab',rev))
+    typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__?[]:(positionals.length?positionals:['1','2']).map(rev=>select('lab',rev))
   if(!selections.length) throw Error('E_EMPTY /levels '+levels)
   return {levels,selections,kind,modes:mode==='both'?['mouse','touch']:[mode],viewport:v.viewport,
-    legacy:args.every(arg=>!arg.startsWith('-')),
+    legacy:typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__?false:args.every(arg=>!arg.startsWith('-')),
     seed:v.seed===undefined?undefined:integer('seed',v.seed,0,4294967295),
     timeout:v['timeout-ms']===undefined?undefined:integer('timeout-ms',v['timeout-ms'],1,3600000),
     offset:integer('offset-x',v['offset-x']??'0',0,65535)}

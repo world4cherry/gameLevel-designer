@@ -298,12 +298,20 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
   function check(){
     if(performance.now()>=end) throw Error('E_TIMEOUT '+path)
   }
+  function checkpointDue(){
+    // A synchronous trace transfer between two drag samples can take
+    // seconds. Prefer the release boundary, but continue to checkpoint
+    // prolonged holds. Time spent copying still counts toward the trial.
+    const last=log.input.at(-1)?.type
+    const active=last==='down'||last==='move'
+    return performance.now()-lastCapture >= (active?20000:15000)
+  }
   async function wait(ms:number){
     const until=Math.min(end,performance.now()+ms)
     while(performance.now()<until){
       await delay(Math.min(15000,Math.ceil(until-performance.now())))
       check()
-      if(performance.now()-lastCapture>=15000){
+      if(checkpointDue()){
         await log.capture(true)
         lastCapture=performance.now()
       }
@@ -414,9 +422,10 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
     }
     span.end=performance.now()-start
     step++
-    if(performance.now()-lastCapture>=15000){
+    if(checkpointDue()){
       await log.capture(true)
       lastCapture=performance.now()
+      if(lastCapture>=deadline) throw Error('E_TIMEOUT /timeoutMs')
     }
   }
   end=deadline

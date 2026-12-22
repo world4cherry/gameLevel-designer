@@ -1,3 +1,4 @@
+declare const __AUTHOR_KIT__: boolean
 type Entry = {id:string,revision:number,label:string}
 type Navigation = {schemaVersion:1,defaultKey:string,entries:Entry[]}
 const validId=/^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}$/
@@ -36,7 +37,7 @@ export async function selectLevel(response:Response,query:URLSearchParams,initia
   if(group&&(query.getAll('id').length!==query.getAll('v').length||query.getAll('id').length>1))
     throw Error('关卡地址须指定唯一的 ID 和修订')
   const first=group?.defaultKey.split('@')??initial
-  const id=query.get('id')??first?.[0]??'lab',v=query.get('v')??first?.[1]??'1'
+  const id=query.get('id')??first?.[0]??(typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__?'':'lab'),v=query.get('v')??first?.[1]??'1'
   if(!validId.test(id)||!/^\d+$/.test(v))throw Error('关卡地址无效')
   if(group&&!group.entries.some(e=>key(e)===id+'@'+v))throw Error('关卡或修订不在本组范围内 '+id+'@'+v)
   return {id,v,group}

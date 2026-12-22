@@ -37,3 +37,14 @@ it('accepts only the explicit legacy service or missing legacy file and never fa
     await expect(selectLevel(response,q)).rejects.toThrow('导航')
   }
 })
+
+it('requires a selected project in standalone author builds',async()=>{
+  const legacy=()=>new Response(null,{headers:{'X-Navigation-Mode':'legacy'}})
+  const empty=new URLSearchParams()
+  expect((await selectLevel(legacy(),empty)).id).toBe('lab')
+  vi.stubGlobal('__AUTHOR_KIT__',true)
+  await expect(selectLevel(legacy(),empty)).rejects.toThrow('关卡地址无效')
+  const entry={id:'item',revision:2,label:'item'}
+  const nav=Response.json({schemaVersion:1,defaultKey:'item@2',entries:[entry]})
+  expect(await selectLevel(nav,empty)).toMatchObject({id:'item',v:'2'})
+})

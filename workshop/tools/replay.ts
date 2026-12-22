@@ -1,3 +1,4 @@
+declare const __AUTHOR_KIT__: boolean
 import {execFileSync} from 'node:child_process'
 import {copyFileSync,mkdirSync,mkdtempSync,readFileSync,realpathSync,writeFileSync} from 'node:fs'
 import type {Server} from 'node:http'
@@ -193,7 +194,10 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
 async function main(){
   const opts=options(summary.command)
   summary.levels=opts.levels
-  if(kit){
+  if(typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__){
+    if(!kitTrial||!process.env.KIT_HASH)throw Error('E_SCOPE run via check')
+    summary.commit='kit-'+process.env.KIT_HASH
+  }else if(kit){
     const origin=parse(readFileSync(resolve(kit,'public/origin.json')))
     summary.commit=origin.commit
     summary.dirty=origin.dirty
@@ -215,7 +219,7 @@ async function main(){
   const nav=kitTrial?{schemaVersion:1,defaultKey:selected.id+'@'+selected.revision,
     entries:[{...selected,label:selected.id}]}:undefined
   const server:Server=preview(observe,0,undefined,undefined,nav??(
-    process.env.WORKSHOP_APPROVED_NAV?JSON.parse(process.env.WORKSHOP_APPROVED_NAV):undefined))
+    typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__?undefined:process.env.WORKSHOP_APPROVED_NAV?JSON.parse(process.env.WORKSHOP_APPROVED_NAV):undefined))
   let browser:Browser|undefined
   try{
     await browserReady(server)

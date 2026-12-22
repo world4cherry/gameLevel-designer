@@ -1,3 +1,4 @@
+declare const __AUTHOR_KIT__: boolean
 import R from '@dimforge/rapier3d-compat'
 import {simulate,dt,type Level,type Sim} from '../engine/world'
 import {validate} from '../contracts/validate'
@@ -44,6 +45,13 @@ function message(title:string,text:string,button:string,onAction:()=>void=restar
 
 function showHeading(level:Level,clearance:boolean){
   const {title,task}=level.scene
+  if(typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__){
+    document.title=title??'互动游戏'
+    $('h1').textContent=title??'互动挑战'
+    $('main p').textContent=task??''
+    $('small').textContent='V '+level.revision
+    return
+  }
   const rule=level.winCondition
   const legacy=clearance&&rule.type==='hold'&&rule.child.type==='all'
   document.title=title??(legacy?'浮岛实验室 · 物理工坊':'互动游戏工坊')

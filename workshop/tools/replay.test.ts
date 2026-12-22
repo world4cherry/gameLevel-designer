@@ -1,4 +1,4 @@
-import {describe,expect,it} from 'vitest'
+import {describe,expect,it,vi} from 'vitest'
 import {motionSample} from './replay-browser'
 import {assess,options,plan,requireInteraction} from './replay-core'
 import level from '../contracts/examples/level.json'
@@ -44,6 +44,21 @@ describe('replay CLI and trial selection',()=>{
     for(const bad of [['--id','../x','--revision','1'],['1','--all'],['--revision','0','--id','x'],
       ['--seed','4294967296'],['--seed','-1'],['--mode','desktop'],['--timeout-ms','0'],['--case','qa']])
       expect(()=>options(bad)).toThrow()
+  })
+  it('does not infer a historical run from missing or numeric author input',()=>{
+    vi.stubGlobal('__AUTHOR_KIT__',true)
+    vi.stubEnv('LEVELS',undefined)
+    try{
+      expect(()=>options([])).toThrow('E_EMPTY')
+      expect(()=>options(['1'])).toThrow('E_EMPTY')
+      const chosen=options(['--id','item','--revision','1'])
+      expect(chosen.legacy).toBe(false)
+      expect(chosen.selections).toEqual([{id:'item',revision:1}])
+      expect(chosen.levels.replaceAll('\\','/')).toMatch(/\/data\/levels$/)
+    }finally{
+      vi.unstubAllEnvs()
+      vi.unstubAllGlobals()
+    }
   })
   it('preserves legacy lab revisions separately from named runs',()=>{
     expect(options([]).selections).toEqual([{id:'lab',revision:1},{id:'lab',revision:2}])
