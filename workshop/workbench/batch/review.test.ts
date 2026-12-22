@@ -1,5 +1,5 @@
 import {expect,it} from 'vitest'
-import {projectItem,allowedCommand} from './review'
+import {projectItem,allowedCommand,lockLinkedReturns} from './review'
 import type {DeskState,Details,Event} from '../shared/batch-types'
 
 const source={index:1,key:'lab@2',sha256:'a'.repeat(64),volume:1,bytes:12,loss:false,status:'passed',attempts:1,
@@ -37,6 +37,43 @@ it('never transfers approval to another attempt, batch, revision or a row with l
   }
   expect(projectItem('second',source,details,[event]).decision).toBe('pending')
   expect(projectItem('first',{...source,loss:true},details,[event]).actions).not.toContain('approve')
+})
+it.each(['missing','invalid'])('holds a returned revision while its receipt is %s and after recovery',status=>{
+  const returned:Event={...event,action:'return'}
+  const damaged={...source,status,loss:true,history:[{status,receipt:'proof'}]}
+  const held=projectItem('first',damaged,details,[returned])
+  expect(held.proof).not.toBe(returned.proof)
+  expect(held.decision).toBe('returned')
+  expect(held.axes).toMatchObject({technical:'blocked',functional:'blocked'})
+  expect(held.actions).toEqual(['reopen'])
+  const reopened:Event={...event,seq:2,action:'reopen',proof:held.proof}
+  for(const r of [damaged,source]){
+    expect(projectItem('first',r,details,[returned,reopened]).decision).toBe('pending')
+  }
+  expect(projectItem('first',source,details,[returned]).decision).toBe('returned')
+  expect(projectItem('second',damaged,details,[returned]).decision).toBe('pending')
+  expect(projectItem('first',{...damaged,key:'lab@3'},details,[returned]).decision).toBe('pending')
+})
+it('does not resurrect a superseded approval when the original evidence reappears',()=>{
+  const damaged=projectItem('first',{...source,loss:true},details,[event])
+  const returned:Event={...event,seq:2,action:'return',proof:damaged.proof}
+  const log=[event,returned]
+  expect(projectItem('first',source,details,log).decision).toBe('returned')
+  expect(projectItem('first',source,details,[...log,{...returned,seq:3,action:'reopen'}]).decision).toBe('pending')
+})
+it('keeps linked returns immutable even if a repair batch has no readable rows',()=>{
+  const returned=projectItem('first',source,details,[{...event,action:'return'}])
+  const batches=[{...state.batches[0],rows:[returned]},
+    {...state.batches[0],id:'repair',rows:[],status:'blocked',problem:'计划缺失'}]
+  const from={batch:'first',key:source.key}
+  lockLinkedReturns(batches,[{from:{...from,key:'lab@1'}}])
+  expect(returned.actions).toEqual(['reopen'])
+  lockLinkedReturns(batches,[{from}])
+  expect(returned.actions).toEqual([])
+  expect(()=>allowedCommand({...approve,action:'reopen',note:'重开'},{...state,batches})).toThrow()
+  const otherMode=projectItem('first',source,details,[])
+  lockLinkedReturns([{...batches[0],rows:[otherMode]}],[{from}])
+  expect(otherMode.actions).toContain('return')
 })
 it('keeps an environment failure separate from an actual failing case even on return',()=>{
   const failed={...source,status:'failed'}

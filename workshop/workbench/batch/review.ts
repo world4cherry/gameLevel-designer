@@ -105,13 +105,16 @@ function journal(dir:string,mode:DeskState['mode']){
 export function projectItem(batch:string,r:Row,d:Details,events:Event[],previous?:Entry['from']):BatchItem{
   const proof=digest([batch,r.key,r.sha256,r.history,r.status,r.loss])
   const log=events.filter(e=>e.batch===batch&&e.key===r.key)
-  const last=log.filter(e=>e.proof===proof).at(-1)
+  // A return holds this revision until an explicit reopen. A lost receipt
+  // must not silently make it runnable, and restoring a receipt must not
+  // resurrect an approval superseded by a newer decision.
+  const last=log.at(-1)
   const complete=r.status==='passed'&&!r.loss&&d.graphics&&d.images.length===4&&
     ['1280x720','390x844','360x800','430x932'].every(size=>d.images.some(i=>i.size===size&&i.src&&i.overlay))&&
     d.objects.length>0&&d.objects.every(o=>['review','passed'].includes(o.status))&&
     ['mouse','touch'].every(m=>d.cases.some(c=>c.mode===m))&&d.cases.every(c=>c.status==='passed')
-  const decision=last?.action==='return'?'returned':last?.action==='approve'&&complete?'approved':'pending'
-  if(last?.action==='approve'&&!complete)d={...d,issues:[...d.issues,'当前证据未满足复核条件，历史通过记录不再生效。']}
+  const decision=last?.action==='return'?'returned':last?.action==='approve'&&last.proof===proof&&complete?'approved':'pending'
+  if(last?.action==='approve'&&decision!=='approved')d={...d,issues:[...d.issues,'当前证据未满足复核条件，历史通过记录不再生效。']}
   const actions:ReviewAction[]=[]
   if(decision!=='pending')actions.push('reopen')
   else{
@@ -130,6 +133,16 @@ export function projectItem(batch:string,r:Row,d:Details,events:Event[],previous
         decision==='returned'&&complete?'failed':complete?'review':'pending',
       art:bad?'blocked':d.objects.some(o=>o.status==='failed')?'failed':d.images.length?'review':'pending',
       experience:'pending',device:'pending',release:'blocked'}}
+}
+
+// The registered link outlives a temporary failure to read the child packet.
+// Only a returned parent is locked. Unrelated decisions stay mode-local.
+export function lockLinkedReturns(batches:Batch[],entries:Pick<Entry,'from'>[]){
+  for(const {from} of entries){
+    if(!from)continue
+    const old=batches.find(b=>b.id===from.batch)?.rows.find(r=>r.key===from.key)
+    if(old?.decision==='returned')old.actions=[]
+  }
 }
 
 export function allowedCommand(raw:unknown,state:DeskState){
@@ -198,6 +211,7 @@ export async function openBatch(options:Options){
         const planBytes=regular(e.plan)
         requireDesk(sha(planBytes)===e.pin,'计划摘要不符')
         const exists=existsSync(e.out)
+        requireDesk(exists||!events.some(event=>event.batch===e.id),'已复核批次的输出目录缺失')
         const report:Status=exists?batchCLI(['status',e.plan,e.pin,e.out],root):
           {...batchCLI(['plan',e.plan],root),status:'pending'}
         const items=json(planBytes).items
@@ -247,14 +261,7 @@ export async function openBatch(options:Options){
       }
       batches.push(batch)
     }
-    // A linked return must remain visible and immutable after a new revision is submitted.
-    for(const b of batches)for(const r of b.rows){
-      const parent=r.previous
-      if(parent){
-        const old=batches.find(x=>x.id===parent.batch)?.rows.find(x=>x.key===parent.key)
-        if(old)old.actions=[]
-      }
-    }
+    lockLinkedReturns(batches,entries)
     const state:DeskState={mode,batches,events,token:digest({mode,batches,events})}
     images=pictures
     return {state,summaries}
