@@ -6,7 +6,7 @@ import {tsImport} from 'tsx/esm/api'
 // A change to the internal catalogue or a new file in author/ does not grant
 // permission to distribute it. Only these named files enter the author kit.
 const documents=['ASSETS','CAPABILITIES','EXPORT','INTERACTION','LAYOUT','LEVEL-DESIGN',
-  'LEVEL-FORMAT','LIMITATIONS','QUICKSTART','TESTING','TROUBLESHOOTING']
+  'LEVEL-FORMAT','LIMITATIONS','QUICKSTART','TESTING','TROUBLESHOOTING','VISUAL-QUALITY']
 const notices=['ajv','esbuild','fast-deep-equal','fast-uri','json-schema-traverse',
   'rapier3d-compat','require-from-string','three','vite']
 const templates=['AGENTS.md','tests/author.test.mjs']

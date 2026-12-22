@@ -8,12 +8,14 @@ const [op,...args]=process.argv.slice(2)
 const say=value=>console.log(JSON.stringify(value,null,2))
 const store=(p,v)=>writeFileSync(p,JSON.stringify(v,null,2)+'\n',{flag:'wx'})
 const runtime=join(root,'runtime')
-const commands=['draft','compose','layout','cover','check','usage','diagnose','verified','preview','export']
+const commands=['draft','compose','layout','cover','check','usage','diagnose','verified','preview','export',
+  'fit','visual','views','review-art','inputs']
 const help=[
   'doctor [--static] | create <id> [seed] | revise <id>@<revision> | list',
   'capabilities [category] | assets <keyword> | choose <file.json>',
   'author list|search|inspect|assets|refs|assess ... | validate <protocol> <file> [level.json]',
   commands.join(' | ')+'  <id>[@<revision>]  (preview 可另加端口)',
+  '三维选材与样板见 docs/VISUAL-QUALITY.md。输入意图及诊断见 docs/INTERACTION.md。',
   '省略修订时使用该项目最新版本。操作步骤见 docs/QUICKSTART.md。'
 ]
 function expect(ok,detail=help.join('\n')){if(!ok)throw Error('E_ARGS '+detail)}
@@ -55,8 +57,28 @@ function revise(p,all){
   })
   const tmp=mkdtempSync(join(work,'selfcheck','revision-'))
   for(const [name,data] of docs)store(join(tmp,name+'.json'),data)
-  renameSync(tmp,to)
-  return {key:id+'@'+next,path:relative(root,to),from:p.key,next:'只复制源文件。调整后重新 cover 和 check'}
+  const settings=[]
+  for(const suffix of ['visual','input','fit']){
+    const source=join(work,'selfcheck',p.key+'.'+suffix+'.json')
+    if(!existsSync(source))continue
+    const dest=join(work,'selfcheck',id+'@'+next+'.'+suffix+'.json')
+    expect(!existsSync(dest),'下一修订已存在配置 '+suffix)
+    const data=json(normal(source))
+    if(suffix!=='fit'){
+      expect(data?.revision===revision,'旧修订配置与版本不匹配 '+suffix)
+      data.revision=next
+    }
+    settings.push({dest,data})
+  }
+  const written=[]
+  try{
+    for(const {dest,data} of settings){store(dest,data);written.push(dest)}
+    renameSync(tmp,to)
+  }catch(e){
+    for(const dest of written)renameSync(dest,join(tmp,'saved-'+written.indexOf(dest)+'.json'))
+    throw e
+  }
+  return {key:id+'@'+next,path:relative(root,to),from:p.key,next:'只复制源文件及选用的自检配置。核对配置后重新采图和检查，旧结论不继承'}
 }
 function execute(file,params,work,env){
   const result=spawnSync(process.execPath,[join(runtime,file),...params],{

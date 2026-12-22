@@ -10,6 +10,11 @@ import {selection,preflight,captureViews,type Choice,type Doc} from './author-ca
 import {capabilityReferences} from '../contracts/validate'
 import {deliveryUsage,verifyDelivery} from './production'
 import {digest} from './intake-assets'
+import {config,settings,measure,subjects} from './author-quality'
+import {visualPicks} from './visual-picks'
+import {fitMaterials} from './visual-quality-plan'
+import {captureVisualViews} from './visual-views'
+import {auditVisualViews,visualBases} from './visual-views-audit'
 import {authorDiagnosis} from './author-diagnosis'
 
 const kit=fileURLToPath(new URL('../',import.meta.url))
@@ -109,6 +114,8 @@ function verifyCapture(s:Choice,doc:Doc){
 function checkResults(s:Choice,doc:Doc,run:string,capture:any){
   if(!/^evidence\/replay-[\w-]+$/.test(run))throw Error('E_REPLAY /path')
   const path=run+'/summary.json',report=read(path)
+  const {binding}=settings('.',s.key,doc)
+  if((report.inputHash??null)!==binding.input)throw Error('E_STALE /input 请用当前意图重新 check')
   const tests=read(join(s.dir,'acceptance.json')).cases.map((c:{id:string})=>'author/'+c.id)
   const want=['mouse','touch'].flatMap(mode=>[...tests,'solution/solve'].map(id=>mode+'/'+id))
   const seen=report.cases.map((c:any,i:number)=>{
@@ -124,7 +131,7 @@ function checkResults(s:Choice,doc:Doc,run:string,capture:any){
   })
   if(report.buildHash!==meta.players.observe||report.errors.length||!same(seen,want)||
     verify(s).info.hash!==doc.info.hash)throw Error('E_REPORT /cases check input, build and coverage')
-  return {schemaVersion:1,role:'author',key:s.key,seed:doc.info.seed,
+  return {schemaVersion:1,role:'author',binding,key:s.key,seed:doc.info.seed,
     path:'data/levels/'+s.id+'/'+s.v,hash:doc.info.hash,files:doc.info.files,models:doc.info.models,
     capabilities:capabilityReferences(doc.level),assets:doc.resources.externalAssets,
     capture,players:meta.players,kitHash:process.env.KIT_HASH,
@@ -133,6 +140,12 @@ function checkResults(s:Choice,doc:Doc,run:string,capture:any){
 }
 function selfcheck(s:Choice,doc:Doc){
   const capture=verifyCapture(s,doc)
+  const {binding,plan:visual}=settings('.',s.key,doc)
+  if(visual.stage==='instance'){
+    const observation=read(resolve('selfcheck',capture.attempt,'inspection-390x844.json')).observation
+    const quality=measure(doc,visual,meta.players,observation)
+    if(quality.status==='fail')throw Error('E_VISUAL 正式实例存在明确违规，请先运行 visual 并修订')
+  }
   const child=spawnSync(process.execPath,[join(kit,'tools/replay.mjs'),'--id',s.id,'--revision',s.v,
     '--levels','data/levels','--mode','both','--case','all'],
     {encoding:'utf8',env:{...process.env,OPERATOR_TRIAL:'1'}})
@@ -141,6 +154,7 @@ function selfcheck(s:Choice,doc:Doc){
   const run=child.stdout.split(/\r?\n/)[0].replaceAll('\\','/')
   if(child.status!==0)throw Error('E_REPLAY '+run+' '+child.stderr+' inspect selfcheck replay.json')
   const proposal=checkResults(s,doc,run,capture)
+  if(!same(proposal.binding,binding))throw Error('E_CHANGED /input or visual')
   save(join(attempt,'proposal.json'),proposal)
   return proposal
 }
@@ -179,10 +193,51 @@ async function main(){
     save(join(attempt,'diagnosis.json'),result)
     return result
   }
+  if(op==='fit'){
+    const query=config('.',s.key,'fit')
+    if(!query.hash)throw Error('E_FIT 请先填写 selfcheck/'+s.key+'.fit.json')
+    const result=fitMaterials(read(join(catalog,'assets.json')),query.value)
+    save(join(attempt,'fit.json'),result)
+    return result
+  }
   if(op==='compose'||op==='cover')return rebuild(s,op==='cover')
   if(op==='check')return selfcheck(s,verify(s))
   if(op==='verified')return verified(s,verify(s))
   const doc=verify(s,true)
+  if(['inputs','visual','views','review-art'].includes(op)){
+    const {plan:visual,inputs,binding}=settings('.',s.key,doc)
+    if(op==='inputs'){
+      save(join(attempt,'inputs.json'),inputs)
+      return inputs
+    }
+    let observation:unknown,capture
+    if(op==='review-art'||existsSync(resolve('selfcheck',s.key+'.capture.json'))){
+      capture=verifyCapture(s,doc)
+      observation=read(resolve('selfcheck',capture.attempt,'inspection-390x844.json')).observation
+    }
+    const picks=op==='review-art'&&visual.stage==='instance'?
+      visualPicks('.',doc,verified(s,doc),process.env.KIT_HASH!,meta.players,binding):undefined
+    const quality=measure(doc,visual,meta.players,observation,picks?.hits)
+    save(join(attempt,'visual.json'),quality)
+    if(op==='visual')return quality
+    const objectIds=subjects(quality,visual)
+    if(op==='review-art'&&(!objectIds.length||visual.stage==='graybox'||!visual.instances.length))
+      throw Error('E_VISUAL 送审前请先指定样板、阶段和对应对象')
+    const bases=visualBases(quality.objects,doc.level)
+    await captureVisualViews(s,doc,{attempt,players:meta.players,objectIds,bases})
+    const bytes=readFileSync(join(attempt,'visual-views.json'))
+    const manifest=auditVisualViews(attempt,JSON.parse(bytes.toString()),{key:s.key,hash:doc.info.hash,
+      seed:doc.info.seed,kitHash:process.env.KIT_HASH!,players:meta.players,objectIds,bases,scene:doc.level.scene})
+    const current=verify(s,op!=='review-art')
+    if(current.info.hash!==doc.info.hash||!same(binding,settings('.',s.key,current).binding))
+      throw Error('E_CHANGED /visual 请重新采集')
+    const result={schemaVersion:1,key:s.key,hash:doc.info.hash,stage:visual.stage,binding,
+      kitHash:process.env.KIT_HASH,players:meta.players,capture,
+      picks,views:manifest.views.length,viewHash:digest(bytes),qualityHash:digest(readFileSync(join(attempt,'visual.json'))),
+      objects:objectIds,visual:quality.status,status:op==='views'?'已采集':'待工作台复核'}
+    save(join(attempt,'submission.json'),result)
+    return result
+  }
   if(op==='layout'){
     const input=resolve('selfcheck/layout-plan.json')
     const result=assistLayout(doc,existsSync(input)?read(input):undefined)
@@ -191,7 +246,11 @@ async function main(){
   }
   const usage=deliveryUsage([doc],installationBytes,budget)
   if(op==='usage')return usage
-  if(op==='draft')return {draft:true,info:doc.info,capabilities:capabilityReferences(doc.level),usage}
+  if(op==='draft'){
+    const {plan:visual,inputs,binding}=settings('.',s.key,doc)
+    return {draft:true,info:doc.info,capabilities:capabilityReferences(doc.level),usage,binding,
+      inputs,visual:{stage:visual.stage,status:binding.visual?measure(doc,visual,meta.players).status:'待补样板'}}
+  }
   throw Error('E_ARGS /'+op+' unknown command')
 }
 main().then(value=>{if(value)console.log(JSON.stringify(value,null,2))}).catch(error=>{

@@ -56,7 +56,15 @@ test('无效预算不遗留无法诊断的尝试',()=>{
   assert.ok(run(null,'diagnose',id).failures.length>=2)
 })
 test('修订不覆盖旧关卡，不带入已生成证据',()=>{
+  for(const kind of ['visual','input']){
+    const path=file('selfcheck/'+id+'@1.'+kind+'.json')
+    writeFileSync(path,JSON.stringify({revision:1,marker:kind}))
+  }
   assert.equal(run(null,'revise',id+'@1').key,id+'@2')
+  for(const kind of ['visual','input']){
+    assert.deepEqual(json(file('selfcheck/'+id+'@2.'+kind+'.json')),{revision:2,marker:kind})
+    assert.equal(json(file('selfcheck/'+id+'@1.'+kind+'.json')).revision,1)
+  }
   assert.deepEqual(run(null,'list'),[{id,revisions:[1,2]}])
   for(const n of [1,2]){
     const p=file('data/levels/'+id+'/'+n)

@@ -16,6 +16,7 @@ npm run level -- create my-game
 
 | 当前问题 | 使用手册 |
 |---|---|
+| 选材、比例、接地、部件和多角度样板如何检查 | [三维质量与样板](docs/VISUAL-QUALITY.md) |
 | 如何判断能否实现，如何设计挑战 | [能力查询](docs/CAPABILITIES.md) · [玩法设计](docs/LEVEL-DESIGN.md) · [能力边界](docs/LIMITATIONS.md) |
 | JSON、三维模型、物理体如何配置 | [字段](docs/LEVEL-FORMAT.md) · [素材](docs/ASSETS.md) · [布局](docs/LAYOUT.md) |
 | 怎么验证操作、画面与结算 | [解法与反例](docs/INTERACTION.md) · [测试](docs/TESTING.md) · [排错](docs/TROUBLESHOOTING.md) |

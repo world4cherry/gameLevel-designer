@@ -13,6 +13,8 @@ node tools/level.mjs create my-game 42
 
 把 `my-game` 换成项目 ID。可用字母、数字、下划线、连字符和点，首位为字母或数字，末尾不能有点，最长 96 位。可省略种子，默认为 42。已存在的项目不会被覆盖。按返回路径进入编辑器，命令仍从根目录运行。
 
+没有图形环境时可先用 `node tools/level.mjs doctor --static` 核对安装。完整预览、自检和导出仍需要浏览器及 WebGL。
+
 ## 2. 写出游戏
 
 先查[能力](CAPABILITIES.md)和[素材](ASSETS.md)。记录[玩法设计](LEVEL-DESIGN.md)。在 `projects/my-game/data/levels/my-game/1/` 编辑以下文件。
