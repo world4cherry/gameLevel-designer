@@ -1,0 +1,3102 @@
+{
+  "root": ".cache/R12-fbe1854",
+  "schemaVersion": 1,
+  "commit": "fbe18543c3c92a0cc71f4da5d8f16470fe142c8f",
+  "steps": [
+    {
+      "step": "src-clone",
+      "start": "2026-12-22T20:53:50.0349300+08:00",
+      "end": "2026-12-22T20:53:56.8814955+08:00",
+      "status": 0,
+      "log": {
+        "file": "src-clone.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "step": "src-ci",
+      "start": "2026-12-22T20:54:05.0963650+08:00",
+      "end": "2026-12-22T20:54:22.8404132+08:00",
+      "status": 0,
+      "log": {
+        "file": "src-ci.log",
+        "sha256": "07fb432a63c640493f76e9999370267127c396453f0801c33f1f223f38a40a49"
+      }
+    },
+    {
+      "step": "src-check",
+      "start": "2026-12-22T20:54:22.8442913+08:00",
+      "end": "2026-12-22T20:54:43.1224355+08:00",
+      "status": 0,
+      "log": {
+        "file": "src-check.log",
+        "sha256": "9863df359032236c131a294cce8099dd606934bcc5961e72bcefe3abf7d8f2d7"
+      }
+    },
+    {
+      "step": "src-build",
+      "start": "2026-12-22T20:54:43.1532823+08:00",
+      "end": "2026-12-22T20:54:58.4752904+08:00",
+      "status": 0,
+      "log": {
+        "file": "src-build.log",
+        "sha256": "47dfac4857442fdb473d61d468df8251c541f7c55f7fbf8a0b0a302316b7f3cf"
+      }
+    },
+    {
+      "step": "src-desk",
+      "start": "2026-12-22T20:54:58.4793124+08:00",
+      "end": "2026-12-22T20:55:03.4433067+08:00",
+      "status": 0,
+      "log": {
+        "file": "src-desk.log",
+        "sha256": "d023ccf75ddb052101c7bd33e779396ef00818b4343515b5e8de4c1560af03c7"
+      }
+    },
+    {
+      "step": "twin-clone",
+      "start": "2026-12-22T20:55:01.3366332+08:00",
+      "end": "2026-12-22T20:55:05.0023622+08:00",
+      "status": 0,
+      "log": {
+        "file": "twin-clone.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "step": "twin-ci",
+      "start": "2026-12-22T20:55:13.9546832+08:00",
+      "end": "2026-12-22T20:55:22.3082043+08:00",
+      "status": 0,
+      "log": {
+        "file": "twin-ci.log",
+        "sha256": "520521b940f7c4e7ca5e18350d2c47ed66aa8b2ec9b8e3e5766f8034b20fc63d"
+      }
+    },
+    {
+      "step": "twin-check",
+      "start": "2026-12-22T20:55:22.3126116+08:00",
+      "end": "2026-12-22T20:55:33.4787754+08:00",
+      "status": 0,
+      "log": {
+        "file": "twin-check.log",
+        "sha256": "9863df359032236c131a294cce8099dd606934bcc5961e72bcefe3abf7d8f2d7"
+      }
+    },
+    {
+      "step": "twin-build",
+      "start": "2026-12-22T20:55:33.4812086+08:00",
+      "end": "2026-12-22T20:55:42.6123310+08:00",
+      "status": 0,
+      "log": {
+        "file": "twin-build.log",
+        "sha256": "49ea9e9e32b5e5ce1b76912f99510271b3b8a52d527154ed416a4ac9f1e74cbe"
+      }
+    },
+    {
+      "step": "twin-desk",
+      "start": "2026-12-22T20:55:42.6249531+08:00",
+      "end": "2026-12-22T20:55:47.3781487+08:00",
+      "status": 0,
+      "log": {
+        "file": "twin-desk.log",
+        "sha256": "0535f558fbf9fb1993a8addf10894e6234f1ab424a234d7b48f1a9a85df9dca8"
+      }
+    },
+    {
+      "step": "default",
+      "start": "2026-12-22T20:55:47.6513914+08:00",
+      "end": "2026-12-22T20:57:03.4072845+08:00",
+      "status": 0,
+      "log": {
+        "file": "default.log",
+        "sha256": "b0f9d40465264102db29e98086013244a1be3dd86556ff63723e543206877d68"
+      }
+    },
+    {
+      "step": "rc-clone",
+      "start": "2026-12-22T20:57:29.6832014+08:00",
+      "end": "2026-12-22T20:57:32.9381729+08:00",
+      "status": 0,
+      "log": {
+        "file": "rc-clone.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "step": "rc-ci",
+      "start": "2026-12-22T20:57:39.4121042+08:00",
+      "end": "2026-12-22T20:57:49.2496510+08:00",
+      "status": 0,
+      "log": {
+        "file": "rc-ci.log",
+        "sha256": "c35b25c2ad5d2b93bb32075831fe97f5f96f587e10c2db28fe5a447c2adab949"
+      }
+    },
+    {
+      "step": "observe",
+      "start": "2026-12-22T20:57:03.4091552+08:00",
+      "end": "2026-12-22T20:58:18.3009699+08:00",
+      "status": 0,
+      "log": {
+        "file": "observe.log",
+        "sha256": "05082c5cd5dbb88fca04bacc3b53f7bca10c78756d0eeb34e5ae2b05c60cef75"
+      }
+    },
+    {
+      "step": "zip-b",
+      "start": "2026-12-22T20:58:18.5153803+08:00",
+      "end": "2026-12-22T20:58:47.1240745+08:00",
+      "status": 0,
+      "log": {
+        "file": "zip-b.log",
+        "sha256": "b2d4c36ab745578aa13f40032f9597b608f8607db261787872816889017c2158"
+      }
+    },
+    {
+      "step": "zip-a",
+      "start": "2026-12-22T20:58:47.3206433+08:00",
+      "end": "2026-12-22T20:59:16.3610896+08:00",
+      "status": 0,
+      "log": {
+        "file": "zip-a.log",
+        "sha256": "3214e37b4423c7383a564a333fe8623acac083c7eeaa1e90ac8b725730a29aed"
+      }
+    },
+    {
+      "step": "verify-ab",
+      "start": "2026-12-22T20:59:16.3628772+08:00",
+      "end": "2026-12-22T20:59:51.3953967+08:00",
+      "status": 0,
+      "log": {
+        "file": "verify-ab.log",
+        "sha256": "7cc31fcb1c2cbb172afc062d3db054e665ed5643e25e8c5b681338fd7cb79906"
+      }
+    },
+    {
+      "step": "unzip-art8",
+      "start": "2026-12-22T21:00:03.1960174+08:00",
+      "end": "2026-12-22T21:00:07.4984294+08:00",
+      "status": 0,
+      "log": {
+        "file": "unzip-art8.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "step": "unzip-send8",
+      "start": "2026-12-22T21:00:08.1511946+08:00",
+      "end": "2026-12-22T21:00:13.7742235+08:00",
+      "status": 0,
+      "log": {
+        "file": "unzip-send8.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "step": "rc-check",
+      "start": "2026-12-22T20:59:57.6794717+08:00",
+      "end": "2026-12-22T21:00:14.1220597+08:00",
+      "status": 0,
+      "log": {
+        "file": "rc-check.log",
+        "sha256": "9863df359032236c131a294cce8099dd606934bcc5961e72bcefe3abf7d8f2d7"
+      }
+    },
+    {
+      "step": "unzip-get8",
+      "start": "2026-12-22T21:00:14.3066662+08:00",
+      "end": "2026-12-22T21:00:18.6720643+08:00",
+      "status": 0,
+      "log": {
+        "file": "unzip-get8.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "step": "rc-default",
+      "start": "2026-12-22T21:00:14.2217442+08:00",
+      "end": "2026-12-22T21:02:14.1485106+08:00",
+      "status": 0,
+      "log": {
+        "file": "rc-default.log",
+        "sha256": "a26c09c07c5884f26dc4158a7a83ff9488e1a749c3292384b1ab3c585f909399"
+      }
+    },
+    {
+      "step": "receive8",
+      "start": "2026-12-22T21:02:21.2746027+08:00",
+      "end": "2026-12-22T21:02:26.2402334+08:00",
+      "status": 0,
+      "log": {
+        "file": "receive8.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "step": "submit8",
+      "start": "2026-12-22T21:02:26.3091870+08:00",
+      "end": "2026-12-22T21:02:49.4934875+08:00",
+      "status": 0,
+      "log": {
+        "file": "submit8.log",
+        "sha256": "2aea1e3ebd3ea1cd646c90e305c194ceb97f2aa3e38b029e2fe349aefb0d6f15"
+      }
+    },
+    {
+      "step": "rc-observe",
+      "start": "2026-12-22T21:02:14.1532507+08:00",
+      "end": "2026-12-22T21:04:19.3171166+08:00",
+      "status": 0,
+      "log": {
+        "file": "rc-observe.log",
+        "sha256": "1da1b918a5b0c83c33fb57a757057644281a129d42de228196be233b15e10bda"
+      }
+    },
+    {
+      "step": "rc-build",
+      "start": "2026-12-22T21:04:19.3193610+08:00",
+      "end": "2026-12-22T21:04:35.3029953+08:00",
+      "status": 0,
+      "log": {
+        "file": "rc-build.log",
+        "sha256": "20fc6b07c4dbce4e3fb01a9f8ff3d15f46f65da6ae0544eba0a431997e4530e3"
+      }
+    },
+    {
+      "step": "rc-desk",
+      "start": "2026-12-22T21:04:35.3205749+08:00",
+      "end": "2026-12-22T21:04:43.2763233+08:00",
+      "status": 0,
+      "log": {
+        "file": "rc-desk.log",
+        "sha256": "539556d6d48be8546b751cd129637821921afb1976205fb626345eba4771c4e7"
+      }
+    },
+    {
+      "step": "zip-c",
+      "start": "2026-12-22T21:04:43.2941810+08:00",
+      "end": "2026-12-22T21:05:32.5539607+08:00",
+      "status": 0,
+      "log": {
+        "file": "zip-c.log",
+        "sha256": "83ceffff9e93cd2f495a0c78ab6be0e0ee397b2b1ed53a59462dfb1641c60115"
+      }
+    },
+    {
+      "step": "art8",
+      "start": "2026-12-22T21:00:18.7073259+08:00",
+      "end": "2026-12-22T21:05:43.8965363+08:00",
+      "status": 0,
+      "log": {
+        "file": "art8.log",
+        "sha256": "e040dc01acacf065ff1f9f1a16fc5eaa65e1d1c4d05a65bdb50c274e50602a4f"
+      }
+    },
+    {
+      "step": "zip-d",
+      "start": "2026-12-22T21:05:32.5584306+08:00",
+      "end": "2026-12-22T21:06:14.7203778+08:00",
+      "status": 0,
+      "log": {
+        "file": "zip-d.log",
+        "sha256": "7d8cacf87353dc784d2878e58a946549d2a435fc654f02ea65ad291d00362af1"
+      }
+    },
+    {
+      "step": "verify-cd",
+      "start": "2026-12-22T21:06:14.7373782+08:00",
+      "end": "2026-12-22T21:07:01.7578972+08:00",
+      "status": 1,
+      "log": {
+        "file": "verify-cd.log",
+        "sha256": "1405429f773f14445c028aa2da41f2755c6337e9f96af62fb7cbb09a7a381bfc"
+      }
+    },
+    {
+      "step": "history",
+      "start": "2026-12-22T20:55:08.1711980+08:00",
+      "end": "2026-12-22T21:07:15.7114367+08:00",
+      "status": 1,
+      "log": {
+        "file": "history.log",
+        "sha256": "dc64602019d4c19561142f5e7bce17fdf571feb494d2a1bfe8bed39e55e9cccb"
+      }
+    },
+    {
+      "step": "zip-e",
+      "start": "2026-12-22T21:07:56.1534256+08:00",
+      "end": "2026-12-22T21:08:24.2005180+08:00",
+      "status": 0,
+      "log": {
+        "file": "zip-e.log",
+        "sha256": "2652b2d0208845ce701ffdd6d805887bef5ad0e8c081731ffef26c8824d0f6c8"
+      }
+    },
+    {
+      "step": "verify-ce",
+      "start": "2026-12-22T21:08:24.2330986+08:00",
+      "end": "2026-12-22T21:08:45.4266185+08:00",
+      "status": 0,
+      "log": {
+        "file": "verify-ce.log",
+        "sha256": "baafde6caa01a175d3d6a2978fad422ed55e946d59810ad521a96ad93e6b029d"
+      }
+    },
+    {
+      "step": "receive9",
+      "start": "2026-12-22T21:08:50.2352057+08:00",
+      "end": "2026-12-22T21:08:52.8588099+08:00",
+      "status": 0,
+      "log": {
+        "file": "receive9.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "step": "submit9",
+      "start": "2026-12-22T21:08:52.9163572+08:00",
+      "end": "2026-12-22T21:09:12.4323066+08:00",
+      "status": 0,
+      "log": {
+        "file": "submit9.log",
+        "sha256": "08872fadee02facba08fb8c35747ea3809441e693caee57f6215f97d5436ccad"
+      }
+    },
+    {
+      "step": "gallery",
+      "start": "2026-12-22T21:07:15.8959155+08:00",
+      "end": "2026-12-22T21:09:24.4678981+08:00",
+      "status": 0,
+      "log": {
+        "file": "gallery.log",
+        "sha256": "d4c3f7a6d63df5a10c3b3ba0ac05d7ce4fdce797e0e92f80132a4a613b865b45"
+      }
+    },
+    {
+      "step": "lab",
+      "start": "2026-12-22T21:09:24.5790977+08:00",
+      "end": "2026-12-22T21:10:45.6567616+08:00",
+      "status": 0,
+      "log": {
+        "file": "lab.log",
+        "sha256": "83649fb50329f67a93132b51e51b9403faa85930c27d530af69ebabe4eb906b8"
+      }
+    },
+    {
+      "step": "current",
+      "start": "2026-12-22T21:10:45.7768375+08:00",
+      "end": "2026-12-22T21:17:48.3520990+08:00",
+      "status": 0,
+      "log": {
+        "file": "current.log",
+        "sha256": "29635f0fc10c724aa3114af0dfd084e32b574087f4fbbd704c7eb6e8f1d5c3ce"
+      }
+    },
+    {
+      "step": "history2",
+      "start": "2026-12-22T21:25:24.8306729+08:00",
+      "end": "2026-12-22T21:36:45.8943438+08:00",
+      "status": 0,
+      "log": {
+        "file": "history2.log",
+        "sha256": "e8be469ba8f050d27d1703331f7b3ba0ec81f390f93e13a9b40e551c4101c8b8"
+      }
+    },
+    {
+      "step": "audit-history2",
+      "start": "2026-12-22T21:37:10.3752336+08:00",
+      "end": "2026-12-22T21:37:15.1634536+08:00",
+      "status": 0,
+      "log": {
+        "file": "audit-history2.log",
+        "sha256": "875fb88c9f151c439333bc9d72827be08d469463831b3c0eb2e61b3273f0698a"
+      }
+    },
+    {
+      "step": "audit-gallery",
+      "start": "2026-12-22T21:37:15.1997907+08:00",
+      "end": "2026-12-22T21:37:16.8705328+08:00",
+      "status": 0,
+      "log": {
+        "file": "audit-gallery.log",
+        "sha256": "70b15b229bd2309ca473e20b74b22f9df75e284836e3532b83788748e93398c5"
+      }
+    },
+    {
+      "step": "audit-lab",
+      "start": "2026-12-22T21:37:16.8887917+08:00",
+      "end": "2026-12-22T21:37:17.9020095+08:00",
+      "status": 0,
+      "log": {
+        "file": "audit-lab.log",
+        "sha256": "f43b94d09d9614fd3f8442de85909e93b180feee137227f232314de51b03207d"
+      }
+    },
+    {
+      "step": "audit-current",
+      "start": "2026-12-22T21:37:17.9205414+08:00",
+      "end": "2026-12-22T21:37:20.8788750+08:00",
+      "status": 0,
+      "log": {
+        "file": "audit-current.log",
+        "sha256": "493a599e6febbb768557d62687900f1658cabfcba3b59ef058fc3a96e5d92742"
+      }
+    },
+    {
+      "step": "audit-x26",
+      "start": "2026-12-22T21:37:20.8947778+08:00",
+      "end": "2026-12-22T21:37:33.3268435+08:00",
+      "status": 0,
+      "log": {
+        "file": "audit-x26.log",
+        "sha256": "fd6ad9ebcb265756a20104b9490be0b722a8c0355699d89af052c271b5fc11aa"
+      }
+    },
+    {
+      "step": "basics",
+      "start": "2026-12-22T21:36:51.6017872+08:00",
+      "end": "2026-12-22T21:38:22.7686521+08:00",
+      "status": 0,
+      "log": {
+        "file": "basics.log",
+        "sha256": "98fffef9794813c300f5270ed26e7d892434793c78f0501be97e4bd675cc93e0"
+      }
+    },
+    {
+      "step": "legacy",
+      "start": "2026-12-22T21:38:22.7908808+08:00",
+      "end": "2026-12-22T21:39:45.0902512+08:00",
+      "status": 0,
+      "log": {
+        "file": "legacy.log",
+        "sha256": "60f37b2a5017551a9f20ee766df6d9f0fdca8a74925228661cadaad23d3cb2ed"
+      }
+    },
+    {
+      "step": "repack",
+      "start": "2026-12-22T21:37:57.4851205+08:00",
+      "end": "2026-12-22T21:41:08.1767242+08:00",
+      "status": 0,
+      "log": {
+        "file": "repack.log",
+        "sha256": "cb1ec2bca75a5e0bcd13ce705134eb185079215c79384265974a02cce8f2f393"
+      }
+    },
+    {
+      "step": "desk-original9",
+      "start": "2026-12-22T21:37:15.4278187+08:00",
+      "end": "2026-12-22T21:41:21.7763050+08:00",
+      "status": 0,
+      "log": {
+        "file": "desk-original9.log",
+        "sha256": "eb6e81e66451d8ffeecaeae05e2efaed3c4f34326d8c640595772541771101a5"
+      }
+    },
+    {
+      "step": "revise9",
+      "start": "2026-12-22T21:41:21.8120771+08:00",
+      "end": "2026-12-22T21:41:30.9592584+08:00",
+      "status": 0,
+      "log": {
+        "file": "revise9.log",
+        "sha256": "31cd4e5d3f643fb93d080993d83352ec1a5cf365c40fb7d7bed4babe60d5ec97"
+      }
+    },
+    {
+      "step": "batch8",
+      "start": "2026-12-22T21:39:45.0920570+08:00",
+      "end": "2026-12-22T21:43:59.0016146+08:00",
+      "status": 0,
+      "log": {
+        "file": "batch8.log",
+        "sha256": "3672c77fa30a0d8b89a43120647746d98641cefed2ce3fa37af848c5d111d825"
+      }
+    },
+    {
+      "step": "unzip-cli8",
+      "start": "2026-12-22T21:43:59.3701975+08:00",
+      "end": "2026-12-22T21:44:01.8223347+08:00",
+      "status": 0,
+      "log": {
+        "file": "unzip-cli8.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "step": "desk-repair9",
+      "start": "2026-12-22T21:41:31.0226759+08:00",
+      "end": "2026-12-22T21:44:41.8832074+08:00",
+      "status": 0,
+      "log": {
+        "file": "desk-repair9.log",
+        "sha256": "f5f0b9346fb288ba8f9d4067793f5e67e03a02117f5ad117f0a8ae1fcb3ad0d0"
+      }
+    },
+    {
+      "step": "desk-verify9",
+      "start": "2026-12-22T21:44:41.8856725+08:00",
+      "end": "2026-12-22T21:45:27.5365755+08:00",
+      "status": 0,
+      "log": {
+        "file": "desk-verify9.log",
+        "sha256": "f6f0e5fc3c6c27c0d8238451efef074b314941984869104a2aa9ef9ec515342b"
+      }
+    },
+    {
+      "step": "export9",
+      "start": "2026-12-22T21:45:27.5390292+08:00",
+      "end": "2026-12-22T21:46:26.3335999+08:00",
+      "status": 0,
+      "log": {
+        "file": "export9.log",
+        "sha256": "b99e0d890e4533ca3eeeabb7ef122adacf656ef3d224a2f0587fad86e83528ff"
+      }
+    },
+    {
+      "step": "desk-original8",
+      "start": "2026-12-22T21:43:56.0800868+08:00",
+      "end": "2026-12-22T21:47:06.2112314+08:00",
+      "status": 0,
+      "log": {
+        "file": "desk-original8.log",
+        "sha256": "dc28710c0209c3230c4ef003b2d9311857463286e98ac6322d3adc7571570ef3"
+      }
+    },
+    {
+      "step": "revise8",
+      "start": "2026-12-22T21:47:06.2503422+08:00",
+      "end": "2026-12-22T21:47:15.7264457+08:00",
+      "status": 0,
+      "log": {
+        "file": "revise8.log",
+        "sha256": "34fe5e6dc7e5124cd7baba0e93e8ee497c3fad1e49557b096c5c065cdd79a2fb"
+      }
+    },
+    {
+      "step": "holds9",
+      "start": "2026-12-22T21:46:26.3475090+08:00",
+      "end": "2026-12-22T21:48:19.1771034+08:00",
+      "status": 0,
+      "log": {
+        "file": "holds9.log",
+        "sha256": "27db7c432aa1b4e9306b425368251627008d639f0a82f41e4cb924234e22002d"
+      }
+    },
+    {
+      "step": "desk-repair8",
+      "start": "2026-12-22T21:47:15.7664394+08:00",
+      "end": "2026-12-22T21:49:35.1088741+08:00",
+      "status": 0,
+      "log": {
+        "file": "desk-repair8.log",
+        "sha256": "9d586e0a896b08fb1b25979dc09e033bc2e545cb76c3ed7fefb3576f5eb2d22b"
+      }
+    },
+    {
+      "step": "desk-verify8",
+      "start": "2026-12-22T21:49:35.1104096+08:00",
+      "end": "2026-12-22T21:50:03.3310770+08:00",
+      "status": 0,
+      "log": {
+        "file": "desk-verify8.log",
+        "sha256": "7b47a219e113f336b568792c0a68e86c00bb29fe5b4444a1fca4f26bc4f65363"
+      }
+    },
+    {
+      "step": "export8",
+      "start": "2026-12-22T21:50:03.3474774+08:00",
+      "end": "2026-12-22T21:50:45.3535942+08:00",
+      "status": 0,
+      "log": {
+        "file": "export8.log",
+        "sha256": "89f3f90d6f5b065a790d4a189c930c142a20af48eaa437c563841ed7267928ba"
+      }
+    },
+    {
+      "step": "holds8",
+      "start": "2026-12-22T21:50:45.3650574+08:00",
+      "end": "2026-12-22T21:51:30.7403374+08:00",
+      "status": 0,
+      "log": {
+        "file": "holds8.log",
+        "sha256": "e5a266a4081ed8258d741b0bbd0a0533c2e6e1d2a1d45f358d947c4f33d8b9ba"
+      }
+    },
+    {
+      "step": "cli8",
+      "start": "2026-12-22T21:44:01.8435223+08:00",
+      "end": "2026-12-22T21:52:51.9232004+08:00",
+      "status": 0,
+      "log": {
+        "file": "cli8.log",
+        "sha256": "c47b20834c2dd992e98d2c6c6f23a7ea1b6aea045757591f3fc3f130d1a1e452"
+      }
+    },
+    {
+      "step": "player8",
+      "start": "2026-12-22T21:52:51.9246769+08:00",
+      "end": "2026-12-22T21:53:30.0195006+08:00",
+      "status": 0,
+      "log": {
+        "file": "player8.log",
+        "sha256": "0acccf603dffebc57dd7fcc8aeeeb49d58ef0ee36fb0775434c07a925de284fd"
+      }
+    }
+  ],
+  "commits": [
+    "a662220182e80ac449e34179e93643eed06eb245 需求与计划｜明确 R12 批量验收和双环境交接边界",
+    "efcf90704844ad8ff12a246f994405466da86f13 批验调度｜优先执行未跑项并跳过工作台退回修订",
+    "ecded5d2074bd101b82d577d71e76cbb6dc7c379 证据核验｜校验逐物体、四尺寸图片与双端回放",
+    "1d0e8ec2ae78edb14049ea500be9f0a87318b6c5 审核记录｜隔离演练档案并关联退回与返修",
+    "e3300dc326277985a2c87bc81d0a53e4e7224e00 工作台｜接入本机批验入口与六项审核界面",
+    "286ccb730e17413b0afc1ec757ad4f5dd53130ff 双环境演练｜贯通静态首交、图形复验与独立导出",
+    "7b41b96ca0e4a1d098bdfc27f6baaf5d26817628 物理时钟｜平滑长帧截断后的固定步相位",
+    "d1f657925d0254651708ec95ccf593aecb6d8295 触摸回放｜识别恢复后的连续单步并复核原始轨迹",
+    "bcac63f2c10f001677bfac366d5a087494e8b7b1 本机服务｜使用系统分配的可用动态端口",
+    "fbe18543c3c92a0cc71f4da5d8f16470fe142c8f 验收｜保留 rc.6 首败并登记 X26 整改、复测与独立复审"
+  ],
+  "cleanup": {
+    "dependencies": 30,
+    "before": {
+      "file": "old-dirs.json",
+      "sha256": "205bd0b41591eb408a97b798591479b27faa4bd8e9a92f34d6a3f24a24dd9835"
+    },
+    "after": {
+      "file": "deleted.txt",
+      "sha256": "357129990847f65fedd11d6817daddf8236d612616169bc71137844aeb0d488f"
+    },
+    "unpacked": 10,
+    "duplicates": {
+      "file": "duplicates.json",
+      "sha256": "b906e755ae7d3cb300a7c6fc0b9678b95f0a0c1695c5198e93a0b4bd7b3bf991",
+      "data": [
+        {
+          "path": "R12-45/mirror/AI-Level-Authoring-v1.2.0-rc.6",
+          "files": 754,
+          "sha256": "d2699c6d5dea22df60fe7e6c7eb4aad18960def39bf2b2e20dccd09b6b24ab19",
+          "bytes": 381731309
+        },
+        {
+          "path": "R12-45/matched/AI-Level-Authoring-v1.2.0-rc.6",
+          "files": 754,
+          "sha256": "d2699c6d5dea22df60fe7e6c7eb4aad18960def39bf2b2e20dccd09b6b24ab19",
+          "bytes": 381731309
+        },
+        {
+          "path": "R12-45/integrated/AI-Level-Authoring-v1.2.0-rc.6",
+          "files": 754,
+          "sha256": "d2699c6d5dea22df60fe7e6c7eb4aad18960def39bf2b2e20dccd09b6b24ab19",
+          "bytes": 381731309
+        },
+        {
+          "path": "R12-45/candidate/AI-Level-Authoring-v1.2.0-rc.6",
+          "files": 754,
+          "sha256": "d2699c6d5dea22df60fe7e6c7eb4aad18960def39bf2b2e20dccd09b6b24ab19",
+          "bytes": 381731309
+        },
+        {
+          "path": "R12-45/deskTwin/AI-Level-Authoring-v1.2.0-rc.6",
+          "files": 754,
+          "sha256": "d2699c6d5dea22df60fe7e6c7eb4aad18960def39bf2b2e20dccd09b6b24ab19",
+          "bytes": 381731309
+        },
+        {
+          "path": "R12-45/x26-twin/AI-Level-Authoring-v1.2.0-rc.7",
+          "files": 754,
+          "sha256": "06608ebf27373ceb069095a574c0f31c6f0568c609454113444af3044e6228dd",
+          "bytes": 381733356
+        },
+        {
+          "path": "R12-d14ed20/normalized-main/AI-Level-Authoring-v1.2.0-rc.5",
+          "files": 754,
+          "sha256": "84fc92c76981eed8122b5842255c95c13d4a3e2640c3853a89086d5e1659eae1",
+          "bytes": 381730970
+        },
+        {
+          "path": "R12-d14ed20/normalized-stage/AI-Level-Authoring-v1.2.0-rc.5",
+          "files": 754,
+          "sha256": "84fc92c76981eed8122b5842255c95c13d4a3e2640c3853a89086d5e1659eae1",
+          "bytes": 381730970
+        },
+        {
+          "path": "R12-d14ed20/rebuild-rc4/AI-Level-Authoring-v1.2.0-rc.4",
+          "files": 754,
+          "sha256": "2cb0bad0bba2d23493ba5abcbbc9b32708cf8c3d1511965617cbc79b8fb8ad0d",
+          "bytes": 381729785
+        },
+        {
+          "path": "R12-d14ed20/rebuild-rc5/AI-Level-Authoring-v1.2.0-rc.5",
+          "files": 754,
+          "sha256": "84fc92c76981eed8122b5842255c95c13d4a3e2640c3853a89086d5e1659eae1",
+          "bytes": 381730970
+        }
+      ]
+    },
+    "depBytes": 5055240139,
+    "copyBytes": 3817312596,
+    "protected": {
+      "file": "protected.log",
+      "sha256": "7733ec86621eb4472b749844e4b79b753af5b245cbefd661b61131f433439f1b"
+    },
+    "finalProtection": {
+      "file": "protected-final.log",
+      "sha256": "7733ec86621eb4472b749844e4b79b753af5b245cbefd661b61131f433439f1b"
+    }
+  },
+  "packages": {
+    "1.2.0-rc.8": {
+      "build": {
+        "schemaVersion": 1,
+        "version": "1.2.0-rc.8",
+        "state": "built-pending-review",
+        "origin": {
+          "branch": "main",
+          "commit": "fbe18543c3c92a0cc71f4da5d8f16470fe142c8f",
+          "dirty": false,
+          "inputs": "988df7eabc66fa37a1cbfecacb63ea71f36bfeb568e488779daab8fe0adb214a",
+          "lock": "ee3a34e7a7d75f49358a15629968bae78186c3c6680644a77398f738c1c430ad"
+        },
+        "node": "v24.16.0",
+        "npm": "npm/11.13.0 node/v24.16.0 win32 x64 workspaces/false",
+        "platform": "win32",
+        "arch": "x64",
+        "zlib": "1.3.1-e00f703",
+        "sha256": "931eee8c85098799c6046d4885e0ce6e35d7df795ace8810d2d95680c527669f",
+        "bytes": 196190444,
+        "files": 754,
+        "players": {
+          "release": "1a93adde906981bbeda83607ac08baffe992bd9421df17a23bc89fcb8ef71ef2",
+          "observe": "86d18721ae0fab17b52cb87c1146fb6bb4c173d8528f928030ff7e553cf9e0d0"
+        },
+        "audit": {
+          "assets": 499,
+          "models": 499,
+          "bytes": 347574788
+        },
+        "protocols": "544225fc3a5b4de0bb92d5da118f4e68b3b2fb9a50aeb74b4926cc8d73a7ee49",
+        "authorLock": "3101e7b28ed968cdc708ad62ead96418da7e7f86ab48ff54a42a19954b6ba7f0",
+        "pins": "8213fd99a31cd9fcbec26a90e40d4da84ccb00b81e48c49fe37a5bf09efec6e0",
+        "contents": "1f47494bf1269b8aa2f9d8f756f5d3f12b0ad75d6e67000e059d25fd0aa6bac2"
+      },
+      "receipts": [
+        {
+          "file": "zip-a/build.json",
+          "sha256": "8462dacd9d5a37db5ae4b98647e2a83e1f76fa9efa69f305fae7875dc9cd4371"
+        },
+        {
+          "file": "zip-b/build.json",
+          "sha256": "8462dacd9d5a37db5ae4b98647e2a83e1f76fa9efa69f305fae7875dc9cd4371"
+        }
+      ],
+      "verify": {
+        "file": "verify-ab.log",
+        "sha256": "7cc31fcb1c2cbb172afc062d3db054e665ed5643e25e8c5b681338fd7cb79906"
+      }
+    },
+    "1.2.0-rc.9": {
+      "build": {
+        "schemaVersion": 1,
+        "version": "1.2.0-rc.9",
+        "state": "engineering-candidate",
+        "origin": {
+          "branch": "main",
+          "commit": "fbe18543c3c92a0cc71f4da5d8f16470fe142c8f",
+          "dirty": true,
+          "inputs": "98a2f6ab7873980afca4525f4c915e038dd28979f307ef2383514c6db71dbb64",
+          "lock": "ee3a34e7a7d75f49358a15629968bae78186c3c6680644a77398f738c1c430ad"
+        },
+        "node": "v24.16.0",
+        "npm": "npm/11.13.0 node/v24.16.0 win32 x64 workspaces/false",
+        "platform": "win32",
+        "arch": "x64",
+        "zlib": "1.3.1-e00f703",
+        "sha256": "6ab3f0bc3f9f8a0d5a6e9b8d24b1638f869facdf10021ec06a025b12f91255c5",
+        "bytes": 196190923,
+        "files": 754,
+        "players": {
+          "release": "1a93adde906981bbeda83607ac08baffe992bd9421df17a23bc89fcb8ef71ef2",
+          "observe": "86d18721ae0fab17b52cb87c1146fb6bb4c173d8528f928030ff7e553cf9e0d0"
+        },
+        "audit": {
+          "assets": 499,
+          "models": 499,
+          "bytes": 347574788
+        },
+        "protocols": "544225fc3a5b4de0bb92d5da118f4e68b3b2fb9a50aeb74b4926cc8d73a7ee49",
+        "authorLock": "47057ad880e6ab1caa6af21342f73f8271d429ce59e968bced7e35b641c94e05",
+        "pins": "8213fd99a31cd9fcbec26a90e40d4da84ccb00b81e48c49fe37a5bf09efec6e0",
+        "contents": "73ece65e23157b5b36118fb5fc4b39d200626ec9dbed32489f1facf2ec260008"
+      },
+      "receipts": [
+        {
+          "file": "zip-c/build.json",
+          "sha256": "6c7ff2b0c81fef1aae65be0f24951a291165d1290ef233cff3ce86035d86c645"
+        },
+        {
+          "file": "zip-e/build.json",
+          "sha256": "6c7ff2b0c81fef1aae65be0f24951a291165d1290ef233cff3ce86035d86c645"
+        }
+      ],
+      "verify": {
+        "file": "verify-ce.log",
+        "sha256": "baafde6caa01a175d3d6a2978fad422ed55e946d59810ad521a96ad93e6b029d"
+      }
+    }
+  },
+  "unmatchedSource": {
+    "failedComparison": {
+      "file": "verify-cd.log",
+      "sha256": "1405429f773f14445c028aa2da41f2755c6337e9f96af62fb7cbb09a7a381bfc"
+    },
+    "firstBuild": {
+      "file": "zip-d/build.json",
+      "sha256": "85e2286aca9d5af947e6696f3dbe446195709411dfd1a025510e7b4fb6afed47"
+    },
+    "mixedLines": [
+      {
+        "original": {
+          "file": "eol-before/environment.test.mjs",
+          "sha256": "b5bf48093c82169e221368d0d4b0ad8ef9dc6cc38007b28e01e7c788fa430034"
+        },
+        "canonical": "09f12238acdc875237e8abd01d915a3ed271813dec078411bbeccd93a1d28819"
+      },
+      {
+        "original": {
+          "file": "eol-before/transfer.test.mjs",
+          "sha256": "9ba759554d358bd161f6a0fa3771a79ab3d2545aa29abcc388752b9b6b1786b8"
+        },
+        "canonical": "f9bfd3a899a7d7aa293470a01041bf61e12d1046b3e3671316cc8faceca15622"
+      }
+    ]
+  },
+  "unit": {
+    "default": "1179 passed | 6 skipped (1185)",
+    "observe": "1186 passed (1186)",
+    "rc-default": "1187 passed | 6 skipped (1193)",
+    "rc-observe": "1194 passed (1194)"
+  },
+  "matrix": {
+    "history": {
+      "stats": {
+        "cases": 104,
+        "passed": 103,
+        "dispatched": 3389,
+        "received": 3382,
+        "settlements": 24
+      },
+      "failures": [
+        {
+          "key": [
+            "L01",
+            4,
+            "touch",
+            "missing-mug"
+          ],
+          "errors": [
+            "Error: E_TIMEOUT /steps/13"
+          ],
+          "trace": {
+            "file": "src/workshop/evidence/replay-1797944321520-aly6Q0/case-5.frames.json",
+            "sha256": "34658603a44b49df8f66ac5be2978a60836c27eb7623f141e37ecfefa554ca8a"
+          },
+          "case": {
+            "file": "src/workshop/evidence/replay-1797944321520-aly6Q0/case-5.json",
+            "sha256": "1f5d414ecf6ea291ea8a8f609472f8ee99685e842d10eb39a26037ef4436c774"
+          },
+          "finish": {
+            "requestedMs": 950,
+            "durationMs": null,
+            "receiptMs": null,
+            "startTick": null,
+            "endTick": 598,
+            "settlements": 0,
+            "firstSettlement": null,
+            "complete": false
+          },
+          "largestDrawGapMs": 7032.9,
+          "lastAckMs": 7166.188
+        }
+      ],
+      "mismatch": [
+        [
+          [
+            "L01",
+            4,
+            "touch",
+            "missing-mug"
+          ],
+          54,
+          53
+        ],
+        [
+          [
+            "L02",
+            1,
+            "mouse",
+            "outside-reset"
+          ],
+          36,
+          35
+        ],
+        [
+          [
+            "L02",
+            1,
+            "touch",
+            "outside-reset"
+          ],
+          36,
+          35
+        ],
+        [
+          [
+            "L02",
+            2,
+            "mouse",
+            "outside-reset"
+          ],
+          36,
+          35
+        ],
+        [
+          [
+            "L02",
+            2,
+            "touch",
+            "outside-reset"
+          ],
+          36,
+          35
+        ],
+        [
+          [
+            "L02",
+            3,
+            "mouse",
+            "outside-reset"
+          ],
+          36,
+          35
+        ],
+        [
+          [
+            "L02",
+            3,
+            "touch",
+            "outside-reset"
+          ],
+          36,
+          35
+        ]
+      ],
+      "plan": {
+        "file": "src/workshop/evidence/suite-1797944108741-ECIKPD/plan.json",
+        "sha256": "ae7dd1b251d6b31c4a02bea20770981dc4301726c7afd4080720fbdf482bcc9b"
+      },
+      "index": {
+        "file": "src/workshop/evidence/suite-1797944108741-ECIKPD/index.json",
+        "sha256": "605ab1f09f25ef0f565d45c699f6c22b1de3db94113497fd8e2a85236642fc0d"
+      },
+      "report": {
+        "file": "src/workshop/evidence/suite-1797944108741-ECIKPD/report.json",
+        "sha256": "c7164cc4bba996b2e8e42ee74af7400300bb3ee8db303b789ec56f492d76299e"
+      },
+      "result": "失败",
+      "samePlan": true
+    },
+    "gallery": {
+      "stats": {
+        "cases": 24,
+        "passed": 24,
+        "dispatched": 276,
+        "received": 276,
+        "settlements": 12
+      },
+      "failures": [],
+      "mismatch": [],
+      "plan": {
+        "file": "src/workshop/evidence/suite-1797944836434-oO6OOi/plan.json",
+        "sha256": "277eba9fef276f9e3d8dc32ecb8598bf634e16b941c2a68051b2284953776aba"
+      },
+      "index": {
+        "file": "src/workshop/evidence/suite-1797944836434-oO6OOi/index.json",
+        "sha256": "c6c9c1f9c8aaf6cb51c5de0d7f333d9a3a5380bcd1dbf34b3aa7cf1f106f1e59"
+      },
+      "report": {
+        "file": "src/workshop/evidence/suite-1797944836434-oO6OOi/report.json",
+        "sha256": "6b2100591806dd3fe033613a00bd4067df95e207398a241bb894494d7d36d2e4"
+      },
+      "result": "通过",
+      "samePlan": true,
+      "audit": [
+        {
+          "file": "src/workshop/evidence/suite-1797944836434-oO6OOi/audit-ThwMAa/report.json",
+          "sha256": "6b2100591806dd3fe033613a00bd4067df95e207398a241bb894494d7d36d2e4",
+          "result": "通过"
+        }
+      ]
+    },
+    "lab": {
+      "stats": {
+        "cases": 18,
+        "passed": 18,
+        "dispatched": 212,
+        "received": 212,
+        "settlements": 4
+      },
+      "failures": [],
+      "mismatch": [],
+      "plan": {
+        "file": "src/workshop/evidence/suite-1797944964973-xs7x3R/plan.json",
+        "sha256": "f31981f3816d7c09554df337a07a98bec50542a0e20c4c53d57971c05fd6e78e"
+      },
+      "index": {
+        "file": "src/workshop/evidence/suite-1797944964973-xs7x3R/index.json",
+        "sha256": "d2b29536552feeb6ac516bafd6aef072aaa30e2831051bc21650e8ca999531c9"
+      },
+      "report": {
+        "file": "src/workshop/evidence/suite-1797944964973-xs7x3R/report.json",
+        "sha256": "dede388a86e2918c0e9b860ed5e7c87ee40add5eda024c5d53c541c561646885"
+      },
+      "result": "通过",
+      "samePlan": true,
+      "audit": [
+        {
+          "file": "src/workshop/evidence/suite-1797944964973-xs7x3R/audit-bBcOqE/report.json",
+          "sha256": "dede388a86e2918c0e9b860ed5e7c87ee40add5eda024c5d53c541c561646885",
+          "result": "通过"
+        }
+      ]
+    },
+    "current": {
+      "stats": {
+        "cases": 41,
+        "passed": 41,
+        "dispatched": 2536,
+        "received": 2536,
+        "settlements": 21
+      },
+      "failures": [],
+      "mismatch": [],
+      "plan": {
+        "file": "src/workshop/evidence/suite-1797945046328-xwcGmA/plan.json",
+        "sha256": "f9b181caa670c72b57319d2ceeb7d0f9c8499e33706ecf8c41e6166d53f0d7b7"
+      },
+      "index": {
+        "file": "src/workshop/evidence/suite-1797945046328-xwcGmA/index.json",
+        "sha256": "2f7c6a43aa1ed7f29aff7e557691ff7fd939d79ee5542b1a8a8e5a5121b43ed0"
+      },
+      "report": {
+        "file": "src/workshop/evidence/suite-1797945046328-xwcGmA/report.json",
+        "sha256": "93dde9bc05bdfc734a91cc2ed0ea6190e415f5e0b291ae2472588f2cdac3b449"
+      },
+      "result": "通过",
+      "samePlan": true,
+      "audit": [
+        {
+          "file": "src/workshop/evidence/suite-1797945046328-xwcGmA/audit-Dne773/report.json",
+          "sha256": "93dde9bc05bdfc734a91cc2ed0ea6190e415f5e0b291ae2472588f2cdac3b449",
+          "result": "通过"
+        }
+      ]
+    },
+    "history2": {
+      "stats": {
+        "cases": 104,
+        "passed": 104,
+        "dispatched": 3397,
+        "received": 3391,
+        "settlements": 24
+      },
+      "failures": [],
+      "mismatch": [
+        [
+          [
+            "L02",
+            1,
+            "mouse",
+            "outside-reset"
+          ],
+          36,
+          35
+        ],
+        [
+          [
+            "L02",
+            1,
+            "touch",
+            "outside-reset"
+          ],
+          36,
+          35
+        ],
+        [
+          [
+            "L02",
+            2,
+            "mouse",
+            "outside-reset"
+          ],
+          36,
+          35
+        ],
+        [
+          [
+            "L02",
+            2,
+            "touch",
+            "outside-reset"
+          ],
+          36,
+          35
+        ],
+        [
+          [
+            "L02",
+            3,
+            "mouse",
+            "outside-reset"
+          ],
+          36,
+          35
+        ],
+        [
+          [
+            "L02",
+            3,
+            "touch",
+            "outside-reset"
+          ],
+          36,
+          35
+        ]
+      ],
+      "plan": {
+        "file": "src/workshop/evidence/suite-1797945925183-pFDuao/plan.json",
+        "sha256": "ae7dd1b251d6b31c4a02bea20770981dc4301726c7afd4080720fbdf482bcc9b"
+      },
+      "index": {
+        "file": "src/workshop/evidence/suite-1797945925183-pFDuao/index.json",
+        "sha256": "f7e95cf82265f978e96b66499556c43b7959fed33f7418ee87ee59ba4103f607"
+      },
+      "report": {
+        "file": "src/workshop/evidence/suite-1797945925183-pFDuao/report.json",
+        "sha256": "b2e92adc4d5931ddff4d9ad4e286b8f004f2937d3cb73c9933316efc25131770"
+      },
+      "result": "通过",
+      "samePlan": true,
+      "audit": [
+        {
+          "file": "src/workshop/evidence/suite-1797945925183-pFDuao/audit-VjDS0T/report.json",
+          "sha256": "b2e92adc4d5931ddff4d9ad4e286b8f004f2937d3cb73c9933316efc25131770",
+          "result": "通过"
+        }
+      ]
+    },
+    "touch-1": {
+      "stats": {
+        "cases": 18,
+        "passed": 18,
+        "dispatched": 72,
+        "received": 72,
+        "settlements": 18
+      },
+      "failures": [],
+      "mismatch": [],
+      "index": {
+        "file": "src/workshop/evidence/m1-touch-l7dn5k/index.json",
+        "sha256": "0b321a0046904050734647b5f1abd300f32a9b2fcc838be1d196c70868886306"
+      },
+      "log": {
+        "file": "touch-main/reg-touch-1.log",
+        "sha256": "9584e41d9b7ec8e644a726eb58374a8f6a24a7b3e08db27217761a74478da867"
+      }
+    },
+    "touch-2": {
+      "stats": {
+        "cases": 18,
+        "passed": 18,
+        "dispatched": 72,
+        "received": 72,
+        "settlements": 18
+      },
+      "failures": [],
+      "mismatch": [],
+      "index": {
+        "file": "src/workshop/evidence/m1-touch-Gw6fcn/index.json",
+        "sha256": "fe7e94c6cab9bb9bf9d86752721cc1c1f5e625441cf4a681a7a3bc0d3591f6fe"
+      },
+      "log": {
+        "file": "touch-main/reg-touch-2.log",
+        "sha256": "9bd656043d01223d75fe3a7dfc28e4e2ea45d32cb397c703505570d2f18d21c7"
+      }
+    },
+    "touch-3": {
+      "stats": {
+        "cases": 18,
+        "passed": 18,
+        "dispatched": 72,
+        "received": 72,
+        "settlements": 18
+      },
+      "failures": [],
+      "mismatch": [],
+      "index": {
+        "file": "src/workshop/evidence/m1-touch-X6mmIG/index.json",
+        "sha256": "7f8292f1d938703d0e677cfdac2185b121918b7806aa48f49e6d84bc79c7d0d6"
+      },
+      "log": {
+        "file": "touch-main/reg-touch-3.log",
+        "sha256": "f4ae73028de14a7c878f6d5131f53aad880458ee070b825bf39289635b629e00"
+      }
+    },
+    "touch-4": {
+      "stats": {
+        "cases": 18,
+        "passed": 18,
+        "dispatched": 72,
+        "received": 72,
+        "settlements": 18
+      },
+      "failures": [],
+      "mismatch": [],
+      "index": {
+        "file": "src/workshop/evidence/m1-touch-xKkAkc/index.json",
+        "sha256": "820449c3c8e82f7df03f3c4cbc2902bb055658d6e4a3c315243167931a7501fd"
+      },
+      "log": {
+        "file": "touch-main/reg-touch-4.log",
+        "sha256": "eab0b8ffb2636903082ce64ffcad78e896d76acdcd2b8792871810351a0b4f60"
+      }
+    },
+    "touch-5": {
+      "stats": {
+        "cases": 18,
+        "passed": 18,
+        "dispatched": 72,
+        "received": 72,
+        "settlements": 18
+      },
+      "failures": [],
+      "mismatch": [],
+      "index": {
+        "file": "src/workshop/evidence/m1-touch-33rxVS/index.json",
+        "sha256": "a6ff14e3e8fb17e802f40b7460d2fd54356131ba193033d85f2e54818346c16d"
+      },
+      "log": {
+        "file": "touch-main/reg-touch-5.log",
+        "sha256": "bb9832e56b7a1bc948660604c700c5d3b0020f5d57a70139983841f3342053eb"
+      }
+    }
+  },
+  "touch": {
+    "preflight": {
+      "file": "touch-main/preflight.json",
+      "sha256": "4311918027677a0932cfd9676d69d8a26c9663be35cc62254ad05a01a20ca9bb",
+      "data": {
+        "pass": true,
+        "rows": [
+          {
+            "at": "2026-12-22T13:18:22.288Z",
+            "browser": "159.0.4402.72",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+            "visibility": "visible",
+            "ready": 602.1999999880791,
+            "inputs": 0,
+            "interval": 16.69999998807907,
+            "lag": 1.5,
+            "hz": [
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918
+            ]
+          },
+          {
+            "at": "2026-12-22T13:18:25.885Z",
+            "browser": "159.0.4402.72",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+            "visibility": "visible",
+            "ready": 652.3999999761581,
+            "inputs": 0,
+            "interval": 16.700000017881393,
+            "lag": 2.7000000178813934,
+            "hz": [
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918
+            ]
+          },
+          {
+            "at": "2026-12-22T13:18:29.464Z",
+            "browser": "159.0.4402.72",
+            "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+            "visibility": "visible",
+            "ready": 659.1999999880791,
+            "inputs": 0,
+            "interval": 16.600000023841858,
+            "lag": 1.9000000059604645,
+            "hz": [
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918,
+              2918
+            ]
+          }
+        ]
+      }
+    },
+    "groups": {
+      "file": "touch-main/run-history.jsonl",
+      "sha256": "c6c2520ffef82d699c95bc63e32dae35a1ffe66297c0d25be747f3d5641a94f6"
+    },
+    "script": {
+      "file": "execute-touch.ps1",
+      "sha256": "61df199509202f8f5fa8b259e7eecec83ee01b6b29af55913be593a7f12c857c"
+    },
+    "mask": 4095,
+    "audit": {
+      "file": "audit-x26.log",
+      "sha256": "fd6ad9ebcb265756a20104b9490be0b722a8c0355699d89af052c271b5fc11aa",
+      "data": {
+        "identity": [
+          "fbe18543c3c92a0cc71f4da5d8f16470fe142c8f",
+          false,
+          "a0023ae14c23a2697d2af2791c754ca2cda3a2391fc7b1caa4cb444b2d72d377"
+        ],
+        "plan": "f9b181caa670c72b57319d2ceeb7d0f9c8499e33706ecf8c41e6166d53f0d7b7",
+        "current": {
+          "cases": 41,
+          "offset": 3,
+          "sent": 2536,
+          "received": 2536,
+          "settlements": 21
+        },
+        "touch": {
+          "cases": 90,
+          "offset": 45,
+          "sent": 360,
+          "received": 360,
+          "settlements": 90
+        },
+        "windows": {
+          "steady / 2": 44,
+          "post-correction / 2": 1
+        },
+        "unique": 131
+      }
+    }
+  },
+  "postreview": {
+    "workshop/author/docs/EXPORT.md": "7a9e1bbd9e01234a87712cd6af1e397bfce7582f66f442ba51bd30818bfa2a69",
+    "workshop/author/tools/pack.mjs": "28b3193db2245bbb37c39e08a9874ef8abd08c2023755e83765761ac9a3cc042",
+    "workshop/tools/author-repack.test.mjs": "5844eb511add81346d6cb020434f94bd06c91a8fae2ed68bc99220b2c5edcc08",
+    "workshop/workbench/batch/evidence.ts": "8529534ea125c756a573fc7b8b8fdb1ae88503b1cfcb53da81d8d5dc94451876",
+    "workshop/workbench/batch/evidence.test.ts": "1859d4346a75e76f8916a4f3800b11e53380812bc4f2f10f98e4a422f8f1ef85",
+    "workshop/workbench/batch/review.ts": "0c6c59345e687a308ce48ca6768837e315baadb7e6d406bfea6404aaeef5d92c",
+    "workshop/workbench/batch/review.test.ts": "df001d28796ec9717a2f24110ea1955c60c5679a3b62f5d65d7605aa4e45a859",
+    "workshop/experiments/check-desk-holds.mjs": "d684e66e4e3abe908f9ccc0948ee6f0af044f8daab958d1a6281d308e34c3d1c",
+    "workshop/experiments/R12-45.md": "acf075563bb653b7e9409c78bbacc007948052535736d3b4fc7a3b0908c6280e"
+  },
+  "repack": {
+    "a": {
+      "file": "repack-a.json",
+      "sha256": "147810645517a96b8d82fb2b2f9dcdecb03eb9ca65cb00222f94ab4f5043ccfb",
+      "data": {
+        "original": "931eee8c85098799c6046d4885e0ce6e35d7df795ace8810d2d95680c527669f",
+        "count": 754,
+        "commands": [
+          {
+            "command": [
+              "--test",
+              "tests/author.test.mjs"
+            ],
+            "exit": 0,
+            "expected": 0
+          },
+          {
+            "command": [
+              "tools/pack.mjs",
+              "fresh"
+            ],
+            "exit": 0,
+            "expected": 0
+          }
+        ],
+        "changed": [
+          "CONTENTS.sha256",
+          "docs/EXPORT.md",
+          "package-lock.json",
+          "package.json",
+          "runtime-manifest.json",
+          "runtime/package.json",
+          "tools/pack.mjs"
+        ],
+        "exact": true
+      }
+    },
+    "c": {
+      "file": "repack-c.json",
+      "sha256": "81966e48203cd15f07027053b65664516a37b336b7835f7c3a5fae0c0b798227",
+      "data": {
+        "original": "6ab3f0bc3f9f8a0d5a6e9b8d24b1638f869facdf10021ec06a025b12f91255c5",
+        "count": 754,
+        "commands": [
+          {
+            "command": [
+              "--test",
+              "tests/author.test.mjs"
+            ],
+            "exit": 0,
+            "expected": 0
+          },
+          {
+            "command": [
+              "tools/pack.mjs",
+              "fresh"
+            ],
+            "exit": 0,
+            "expected": 0
+          },
+          {
+            "command": [
+              "tools/pack.mjs",
+              "edited0"
+            ],
+            "exit": 1,
+            "expected": 1
+          },
+          {
+            "command": [
+              "tools/pack.mjs",
+              "edited1"
+            ],
+            "exit": 1,
+            "expected": 1
+          },
+          {
+            "command": [
+              "tools/pack.mjs",
+              "edited2"
+            ],
+            "exit": 1,
+            "expected": 1
+          },
+          {
+            "command": [
+              "tools/pack.mjs",
+              "edited3"
+            ],
+            "exit": 1,
+            "expected": 1
+          },
+          {
+            "command": [
+              "tools/pack.mjs",
+              "edited4"
+            ],
+            "exit": 1,
+            "expected": 1
+          },
+          {
+            "command": [
+              "tools/pack.mjs",
+              "edited5"
+            ],
+            "exit": 1,
+            "expected": 1
+          },
+          {
+            "command": [
+              "tools/pack.mjs",
+              "edited6"
+            ],
+            "exit": 1,
+            "expected": 1
+          }
+        ],
+        "changed": [
+          "CONTENTS.sha256",
+          "docs/EXPORT.md",
+          "package-lock.json",
+          "package.json",
+          "runtime-manifest.json",
+          "runtime/package.json",
+          "tools/pack.mjs"
+        ],
+        "exact": true
+      }
+    }
+  },
+  "repackTests": [
+    {
+      "file": "repack-a-1.log",
+      "sha256": "3844bc7486b2c3dcea4dd974a467bfe22a33f5185072e1c9a8ddc49b32a2bed3"
+    },
+    {
+      "file": "repack-c-1.log",
+      "sha256": "c1391eaff52d38eac466d827f5be5cf5766acd2d078dbf350f9851864d22e60f"
+    }
+  ],
+  "exercises": {
+    "basic": {
+      "file": "src/workshop/evidence/basics-1797946613667/results.json",
+      "sha256": "3d03315fcf1b50020249a93a9ea46bc853f0069c22358d1768c1e604eb28b68c",
+      "cases": 26
+    },
+    "workbench": {
+      "file": "src/workshop/evidence/desk-browser-uyO59W/results.json",
+      "sha256": "fcf212ce7712f1aca4ebba424b7f49b13fb1463cc31f9131cf3b7739e1015412",
+      "checks": 13,
+      "rounds": 20,
+      "touch": 4
+    },
+    "art": {
+      "file": "art8-evidence/integration.json",
+      "sha256": "13c7b45ec0c80b65c8ed086674d1a4a136eb750edb3624de7f576538885cbd65",
+      "ok": true,
+      "commands": 26,
+      "probes": 2
+    },
+    "batch": {
+      "file": "batch8/summary.json",
+      "sha256": "b17475024bd0d17726244a29ce5b5f045e15086bdcf72ed073d61d5fced843b5",
+      "ok": true,
+      "commands": {
+        "file": "batch8/commands.json",
+        "sha256": "98238e030b1f1d58beb267b5cbd64577fd89fc134aef4a19c376ce2c9dc7c778"
+      },
+      "events": 29,
+      "expectedNonzero": 9
+    },
+    "cli": {
+      "file": "cli8-cli.json",
+      "sha256": "53a3f168980fb4155eed28d37e8cf214213a3b2f58f81e6d5bd34bcf9a6287bc",
+      "commands": 71,
+      "expectedRefusals": 15,
+      "cases": 46,
+      "outputs": 5
+    },
+    "players": {
+      "file": "独立交付-LY9AON/results.json",
+      "sha256": "671b311797133918fa1442d8b192e5c4cb4b605f2f770c82342b7cc6efeddce9",
+      "runs": [
+        {
+          "sizes": [
+            "390 × 844",
+            "360 × 800",
+            "430 × 932",
+            "1280 × 720"
+          ],
+          "entrypoints": [
+            "preview",
+            "offline",
+            "site"
+          ],
+          "errors": [],
+          "private": 20
+        },
+        {
+          "sizes": [
+            "390 × 844",
+            "360 × 800",
+            "430 × 932",
+            "1280 × 720"
+          ],
+          "entrypoints": [
+            "preview",
+            "offline",
+            "site"
+          ],
+          "errors": [],
+          "private": 20
+        }
+      ]
+    },
+    "rc8": {
+      "submit": {
+        "file": "round8/run/submit-aZ8mk0/summary.json",
+        "sha256": "de5d85f8011285b279313431af0f77de1409b7359679ea035a3644f4672660fb",
+        "node": "v24.16.0",
+        "platform": "linux",
+        "ok": true,
+        "commands": 7,
+        "author": {
+          "host": {
+            "node": "v24.16.0",
+            "platform": "linux",
+            "arch": "x64"
+          },
+          "blocked": {
+            "stage": "browser",
+            "code": "E_BROWSER_MISSING"
+          },
+          "graphics": "pending"
+        },
+        "pin": "eb0003e607c71a8e0fd7250d17fd65b30f9237150d38c849689478ea4f7e9da2"
+      },
+      "repair": {
+        "file": "round8/run/repair-hB2cmG/summary.json",
+        "sha256": "6283c429992fdc55771d9af1b575d73c9d490e9d15ddec4d67ffd8059be542e3",
+        "node": "v24.16.0",
+        "platform": "linux",
+        "ok": true,
+        "commands": 5,
+        "author": {
+          "host": {
+            "node": "v24.16.0",
+            "platform": "linux",
+            "arch": "x64"
+          },
+          "blocked": {
+            "stage": "browser",
+            "code": "E_BROWSER_MISSING"
+          },
+          "graphics": "pending"
+        },
+        "pin": "e67937c5998253d1ec85e6b379d0760b844992dc2263d80ccf111efc534932b2",
+        "feedback": "9cb02d63f5f976b477c461a5e8a7ccc4812603eb3500d1312c76a96e0ea7a583"
+      },
+      "export": {
+        "file": "round8/run/export-ZQuS9n/summary.json",
+        "sha256": "1e099c0708c343c798ecee18ba8ec48541e5d40b6102dba8c05266e09f5c63a2",
+        "node": "v24.16.0",
+        "platform": "win32",
+        "ok": true,
+        "commands": 8,
+        "opened": [
+          {
+            "label": "preview",
+            "title": "互动挑战",
+            "win": true,
+            "restart": true,
+            "screenshot": "007c97c9972b3ed244b200ea9641bd8550f0f2328ca7017a9823571416ce7f43"
+          },
+          {
+            "label": "offline",
+            "title": "互动挑战",
+            "win": true,
+            "restart": true,
+            "screenshot": "007c97c9972b3ed244b200ea9641bd8550f0f2328ca7017a9823571416ce7f43"
+          },
+          {
+            "label": "site",
+            "title": "互动挑战",
+            "win": true,
+            "restart": true,
+            "screenshot": "007c97c9972b3ed244b200ea9641bd8550f0f2328ca7017a9823571416ce7f43"
+          }
+        ],
+        "preserved": true,
+        "checkedKitFiles": 754,
+        "game": {
+          "file": "round8/run/export-ZQuS9n/game/manifest.json",
+          "sha256": "a005f2fa49d171c3e7ef41017c681cff6cdd6de048b004cb83897f0f685c0ad4"
+        },
+        "attempts": [
+          {
+            "receipt": "5c66feb38f460fc218eb0d4e34f9d089db452f0213e715150433282090f3b90d",
+            "host": {
+              "node": "v24.16.0",
+              "platform": "win32",
+              "arch": "x64"
+            },
+            "edge": "159.0.4402.72",
+            "renderer": "hardware"
+          },
+          {
+            "receipt": "98232b0a2c9801c358008f8da1e832d4443cb1cf11a2c9246b720e915543f74f",
+            "host": {
+              "node": "v24.16.0",
+              "platform": "win32",
+              "arch": "x64"
+            },
+            "edge": "159.0.4402.72",
+            "renderer": "hardware"
+          },
+          {
+            "receipt": "067d816fd570e555168531ad2aaf0feab4b9942c69a67f31008697170c6a0e87",
+            "host": {
+              "node": "v24.16.0",
+              "platform": "win32",
+              "arch": "x64"
+            },
+            "edge": "159.0.4402.72",
+            "renderer": "hardware"
+          }
+        ]
+      },
+      "feedback": {
+        "file": "round8/run/feedback.json",
+        "sha256": "9cb02d63f5f976b477c461a5e8a7ccc4812603eb3500d1312c76a96e0ea7a583",
+        "data": {
+          "schemaVersion": 1,
+          "status": "failed",
+          "losses": 0,
+          "passed": 1,
+          "failed": 1,
+          "remaining": 1,
+          "items": [
+            {
+              "index": 1,
+              "status": "passed",
+              "loss": false,
+              "attempts": 1,
+              "latest": {
+                "status": "passed"
+              }
+            },
+            {
+              "index": 2,
+              "status": "failed",
+              "loss": false,
+              "attempts": 1,
+              "firstFailure": {
+                "status": "failed",
+                "phase": "check",
+                "code": "E_CHECK"
+              },
+              "latest": {
+                "status": "failed",
+                "phase": "check",
+                "code": "E_CHECK"
+              }
+            }
+          ]
+        }
+      },
+      "desk-original": {
+        "file": "round8/desk-original-DRQw1g/result.json",
+        "sha256": "4be628994d23e463303952b8ccb8822eb9fd02578692fbb9283b484d7424c78f",
+        "actions": [
+          {
+            "action": "run",
+            "status": [
+              [
+                "original",
+                "paused",
+                "limit",
+                [
+                  "passed",
+                  "pending"
+                ]
+              ]
+            ],
+            "events": 0
+          },
+          {
+            "action": "resume",
+            "status": [
+              [
+                "original",
+                "failed",
+                null,
+                [
+                  "passed",
+                  "failed"
+                ]
+              ]
+            ],
+            "events": 0
+          },
+          {
+            "action": "return",
+            "status": [
+              [
+                "original",
+                "failed",
+                null,
+                [
+                  "passed",
+                  "failed"
+                ]
+              ]
+            ],
+            "events": 1
+          }
+        ],
+        "images": [
+          {
+            "file": "round8/desk-original-DRQw1g/failures.png",
+            "sha256": "eef68cbd72cd4f5735a440c77308eca65945a02da1661aaef5998822ecdb9e48"
+          },
+          {
+            "file": "round8/desk-original-DRQw1g/paused.png",
+            "sha256": "b54b9cd5d8347366349255c45b4ab0b1aaca2837aeaaf9751745a892a5eab967"
+          }
+        ]
+      },
+      "desk-repair": {
+        "file": "round8/desk-repair-9n64f3/result.json",
+        "sha256": "b76cee7630273ab23b084099bb9daedb27f277361d385fe53cbe174c10e82fee",
+        "actions": [
+          {
+            "action": "run",
+            "status": [
+              [
+                "original",
+                "failed",
+                null,
+                [
+                  "passed",
+                  "failed"
+                ]
+              ],
+              [
+                "repair",
+                "complete",
+                null,
+                [
+                  "passed"
+                ]
+              ]
+            ],
+            "events": 1
+          },
+          {
+            "action": "approve",
+            "status": [
+              [
+                "original",
+                "failed",
+                null,
+                [
+                  "passed",
+                  "failed"
+                ]
+              ],
+              [
+                "repair",
+                "complete",
+                null,
+                [
+                  "passed"
+                ]
+              ]
+            ],
+            "events": 2
+          },
+          {
+            "action": "reopen",
+            "status": [
+              [
+                "original",
+                "failed",
+                null,
+                [
+                  "passed",
+                  "failed"
+                ]
+              ],
+              [
+                "repair",
+                "complete",
+                null,
+                [
+                  "passed"
+                ]
+              ]
+            ],
+            "events": 3
+          },
+          {
+            "action": "approve",
+            "status": [
+              [
+                "original",
+                "failed",
+                null,
+                [
+                  "passed",
+                  "failed"
+                ]
+              ],
+              [
+                "repair",
+                "complete",
+                null,
+                [
+                  "passed"
+                ]
+              ]
+            ],
+            "events": 4
+          },
+          {
+            "action": "check",
+            "old": "1115d65a526ec60b3ea0ff7c43aaafd0d4635f6433a27e404b629d56154d8a74",
+            "events": 4,
+            "retained": true
+          }
+        ],
+        "images": [
+          {
+            "file": "round8/desk-repair-9n64f3/decisions.png",
+            "sha256": "1d588e842c6510b0fb3e04cb51ae4eadad6c95cecb00b14f5700149ad43d3f28"
+          },
+          {
+            "file": "round8/desk-repair-9n64f3/history-1280.png",
+            "sha256": "fd80bd85fba80a36ac375076d1b5f787d17af72282896f0d44054970a004e062"
+          },
+          {
+            "file": "round8/desk-repair-9n64f3/history-360.png",
+            "sha256": "a112a1bf2adc70e45256e50908bd3f8091011d4e4d17bd21c2653ab049c6a414"
+          },
+          {
+            "file": "round8/desk-repair-9n64f3/history-390.png",
+            "sha256": "277dd354bb29009f06b285a44ead978a18da3d210113e25ec58ba3f4d0d867cc"
+          },
+          {
+            "file": "round8/desk-repair-9n64f3/history-430.png",
+            "sha256": "5fad66458bc0720491afa10b9caf0565e749f11397ba4eaeeb237cd8a53488c2"
+          },
+          {
+            "file": "round8/desk-repair-9n64f3/objects.png",
+            "sha256": "6d7138645804974e92e87fbe2a336e774ab738fe38a9279c69ff0ffdcbe691d9"
+          },
+          {
+            "file": "round8/desk-repair-9n64f3/pictures.png",
+            "sha256": "423b6525637f1d04c5dd679c3d7beae0b6f6b95ea3b55d1da453fa6cc4fc9591"
+          }
+        ]
+      },
+      "desk-verify": {
+        "file": "round8/desk-verify-hVP6H4/result.json",
+        "sha256": "b9f27cc156c294dc36d0e3124d989b3246277b9496559cfd51e757b312512629",
+        "actions": [
+          {
+            "action": "check",
+            "old": "1115d65a526ec60b3ea0ff7c43aaafd0d4635f6433a27e404b629d56154d8a74",
+            "events": 4,
+            "retained": true
+          }
+        ],
+        "images": [
+          {
+            "file": "round8/desk-verify-hVP6H4/decisions.png",
+            "sha256": "eeadde99f813dc3c946717899d69a0f4b7f4d03cf3eb0aeace379d7194d08206"
+          },
+          {
+            "file": "round8/desk-verify-hVP6H4/history-1280.png",
+            "sha256": "f59d9c3d6542a3a937b2a5dc101bec5d49061ecd182eabec9a75aa0c441c6a6f"
+          },
+          {
+            "file": "round8/desk-verify-hVP6H4/history-360.png",
+            "sha256": "0ffffb3cc7ea05e125810e06958bc94a33bde2e4ee6aa4a5c174350224fbbbf4"
+          },
+          {
+            "file": "round8/desk-verify-hVP6H4/history-390.png",
+            "sha256": "689e9311cbda88ad13e585e20edfa1eaff6e1bd3c4fff4d0f96699f7c71ce008"
+          },
+          {
+            "file": "round8/desk-verify-hVP6H4/history-430.png",
+            "sha256": "d3a13ec2b51da51366266e9f406a740a19c7d2a62077858f838427559ccdc795"
+          },
+          {
+            "file": "round8/desk-verify-hVP6H4/objects.png",
+            "sha256": "9cda61fef32eadcf4ba760990a81ca3c04ebee01900655eb75901d250c34b02b"
+          },
+          {
+            "file": "round8/desk-verify-hVP6H4/pictures.png",
+            "sha256": "666534402209c1214481939f951c3150648f1891a526eae087589ea12e781a33"
+          }
+        ]
+      },
+      "items": [
+        {
+          "batch": "original",
+          "key": "lab@1",
+          "proof": "5cb0fdad196f099a6c16ae42cfc90dd29da3731ea761fa18e8e85e21e2c9c902",
+          "sha256": "768080b3717ce4a16a9130390ea1236f324e4b87ff07933db081eb22fe8fc647",
+          "decision": "pending",
+          "axes": {
+            "technical": "passed",
+            "functional": "review",
+            "art": "review",
+            "experience": "pending",
+            "device": "pending",
+            "release": "blocked"
+          },
+          "history": [
+            {
+              "status": "passed"
+            }
+          ],
+          "issues": [
+            "有界面控件小于 44 CSS 像素，需复核触摸操作。",
+            "灰盒仅做布局筛查，正式美术待送审。"
+          ],
+          "objects": [
+            {
+              "id": "floor",
+              "label": "box@1",
+              "status": "passed",
+              "detail": "四尺寸布局未发现异常"
+            },
+            {
+              "id": "orb",
+              "label": "ball@1",
+              "status": "review",
+              "detail": "1280x720 初态 支承待核对 · 390x844 初态 支承待核对 · 360x800 初态 支承待核对 · 430x932 初态 支承待核对"
+            }
+          ],
+          "cases": [
+            {
+              "id": "idle",
+              "mode": "mouse",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "edge",
+              "mode": "mouse",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "held",
+              "mode": "mouse",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "solve",
+              "mode": "mouse",
+              "kind": "solution",
+              "status": "passed",
+              "detail": "结算 1 次，预期 1 次"
+            },
+            {
+              "id": "idle",
+              "mode": "touch",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "edge",
+              "mode": "touch",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "held",
+              "mode": "touch",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "solve",
+              "mode": "touch",
+              "kind": "solution",
+              "status": "passed",
+              "detail": "结算 1 次，预期 1 次"
+            }
+          ],
+          "pairs": 4
+        },
+        {
+          "batch": "original",
+          "key": "lab@2",
+          "proof": "1115d65a526ec60b3ea0ff7c43aaafd0d4635f6433a27e404b629d56154d8a74",
+          "sha256": "dd5e4b0ac5ae434f79f47cbbc4ac0f430031da330ecc5da34703639c25f57420",
+          "decision": "returned",
+          "axes": {
+            "technical": "failed",
+            "functional": "failed",
+            "art": "review",
+            "experience": "pending",
+            "device": "pending",
+            "release": "blocked"
+          },
+          "history": [
+            {
+              "status": "failed",
+              "phase": "check",
+              "code": "E_CHECK"
+            }
+          ],
+          "issues": [
+            "有界面控件小于 44 CSS 像素，需复核触摸操作。",
+            "灰盒仅做布局筛查，正式美术待送审。"
+          ],
+          "objects": [
+            {
+              "id": "floor",
+              "label": "box@1",
+              "status": "passed",
+              "detail": "四尺寸布局未发现异常"
+            },
+            {
+              "id": "orb",
+              "label": "ball@1",
+              "status": "review",
+              "detail": "1280x720 初态 支承待核对 · 390x844 初态 支承待核对 · 360x800 初态 支承待核对 · 430x932 初态 支承待核对"
+            }
+          ],
+          "cases": [
+            {
+              "id": "idle",
+              "mode": "mouse",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "edge",
+              "mode": "mouse",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "held",
+              "mode": "mouse",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "solve",
+              "mode": "mouse",
+              "kind": "solution",
+              "status": "failed",
+              "detail": "E_INTENT · 输入步骤 1 应静止的物体发生移动 (unexpected-movement) · 结算 1 次，预期 1 次"
+            },
+            {
+              "id": "idle",
+              "mode": "touch",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "edge",
+              "mode": "touch",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "held",
+              "mode": "touch",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "solve",
+              "mode": "touch",
+              "kind": "solution",
+              "status": "failed",
+              "detail": "E_INTENT · 输入步骤 1 应静止的物体发生移动 (unexpected-movement) · 结算 1 次，预期 1 次"
+            }
+          ],
+          "pairs": 4
+        },
+        {
+          "batch": "repair",
+          "key": "lab@3",
+          "proof": "b1743d420b32bd8a714793d10aa07ba60bad91c0cbc974722f743570b04bcef7",
+          "sha256": "9fbc835fa248770adc36332caedc9f9993e9f57d6046c0654789005018ae487b",
+          "decision": "approved",
+          "axes": {
+            "technical": "passed",
+            "functional": "passed",
+            "art": "review",
+            "experience": "pending",
+            "device": "pending",
+            "release": "blocked"
+          },
+          "history": [
+            {
+              "status": "passed"
+            }
+          ],
+          "issues": [
+            "有界面控件小于 44 CSS 像素，需复核触摸操作。",
+            "灰盒仅做布局筛查，正式美术待送审。"
+          ],
+          "objects": [
+            {
+              "id": "floor",
+              "label": "box@1",
+              "status": "passed",
+              "detail": "四尺寸布局未发现异常"
+            },
+            {
+              "id": "orb",
+              "label": "ball@1",
+              "status": "review",
+              "detail": "1280x720 初态 支承待核对 · 390x844 初态 支承待核对 · 360x800 初态 支承待核对 · 430x932 初态 支承待核对"
+            }
+          ],
+          "cases": [
+            {
+              "id": "idle",
+              "mode": "mouse",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "edge",
+              "mode": "mouse",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "held",
+              "mode": "mouse",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "solve",
+              "mode": "mouse",
+              "kind": "solution",
+              "status": "passed",
+              "detail": "结算 1 次，预期 1 次"
+            },
+            {
+              "id": "idle",
+              "mode": "touch",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "edge",
+              "mode": "touch",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "held",
+              "mode": "touch",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "solve",
+              "mode": "touch",
+              "kind": "solution",
+              "status": "passed",
+              "detail": "结算 1 次，预期 1 次"
+            }
+          ],
+          "pairs": 4
+        }
+      ],
+      "events": [
+        {
+          "file": "round8/desk-home/batch-drill-v1/00000001.json",
+          "sha256": "425b439c1a2d2178b52a51d374b3a6e89a3fe3bdc851cfad4457f07f4380ded3"
+        },
+        {
+          "file": "round8/desk-home/batch-drill-v1/00000002.json",
+          "sha256": "4affecaa61ff63a59c7bb06544def7f7376f02d0ad7ee8e7b14cf07a8b9115c3"
+        },
+        {
+          "file": "round8/desk-home/batch-drill-v1/00000003.json",
+          "sha256": "0028f43f6efd70d298f62ed6784e35736b8eb354765eb2194988ea9c226c298b"
+        },
+        {
+          "file": "round8/desk-home/batch-drill-v1/00000004.json",
+          "sha256": "ec14441f48267621bae13ea022e3381d3c4373720d3979a9867071ba615a204f"
+        }
+      ],
+      "holds": {
+        "file": "round8/holds-sc9YFH/result.json",
+        "sha256": "febfd55e00034526da44ad055487a65bb0d75ddb7aae129bc0095a06747d5b59"
+      }
+    },
+    "rc9": {
+      "submit": {
+        "file": "round9/run/submit-DNXiSE/summary.json",
+        "sha256": "47865bd05f4e756ff333e0a4f10ef10fe5a7d4b09a7634f55cd7c7ac4c594672",
+        "node": "v24.16.0",
+        "platform": "linux",
+        "ok": true,
+        "commands": 7,
+        "author": {
+          "host": {
+            "node": "v24.16.0",
+            "platform": "linux",
+            "arch": "x64"
+          },
+          "blocked": {
+            "stage": "browser",
+            "code": "E_BROWSER_MISSING"
+          },
+          "graphics": "pending"
+        },
+        "pin": "b7ff7eb9910aab1f7faf2177b39d1054e7d69441d18037ec9010ed1a71470408"
+      },
+      "repair": {
+        "file": "round9/run/repair-Bpo3td/summary.json",
+        "sha256": "a103dbe0a85b264605bdd3382e06dbfbb311998131e216f02163da46e5fba008",
+        "node": "v24.16.0",
+        "platform": "linux",
+        "ok": true,
+        "commands": 5,
+        "author": {
+          "host": {
+            "node": "v24.16.0",
+            "platform": "linux",
+            "arch": "x64"
+          },
+          "blocked": {
+            "stage": "browser",
+            "code": "E_BROWSER_MISSING"
+          },
+          "graphics": "pending"
+        },
+        "pin": "b7995d4640ab34653e702da12621c8bbb9ba5e7f9dea8b14da439de2f82c6dcd",
+        "feedback": "9cb02d63f5f976b477c461a5e8a7ccc4812603eb3500d1312c76a96e0ea7a583"
+      },
+      "export": {
+        "file": "round9/run/export-2sAtQj/summary.json",
+        "sha256": "7ca3d6d661bb50e9b9add88dc755334d083299668d4ab449f53cc8ee20361e46",
+        "node": "v24.16.0",
+        "platform": "win32",
+        "ok": true,
+        "commands": 8,
+        "opened": [
+          {
+            "label": "preview",
+            "title": "互动挑战",
+            "win": true,
+            "restart": true,
+            "screenshot": "007c97c9972b3ed244b200ea9641bd8550f0f2328ca7017a9823571416ce7f43"
+          },
+          {
+            "label": "offline",
+            "title": "互动挑战",
+            "win": true,
+            "restart": true,
+            "screenshot": "007c97c9972b3ed244b200ea9641bd8550f0f2328ca7017a9823571416ce7f43"
+          },
+          {
+            "label": "site",
+            "title": "互动挑战",
+            "win": true,
+            "restart": true,
+            "screenshot": "007c97c9972b3ed244b200ea9641bd8550f0f2328ca7017a9823571416ce7f43"
+          }
+        ],
+        "preserved": true,
+        "checkedKitFiles": 754,
+        "game": {
+          "file": "round9/run/export-2sAtQj/game/manifest.json",
+          "sha256": "a005f2fa49d171c3e7ef41017c681cff6cdd6de048b004cb83897f0f685c0ad4"
+        },
+        "attempts": [
+          {
+            "receipt": "debf2c26614eac666a26c0c5fa032766e5068646001b9e8f0a2e6486502997b1",
+            "host": {
+              "node": "v24.16.0",
+              "platform": "win32",
+              "arch": "x64"
+            },
+            "edge": "159.0.4402.72",
+            "renderer": "hardware"
+          },
+          {
+            "receipt": "c9e56baf8a04fd7d36dc3fbec0ae88543db0473631dc49da3fa457b0215ee9f6",
+            "host": {
+              "node": "v24.16.0",
+              "platform": "win32",
+              "arch": "x64"
+            },
+            "edge": "159.0.4402.72",
+            "renderer": "hardware"
+          },
+          {
+            "receipt": "0f2df05719903ed5b129e00255b960dbe8b285c21fb6425b223d9927f2f02025",
+            "host": {
+              "node": "v24.16.0",
+              "platform": "win32",
+              "arch": "x64"
+            },
+            "edge": "159.0.4402.72",
+            "renderer": "hardware"
+          }
+        ]
+      },
+      "feedback": {
+        "file": "round9/run/feedback.json",
+        "sha256": "9cb02d63f5f976b477c461a5e8a7ccc4812603eb3500d1312c76a96e0ea7a583",
+        "data": {
+          "schemaVersion": 1,
+          "status": "failed",
+          "losses": 0,
+          "passed": 1,
+          "failed": 1,
+          "remaining": 1,
+          "items": [
+            {
+              "index": 1,
+              "status": "passed",
+              "loss": false,
+              "attempts": 1,
+              "latest": {
+                "status": "passed"
+              }
+            },
+            {
+              "index": 2,
+              "status": "failed",
+              "loss": false,
+              "attempts": 1,
+              "firstFailure": {
+                "status": "failed",
+                "phase": "check",
+                "code": "E_CHECK"
+              },
+              "latest": {
+                "status": "failed",
+                "phase": "check",
+                "code": "E_CHECK"
+              }
+            }
+          ]
+        }
+      },
+      "desk-original": {
+        "file": "round9/desk-original-jDGi3i/result.json",
+        "sha256": "b4418876e165af5df525cfb83035749b54a247cd7632b3cfbe52ef73a2060ef4",
+        "actions": [
+          {
+            "action": "run",
+            "status": [
+              [
+                "original",
+                "paused",
+                "limit",
+                [
+                  "passed",
+                  "pending"
+                ]
+              ]
+            ],
+            "events": 0
+          },
+          {
+            "action": "resume",
+            "status": [
+              [
+                "original",
+                "failed",
+                null,
+                [
+                  "passed",
+                  "failed"
+                ]
+              ]
+            ],
+            "events": 0
+          },
+          {
+            "action": "return",
+            "status": [
+              [
+                "original",
+                "failed",
+                null,
+                [
+                  "passed",
+                  "failed"
+                ]
+              ]
+            ],
+            "events": 1
+          }
+        ],
+        "images": [
+          {
+            "file": "round9/desk-original-jDGi3i/failures.png",
+            "sha256": "28c38b90a3d54397f15eb3eb3643cab3d3e7965d4416ec925d4d63736391f21a"
+          },
+          {
+            "file": "round9/desk-original-jDGi3i/paused.png",
+            "sha256": "967fc1201dd18ce2d29f075abca2fec92b9e1da4f64eac39c3286fa5ae1cd7c4"
+          }
+        ]
+      },
+      "desk-repair": {
+        "file": "round9/desk-repair-9lkWHu/result.json",
+        "sha256": "0095ef8260a64711ae85ca979fdc370684676a1c16baecda2f2c2d21f6664817",
+        "actions": [
+          {
+            "action": "run",
+            "status": [
+              [
+                "original",
+                "failed",
+                null,
+                [
+                  "passed",
+                  "failed"
+                ]
+              ],
+              [
+                "repair",
+                "complete",
+                null,
+                [
+                  "passed"
+                ]
+              ]
+            ],
+            "events": 1
+          },
+          {
+            "action": "approve",
+            "status": [
+              [
+                "original",
+                "failed",
+                null,
+                [
+                  "passed",
+                  "failed"
+                ]
+              ],
+              [
+                "repair",
+                "complete",
+                null,
+                [
+                  "passed"
+                ]
+              ]
+            ],
+            "events": 2
+          },
+          {
+            "action": "reopen",
+            "status": [
+              [
+                "original",
+                "failed",
+                null,
+                [
+                  "passed",
+                  "failed"
+                ]
+              ],
+              [
+                "repair",
+                "complete",
+                null,
+                [
+                  "passed"
+                ]
+              ]
+            ],
+            "events": 3
+          },
+          {
+            "action": "approve",
+            "status": [
+              [
+                "original",
+                "failed",
+                null,
+                [
+                  "passed",
+                  "failed"
+                ]
+              ],
+              [
+                "repair",
+                "complete",
+                null,
+                [
+                  "passed"
+                ]
+              ]
+            ],
+            "events": 4
+          },
+          {
+            "action": "check",
+            "old": "d829800705fcf864c76cb9c04428b150261e2acfb2ab8351ff3a93a8a6ffdd24",
+            "events": 4,
+            "retained": true
+          }
+        ],
+        "images": [
+          {
+            "file": "round9/desk-repair-9lkWHu/decisions.png",
+            "sha256": "bb0b6d08d5f8ddbf9544d266d76c0efb40e802cdad2837616b54be112713ef51"
+          },
+          {
+            "file": "round9/desk-repair-9lkWHu/history-1280.png",
+            "sha256": "5235e7392b44cb7ccae505ddc08002ec10e5b63175bd77e7ac0245bbaab0f7f3"
+          },
+          {
+            "file": "round9/desk-repair-9lkWHu/history-360.png",
+            "sha256": "0e6deb8698a2c1afafad7eb92940ab7e14a3491657fcb8635071d5a58baa765c"
+          },
+          {
+            "file": "round9/desk-repair-9lkWHu/history-390.png",
+            "sha256": "fefdd36be51d0e42153e228614c1d896c0886620e42d232126792779bf4f1971"
+          },
+          {
+            "file": "round9/desk-repair-9lkWHu/history-430.png",
+            "sha256": "8b0ba065460eb7ad76323ea73560a3aa1d55bcd98e285e88aa93aca17791399f"
+          },
+          {
+            "file": "round9/desk-repair-9lkWHu/objects.png",
+            "sha256": "8f5c246cee890237205c1dbf634a0a80504169d02902e3da49fc31f6739cd5e3"
+          },
+          {
+            "file": "round9/desk-repair-9lkWHu/pictures.png",
+            "sha256": "d468daa0afdd6160e9a5acf9410dd6e0154b7620054b8acae4d40500d455dcdb"
+          }
+        ]
+      },
+      "desk-verify": {
+        "file": "round9/desk-verify-B9mVG2/result.json",
+        "sha256": "e3b3bf8001310b6bf9a372dd71b18227792c1d50824301735ead3bfe6fbcee6e",
+        "actions": [
+          {
+            "action": "check",
+            "old": "d829800705fcf864c76cb9c04428b150261e2acfb2ab8351ff3a93a8a6ffdd24",
+            "events": 4,
+            "retained": true
+          }
+        ],
+        "images": [
+          {
+            "file": "round9/desk-verify-B9mVG2/decisions.png",
+            "sha256": "5551ae8a1706d1b57070d2e80955b803d2357579ebb1f3ae0ed265f0cfacb2f9"
+          },
+          {
+            "file": "round9/desk-verify-B9mVG2/history-1280.png",
+            "sha256": "9836cd72c38518504adf5733c820f986b71439cd0c31e4cfbfa2a3d89eef988a"
+          },
+          {
+            "file": "round9/desk-verify-B9mVG2/history-360.png",
+            "sha256": "afaf22b0459104319ff4ac807de25c9ab70187ee6aa5254387be43907a6be1d3"
+          },
+          {
+            "file": "round9/desk-verify-B9mVG2/history-390.png",
+            "sha256": "7f745022b2e7793e2f654c1e8350b7d2c8baae88598c7c99a7e0017b2a2539c3"
+          },
+          {
+            "file": "round9/desk-verify-B9mVG2/history-430.png",
+            "sha256": "6f9f98719b6b77d9ce3597c1bf92a09a2dc553613f453954ad31093b2edb2fb6"
+          },
+          {
+            "file": "round9/desk-verify-B9mVG2/objects.png",
+            "sha256": "d3b6e3ea24b0a3736cb511987cc453b572b80037f19378ea18ed22598c2a18a6"
+          },
+          {
+            "file": "round9/desk-verify-B9mVG2/pictures.png",
+            "sha256": "830610e1bc503930280392a6591ffa332e39deff16508cbacf42f12185c5aa96"
+          }
+        ]
+      },
+      "items": [
+        {
+          "batch": "original",
+          "key": "lab@1",
+          "proof": "226d8bcd3d8184ff2d8c52ed63cf8e156c1657cc1e2e3c81c6d869bad3810633",
+          "sha256": "7b83c2ae9996a2d0874811727a5c4e804fd60a0efb6698b11d38aef1a98a6121",
+          "decision": "pending",
+          "axes": {
+            "technical": "passed",
+            "functional": "review",
+            "art": "review",
+            "experience": "pending",
+            "device": "pending",
+            "release": "blocked"
+          },
+          "history": [
+            {
+              "status": "passed"
+            }
+          ],
+          "issues": [
+            "有界面控件小于 44 CSS 像素，需复核触摸操作。",
+            "灰盒仅做布局筛查，正式美术待送审。"
+          ],
+          "objects": [
+            {
+              "id": "floor",
+              "label": "box@1",
+              "status": "passed",
+              "detail": "四尺寸布局未发现异常"
+            },
+            {
+              "id": "orb",
+              "label": "ball@1",
+              "status": "review",
+              "detail": "1280x720 初态 支承待核对 · 390x844 初态 支承待核对 · 360x800 初态 支承待核对 · 430x932 初态 支承待核对"
+            }
+          ],
+          "cases": [
+            {
+              "id": "idle",
+              "mode": "mouse",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "edge",
+              "mode": "mouse",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "held",
+              "mode": "mouse",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "solve",
+              "mode": "mouse",
+              "kind": "solution",
+              "status": "passed",
+              "detail": "结算 1 次，预期 1 次"
+            },
+            {
+              "id": "idle",
+              "mode": "touch",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "edge",
+              "mode": "touch",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "held",
+              "mode": "touch",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "solve",
+              "mode": "touch",
+              "kind": "solution",
+              "status": "passed",
+              "detail": "结算 1 次，预期 1 次"
+            }
+          ],
+          "pairs": 4
+        },
+        {
+          "batch": "original",
+          "key": "lab@2",
+          "proof": "d829800705fcf864c76cb9c04428b150261e2acfb2ab8351ff3a93a8a6ffdd24",
+          "sha256": "51c3f5908d6e478865993849ba09dd6dcfb6cddf088e133054cefe930b6bc575",
+          "decision": "returned",
+          "axes": {
+            "technical": "failed",
+            "functional": "failed",
+            "art": "review",
+            "experience": "pending",
+            "device": "pending",
+            "release": "blocked"
+          },
+          "history": [
+            {
+              "status": "failed",
+              "phase": "check",
+              "code": "E_CHECK"
+            }
+          ],
+          "issues": [
+            "有界面控件小于 44 CSS 像素，需复核触摸操作。",
+            "灰盒仅做布局筛查，正式美术待送审。"
+          ],
+          "objects": [
+            {
+              "id": "floor",
+              "label": "box@1",
+              "status": "passed",
+              "detail": "四尺寸布局未发现异常"
+            },
+            {
+              "id": "orb",
+              "label": "ball@1",
+              "status": "review",
+              "detail": "1280x720 初态 支承待核对 · 390x844 初态 支承待核对 · 360x800 初态 支承待核对 · 430x932 初态 支承待核对"
+            }
+          ],
+          "cases": [
+            {
+              "id": "idle",
+              "mode": "mouse",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "edge",
+              "mode": "mouse",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "held",
+              "mode": "mouse",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "solve",
+              "mode": "mouse",
+              "kind": "solution",
+              "status": "failed",
+              "detail": "E_INTENT · 输入步骤 1 应静止的物体发生移动 (unexpected-movement) · 结算 1 次，预期 1 次"
+            },
+            {
+              "id": "idle",
+              "mode": "touch",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "edge",
+              "mode": "touch",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "held",
+              "mode": "touch",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "solve",
+              "mode": "touch",
+              "kind": "solution",
+              "status": "failed",
+              "detail": "E_INTENT · 输入步骤 1 应静止的物体发生移动 (unexpected-movement) · 结算 1 次，预期 1 次"
+            }
+          ],
+          "pairs": 4
+        },
+        {
+          "batch": "repair",
+          "key": "lab@3",
+          "proof": "9158b3d4f2552b4748d745e6eb9f458614c2cc041878b1cfb1a218d4187ee174",
+          "sha256": "62355a5b4d207470005ac6f171145ddda5e1c11e26a5aeaf4946807f64deb587",
+          "decision": "approved",
+          "axes": {
+            "technical": "passed",
+            "functional": "passed",
+            "art": "review",
+            "experience": "pending",
+            "device": "pending",
+            "release": "blocked"
+          },
+          "history": [
+            {
+              "status": "passed"
+            }
+          ],
+          "issues": [
+            "有界面控件小于 44 CSS 像素，需复核触摸操作。",
+            "灰盒仅做布局筛查，正式美术待送审。"
+          ],
+          "objects": [
+            {
+              "id": "floor",
+              "label": "box@1",
+              "status": "passed",
+              "detail": "四尺寸布局未发现异常"
+            },
+            {
+              "id": "orb",
+              "label": "ball@1",
+              "status": "review",
+              "detail": "1280x720 初态 支承待核对 · 390x844 初态 支承待核对 · 360x800 初态 支承待核对 · 430x932 初态 支承待核对"
+            }
+          ],
+          "cases": [
+            {
+              "id": "idle",
+              "mode": "mouse",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "edge",
+              "mode": "mouse",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "held",
+              "mode": "mouse",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "solve",
+              "mode": "mouse",
+              "kind": "solution",
+              "status": "passed",
+              "detail": "结算 1 次，预期 1 次"
+            },
+            {
+              "id": "idle",
+              "mode": "touch",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "edge",
+              "mode": "touch",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "held",
+              "mode": "touch",
+              "kind": "author",
+              "status": "passed",
+              "detail": "结算 0 次，预期 0 次"
+            },
+            {
+              "id": "solve",
+              "mode": "touch",
+              "kind": "solution",
+              "status": "passed",
+              "detail": "结算 1 次，预期 1 次"
+            }
+          ],
+          "pairs": 4
+        }
+      ],
+      "events": [
+        {
+          "file": "round9/desk-home/batch-drill-v1/00000001.json",
+          "sha256": "b84aad6716875c059dd62b80e2cb52a8603bdc745293273a4d3052dfe68b30eb"
+        },
+        {
+          "file": "round9/desk-home/batch-drill-v1/00000002.json",
+          "sha256": "a5152b0a7558d05868086ef45dd66667958e87a6e747a8a9afac9c84314fc56f"
+        },
+        {
+          "file": "round9/desk-home/batch-drill-v1/00000003.json",
+          "sha256": "1d28fbb9dc1a5e849b8c2e8fe7110cc75d5371ae3d570d91fa0520ccb6a02f5f"
+        },
+        {
+          "file": "round9/desk-home/batch-drill-v1/00000004.json",
+          "sha256": "5034cb5d7236cef9ddd893a92997c93233b669a675bbbfee96e0e43bae5061cd"
+        }
+      ],
+      "holds": {
+        "file": "round9/holds-zLJfCf/result.json",
+        "sha256": "a819879c500532c41f987573295cc98f0f047e398873fabef786735bae6fa908"
+      }
+    }
+  },
+  "live": {
+    "file": "live.json",
+    "sha256": "b8e5d007b5e38a96a5c5e72f691f6cae2897999effa1eb7cd6a4ddc7f2912258"
+  },
+  "drivers": [
+    {
+      "file": "linux.sh",
+      "sha256": "a71d4b3b3f80114c9a405f8afa3aeb6ebd062abf3144a73f4d43339f024c1d3e"
+    },
+    {
+      "file": "verify-repack.py",
+      "sha256": "ee4413c86eff05d39d337842940f3b680583887924a10fbee39a999bd0340ee5"
+    }
+  ],
+  "controlFiles": {
+    "workshop/experiments/check-x26.mjs": "392d4e3b7bf919cd8f165c5a278a72d49a415d9e06473adbda1927e09ea20398",
+    "workshop/tools/m1-touch-series.mjs": "95399fbdb3182b0e719b31f17be15c72e51bba04f0bfd00a6c2cb816f98f3870",
+    "workshop/tools/suites.json": "fbab6a9c059323f37b5a2dd48af68b3566cebe97ab2dc54fe9498cdb3a5931cc",
+    "workshop/tools/trace-audit.ts": "5738ace06642421fe6c06736d35f569b854c5fb9477af1f042edd8fdd46bcab4",
+    "workshop/experiments/touch-window.ps1": "f2e414e8925db62d1199aa22c0ceeeadaf0a16f4cce44973fc75aec895427e0b"
+  }
+}
