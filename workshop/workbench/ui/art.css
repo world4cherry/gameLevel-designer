@@ -1,0 +1,26 @@
+.art-desk{min-height:100vh;overflow-wrap:anywhere}
+.art-desk>header,.art-switch,.art-shots,.art-pair figcaption{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.art-desk>header{padding:14px 24px;background:#fff;border-bottom:1px solid var(--line)}
+.art-desk>header b{color:var(--accent);padding:3px 10px;border-radius:16px;background:#dcf4ef}
+.art-desk>header button{margin-left:auto}
+.art-grid{display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,3fr) minmax(255px,1.35fr);gap:16px;max-width:1760px;margin:auto;padding:18px}
+.art-grid>aside,.art-grid>section{background:#fff;border-radius:14px;border:1px solid var(--line);padding:16px;min-width:0;align-self:start}
+.art-grid h2{margin:6px 0 16px}
+.art-grid small,.art-grid p{color:var(--muted);margin:10px 0}
+.art-grid aside>button{width:100%;display:grid;gap:3px;text-align:left;border:1px solid var(--line);margin-bottom:10px}
+.art-grid aside>button small{margin:0}
+.art-grid button:not(.primary):not(.outline){border-radius:9px;background:#f4f7f8;color:#47606a;padding:8px 12px}
+.art-grid button[aria-pressed=true]:not(.primary){background:#e4f6f2;color:#006f64;box-shadow:inset 0 0 0 1px #76c6b7}
+.art-grid .art-switch{margin-bottom:14px}
+.art-grid .art-shots{gap:5px;font-size:12px}
+.art-grid details{background:#f7f9fb;border-radius:8px;margin:12px 0;padding:10px}
+.art-grid summary{cursor:pointer}
+.art-grid pre{white-space:pre-wrap;max-height:340px;overflow:auto;font-size:12px}
+.art-grid input,.art-grid textarea{display:block;width:100%;padding:9px;border-radius:8px;border:1px solid #c9d9df;margin:5px 0 12px}
+.art-grid .art-fail{color:#a73821;background:#fff3ee;padding:8px}
+.art-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.art-pair figure{margin:0;min-width:0}
+.art-pair figcaption{font-size:13px;margin-bottom:6px}
+.art-pair img{width:100%;height:auto;max-height:52vh;object-fit:contain;background:#f4f7f8;border-radius:10px;cursor:zoom-in}
+@media(max-width:1020px){.art-grid{grid-template-columns:1fr}.art-grid aside>button{width:auto;display:inline-grid;margin:4px}}
+@media(max-width:500px){.art-grid{padding:8px}.art-pair{grid-template-columns:1fr}}

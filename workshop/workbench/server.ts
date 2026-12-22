@@ -31,7 +31,7 @@ export function readGates(path?:string){
     }catch{return ['无法核验正式必验清单']}
   }
 }
-async function readPost(req:IncomingMessage,origin:string){
+export async function readPost(req:IncomingMessage,origin:string){
   if(req.headers.origin!==origin||req.headers['x-workbench']!=='1'||req.headers['content-type']!=='application/json')
     throw Error('请从本机工作台提交')
   const chunks:Buffer[]=[]

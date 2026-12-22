@@ -11,6 +11,7 @@ import { Overview, Reports, Versions } from './evidence'
 import { DecisionForm } from './decision'
 import { api, explain, fit, initialItem, playerUrl, readFrame, shareLink, sizes, type Frame } from './runtime'
 import './style.css'
+import { ArtDesk } from './art'
 
 const tabs={overview:'验收',reports:'报告',versions:'版本',inspect:'检查'}
 const pending:Frame={key:'',ready:false,error:''}
@@ -319,4 +320,4 @@ function Workspace({state,update,first}:{state:State,update:(state:State)=>void,
   </div>
 }
 
-createRoot(document.getElementById('root')!).render(<App/>)
+createRoot(document.getElementById('root')!).render(location.hash==='#art-review'?<ArtDesk/>:<App/>)

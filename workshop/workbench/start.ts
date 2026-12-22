@@ -8,6 +8,7 @@ import {startDesk} from './server'
 const text={type:'string'} as const
 const list={...text,multiple:true} as const
 const {values:v}=parseArgs({options:{
+  'art-project':text,'art-key':text,'art-build':text,
   port:text,home:text,run:list,qa:list,draft:list,gates:text,'share-ip':text,'share-port':text,
   approved:text,seal:text,reissue:text,reason:text,author:text,compare:text,registry:text,
   formal:{type:'boolean'},open:{type:'boolean'},local:{type:'boolean'}
@@ -20,6 +21,22 @@ function port(s:string|undefined,n:number){
 }
 async function launch(){
   const home=resolve(v.home??resolve(homedir(),v.approved!==undefined?'.gamelevel-review-r10':'.gamelevel-review'))
+  if(v['art-project']!==undefined||v['art-key']!==undefined||v['art-build']!==undefined){
+    if(!v['art-key']||!v['art-project']||!v['art-build']||v['share-ip']||v.local||v.approved)
+      throw Error('请同时指定 --art-key、--art-project 和 --art-build，美术复核只在本机开放')
+    const {startArtDesk}=await import('./art/server')
+    const desk=await startArtDesk({home,mode:v.formal?'正式':'演练',project:v['art-project'],
+      key:v['art-key'],build:v['art-build']},port(v.port,4192))
+    console.log('本机三维样板复核',desk.url)
+    if(v.open&&process.platform==='win32'){
+      const child=spawn('rundll32.exe',['url.dll,FileProtocolHandler',desk.url],{windowsHide:true,detached:true,stdio:'ignore'})
+      child.on('error',()=>console.log('请手动打开 '+desk.url))
+      child.unref()
+    }
+    process.once('SIGINT',desk.close)
+    process.once('SIGTERM',desk.close)
+    return
+  }
   let runs:string[]=v.run??[],drafts=v.draft??[]
   if(v.local){
     if(v.approved!==undefined)throw Error('E_ARGS 本机旧版演练配置不能与 --approved 合用')
