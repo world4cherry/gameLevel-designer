@@ -24,7 +24,7 @@
 
 **当前可玩版本** · [三关第 6 修订](reports/r09-workbench.md) · [历史第 4 修订](reports/interaction-phase3.md) · [专项计划](07-R04-R05通用三维物理交互专项.md) · [工作任务计划](05-后续工作任务计划.md) · [团队职能与交接](06-游戏开发团队.md) · [第二阶段记录](reports/interaction-phase2.md)。已完成第 6 修订演练，M0 收尾仍暂缓。
 
-在 workshop 目录完成安装与构建后，运行 `node tools/serve.mjs --play L01@6`，打开[整理书桌](http://127.0.0.1:4183/?id=L01&v=6)或[积木实验场](http://127.0.0.1:4183/?id=interaction&v=3)。拖空白处转镜，拖物品推动，按住半秒垂直拿起。用滚轮或第二指调高，观察落点轮廓和吸附提示后松手。第 1 关的书可任选顺序排齐，铅笔须从筒口放入。第 2 关沿箭头调车让出主轨，第 3 关最后一只会加速。
+在 workshop 目录完成安装与构建后，运行 `node tools/serve.mjs --play L01@6`，打开[整理书桌](http://127.0.0.1:4183/?id=L01&v=6)或[积木实验场](http://127.0.0.1:4183/?id=interaction&v=3)。拖空白处转镜，拖物品推动，按住半秒垂直拿起。用滚轮或第二指调高，观察落点轮廓和吸附提示后松手。第 1 关的书可任选顺序排齐，蜡笔按颜色从筒口放入。第 2 关沿箭头移动滑块让出主轨，第 3 关最后一只蜜蜂会加速。
 
 M0 技术候选。目标是复用同一 3D H5 播放器、能力和数据工具生产互动关卡，不是为每个场景单独写游戏。美术对照 `gallery` 的 6 个修订不抵扣正式 L01–L06 或 P05。C03、真机及人工验收以负责人记录为准，未签收。
 
@@ -64,7 +64,7 @@ cd ../../workshop
 ```
 
 - [产品需求](01-产品需求.md) · [验收标准](02-验收标准.md) · [协作规范](03-AI团队协作规范.md) · [评审](04-独立评审报告.md)
-- [数据协议](workshop/contracts/README.md) · [资产库手册](art-review/catalog/README.md) · [六关实拍](art-review/Gallery.png) · [集成记录](reports/README.md)
-- `art-review/catalog` 包含 739 件经登记的 CC0 模型及来源，`production/models` 是 48 件部署子集。原始厂商下载包、制作缓存不入库；使用现有目录、校验、选材及组合无需原包。从原件重建需另备素材。模型许可不代表项目源代码授权。
+- [数据协议](workshop/contracts/README.md) · [Cozy 迁移评审](reports/cozy-migration.md) · [资产库手册](art-review/catalog/README.md) · [六关实拍](art-review/Gallery.png) · [集成记录](reports/README.md)
+- `art-review/catalog` 包含 480 件 Grab3D 来源模型和 19 件拆分部件（CC0），`production/models` 是 47 件部署子集。原始厂商下载包、制作缓存不入库；使用现有目录、校验、选材及组合无需原包。从原件重建需另备素材。模型许可不代表项目源代码授权。
 - 发布白名单仅为 `workshop/dist` 内容、所需 `level.json`、`art.json` 及引用模型，HTTPS 部署；不得整仓上线。解法、制关自检、受保护的独立测试库和私有证据不得打入播放器。
 - 本仓库用于集成和查阅，不替代基座、制关、独立 QA 的隔离工作树。不要向生产或盲测会话授予整仓写权限。原文中 `evidence`、`independent`、`qa`、ZIP 及历史目录链接指向本地归档，非本快照文件；完整证据由负责人另存。
