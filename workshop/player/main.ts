@@ -11,6 +11,7 @@ import {controls} from './input'
 import {initial,resource} from './resources'
 import {selectLevel,showGroup} from './navigation'
 import {debugView} from './debug-view'
+import {visualSession} from './visual-session'
 import {diagnostics,drawSample} from './diagnostics'
 
 const $=(selector:string)=>document.querySelector<HTMLElement>(selector)!
@@ -91,7 +92,8 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
   const initialView=ui.orbit?.read()
   const materials=new Map(level.objects.map(o=>[o.id,o.physics.material]))
   const audioEvents:{tick:number,from:string,to:string,played:boolean}[]=[]
-  const overlay=import.meta.env.MODE==='observe'&&(level.scene.orbit||new URLSearchParams(location.search).get('colliders')==='1')
+  const views=import.meta.env.MODE==='observe'&&new URLSearchParams(location.search).get('visualViews')==='1'
+  const overlay=import.meta.env.MODE==='observe'&&!views&&(level.scene.orbit||new URLSearchParams(location.search).get('colliders')==='1')
     ? debugView(sim,ui,signal) : undefined
   let raf=0
   let rendered=0
@@ -119,11 +121,14 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
     effects.burst(innerWidth/2,innerHeight*.45)
     return true
   }
-  function render(){
-    if((pushLift||rail)&&initialView&&ui.orbit){
-      const {zoom,yaw,pitch}=ui.orbit.read()
+  function frameHeading(view:typeof initialView){
+    if((pushLift||rail)&&initialView&&view){
+      const {zoom,yaw,pitch}=view
       document.body.classList.toggle('close-view',zoom>1.05||Math.abs(yaw)>8||pitch>initialView.pitch+6)
     }
+  }
+  function render(){
+    frameHeading(ui.orbit?.read())
     const pose=ui.render(clock.presenting?win.motion:undefined,clock.elapsed,input.pressed,input.carryPointer)
     overlay?.()
     if(import.meta.env.MODE==='observe' && clock.presenting){
@@ -232,6 +237,12 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
       presentation:{active:clock.presenting,started:history[0]?.time,history:since===-2?[]:history,elapsed:clock.elapsed},rendered})})
   }
   render()
+  // A separate observation page stays on its first rendered pose. It never
+  // advances the play clock or changes the camera used for gameplay.
+  if(import.meta.env.MODE==='observe'&&views){
+    visualSession(level,sim,ui.visualSource!(),signal,frameHeading)
+    return
+  }
   raf=requestAnimationFrame(draw)
 }
 

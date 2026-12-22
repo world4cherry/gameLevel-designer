@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {QueryFilterFlags,Ray} from '@dimforge/rapier3d-compat'
-import {orbitCamera} from './orbit'
+import {createCamera} from './camera-projection'
 import {landingOverlay,predictLanding,type CarryGuide} from './landing'
 import type {Level, Sim} from '../engine/world'
 import type {Motion} from '../engine/types'
@@ -41,38 +41,13 @@ export function setup(canvas:HTMLCanvasElement,level:Level,signal:AbortSignal,re
     gl.clear()
     gl.dispose()
   },{once:true})
-  const art=!!level.scene.art
-  const rail=level.objects.some(o=>o.behaviors?.some(b=>b.type==='drag'&&b.rail))
-  const camera=level.scene.camera==='perspective' ? new T.PerspectiveCamera(45,1,.1,100)
-    : new T.OrthographicCamera(-1,1,1,-1,.1,100)
-  const center=level.scene.orbit?.center?new T.Vector3(...level.scene.orbit.center):new T.Vector3(0,art ? .4 : .6,0)
-  camera.position.set(0,art?12:13,10).add(center)
-  camera.lookAt(center)
-  const orbit=level.scene.orbit?orbitCamera(camera,center,level.scene.orbit):undefined
-  const range=camera.position.distanceTo(center)
+  const {camera,orbit,fit}=createCamera(level)
   let width=0,lastWidth=0,lastHeight=0
   function resize(){
     const {width:vw,height:vh}=canvas.getBoundingClientRect()
     if(!vw||!vh)return
     lastWidth=vw;lastHeight=vh
-    width=document.body.classList.contains('collection')
-      ?Math.min(vw/9.45,Math.max(vh-256,vh*.56)/6.6,vh/9.8)
-      :Math.min(vw/9.5,vh/(art?13.3:13))
-    // A high camera exposes more of the board depth. Leave the bottom
-    // row accessible above the move counter and undo button.
-    if(rail)width=Math.min(width,Math.max(vh-(vh<=540?176:297),vh*.48)/7.05)
-    width=Math.max(1,width)
-    const halfHeight=vh/width/2
-    if(camera instanceof T.PerspectiveCamera){
-      camera.fov=T.MathUtils.radToDeg(2*Math.atan(halfHeight/range))
-      camera.aspect=vw/vh
-    }else{
-      camera.left=-vw/width/2
-      camera.right=-camera.left
-      camera.top=halfHeight
-      camera.bottom=-halfHeight
-    }
-    camera.updateProjectionMatrix()
+    width=fit(vw,vh,document.body.classList.contains('collection'))
     gl.setPixelRatio(Math.min(devicePixelRatio,2))
     // A stale inline pixel width can keep the mobile layout wider than a newly narrowed viewport.
     gl.setSize(vw,vh,false)
@@ -94,6 +69,11 @@ export function setup(canvas:HTMLCanvasElement,level:Level,signal:AbortSignal,re
 
 type Stage=ReturnType<typeof setup>
 type Item=Sim['items'][number]
+export type PickEvidence={
+  projection:{matrix:number[],left:number,top:number,width:number,height:number}
+  origin:number[],direction:number[]
+  hits:{id:string|null,distance:number,point:number[]}[]
+}
 
 // A placement hint only. The simulation decides actual contact and support.
 function below(sim:Sim,o:Item,owners:Map<number,string>){
@@ -182,8 +162,19 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
     ray.setFromCamera(new T.Vector2((point.clientX-left)*2/(width||1)-1,1-(point.clientY-top)*2/(height||1)),camera)
     return ray.ray
   }
-  function pick(point:{clientX:number,clientY:number},out?:T.Vector3){
+  function pick(point:{clientX:number,clientY:number},out?:T.Vector3,record?:(ray:PickEvidence)=>void){
     aim(point)
+    // Observe the very same sorted intersections used by the player. Keep
+    // the first visible surface per owner, including unbound scenery (null).
+    const inspect=import.meta.env.MODE==='observe'&&record
+    const hits:PickEvidence['hits']|undefined=inspect?[]:undefined
+    if(inspect&&hits){
+      const {left,top,width,height}=viewport()
+      const matrix=new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).toArray()
+      inspect({origin:ray.ray.origin.toArray(),direction:ray.ray.direction.toArray(),
+        projection:{matrix,left,top,width,height},hits})
+    }
+    let first:Item|undefined
     // A visible foreground decoration blocks selection. Hidden/dead items do not.
     for(const hit of ray.intersectObjects(visuals,true)){
       let node:T.Object3D|null=hit.object
@@ -193,10 +184,16 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
         node=node.parent
       }
       if(!node){
-        if(selected&&out) out.copy(hit.point)
-        return selected
+        if(!hits?.length){
+          if(selected&&out)out.copy(hit.point)
+          if(!hits)return selected
+          first=selected
+        }
+        const id=selected?.s.id??null
+        if(!hits.some(h=>h.id===id))hits.push({id,distance:hit.distance,point:hit.point.toArray()})
       }
     }
+    return first
   }
   // The physical pose is frozen during a translation-only presentation.
   // Measure all mesh vertices once, including offsets and local scales in the GLB.
@@ -324,5 +321,6 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
     const [x,y]=project(bodies[sim.items.indexOf(item)])
     return {center:[x,y],visible:inView(x,y)&&pick({clientX:x,clientY:y})===item}
   }
-  return {aim,pick,render,orbit:stage.orbit,setAnchor,get guide(){return guide},...(import.meta.env.MODE==='observe'?{observe,center}:{})}
+  return {aim,pick,render,orbit:stage.orbit,setAnchor,get guide(){return guide},
+    ...(import.meta.env.MODE==='observe'?{observe,center,visualSource:()=>({stage,bodies,visuals})}:{})}
 }

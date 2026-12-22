@@ -64,11 +64,13 @@ export async function gallery(sim:Sim,level:Level,canvas:HTMLCanvasElement,signa
  for(const model of (art.models??[]) as Model[]){
   const parent=model.bind?bodies[sim.items.findIndex(o=>o.s.id===model.bind)]:scene
   const mesh=miniature(model)
+  if(import.meta.env.MODE==='observe'&&!model.bind)mesh.userData.visualId='/models/'+art.models.indexOf(model)
   parent.add(mesh)
   visuals.push(mesh)
  }
  for(const p of art.placements as Placement[]){
   const model=templates.get(p.asset)!.clone(true),holder=new T.Group();holder.add(model)
+  if(import.meta.env.MODE==='observe'&&!p.bind)holder.userData.visualId='/placements/'+art.placements.indexOf(p)
   const bounds=new T.Box3().setFromObject(model,true),size=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3())
   if(p.pivot==='top')center.y=bounds.max.y;if(p.pivot==='base')center.y=bounds.min.y
   model.position.sub(center);holder.scale.setScalar(p.extent/Math.max(size.x,size.y,size.z));if(p.stretch)holder.scale.multiply(new T.Vector3(...p.stretch))
