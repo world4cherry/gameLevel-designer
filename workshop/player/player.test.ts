@@ -7,6 +7,79 @@ import {controls} from './input'
 
 afterEach(()=>vi.unstubAllGlobals())
 
+it('keeps a single simulation step per quantized 60 Hz draw after a startup stall',()=>{
+  const c=new PlayClock(0,1/60,.35)
+  let ticks=0
+  const step=()=>{ticks++;return false}
+  c.advance(500,step)
+  expect(ticks).toBe(9)
+  for(let i=1;i<=600;i++){
+    const jitter=[0,.2,-.1,.1,-.2][i%5]
+    c.advance(500+Math.round(i*10000/60)/10+jitter,step)
+    expect(ticks).toBe(9+i)
+  }
+})
+
+it.each([30,59,120,144])('tracks elapsed time across %s Hz draws after a stall',hz=>{
+  const c=new PlayClock(0,1/60,.35)
+  let ticks=0
+  const step=()=>{ticks++;return false}
+  c.advance(500,step)
+  for(let i=1;i<=hz*10;i++){
+    const tenths=Math.round(i*10000/hz)
+    c.advance(500+tenths/10,step)
+    // Compare using integer thousandths of a step. At an exact boundary
+    // floating subtraction may defer the step to the next draw, never
+    // borrow it before it is due or fall behind away from that boundary.
+    const remaining=500+tenths*6-(ticks-9)*1000
+    expect(remaining).toBeGreaterThanOrEqual(0)
+    expect(remaining).toBeLessThanOrEqual(1000)
+  }
+  expect(ticks).toBe(609)
+})
+
+it('retains only actual overrun and never wins before the next whole step',()=>{
+  const c=new PlayClock(0,1/60,.35)
+  let ticks=0
+  const step=()=>++ticks===10
+  c.advance(151,step)
+  c.advance(166.6,step)
+  expect(ticks).toBe(9)
+  expect(c.presenting).toBe(false)
+  c.advance(166.7,step)
+  expect(ticks).toBe(10)
+  expect(c.presenting).toBe(true)
+  expect(c.elapsed).toBe(0)
+})
+
+it('caps each repeated stall and preserves the bounded remainder across pause',()=>{
+  const c=new PlayClock(0,1/60,.35)
+  let ticks=0
+  const step=()=>{ticks++;return false}
+  for(let i=1;i<=10;i++){
+    c.advance(i*500,step)
+    expect(ticks).toBe(9*i)
+  }
+  c.pause()
+  c.advance(9000,step)
+  c.resume(10000)
+  c.advance(10008,step)
+  expect(ticks).toBe(90)
+  c.advance(10009,step)
+  expect(ticks).toBe(91)
+})
+
+it('does not discard an existing larger fractional step on a stall',()=>{
+  const c=new PlayClock(0,1/60,.35)
+  let ticks=0
+  const step=()=>{ticks++;return false}
+  c.advance(12,step)
+  c.advance(512,step)
+  expect(ticks).toBe(9)
+  c.advance(517,step)
+  expect(ticks).toBe(10)
+})
+
 it('pausing freezes simulation and does not accumulate a catch-up burst',()=>{
   const c=new PlayClock(0,1/60,.35),step=vi.fn(()=>false)
   c.advance(17,step)

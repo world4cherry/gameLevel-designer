@@ -23,10 +23,18 @@ export class PlayClock {
       this.elapsed=Math.min(this.duration,this.elapsed+delta)
       return this.elapsed>=this.duration
     }
-    this.debt+=Math.min(.15,delta)
+    const capped=Math.min(.15,delta)
+    this.debt+=capped
     while(this.debt>=this.step&&!this.presenting){
       this.debt-=this.step
       this.single(simulate)
+    }
+    // At 60 Hz the cap is exactly nine steps. A stalled first draw can
+    // leave the clock on a step boundary, so rounded rAF times alternate
+    // between zero and two steps. Keep only discarded real time, up to a
+    // half-step balance. Consecutive stalls cannot add another whole step.
+    if(!this.presenting&&delta>capped&&this.debt<this.step/2){
+      this.debt=Math.min(this.step/2,this.debt+(delta-capped))
     }
     return false
   }
