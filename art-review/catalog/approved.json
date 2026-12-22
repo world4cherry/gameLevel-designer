@@ -1,148 +1,3769 @@
 {
-  "quaternius": {
-    "manifest": "2a6f7008e31e0f496ef0ea056ba190cabf13d2484ad9d492480500085e453dce",
-    "style": "low-poly",
-    "files": {
-      "Bathroom_Bathtub.glb": "afa2b78901423244279e544fcab5a4aa50ae0745cd51b2bbb3fde74586afdcda",
-      "Bathroom_Mirror1.glb": "08715774c3fb0171052fe312b55ffd306f6b249862956f0a818f9f20c6e44c0f",
-      "Bathroom_Mirror2.glb": "00a7a95e56a816f6a6158c26496dd2b2acd3e4212f497fe9444082a049035a01",
-      "Bathroom_Shower1.glb": "3b2088a2a423202fa86e47b5372b67963fe901da9a1ff53f02296cf9df82dd9e",
-      "Bathroom_Sink.glb": "ec2f7cf19ef37e1422c43c5787679b3000a277acc4a46d36117f692c3d453753",
-      "Bathroom_Toilet.glb": "3ef732c6636b71ca70ef078547a866ae43fcb65693b8e080931bab09aa626ae9",
-      "Bathroom_Toilet2.glb": "840d46cd2eaeec52cf42811e6292d73a7be8cfa1addd20992f269f165bf94d5c",
-      "Bathroom_ToiletPaper.glb": "55197f9378215886f9b66a4b441c4f90ce7ae167012d6c35c6f3bc3dced93968",
-      "Bathroom_ToiletPaperPile.glb": "88c0e53831aecd0935bbb8361405a17b8cadcbe5adf9f033e5bfa5c17b7298cf",
-      "Bathroom_Towel.glb": "8f79a41372b43efe5b9b9742fefd4e5b57f7add9420f6559160a078b29ab818f",
-      "Bathroom_WashingMachine.glb": "affa175f5f51aabda7b1bef544451293a276ec9e403260af3c601fbd92377a9f",
-      "Bed_Bunk.glb": "723ce523a11a01fad8aa8ba7ee435202f89bce4ca39942218802d797ec8bea91",
-      "Bed_King.glb": "fc8a57222cd13b5dc1fac113855389d7f5ef09a11b3f4a5f9fb6d5f9f7058e46",
-      "Bed_Single.glb": "1c306705806f6ed5cb531ad9b04e47b8d42615113db6ae2e0d4f62d01bf5fbc1",
-      "Bookshelf.glb": "36341cd351f9018eeb87f4e498e1978fdcfb0ecc1959c2fed4e484dac478eba6",
-      "Carpet_1.glb": "29e5f2c63bd21d2b201962bfd867f0040503c3bce7311bfab3f2086f1f9ceb72",
-      "Carpet_2.glb": "38ef2abd124b871002f2d3be25c890833aa684df3f11ebc6caccaf53e7e11d22",
-      "Carpet_Round.glb": "56a3107f8ab82b1668b19035bed7b7d5eab33cc5ca75bb02456e30dde8167ffb",
-      "Chair_1.glb": "7f47eb181512c34226101b98acb6ae8c5cdebab096ea2e9cc4712577a82b3ceb",
-      "Chair_2.glb": "22fd0e613df4dbe8362d1d03668907631b7bc520c84fbc7d05cbf3a048eb1cf4",
-      "Chair_3.glb": "b67425519113b1f58d72987b54fa9e3db06c5b84f294747d74f3108847c574c3",
-      "Chair_4.glb": "846ff2307f86204859f4012fb6715a75b2dee24116e51597d6ea6c91927b9b84",
-      "Column_Round1.glb": "2a24b3ceeea4e22df0a0d2968bbaacd77162534a2221ae66ddb7d4bccf84a423",
-      "Column_Round2.glb": "9802ee7fda88990243556446579b5f9bb81b5e0a8514ed21ceaa63bc226a5ef5",
-      "Column_Round3.glb": "5f21843c88c186b21cd94062c5e9fa23189f81404af589e3c28eb75e8b257e76",
-      "Column_SquareBig.glb": "8b94e0592e7e8afad290c3e23dcfa75cea4aabacc3229b52960bbd19a80df71f",
-      "Column_SquareSmall.glb": "94b001118a0edfaf4bced46c3e1b9ca4547510f4f828c10bea2ab998f2033c25",
-      "Couch_L.glb": "4edfdfb6b40ee0eed3fa267ddda372aa24a66a8dcc9b249416fd3021ec134e94",
-      "Couch_Large1.glb": "8be080104ac6670110f4ff9be7c0cee03175529378ac5b9ea408868704e7ab78",
-      "Couch_Large2.glb": "ffc0cc04e2b0d038e4b0878f95feb21c1bdb2c1455c2493ef96bdb3b8e621b5c",
-      "Couch_Large3.glb": "6b41bc6cb8992aa4063a6eb43c5d34a2992577c46f50cad59ed988fc7125688f",
-      "Couch_Medium1.glb": "9f87a74d9351405b7f9199ab8f1f11a12f34db24b08d3ad22c9421a92f81bf11",
-      "Couch_Medium2.glb": "4a38162a21629822b54c64e5219900c8c5c0fbe1fdc6081d2e433b5847b0489a",
-      "Couch_Small1.glb": "2997472210009ad551dd42d0dda3e7dc92ab994c30fef8c7f808a5f3943fdd62",
-      "Couch_Small2.glb": "44db7f710a626507caba7f9dc1311ba5026c4aa9dbc7463a3069422c94ae3fc1",
-      "Curtains_Double.glb": "4c3b863c996bc52f423a36ba09bca21157254df9de90d13665e74b31ddb725bb",
-      "Curtains_Single.glb": "0f4934057a6b4fa158b8bbe3cc88027a8ec574e93055e9a4492eebc5b4ff4eeb",
-      "Door_1.glb": "e427167453111262684d3e606d8ad27e2890a5a229a62124020f2e9168ddbbf4",
-      "Door_2.glb": "28192454dcdaf18dc4b658a80359eb60a47f5374758cffee49664c12e6dc31d1",
-      "Door_3.glb": "3a3e8c7533944fea2a82ea7ad29a59cb22bba557e86b325a909e9f067779f626",
-      "Door_4.glb": "53b18095d5119cd9369e1ef0031cff7f456c692dbf2e750273f0356d49f5d516",
-      "Door_5.glb": "f338ad45a0fcc4b4840dffbc58e92ee6c4bb29d2a27eee5bdf47edb950ab2e09",
-      "Door_6.glb": "9231f7d3017f8fc06bdaf0b43742fc2ad794c6aa22eaa42a8475f0a89a8aa239",
-      "Door_7.glb": "6f24da408b8ecd222ab57e4a86554e1288f54b42d77c4e5f7e1a87ea79d0176c",
-      "Door_8.glb": "36b35cf6d4c54e8371b254816175d0f43677e73bf7801643118ecc4ab31f163e",
-      "Door_9.glb": "b3aecaaef794ba6a453aef4ea8ac4446d9e7755771b9dadd8a5c72b5d9720dc3",
-      "Door_Double.glb": "bf2feffbcf1a69c2e482d6baf0b29ce88ca55c5ac06dc68e51bcc9a860ad0489",
-      "Drawer_1.glb": "adcb053ce4a7ca477925ab9741089d0774bd7e0ee1d764c56cad119181bdefce",
-      "Drawer_2.glb": "e0f3c02b9dbe69419cbb068647687037d77b968485a3ba9252b8d31a3845bf26",
-      "Drawer_3.glb": "2bdc2aab30c84de2d415d7a234514081b556c61e1b54dbc88abbdff3795799fa",
-      "Drawer_4.glb": "57bbfedefb70b910d8e738d5f55af5deb8ad3611578400ef359e2fb7e04bf01e",
-      "Drawer_5.glb": "aefea0f5d0f256c654e36547c2e63406a5832033f7aab2e5500ca9ad69e61468",
-      "Fireplace.glb": "e2729d62e571a6ebd1f427c00f76bd6aa69229cae6d47fdc4933cd3dd59c00f0",
-      "Fork.glb": "094784521af0093b0d229031d01c095d1c2b3c9a6169248a1d5a2fa978787bd2",
-      "Houseplant_1.glb": "da6286f399d730bfcf60636488b52b02305f3be6bf978ef3161cb13501165b77",
-      "Houseplant_2.glb": "9731854aaad82c781480d284e78323fd3137056765b57fe71adb03a5b879b8b6",
-      "Houseplant_3.glb": "91f7f801ae252fd38c15fbddf7fbac085fd41ffe31267a4c58cae08e8d5a60d3",
-      "Houseplant_4.glb": "e9ff589a17de6bebae01c0691d9aad41c1f99ff8ca919fe6e8c1e330582e5cf0",
-      "Houseplant_5.glb": "a2c8b29a8461256bf0c734d90bc627de136b67698bd17e26457c660dd3b76ebc",
-      "Houseplant_6.glb": "b0f09e6e8dfe7fec88ca4bdbc37a9d83d7397e8b2b9f4a872d1c330a5deb9dad",
-      "Houseplant_7.glb": "d2b14e6dcad09596303fd179928e1dd5b3ed7bdf96117244cb44ba720dc545ff",
-      "Houseplant_8.glb": "96b3b5225ad6b597385295c56b43fba045648a64871ae31264deaca75f1fb002",
-      "Kitchen_1Drawers.glb": "bd8e8515481862e10e1aac92c323fca0ca1fc59113d2dee248d64ab00943dac1",
-      "Kitchen_2Drawers.glb": "79a122b73b55f048429e3c3176fa9ee360b2fb6565dd6f8e35dcbda9e3d1d89f",
-      "Kitchen_3Drawers.glb": "8a92c7998f94306d9dfc7c7781e6a1363500f878dd39f7cb9483e05da8dada6d",
-      "Kitchen_Cabinet1.glb": "63f81ca2d66aa9f0e4393257dbe04497e77c0b1a2af4ab357a0abc0802e5b0e4",
-      "Kitchen_Cabinet2.glb": "bfe318fb6490a741046c26efa3b5236bb1d1d072f1f5d3fbb84d7a5ef82fe08b",
-      "Kitchen_CabinetSmall.glb": "565102e79caa6aa1520cbdc22445721319210942499e7203199dc78ef30de7da",
-      "Kitchen_Fridge.glb": "052d6e2fbf4ce41d15ad0fa195a7da5948fe478fc175fbb4b810b1b7d6e9f50b",
-      "Kitchen_Oven.glb": "af759350a1cfb5dc1a047ee66e8e57e86ed407341050c188d86d7877dc81bd03",
-      "Kitchen_Oven_Large.glb": "e8cd7cda0fa534ac22103d3f7e8ea098a4bd4d74c74cbc9c60ff1104cdeb16f0",
-      "Kitchen_Sink.glb": "b93a0f906115bd7083144cf54be645714fdff768f4c2c2462ef35e2007e32845",
-      "Knife.glb": "8580a4b521c5efe24214ebec2499adecc8cbd3f6622130ec7cbadba13a665a00",
-      "Light_Ceiling1.glb": "ffb2365118c24b0a903168d146a0c751e188c03022d2952f3db4f8ff0e116270",
-      "Light_Ceiling2.glb": "245770ade34d7b919462a5dab4b8ac6bc91382b44b5d20cd79ece8cac9ecb898",
-      "Light_Ceiling3.glb": "0e9a67ba8fd20321549f9bdcfd800d4dc241c5450cfb82c4ccbd52382e6af111",
-      "Light_Ceiling4.glb": "dcdfef9031e5f62d62f854d45ccceb29bd56633c0365ca5ce18f0e8bd743e16a",
-      "Light_Ceiling5.glb": "298374a0962ae88e057c68efc5c7f964d6c9a82a6332d02bf8b60b64059e3f17",
-      "Light_Ceiling6.glb": "a69b870b49ebb1121e1b56280a4ddadcfdc358c5c5bf995d9d87de2c8c3ba2a5",
-      "Light_CeilingSingle.glb": "04ec4a45ba79f4ba66cedc67beab216443a03fc71b69ad539b0c2e0c500978ac",
-      "Light_Chandelier.glb": "2ede20907fd7d758407b2c2c5c76c5b65d75eed084ff2e1aa7686fcca6f53746",
-      "Light_Cube.glb": "550195a8bb8beab43ff2c6df62b63132ac239f27a83a5e65cf08598c026cc973",
-      "Light_Cube2.glb": "ea88c94d5abf61190bbaa09a9baa964b7cdb216426a1482cd817184a15b30379",
-      "Light_Desk.glb": "c0c4d1c0019ec5a4f4e150b3279ea90ef685681b4885f53b90d9d4eccba07ed7",
-      "Light_Floor1.glb": "fb2195beb79c6c4398272b3a110f54ddfb99372d1dc17cb00be465ce1562b35a",
-      "Light_Floor2.glb": "4d911bda83bf482086570d0c67ee3d8b7dcd2734242a26c4d60fd867ea2f43b0",
-      "Light_Floor3.glb": "75280e7d28c3124dd9803ab6b4edda3bd7f3ad48bd0da1818a1596e9b95475ec",
-      "Light_Floor4.glb": "ce949bd707f70276003fc7464d10af4be406f3994063ef16dd7047801817fbb0",
-      "Light_Icosahedron.glb": "ad5b3371b26e5e11a52c90eb096636f7a1578f352fdec585f58ae75a7b8d7187",
-      "Light_Icosahedron2.glb": "16e50430423a994c0f7711b6289ec6825e10675fcae9ec5139b06c85d7547aa4",
-      "Light_Small.glb": "947bbbd54099bb9202622cc8f43a4a46d028d73b7de7f79336768c03b7507dbf",
-      "Light_Stand1.glb": "4dca1a39859af11665ad75af0946a524689267b95f1cbb3341b1027208e0e4ba",
-      "Light_Stand2.glb": "91aefa149b13267074591764023f8f83c397cf3294212bc4b2a9ff2cf12b06bb",
-      "NightStand_1.glb": "974debc462e4600af3e67ab1940c249f756e6b00128194fd69700335d3443e62",
-      "NightStand_2.glb": "97c56cddb5c23b1f66424e0fbeea45ea8fc023f740727df45da4939263e21268",
-      "NightStand_3.glb": "b9823f792a64afd0c111ba1047d23cd192fbd865847783cb3ecb2ad82673d4a0",
-      "Plate_1.glb": "67264938eadc19902ad341f4dc20633e34c4650feaf9299ac0b860ad7e21dbac",
-      "Plate_2.glb": "634b1b48845d2a2df2fa81b575634104c7b8af7785db50b3a2df8553961a3d33",
-      "Plate_3.glb": "48b5a30fcf5915de7b7b65b27211a62466234d76cba92d153aeb089766803751",
-      "Shelf_1.glb": "bed398a8fb6e7068ba86c2d063d354f64cfb7d41e776c94f3fad3bdf9ddbd518",
-      "Shelf_2.glb": "6b12d04721d23b23bf2c0b3470c10b98de244de49997285c994b6c784eb99318",
-      "Shelf_Large.glb": "4c4e1b8bbfb24f55c8a564e11c938ecba2bb880cfa00d7657609e0d6cad045ce",
-      "Shelf_Small1.glb": "4431490a300d0a2b72c7af75fffc54ae5fcfaf6e416f0eb607dacf77668ec2ad",
-      "Shelf_Small2.glb": "d906cebab2e9d5876b31d254e446dd2ad3ec829b41d09eebd0ef154158a497eb",
-      "Shelf_Small3.glb": "9a3e28b57ec2adff802baa48ef97dbafc47be12c811713609f67a71a7140674f",
-      "Spoon.glb": "47ff1279609f3f3529801db8c72882edb776ad4b97b7c68693a56fdf06604c21",
-      "Stool.glb": "8f831862864028a4e1f00b2b9c8dc265a880df600af3dc455da07b9ad427f456",
-      "Table_RoundLarge.glb": "f71a87cffbb017f6b01eb2120eb9bdcc667f92ed190644ef9cd033042f7b1d53",
-      "Table_RoundSmall.glb": "5aa6a8a90b243709a277513d66bdf9a457c639ad46458a450a56ccdb009cf7ad",
-      "Table_RoundSmall2.glb": "2e1e095cb070659ad20f6e6faa3ab89b96a9618729598c54d3bb6c46241b9c0e",
-      "Trashcan_Cylindric.glb": "1872fd0ca3b0b4132a863a8e9e77aa92bc4c60c731d44bce2c9733d6e0e41666",
-      "Trashcan_Green.glb": "1cdd1abcfbc96c73fe20421e774866875916a2a33de72e2af2a93d0f63cc1f7b",
-      "Trashcan_Large.glb": "1c825af040925bee77480220b58479461a28555aaedc0bbfc141eb16ae4767e5",
-      "Trashcan_Small1.glb": "7c00ff6e5e12980cab81bc8b354751ca8281c64526ed6279629df8dfc1abc900",
-      "Trashcan_Small2.glb": "37b1010dfb4709ea1b70c56f92bbf79ea34d0a5d4912b0fb3b6ef8f671e2347c",
-      "Window_Large1.glb": "17966348be1f6932813662bc2bc82e6c2fe84e9365af82f82ad27ad3cb5ae2c4",
-      "Window_Large2.glb": "6892019a6e41625de2396e568971da2f5bc1460025a196f1008c1b90dacd26b3",
-      "Window_Round1.glb": "4f3f703daa238ffa09585699e522581a292e4d2e36efa043d4e4035e72577658",
-      "Window_Round2.glb": "792602a774b182d8e6ecb0d16713651222813a9f83b0afadf1aef6a0559a0e98",
-      "Window_Round3.glb": "51621056639dcd0c151f242cc038d2556b8d58f5668c303afcd4f361d597e315",
-      "Window_Small1.glb": "787b7ce060ef8572be073b889eadff759482de142c590d543d0b3d4b76403a66",
-      "Window_Small2.glb": "ceda9255de30e4cf3470159b4201bb9e2d25e2932fabd95bdbdf463aeb195385",
-      "Window_Small3.glb": "8e9f48b2244b14681759e13eaed6c9cdc7998a024383a14ed4aa09fd1fdcdcfb"
-    }
+  "license": "CC0-1.0",
+  "labels": {
+    "cozy-home": "家居",
+    "cozy-kids-room-toys": "儿童房玩具",
+    "cozy-bathroom": "卫浴",
+    "cozy-kitchen-food": "厨房食品",
+    "cozy-cafe": "咖啡烘焙",
+    "grab3d": "独立作品",
+    "cozy-cars": "汽车",
+    "cozy-vehicles": "车辆",
+    "cozy-retro-cars": "复古汽车",
+    "cozy-downtown-city": "城市街区",
+    "cozy-mechanical-parts": "机械零件",
+    "cozy-factory-automation": "工厂自动化",
+    "cozy-alchemy": "魔法炼金",
+    "cozy-animals": "动物",
+    "cozy-fairy-village": "童话村庄",
+    "cozy-japanese-garden": "日式庭院",
+    "cozy-parts": "拆分部件"
   },
-  "polyhaven": {
-    "manifest": "2bbd17a59c1bba56a67d8dbe69885d28acd6f4af4581a965ac685d394b145396",
-    "style": "pbr",
-    "files": {
-      "ceramic_pot.glb": "9d3ea0d72700d5259c581dda8ba501fbd44f19113c15144a5848dda67cf519ea",
-      "food_apple_01.glb": "33c31220753fd20f6e544e3af952156dca70ca8f54b3dbe99e2f59d051af26ce",
-      "lemon.glb": "6b037ca3b81bd79f82783ccccd3e3d59d1a8f798aa78c49b861ef43f5da3eca1",
-      "pen.glb": "5997b5248dc95da8fb91309cbf0a098963f646541bc8106ed98df37735296057",
-      "pen_holder.glb": "4695ffeddff8f7713c27b7ed715b1f1c0b4dff76a9c0c36200851805a4e6cae7",
-      "potted_plant_04.glb": "419a2e7276926c33978ea47ad1df27df903890abb8aa1e42acee2b6d9836eb06",
-      "tea_cup.glb": "4e85baa84ea274cd45e91f835845c5d24dca88830a17208e43c701abbceccedf",
-      "tea_pot.glb": "b8073335d139f48f215802fb1ad88ba1725d826ec6c7d71ac07f707c32d23c4f",
-      "tea_saucer.glb": "281eff9f1a5fe90ed35db119715e369baf74856a665309fc9970de5e77ac5658",
-      "wooden_bowl_01.glb": "4fd0127909c0a4ab14284a1da364cb172f5e2482b08bad05da85339ed02dd020",
-      "wooden_table_02.glb": "5f572d3a9c6c8b7c8a38080ed257b590ac7b3b3b62a9c92b014525853752cf62"
+  "approved": [
+    {
+      "id": "cozy-home/acoustic-guitar@1",
+      "original": "https://grab3d.com/dl/acoustic-guitar/acoustic-guitar.glb",
+      "inputHash": "31d6b04bdeec49a705656a99100390b66319260977e1984f29d5937db67499a6",
+      "sha256": "77a05077600be5d19402c1b0fedadde0d470bcdad02eeeea558abb0a263532ea",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/clothes-iron@1",
+      "original": "https://grab3d.com/dl/clothes-iron/clothes-iron.glb",
+      "inputHash": "f1f8272cd1efad607d0a9e485fa364dd8dde41c67063f78ab1e188c0a5e1ce05",
+      "sha256": "7feff67f02cf30adc34b98524bb472381f10cc4424c97759535338dcfab54b93",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/door-handle@1",
+      "original": "https://grab3d.com/dl/door-handle/door-handle.glb",
+      "inputHash": "c71336308f849c3c134d50e977449c5f68cd2d440807206596c2d9e84acd828c",
+      "sha256": "ae70af66ada1a82e86607663a61bde4f7d14560ddf9a580b090cee90745e68a6",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/doorbell@1",
+      "original": "https://grab3d.com/dl/doorbell/doorbell.glb",
+      "inputHash": "ff5a2ba7042242253e719c11f8557a6069303109447e86b48f8297afcb63b4f5",
+      "sha256": "d04429f29abb3d1a92d53770c2831d801ba33239912b6e0b432a4a035666bdff",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/dustpan@1",
+      "original": "https://grab3d.com/dl/dustpan/dustpan.glb",
+      "inputHash": "b9474ee2b1b084eee6afc648d5a1bbd5b10d3611cad518f5048631be7d6f4db7",
+      "sha256": "0d8e8d2c7919cc8e69c593027019fd3df6e5f395ce09fa7e7737620f258fa099",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/broom@1",
+      "original": "https://grab3d.com/dl/broom/broom.glb",
+      "inputHash": "f79ea1e232a6201927054ac513ee26d648efd0424200b12996a874a0fda2fc2a",
+      "sha256": "8a6b1347f641775450ed9585e26173ebc7e74b55cd05d5836cb532fab19cabed",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/mop@1",
+      "original": "https://grab3d.com/dl/mop/mop.glb",
+      "inputHash": "4ba26e2a32973a8722da58d8a7d18a8de87e3f040b989de155d6eba460c7b60e",
+      "sha256": "71a9f03725462f954f489aaba11aabd8190fc172af0b84091ec4f09b94807815",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/spray-bottle@1",
+      "original": "https://grab3d.com/dl/spray-bottle/spray-bottle.glb",
+      "inputHash": "816cc22c9d34eb81d77f2810ae1f1c211687dfb74c2715c2129e8a3cc1e6d09a",
+      "sha256": "0797e877b464cafc3fa5ba068e31b164e52e62d762307c568ce51989680d709d",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/apple@1",
+      "original": "https://grab3d.com/dl/apple/apple.glb",
+      "inputHash": "10965f2d6e1b70bf5f44c42cfed11af1fdc7e96cc1f0803e096390851cd8a195",
+      "sha256": "f94a598eca465b7e368881f59e4230e1f05e9adba0cff87c213e513b136db19b",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/banana@1",
+      "original": "https://grab3d.com/dl/banana/banana.glb",
+      "inputHash": "4d54d937c25abaf0eca7066c47be49bd783a93d1e8496d141083f91e1521ef8a",
+      "sha256": "9218eee1ae1d86affb6c2cd5ff6b121d80de324e4d0c2a56e1dc4f0b30012049",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/bathroom-sink@1",
+      "original": "https://grab3d.com/dl/bathroom-sink/bathroom-sink.glb",
+      "inputHash": "aab0e18dfddb7bc80b272ed64e25fca1dd1b2f93ecea4ebb464f4acb52f028a9",
+      "sha256": "3bbe5233a7f1846c76cc7b6dea23c7e34a218f6a0edf104df55b28154297ed8c",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/bathtub@1",
+      "original": "https://grab3d.com/dl/bathtub/bathtub.glb",
+      "inputHash": "572042240e944e0ddfe846514def25738ab2c4ab7726062c2f8220efba72741c",
+      "sha256": "6727ce4956534a932abe6df1138cb0229510ff5aeefc95dfbf1b0be3c737fca8",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/cake@1",
+      "original": "https://grab3d.com/dl/cake/cake.glb",
+      "inputHash": "fe1d7d171ceae99f10fb01379faace8420000789ffda327895d1e2a1f4a315a5",
+      "sha256": "114b1e43852d3531348f4889123352c06bcc090ce8cb5a16d4a077e4320a0495",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/book-stack@1",
+      "original": "https://grab3d.com/dl/book-stack/book-stack.glb",
+      "inputHash": "c9139b6e744a49243fff823bdc34197f951d4f76b8855f3b41c8a6d46dfd8410",
+      "sha256": "df0c0e079544f248c77847470de842b4a397eb80de7002d4f4a837210bb35278",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/bookshelf@1",
+      "original": "https://grab3d.com/dl/bookshelf/bookshelf.glb",
+      "inputHash": "a9ddd40a942641c1e74ab0c0460708f92764e288ca4a25ca832e6d0a25dc4420",
+      "sha256": "c1dd64b6be719358a0c5e50f14f7e0f6f52b2d83251eb0dc6c3eaff3929f1ea1",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/speaker@1",
+      "original": "https://grab3d.com/dl/speaker/speaker.glb",
+      "inputHash": "3577d8c3716084bd8e882197214d85f793ba7bbfdef229459ee53b8df2cbb943",
+      "sha256": "46a3196e69f5880d6866df47abaa86c1860b18bda619f25433313d33911281d0",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/burger@1",
+      "original": "https://grab3d.com/dl/burger/burger.glb",
+      "inputHash": "fd987a15ade432d05c07dc54c5861cc0b70fdbae14b13415633b491b86a25555",
+      "sha256": "98735490541aaf7d8a607ce732a9e5f32c5fcaa8c3770e1f913d28dc5f60e970",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/camera@1",
+      "original": "https://grab3d.com/dl/camera/camera.glb",
+      "inputHash": "b9d89959ab583dfb2179222fba348da040c6d509fb7d0fd7e86dce77e4315921",
+      "sha256": "6f484660bbbdb9afb6ebdafaa40fdcab9610dfa134652026287d4713e0acb84d",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/candy-set@1",
+      "original": "https://grab3d.com/dl/candy-set/candy-set.glb",
+      "inputHash": "c7c51c06ad9b8d22240aa70b041047d685fcfeea96f912d91b1367acec40b8b4",
+      "sha256": "f53642ddddd94c498da36b8adc2ba93005706a88b75d80463f0afb7564a62034",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/clothes-hanger@1",
+      "original": "https://grab3d.com/dl/clothes-hanger/clothes-hanger.glb",
+      "inputHash": "b955f51ffaf7b1d139429083beb33fa482b56b5f7f3870eaebc83955b04879bf",
+      "sha256": "f5503990853c35b589fc04d25bafb6024a1ca35ae1629fe994e294b5502dee2c",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/clothesline@1",
+      "original": "https://grab3d.com/dl/clothesline/clothesline.glb",
+      "inputHash": "06c79dadd109d6b36ad0229a54b642cff69b583b2f93aec39e6d82f7c50f9c4c",
+      "sha256": "1670b5cb02699b08b66d7c5ba549b426742f0710d2ee4cd0ddca32149ceb4fd9",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/cuckoo-clock@1",
+      "original": "https://grab3d.com/dl/cuckoo-clock/cuckoo-clock.glb",
+      "inputHash": "9acc2f0a8e803f2dfa36826f1d5d402745010d84add2cf7144179b38e3df45a6",
+      "sha256": "05f85a4c3959ad7caaf81a2d97a6bd8ca7ec5688192534963db1cc78343ab9ee",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/dinner-plate@1",
+      "original": "https://grab3d.com/dl/dinner-plate/dinner-plate.glb",
+      "inputHash": "63b4fd1f0702237a48434fa0d82c0340dd5e7221938b928941be368fa4d06bb9",
+      "sha256": "cef499a1172934013d9dc81ecf74533b704ab6d991f1aa30a8808d95a84df367",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/donut@1",
+      "original": "https://grab3d.com/dl/donut/donut.glb",
+      "inputHash": "6e388ca6803fbf63b20f349892f8cfab248db1c2cd5e6ac0b51a4085923f6ffb",
+      "sha256": "29a1758b07de7554ba14df106c07a582bd63d043a5cf8c8c23782ea40ac3e9a9",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/bed@1",
+      "original": "https://grab3d.com/dl/bed/bed.glb",
+      "inputHash": "44d8370ab1c343c264747d0abfffa2f8e8f2d03fbc4cd92607d8cc5f25aabc37",
+      "sha256": "696ecabaab589fa82685038a76a983c274123489cddfed677728f3322a467cfa",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/window@1",
+      "original": "https://grab3d.com/dl/window/window.glb",
+      "inputHash": "2afe238ac3dee039bed6d9450e31f5d9982a5da9b6b807d98b70cc8a4c230ca4",
+      "sha256": "0d23661a476fbbd382e8fc9a5b27edc28cbfddbfc0f688ec151f2da7a59dbf56",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/vase@1",
+      "original": "https://grab3d.com/dl/vase/vase.glb",
+      "inputHash": "e18a24ed29d93ab61eb5f07682112c6987c806da2b41c89567a65ae4d402c06d",
+      "sha256": "1a9139765250db09746747ea4209666161af2d6c40122348aed1a3a358d15d26",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/door@1",
+      "original": "https://grab3d.com/dl/door/door.glb",
+      "inputHash": "265119212ae2aeec13cdcfa944ab7788d2d1d35660200e954eefeb6d09b41b41",
+      "sha256": "c5d24a62801c6e06da085d71b0c1539d7b539f84485c99de2b6f2a75d2fe35c8",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/kitchen-table-set@1",
+      "original": "https://grab3d.com/dl/kitchen-table-set/kitchen-table-set.glb",
+      "inputHash": "a3d86f8384ce237191903af0bff5ad0eb44ddb5ac37eeb34de2c826fa9711edd",
+      "sha256": "2738ee9694631b51f97c8602f09432de7656199c311b5875eae1a3408df19235",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/laptop@1",
+      "original": "https://grab3d.com/dl/laptop/laptop.glb",
+      "inputHash": "3aa30572f0191d40f6327961230a0d9ff234338c5f588a5d393a7ced0cba693e",
+      "sha256": "fea5621ddce4918bb70349b41e0acca67390a2f094a7d8a8b687c76ad8d1c257",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/lava-lamp@1",
+      "original": "https://grab3d.com/dl/lava-lamp/lava-lamp.glb",
+      "inputHash": "9e64bbea7ee7ae3173210a139994845c94392a2e77719a7b74d0d0d420652e54",
+      "sha256": "68366d2cb1f5a56df6ef6dce191343a95b71f6c5d136f84cb9d815439b06dbf2",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/keyboard@1",
+      "original": "https://grab3d.com/dl/keyboard/keyboard.glb",
+      "inputHash": "e10b80d557b4c0cd986ccb584b3428161631acdffe10905077ddd804a0d26fae",
+      "sha256": "be6b453083a6608a4737bc0ee2e79c5bc82e3ccb7b7f97c87b132ffb92ed2486",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/microphone@1",
+      "original": "https://grab3d.com/dl/microphone/microphone.glb",
+      "inputHash": "52c9c53f5316f504ace5778e3c65c3dcbfafb6f058ee723b22e87ed45c3c91f5",
+      "sha256": "717575847d079abc5965bbf40e97028aa7e9e2ce64e66b69a5322d509622858c",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/office-chair@1",
+      "original": "https://grab3d.com/dl/office-chair/office-chair.glb",
+      "inputHash": "12d7880338641c401d86853475c9dded9490e82c667cb3cc2e3e2eb3dbb37910",
+      "sha256": "c183f56bc9bd2609ecf90b5a30665bed2f69c524ed8a8e86eb7b1ca9c4744250",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/potted-cactus@1",
+      "original": "https://grab3d.com/dl/potted-cactus/potted-cactus.glb",
+      "inputHash": "72a15728bd7234b521958ce67129059e5f72d279ad62f839142fc36b929c1825",
+      "sha256": "a8834b16778e2567f4ee11afa6bce8d620581874b449c1c13744fb1c6ee94010",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/power-outlet@1",
+      "original": "https://grab3d.com/dl/power-outlet/power-outlet.glb",
+      "inputHash": "f2328a4fc30d92edad01dc282cc0dddb28365557fb0c0c04c6b0f6e1454c866a",
+      "sha256": "c9040cf8eea20d0c9e7953b16cf324ef3d4563debb7f907665e134d9318a7723",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/refrigerator@1",
+      "original": "https://grab3d.com/dl/refrigerator/refrigerator.glb",
+      "inputHash": "6532664937813a213eedb08cdf4c67e1bee359f2e193c131847ee2ae8516d8dc",
+      "sha256": "fa7aaeb5dfb484197ebb6c957a68ed6f8a1eb462a6ae4c7731855851436f45a0",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/oven@1",
+      "original": "https://grab3d.com/dl/oven/oven.glb",
+      "inputHash": "f43b8e7391d788bd904186a2389723f4653ae39dc63e76dd11b752001e82ea09",
+      "sha256": "aad9c7b382c3e3b583514ee232a1105f0024b4caa0180b611ff2276569c507bf",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/sofa@1",
+      "original": "https://grab3d.com/dl/sofa/sofa.glb",
+      "inputHash": "31568af118babd0e88c0a68bcd4e861276e91cbfaec5ac9809960ae0d37566ea",
+      "sha256": "67b3f92fd3f0cf12bd00d90a39bb9cfff0c6efeba6c476e773b22604a59c4dfc",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/table-lamp@1",
+      "original": "https://grab3d.com/dl/table-lamp/table-lamp.glb",
+      "inputHash": "b3a1caad95f708f7d8469586ab74c6949ae48726318c9984a48333f65520f89b",
+      "sha256": "200050c77f3103eb5aa204010eec81fe4c94d504c3ba5c5c3f540189f5bb8e5f",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/television@1",
+      "original": "https://grab3d.com/dl/television/television.glb",
+      "inputHash": "66f38c5a8d19d56e6eb27ca16772389f7aaf650b0faf54b32e1135f6bd5f20d9",
+      "sha256": "3221ec2155b6f8b3ae5d4dbd5654ebe29a3b114aacfdd593351a1c0ace6d9ef7",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/toilet@1",
+      "original": "https://grab3d.com/dl/toilet/toilet.glb",
+      "inputHash": "e4329b70102cb60b82421e4bc7b6a8f5c038f71d6a966f333196b430ce66c56e",
+      "sha256": "11a199330e42d8eff100846c29e69d805ddb1a4f32129d16194a7db300c2a100",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/upright-piano@1",
+      "original": "https://grab3d.com/dl/upright-piano/upright-piano.glb",
+      "inputHash": "9c80f978eddac59f1980a257d9d29c2639657678ab3a0f45fc988bb707073d2a",
+      "sha256": "341370dd21d23e0bb47eab6f1b50fce8178cea58f495c784d8bc3624f3fca0c1",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/blinds@1",
+      "original": "https://grab3d.com/dl/blinds/blinds.glb",
+      "inputHash": "298fbb2f7308bcb5adbbafe17460801eec6c538b7a0cf001b7fd107a2beeccd9",
+      "sha256": "8a625e7a8988b6ef8f07acce2a2f28a3264ff131b4002b09976c84763743d4ee",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/thermostat@1",
+      "original": "https://grab3d.com/dl/thermostat/thermostat.glb",
+      "inputHash": "6923b0e4a70381167ebd472a6512d14943a795b8876f5654da83c22c204acacd",
+      "sha256": "c9e2f0683e226993b5d353e01aae0b3de9abb0a2a70e872be7fe394240cabba8",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-home/wardrobe@1",
+      "original": "https://grab3d.com/dl/wardrobe/wardrobe.glb",
+      "inputHash": "df52a981fb3ee3a936c0fad8517a33a780afcffbe46e3f199c4f5317aa07c8ae",
+      "sha256": "c52ffceb4b04d17e75caf3aec33b4346aa7b3ab75163d6f22fb94f63c8210465",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/abacus@1",
+      "original": "https://grab3d.com/dl/abacus/abacus.glb",
+      "inputHash": "1b80a425165a9edaeba91562db2d3332c8d3b7487dfdc5cbc0a31f24e1390a1e",
+      "sha256": "e3339eab46fdcb8f5e4e9c937cc6840cf5fea4d42c9c04d9d3b653179266a83b",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/mobile-hanging@1",
+      "original": "https://grab3d.com/dl/mobile-hanging/mobile-hanging.glb",
+      "inputHash": "d5494c88fb2b9445da6fd943e2d846fc0cc09c08380349a38a70afcab12d72ae",
+      "sha256": "2c4dc8d1a7e793768df77f773261ef3255304e6fca31027c4078a52751804eff",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/play-mat@1",
+      "original": "https://grab3d.com/dl/play-mat/play-mat.glb",
+      "inputHash": "be514bb4da48202bec0e3755e7f6b4b3bf33720689dd13ec8f2238de3aefac32",
+      "sha256": "501e23b1933a40a5404f531d4971ac381aa6edfe3c511bc05ebddc4ac40015a0",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/baby-bib@1",
+      "original": "https://grab3d.com/dl/baby-bib/baby-bib.glb",
+      "inputHash": "886e217eee51d33a42b92585e780b1dea8d0da71b288d4b91850bd11ad9b28f0",
+      "sha256": "79d8867789f20d1bca574544dcb45c4af22cd445f00d1281fa5d0c9bfb63ef75",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/baby-bottle@1",
+      "original": "https://grab3d.com/dl/baby-bottle/baby-bottle.glb",
+      "inputHash": "0925d99c44bb42b32fc199490f24a7bd9d14976945c083df638cb0055a4cdc39",
+      "sha256": "8ab8e25ddf21ecf9a9a0b6f2b1086f747e73358f0947e2a38b992c7cc547c982",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/baby-crib@1",
+      "original": "https://grab3d.com/dl/baby-crib/baby-crib.glb",
+      "inputHash": "28c1f776f9e0e6f1122bee2781bd48d53758aca12c87a08143e19110b7dd9935",
+      "sha256": "4a105967b87cab4ea7d21f2b98b180bcb06505e5a168ca8410abf90e75b9db4b",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/baby-mobile@1",
+      "original": "https://grab3d.com/dl/baby-mobile/baby-mobile.glb",
+      "inputHash": "5da9ef31e50ec691eba6f90721a9e6a4b03b39ce4e2a92da5e0a238f50c84fcb",
+      "sha256": "3d1e6dfc95e0c789d211c13e0d7f956c60d4ec3e3563b7355ede5dd8c33f73ed",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/baby-rattle@1",
+      "original": "https://grab3d.com/dl/baby-rattle/baby-rattle.glb",
+      "inputHash": "db354de78c46ad5aef85e3566508e7452f8859a8b9cda9ab11c486582433d43e",
+      "sha256": "6aa08f78ff922a28904501b4e92de1d374937812974cb0960c7715cc6f52121a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/building-bricks@1",
+      "original": "https://grab3d.com/dl/building-bricks/building-bricks.glb",
+      "inputHash": "95bd8f97d0cf9d1f70f33f228ca2df79f6583033bc2114e443ff373998e4bd79",
+      "sha256": "e1d2aeb0c5c1c281c712d4fa26f6b80074c9161a17c3facb6b84021387ae4827",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/crayon-set@1",
+      "original": "https://grab3d.com/dl/crayon-set/crayon-set.glb",
+      "inputHash": "99c149f4731048ba5a8ee5de33741504dab2f9d188f55cf7c9ed14409662caa4",
+      "sha256": "4cecd639a4f2e7260164cf45a3a6fb3057a21c1ccf7d993845eb42728856376a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/diaper@1",
+      "original": "https://grab3d.com/dl/diaper/diaper.glb",
+      "inputHash": "bc0d7f3f2bf055067ca0da03dadd9aad98c0d0bb81eb9a7704b6afb93d83121f",
+      "sha256": "93be6ca42faf54649df1db08870efd880c1dde4b43c0618945f99093034bb0a7",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/doll-house@1",
+      "original": "https://grab3d.com/dl/doll-house/doll-house.glb",
+      "inputHash": "041813e551f9c5e03c093be18231897c4fdcb4014206e812797933f5391785b1",
+      "sha256": "f3110114168f5d57acd8a256571cd157f0915612a56596820f44880c35c52c6c",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/fidget-spinner@1",
+      "original": "https://grab3d.com/dl/fidget-spinner/fidget-spinner.glb",
+      "inputHash": "ebdfbf6feedfa548337d3999a05d5974e29e6e8a097e5f9c81abdad52db00217",
+      "sha256": "bbdbc55f6d2c26610a0ad1582d77121ce673bdb662b17c37961a5bdc6ca439a5",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/jack-in-the-box@1",
+      "original": "https://grab3d.com/dl/jack-in-the-box/jack-in-the-box.glb",
+      "inputHash": "a674f9fe7d28f91d668c7de9ba44401545d3cb797541b754de6002a31c85f191",
+      "sha256": "b0065b5ed22ae5571b6f2696c56396594089eebbf0d273211db90dc540bf399e",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/kids-bookshelf@1",
+      "original": "https://grab3d.com/dl/kids-bookshelf/kids-bookshelf.glb",
+      "inputHash": "222e22ba509108d5edbb938fb098c76a5f33494d9bedb328294e50ffcd513fc8",
+      "sha256": "a32a55cc18f8a1d192d9adff2a4af104fe6fc9dd0ee83e3ab4af50a0543b1f12",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/kids-desk-and-chair@1",
+      "original": "https://grab3d.com/dl/kids-desk-and-chair/kids-desk-and-chair.glb",
+      "inputHash": "e09d8830e94fd71c4ce630b4490cb69e2c8aa3928d1bc1fe5d85bc5d38d5bff1",
+      "sha256": "2c52e7a2f0b44d5fbc28276827cba9b5281f2fe74a4338d22cd8ea98b25c7dc2",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/kite@1",
+      "original": "https://grab3d.com/dl/kite/kite.glb",
+      "inputHash": "50473d1c047a6555fb77e5d82dfdf7c28af783f1d734fa416fdfae928a5ffb54",
+      "sha256": "e8cb4b7d484dfd3fa71e98f677f92f0d776f75c4455a82766b4420f3b780455d",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/marble-run@1",
+      "original": "https://grab3d.com/dl/marble-run/marble-run.glb",
+      "inputHash": "974eb44ed8d8cefdb7273f972abf457fef8013c9976211a88af1883718f9b7be",
+      "sha256": "a3f34b7b0ced1f30b382854410bbedc90c659323df97f9be303b6e344d859548",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/music-box@1",
+      "original": "https://grab3d.com/dl/music-box/music-box.glb",
+      "inputHash": "437d667bdf7715a10bad37f774089ee9ba5d8dd19ea1694847a346586c29fe49",
+      "sha256": "f05ed575d938cdd3b24f4a82720724f0c9c8d34ee1c2c73fcbc37010c827756c",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/origami-set@1",
+      "original": "https://grab3d.com/dl/origami-set/origami-set.glb",
+      "inputHash": "1e91cc96dcb5f19d69c477d3a3d2ab2f560f1d69dc23a1d05b4afddf94b677b8",
+      "sha256": "2104a44c2b71bc363c438d296a4266a8d69ef266cba99e5434494ccf03e74d15",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/pacifier@1",
+      "original": "https://grab3d.com/dl/pacifier/pacifier.glb",
+      "inputHash": "0ec06f8f4188045a76bf9857fe78e72a1ae2abc5fe6095860c985b41ca2c55b3",
+      "sha256": "91dbe919aab323bcfda690890abd2c065d6f069f84b26e09668a3a6c1cb8b5f3",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/piggy-bank@1",
+      "original": "https://grab3d.com/dl/piggy-bank/piggy-bank.glb",
+      "inputHash": "6af273503e9ef3adbbc6a324cda8f35819aafca4c815df8bb1498613ea240616",
+      "sha256": "413294c8756d67dd5e113d7f100e61f979417b862f3be259da20e39c98f8ae9d",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/play-tent@1",
+      "original": "https://grab3d.com/dl/play-tent/play-tent.glb",
+      "inputHash": "e78cfb861c0e1f90b0a1caa29430f7ce9b4a76bf1aa54914746787014c866e1e",
+      "sha256": "b147215432709677e5c492a2b6a4bf9cefb083f2ec19770422c3a96416223624",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/puzzle-pieces@1",
+      "original": "https://grab3d.com/dl/puzzle-pieces/puzzle-pieces.glb",
+      "inputHash": "f8342511de4f445719db8c91755cefec5b441a8bc1ce0f1003b689b5a62c5091",
+      "sha256": "c6295f94a25cd9b90f641e464b8342df667ebae38a8f7f34994709086da9b60e",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/rocking-horse@1",
+      "original": "https://grab3d.com/dl/rocking-horse/rocking-horse.glb",
+      "inputHash": "94efa494a400b7183888f96aec9577bd798d230f313f5609dc2bf7900cde4d4e",
+      "sha256": "4fc4a6a4ef1871054f8df80460e19f519cfab2e9f12ef2423c50ca1031588c55",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/rubber-duck@1",
+      "original": "https://grab3d.com/dl/rubber-duck/rubber-duck.glb",
+      "inputHash": "d85d78f5147bd75a88387bc945bed200d417ca32f481e13b158b8db8337b5ca9",
+      "sha256": "c4586e8426da86724e4596d944c33350139ab252e24ff7fc629b11ef0e1b4738",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/shape-sorter@1",
+      "original": "https://grab3d.com/dl/shape-sorter/shape-sorter.glb",
+      "inputHash": "5f842d4b5f2e84d72fed9d12d2db4ac6a4a615de3d8ad016c010abfb8ca8d279",
+      "sha256": "27c4de96947ff54dc6c7033736d8e1b5d1aa9c440f58afad470b1e66513e2484",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/spinning-top@1",
+      "original": "https://grab3d.com/dl/spinning-top/spinning-top.glb",
+      "inputHash": "87085a236d353542569799e253e84dc4528e3c94f1a4fc5ec8c1152421627a84",
+      "sha256": "6462f6bfeb0b6739b49a198ddb9611853c1a4f2cdbb69523340f7d5ea30335ee",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/stacking-rings@1",
+      "original": "https://grab3d.com/dl/stacking-rings/stacking-rings.glb",
+      "inputHash": "ae8b47bbd9d4625c27dbca884f2af312d054c7f33156f0229e9749d15c68f277",
+      "sha256": "f26a67dcc3460a42b0824efaa126027ae3a267c3565dc4a54e5c262f5a6de25a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/teddy-bear@1",
+      "original": "https://grab3d.com/dl/teddy-bear/teddy-bear.glb",
+      "inputHash": "bb495f125432ea1a83728f5393fa51ea6c108f8e921a941e3a935b741c3b4b24",
+      "sha256": "785b954d40d051d047538c07ce5d7383901077b26dee16fe9afa836e2aa91e51",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/toy-blocks@1",
+      "original": "https://grab3d.com/dl/toy-blocks/toy-blocks.glb",
+      "inputHash": "356965fa90a4bd356164a27fb9bbd57cf9aab0a9cc776504959c8c6656083a59",
+      "sha256": "7a8f9dbf8213d84b4ef3cd7f72f89ab0aeb6feafc3a3278646df0b61192289db",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/toy-box@1",
+      "original": "https://grab3d.com/dl/toy-box/toy-box.glb",
+      "inputHash": "b7166f7033d274b77b6b48d7687090ef495b81eac4ec38469dfb942b76058559",
+      "sha256": "9665615124c3026dac6ae2c61c47f88f78991e4abede6656713e511b385ad9db",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/toy-car@1",
+      "original": "https://grab3d.com/dl/toy-car/toy-car.glb",
+      "inputHash": "00dc3b640106e142cdc3ac1b34fa10abe46faafb9c81f3c50bba5a7ea9093405",
+      "sha256": "88f1a518555ed0eae342225b8fd6585ece3ff69f596f825a6f97bdab799643ca",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/toy-drum@1",
+      "original": "https://grab3d.com/dl/toy-drum/toy-drum.glb",
+      "inputHash": "e74603f322d99f426d705df3ef918b3b60e8cd78c2a8d107d2267106029e6a72",
+      "sha256": "a20de8c2b5d8c27fb55201516207a25072de23c063430613c592942ca7c5f46a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/toy-robot@1",
+      "original": "https://grab3d.com/dl/toy-robot/toy-robot.glb",
+      "inputHash": "735f2e1f9ab6a4fa6b526227c54825cdcf290f9c8e28578c2b367d92592d198e",
+      "sha256": "77ea01d7357227a75b984d8bd8f5d216e2041b3098401be72f8739dba7ce6c64",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/toy-rocket@1",
+      "original": "https://grab3d.com/dl/toy-rocket/toy-rocket.glb",
+      "inputHash": "2ecdea178d69de4cc005d1fedcf4fc2f815adbb1f073aa29f274d201b2bde06e",
+      "sha256": "1393f1867d9530ea653dae5b057ba95f2c160ce2ccc22a3e94338232e102cb59",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/wooden-train@1",
+      "original": "https://grab3d.com/dl/wooden-train/wooden-train.glb",
+      "inputHash": "d4f7f11323f2087d2c182437b9b5e1df40ec3f1e51e36bd93666e735d2987b51",
+      "sha256": "625037cd244580f1c6b8b1112fd9801c9cbc0a2688fc4f730359a23ed12fe03f",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/xylophone@1",
+      "original": "https://grab3d.com/dl/xylophone/xylophone.glb",
+      "inputHash": "f5d72efd95928c3022235bb1aadcb47ecd2b96ede2f73afd0c0bbd2d996c3476",
+      "sha256": "fa032680671d766d5c24eb6b00b1e81b0d3dd6fd60f6dd6bcfc80f7c6d0be9c7",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kids-room-toys/yo-yo@1",
+      "original": "https://grab3d.com/dl/yo-yo/yo-yo.glb",
+      "inputHash": "336e4b7bdff56d103d89b4daf938f043f4ccc69663a4256e9084e1047a53ab7f",
+      "sha256": "d81cb2f79dcdb6f61941f68f26cc16ba6cfd75fe18dccffd7a1cc8bd9774c0eb",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/toothbrush-holder@1",
+      "original": "https://grab3d.com/dl/toothbrush-holder/toothbrush-holder.glb",
+      "inputHash": "71ca1ecdfed62f93e9a5c7b747e795a882337b94dc262666a6d84fd73ebe6ee9",
+      "sha256": "2c37a5e18d2501c71836a100c622255953c567855a3e78729ec6bd730ee92016",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/bath-mat@1",
+      "original": "https://grab3d.com/dl/bath-mat/bath-mat.glb",
+      "inputHash": "3e3ee391deea19e97a1d39fe0dcf8eef59524ea8c7738f7dcab9b946dc9aad7a",
+      "sha256": "4cab7eb8ce4802f67ae41c88df8bc29925c453c1269b8cd97cc87850cedfcee4",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/bath-towel@1",
+      "original": "https://grab3d.com/dl/bath-towel/bath-towel.glb",
+      "inputHash": "6473f45d262cc58ba35e27b08642a1c21e37a2064af01ffce2cd003b9960732e",
+      "sha256": "674d3a745e53cd404053f4991258f6cd37a1317578cd302601b1b49df74e7133",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/faucet@1",
+      "original": "https://grab3d.com/dl/faucet/faucet.glb",
+      "inputHash": "f0fa5f46824f7a355ff75869e20a22a238a6b0d73913fdfcd989a13f459b9103",
+      "sha256": "1e71fe84e5b7ecdec0970caf6dc1043acc74127a8b7dece4676e717e5e935ca5",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/bathroom-scale@1",
+      "original": "https://grab3d.com/dl/bathroom-scale/bathroom-scale.glb",
+      "inputHash": "1b399dbb49f665d905541567d7099a7b371cfe7fb2be861ef4ae0673cc975d2f",
+      "sha256": "c7d812749fba6c1161905afd59d8ddabae97b2afb36b24553ff0729de733275e",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/comb@1",
+      "original": "https://grab3d.com/dl/comb/comb.glb",
+      "inputHash": "0257ebbd363c66d7dd39e70024c8f0f1ba6d5fabd90a9286ef1e0b17f427b47f",
+      "sha256": "23e59137a9b6b1034ddd28882e17aa6bdbaaf09fa9bd69f08cd3b3f0042dcdc3",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/cosmetic-jar@1",
+      "original": "https://grab3d.com/dl/cosmetic-jar/cosmetic-jar.glb",
+      "inputHash": "7dea44cbc9f2d4ab0dbfa6bfd455f5398ac99448d9e0a4e787fc427b05e613a8",
+      "sha256": "039587560b64e7fabb0d869d59c8326aa6c842a5d1a19b97ad443a84054a98f3",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/hair-dryer@1",
+      "original": "https://grab3d.com/dl/hair-dryer/hair-dryer.glb",
+      "inputHash": "f3d5b235d4491efe1616c136272b0a98e48fdfda5207d2d7d2a5ea3287618034",
+      "sha256": "c460aedbbdfb1dc6568329249761b2b9546fe7e4eaf62fe6a146b16a9eb6a5e2",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/hairbrush@1",
+      "original": "https://grab3d.com/dl/hairbrush/hairbrush.glb",
+      "inputHash": "9c20351a3e8336eb00851bdefb320f5fbee4e161a14e536ab90e3ace3569a459",
+      "sha256": "4401658a5c090aa87b02674981dc1c8020a91d431bab8040b5a48783c9679d6c",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/hand-dryer@1",
+      "original": "https://grab3d.com/dl/hand-dryer/hand-dryer.glb",
+      "inputHash": "75f6e61b7034ec45ecad1b3436d2595330f612373f5590d2175d441646780f25",
+      "sha256": "fcd83c03f063e8aa3775bf58b81ed1faf4dfe11bfc3c7f103a19886b9f7d7a19",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/lipstick@1",
+      "original": "https://grab3d.com/dl/lipstick/lipstick.glb",
+      "inputHash": "6f66ff191bb6488cc5de5618f61e655ea2627f584b174509731e44b5d1a0a9c0",
+      "sha256": "74143bdc031747fec7b2958fd9a23aa60891dc94ddb14f3ede3400c4a8531b54",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/makeup-brush@1",
+      "original": "https://grab3d.com/dl/makeup-brush/makeup-brush.glb",
+      "inputHash": "5fc02ccb6645d69749314ac4c240e69ded7db9e80f2ec53c6f5bb66125814662",
+      "sha256": "76b9d692cc5b53f1c1c0fc6b76d828111451178e1aaf093c73e77ee35af85ac6",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/nail-polish@1",
+      "original": "https://grab3d.com/dl/nail-polish/nail-polish.glb",
+      "inputHash": "1857dc014b7ecf2d2c44334d1c0ee83bcde803330d656e44b849bf1e5ba005b9",
+      "sha256": "67b23561b1d7769b5ac09e16d993617f7d9e66a46813f129ec532dc91f98d2de",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/perfume-bottle@1",
+      "original": "https://grab3d.com/dl/perfume-bottle/perfume-bottle.glb",
+      "inputHash": "f018fd6d2d39225ffe9381de617f3630cbea493edf273332bb4e61ba237bf686",
+      "sha256": "8627c6232167311ef1d0b4f17e363cf41fdb97d4556d3543b794333a60c57056",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/plunger@1",
+      "original": "https://grab3d.com/dl/plunger/plunger.glb",
+      "inputHash": "deb527957142cf08b5aa1454c294f32f9a86d8032b222e7a941c2480b8976ce9",
+      "sha256": "dd68dce7b02c109cfa0a9db863766d9a3463410c74cf003e29a29294a8f85a6e",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/pump-bottle@1",
+      "original": "https://grab3d.com/dl/pump-bottle/pump-bottle.glb",
+      "inputHash": "ff27852a0c486b3d9c165217d2119d2c6f9c002124bbb30d5cc8ba1ae78f336d",
+      "sha256": "5497eb6f4bf6cb670b65eef5d2de3186ef70894e2236f93c8369c25a7547282c",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/razor@1",
+      "original": "https://grab3d.com/dl/razor/razor.glb",
+      "inputHash": "eabf2485124869ceed8c1e7d48e332b0b8c0fcdaec07be592b1470708574ac74",
+      "sha256": "322240731cef1c780d8e2fc2d9381f0ec612b4b1ae09d1e8895a2f1aca49a3b3",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/shampoo-bottle@1",
+      "original": "https://grab3d.com/dl/shampoo-bottle/shampoo-bottle.glb",
+      "inputHash": "a27266630d817885eaff881775b09347a8c8aca460616bae2923b68e3e748f00",
+      "sha256": "88d2986c9f972531bc8352bee5e67b70821ef486b125a9af6509bf2ac5fd7f4a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/shower-curtain@1",
+      "original": "https://grab3d.com/dl/shower-curtain/shower-curtain.glb",
+      "inputHash": "1824bc3363aa024afcaa6a96889b1abe5593fb0cb05610c3c5c0943b831b9b9a",
+      "sha256": "b2f04544fcc32c895a4728d76dc144da6bf0fe81ea9169bf0e46b090098c0ef1",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/shower-head@1",
+      "original": "https://grab3d.com/dl/shower-head/shower-head.glb",
+      "inputHash": "741d221ce5e26d0a39ba88c2279820ff6f745c87c48185abc7a02335296a89bb",
+      "sha256": "c2fb3a149b98a3e4f210ccda098cb62a9b51d906c7531979e2e057c702dd3dcb",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/soap-bar@1",
+      "original": "https://grab3d.com/dl/soap-bar/soap-bar.glb",
+      "inputHash": "2baac6b463e033d1f28e52e61613e967e162db2ab404e051d34386b4fce956d4",
+      "sha256": "f6a1837cff85145cb9d812cc385cb342530b92553f66c464c0b66ec7a9f9b06b",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/soap-dispenser@1",
+      "original": "https://grab3d.com/dl/soap-dispenser/soap-dispenser.glb",
+      "inputHash": "04e3d6ea984898aa8eed8a93de9e36a00a9eebdef50bc216dcd585f21a18dc35",
+      "sha256": "73f876ac5bb3cbcf31e867c7ad92a4fd4f174d5de7aef5981da4500028278907",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/tissue-box@1",
+      "original": "https://grab3d.com/dl/tissue-box/tissue-box.glb",
+      "inputHash": "85324fa7b6d7add90c0d6394b666942117915637e93b9a59274e34961b26bedc",
+      "sha256": "0b250114b17cab96f0e1873a66109218d673b9eac1e099063544fee2e883f4d9",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/toothbrush@1",
+      "original": "https://grab3d.com/dl/toothbrush/toothbrush.glb",
+      "inputHash": "b3458b9f80c8d762a5c6476ad7a4596cbd9be90ab58a52a30180fcffe27fc7e7",
+      "sha256": "a3d5c97c64f70cad230e6b8aeda1ed893882fd93388938fa9fc3b0f01b7992cc",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/toothpaste@1",
+      "original": "https://grab3d.com/dl/toothpaste/toothpaste.glb",
+      "inputHash": "2b9ee9f93dddbbbbcf94005630938c50611debad2e7aea83f735ea30133806dd",
+      "sha256": "2f83e4254e2ac982fed312d0ffdda79ff6001519766ddfe4e2030054a9dc7c00",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/urinal@1",
+      "original": "https://grab3d.com/dl/urinal/urinal.glb",
+      "inputHash": "90f85c09c6137e6ec3ca023fdfae4dee9064e80aa4052bd4fdc4acb465dc28e0",
+      "sha256": "aa931ccafefb693ea1105a72a04ada014554b9f1ef9da61674f5a36e90491b49",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/bidet@1",
+      "original": "https://grab3d.com/dl/bidet/bidet.glb",
+      "inputHash": "efbd000e5154925b16a13c87bc78fa19e847559883b0d6d5070d325bb16bbcdd",
+      "sha256": "bd15d3b9c07a093c401f439b93e2d4890c0842206c815eb4aae0de4c90341e92",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-bathroom/sauna@1",
+      "original": "https://grab3d.com/dl/sauna/sauna.glb",
+      "inputHash": "677ed83ae2d7d3c40101425ac1ef0e699389907331a26c134272d5503f251987",
+      "sha256": "84c727f5a70c86b353085ab92bbd8a58fb8125f7a4d9cae3ca6f20e5f5877186",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/bread-loaf@1",
+      "original": "https://grab3d.com/dl/bread-loaf/bread-loaf.glb",
+      "inputHash": "1ec8c58a95176126afc4db58c130302e9c8fc1839c72b5ca6021ea184b1c6ce4",
+      "sha256": "8d47ef719bd06184cfa37db4ac4eb778020984a29a242ef25c2cc2cacc745fd7",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/baguette@1",
+      "original": "https://grab3d.com/dl/baguette/baguette.glb",
+      "inputHash": "cbbeb717f2f4ab009869f7dae0341de407f19ecb49c8cefd2bbda04ed67bd873",
+      "sha256": "70f25da29cfa653204c4787f7970b3e9f42e2f75f1f26cbaeff280ac62197691",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/dish-rack@1",
+      "original": "https://grab3d.com/dl/dish-rack/dish-rack.glb",
+      "inputHash": "c3af6cfac88166cdcef4f67d8bf174e54f135c9068d5ab69fb4234d2c24f3bff",
+      "sha256": "cd2f8422e0ccdd1ccb083adcabd859800dbb79cfaacf88ab76872c06abf5b1f4",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/dishwasher@1",
+      "original": "https://grab3d.com/dl/dishwasher/dishwasher.glb",
+      "inputHash": "3b89cd29cbf824592cd3dde3ecb223ff4046e14bb307c915744610605f1494b1",
+      "sha256": "49e30e18be479c98867a95938cdd39c00e84bed86110ee85e3138df0cf6b4394",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/mushroom-food@1",
+      "original": "https://grab3d.com/dl/mushroom-food/mushroom-food.glb",
+      "inputHash": "603cfeff27cad1376b2e1c015fbebd54f784bf113dc9a72f691373d575c3cbea",
+      "sha256": "03412ce1e0af7b28581e60269ba346eaaac6bcfc05de8bebb108552527d9a119",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/fish-plate@1",
+      "original": "https://grab3d.com/dl/fish-plate/fish-plate.glb",
+      "inputHash": "5ced08463524a0ab6b3c901efdff6e75e0188b718a1e4213980026eb73c2f30c",
+      "sha256": "ddeb938e21c8a4a1203979518fbfbe1ea417629de0d29c95e3203b446d808c11",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/juice-carton@1",
+      "original": "https://grab3d.com/dl/juice-carton/juice-carton.glb",
+      "inputHash": "e2ad42568cb82693568c45eb34bcd8310e2f643a1038fa504c9403626503c715",
+      "sha256": "c28359039a1eadcae3cf8e6ac7d2d8a68d0ccc6bdcf416330c56d8a0d107e426",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/kitchen-cabinet@1",
+      "original": "https://grab3d.com/dl/kitchen-cabinet/kitchen-cabinet.glb",
+      "inputHash": "c801670b584a55797c8a2b4565a527d7f11d29d174290ef4618c107cb8df40f4",
+      "sha256": "6f24a556c66397abd7a0f535ee1fd32e8cad57dea1ddc0d1fdd8f50c062aa32a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/kitchen-counter@1",
+      "original": "https://grab3d.com/dl/kitchen-counter/kitchen-counter.glb",
+      "inputHash": "ecf9b62cc8548657691d129182d07b494f4c73d974cd8a5e4106c6378bce87df",
+      "sha256": "2ec372913a4117f43531efcb108de5f9a3dfc8468f2dde5c213cfe813212ba25",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/knife-block@1",
+      "original": "https://grab3d.com/dl/knife-block/knife-block.glb",
+      "inputHash": "6f7314c18fbd7e404f6ef2b55c30eb96be79ae14b541805e543db1679760a480",
+      "sha256": "40e8a8f03ae45bc16b0bc8f59252f369eb5bb19ac6f5646ec4a3414be7aa6194",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/milk-bottle@1",
+      "original": "https://grab3d.com/dl/milk-bottle/milk-bottle.glb",
+      "inputHash": "baf82247daf740e5e843a1298ee525a49f49a00f8b1fdc5d8b440a948d8d6da9",
+      "sha256": "73e9ec0444ca08eef2ed00bad86e39051dc077fd6e71c00d509cae18c24d9623",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/pasta-plate@1",
+      "original": "https://grab3d.com/dl/pasta-plate/pasta-plate.glb",
+      "inputHash": "2b9b8dc27516043d468f4a78f4a0549d17b93d4126e9b1830b08e5c4e7b28aa6",
+      "sha256": "a0d2a4574dbe11b79c5eb9d99cc80124412205bd268316bd0af63b233c0e00bd",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/pitcher@1",
+      "original": "https://grab3d.com/dl/pitcher/pitcher.glb",
+      "inputHash": "369e04c10f8bdac955645acf39443843b0d39a426399fa39ae5286813d0e300c",
+      "sha256": "cf3aee66dcba0c8cd34fa1019df8e0de19b23fc36edb675726ac37bb3b3bd41b",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/pots-and-pans@1",
+      "original": "https://grab3d.com/dl/pots-and-pans/pots-and-pans.glb",
+      "inputHash": "744e02a8ed5b0b1002dca765133ef9004b9d15a973cafc563efe5ba79c4a92bf",
+      "sha256": "2124ce3d5ed947d2d2037b43c5a92c02ab4c3c1cf93b77b144e24577877b0d37",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/range-hood@1",
+      "original": "https://grab3d.com/dl/range-hood/range-hood.glb",
+      "inputHash": "c5dddf47c86cb210cb48662315f79e44b49effd9953860963600ec2797af5dbc",
+      "sha256": "17d00b77da1004de0edd68a5a5a2f6a0247b965858f9c46294298b1c4367abff",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/roast-chicken@1",
+      "original": "https://grab3d.com/dl/roast-chicken/roast-chicken.glb",
+      "inputHash": "bc7767a080efded4827c56c0e7d69c9f6e4bb3ff034a945a118827c48563d699",
+      "sha256": "049e022ac37ff09d2437921dd638b7bef6fac861ff53234871a7a42052d4d102",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/salad-bowl@1",
+      "original": "https://grab3d.com/dl/salad-bowl/salad-bowl.glb",
+      "inputHash": "0e00749bfd894cb586da245e6811cb45ea98865444925fe98ea64da0aa4508da",
+      "sha256": "1a056686ed3527c29be6da3fb6f3a8dc67f4544c430f9799b0863cbfa259614f",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/soup-bowl@1",
+      "original": "https://grab3d.com/dl/soup-bowl/soup-bowl.glb",
+      "inputHash": "2426ff952e639572ce2f16b29284db3462323aa10b8eec7a9a403e1ac3f9e067",
+      "sha256": "178531a6483995d1d212ef106969c8a984e34ac53dd81185dfbbb3d05c8aa719",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/steak-plate@1",
+      "original": "https://grab3d.com/dl/steak-plate/steak-plate.glb",
+      "inputHash": "b2ee92524e65bc73fb1c71ba93b1fb03a848b0cb677d4bf129578fc28924aedf",
+      "sha256": "5f7163e888b57fc88562a6540c297648d8ed0bfcaeaf3486171522ee8cbf7e25",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/table-setting@1",
+      "original": "https://grab3d.com/dl/table-setting/table-setting.glb",
+      "inputHash": "78a8bb9ec12182a32dbdc14c23ab706cce98d34c84a850371a2a8c41d37feea9",
+      "sha256": "dd1840c72e7be1e0955a5f9d7d0dca2611766a76ea395eae603ec28ecb3ee16d",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/tea-cup@1",
+      "original": "https://grab3d.com/dl/tea-cup/tea-cup.glb",
+      "inputHash": "109d6e3ae0cc153573a2f4e9cd26e71677fdf8b80b198934fb3f426230a5e6a2",
+      "sha256": "ffeead01712df4d57035ac025bd492b2ae07cc6df526c642fcef4971f545cf8d",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/cafe-table@1",
+      "original": "https://grab3d.com/dl/cafe-table/cafe-table.glb",
+      "inputHash": "6757d8d41433e9e34475da2299423c43341db2c7bc5858b7989cc95fd2938ebc",
+      "sha256": "089294a3e8850ca4febfbcec0e390b364a3b7d026c7881201c2278c27a8c5a82",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/cheese-wheel@1",
+      "original": "https://grab3d.com/dl/cheese-wheel/cheese-wheel.glb",
+      "inputHash": "b978ad8c49d9b953e35845cdac8beb695793fe8b08847c5af75721c10bd1a909",
+      "sha256": "b7af97f9b9666c967b9c4a20419260f00194f03f1d669be050deaa7e150e1320",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/sandwich@1",
+      "original": "https://grab3d.com/dl/sandwich/sandwich.glb",
+      "inputHash": "9c93bf82e3329986f98be21edeb7e9f428fe31d97a903ce88314796b8cec6f80",
+      "sha256": "fdaba754b2ffa6dd4855c860ce8fd2717babd5f67f43fab7222817e8681498a5",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/coffee-machine@1",
+      "original": "https://grab3d.com/dl/coffee-machine/coffee-machine.glb",
+      "inputHash": "f39ce6185d29fe8195623fec657e7f57ac609d714d1611336c59fe2debfc90d3",
+      "sha256": "93809dbe0a5e66b2b829d903bd93e6b60baaa5180f91ca553e8ae23e4a545579",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/cooking-pot@1",
+      "original": "https://grab3d.com/dl/cooking-pot/cooking-pot.glb",
+      "inputHash": "2496f8cd9a9f2d88a6527e55d9e09a3679b0566c4e39f04ecb196268dde2eb12",
+      "sha256": "b1521f067827a08e7af635ca6464da816f8a3c23c3e3443490484d87d779d716",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/croissant@1",
+      "original": "https://grab3d.com/dl/croissant/croissant.glb",
+      "inputHash": "50cfbc5790e306dee077ec273a05fe8663f881dd211a6e740c03e3877ba25c0b",
+      "sha256": "a1cdf63b24721951c1644e60f370df04e1052e3483efcee94ed922ecc2b47af8",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/cupcake@1",
+      "original": "https://grab3d.com/dl/cupcake/cupcake.glb",
+      "inputHash": "29c72e8bf5b7339f2a72a08ff8bfa532662a100097af823b3e7436680b6cfabf",
+      "sha256": "23f035a435a59e998a92a13b8c426dfb5cf3d6e80c507db9ba95da2cde16fc3c",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/cutlery-set@1",
+      "original": "https://grab3d.com/dl/cutlery-set/cutlery-set.glb",
+      "inputHash": "a65f3edc506ca139784960e83e116cde0deebf324db39277c28e9c2e21f4d40b",
+      "sha256": "82b066658011296fad0ee1b7de5ead0dcd46fcd60f10fe0d7e05836523bed075",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/cutting-board@1",
+      "original": "https://grab3d.com/dl/cutting-board/cutting-board.glb",
+      "inputHash": "536bc00f42a04f73c6007207289183904ec39f1ebf5498b0786b5c6c8f87b888",
+      "sha256": "eb9dbe35e23078298028bd3666931daa1aa0170bebcb01f92289ae6b7bce1e5c",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/fried-egg@1",
+      "original": "https://grab3d.com/dl/fried-egg/fried-egg.glb",
+      "inputHash": "9d5696a145e75b617d9ef0897748c0735fa50d2902277a92d5d5f46e8806360a",
+      "sha256": "197b50cb2ee87db44eab8eae4defab2ce5be221f609bc4e5e504e56e692667f2",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/frying-pan@1",
+      "original": "https://grab3d.com/dl/frying-pan/frying-pan.glb",
+      "inputHash": "0b640941b0c18c724078593844feda8bdb938de2cae9c039a3398f77760aa17f",
+      "sha256": "0804eabbd713dea01ce7fd99f7bcba02b3e4947a27e175915012a7656fe6a4a6",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/hot-dog@1",
+      "original": "https://grab3d.com/dl/hot-dog/hot-dog.glb",
+      "inputHash": "105d6889118fd75583ac85a60152d234b2fe743dc3b012b4dff156718cfc2e76",
+      "sha256": "37c36a9f8c445f88fa7161dcf1e66b2b4e49ea6fa275c1f055c25d136ea40186",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/ice-cream-cone@1",
+      "original": "https://grab3d.com/dl/ice-cream-cone/ice-cream-cone.glb",
+      "inputHash": "31b6e360ea0f8ed017d82f1a45ed719fe3e31e591cf761b00e15795809755fdb",
+      "sha256": "7ee26f823d4ad1ad8befcc25f737a788417b0e3c33b89521ef0795c09e532fe4",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/kitchen-blender@1",
+      "original": "https://grab3d.com/dl/kitchen-blender/kitchen-blender.glb",
+      "inputHash": "85b2ddcfce839d31dcae2d07c4e82c5c20c2a810af17366062eb52e94de17828",
+      "sha256": "1f5f2031c7ac1fe828c49e0df79a96794390b49a380b2279fcbc718ae30f320c",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/macaron-set@1",
+      "original": "https://grab3d.com/dl/macaron-set/macaron-set.glb",
+      "inputHash": "489770a4ef04e197b909c95c7ea2bfba94d5511117beb6258510e49a944675d8",
+      "sha256": "717ffb2372fde86c7e27f3ce829bc8215960ad41ca14382a76960531ac2d75d5",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/microwave@1",
+      "original": "https://grab3d.com/dl/microwave/microwave.glb",
+      "inputHash": "92b64fd4f2167ddc3435d1b15de869ef10b84f55fc4edb2b765569aceed02d51",
+      "sha256": "170e47cc442006d8307b18eca5736104e0ac46b97711051c0703613ced07cb2e",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/mixing-bowl@1",
+      "original": "https://grab3d.com/dl/mixing-bowl/mixing-bowl.glb",
+      "inputHash": "c15ebaa289c9d1fddff90830183f4b42e4e42cce7d844bcb7abb0311e5d347f2",
+      "sha256": "762445192480ec3eda5dd34ee59ff2e28e01bbabab2368f7a7704f97906fb579",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/pancake-stack@1",
+      "original": "https://grab3d.com/dl/pancake-stack/pancake-stack.glb",
+      "inputHash": "6b1d2c6625850e223300a2516ce7e81d16fc970dc5dc434dd041a5454579f2d6",
+      "sha256": "ca9c7533dee25d7b770270eee1060461fc78880f225b035dab6aec95a4e7e348",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/picnic-basket@1",
+      "original": "https://grab3d.com/dl/picnic-basket/picnic-basket.glb",
+      "inputHash": "c2caa2e52ef6f8edd90009ae39e1588e07c0602337761969ccd007e3a41c7b4e",
+      "sha256": "8af5769f92f363be99de9d8be368a9c59d314df1a7511f1a3f773061b8e9b8a7",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/pizza@1",
+      "original": "https://grab3d.com/dl/pizza/pizza.glb",
+      "inputHash": "99cf98a68f9c49df92dfd3411b4b3d77e5004808883eda6343f4509cb59ca5e0",
+      "sha256": "a1769d7c17cea7627d6a0898f7b23c3b7b168683d1bd2b55318c4d12a6534502",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/ramen-bowl@1",
+      "original": "https://grab3d.com/dl/ramen-bowl/ramen-bowl.glb",
+      "inputHash": "c6bee54f40c97b4717f9a9899ebba79f5feae7d347cfaf0e744ef50aa96b2242",
+      "sha256": "41757d71f343e9b4b764dc5f9317c73c98f3a243532a38cbf4f3619c517a883d",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/rolling-pin@1",
+      "original": "https://grab3d.com/dl/rolling-pin/rolling-pin.glb",
+      "inputHash": "6996ecc7dbd57d3d4ff42549189a2f78f9aa4d7c2f395cb1defec2eaf0f05092",
+      "sha256": "36f08697f25c2636552ee44a615ea4e0f2df704640d3b35e91e6bba9e553dc3b",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/salt-and-pepper-shakers@1",
+      "original": "https://grab3d.com/dl/salt-and-pepper-shakers/salt-and-pepper-shakers.glb",
+      "inputHash": "43180ad8be354776594af7fe2d746f9d9161d8f12ba3510dd11a559d2a6f13f0",
+      "sha256": "d0e028f8cf5641820c1486b746d5ea3e03122259e49aca9ed970978ab143774d",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/serving-tray@1",
+      "original": "https://grab3d.com/dl/serving-tray/serving-tray.glb",
+      "inputHash": "3e628d48e8cd37c0a6ade25df790056d05197437af1605d94f6133ac7c8a6114",
+      "sha256": "3da4bb287d842443e5491ee220ab7067b697a1af7203cdc46f1787795923a5e3",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/sushi-set@1",
+      "original": "https://grab3d.com/dl/sushi-set/sushi-set.glb",
+      "inputHash": "f16d41978aa653247949813744a81e21b40fb255b10665d5d7aedefc39312119",
+      "sha256": "963dcdd38e1e3767f19baebce60f4a4ac676fa47f6277f51c4376bd85f1c4aad",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/taco@1",
+      "original": "https://grab3d.com/dl/taco/taco.glb",
+      "inputHash": "be40673c76bd8f27046989c5e8dad79f50099664c889934e515dec88199e2475",
+      "sha256": "c80f8d57f5f365fe7184a34de1ac0ebaf9228d94358669ad13d3894c9ec1d808",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/tea-kettle@1",
+      "original": "https://grab3d.com/dl/tea-kettle/tea-kettle.glb",
+      "inputHash": "85444e0b31647cb161fba54f9b6d84ac0134c803fe35e069fa1fa126b251d8b9",
+      "sha256": "6a8432fdcc3a03669b1317bafcd7c9d9b28934f888a4b370c42c275a07a9497d",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/teapot@1",
+      "original": "https://grab3d.com/dl/teapot/teapot.glb",
+      "inputHash": "1e7a852fbebe9324363169704ed3b75e490ec48d6f3de8aeefb86aa4af4631c6",
+      "sha256": "d914802601457edfa8c7d502ccb9a76807fc866589823e1cb6269006b49371ab",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/toaster@1",
+      "original": "https://grab3d.com/dl/toaster/toaster.glb",
+      "inputHash": "c403e1390d056ed7413ab92606d1c1eef8c3008a8ac6c1752fa434ef773003a2",
+      "sha256": "2509d522b0f459722816fee752c4ac1e4259638dae6fa13a4aa23b93e6abcd8a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-kitchen-food/watermelon-slice@1",
+      "original": "https://grab3d.com/dl/watermelon-slice/watermelon-slice.glb",
+      "inputHash": "f1fd79d9415628000abfa3ecd4bed8f34e9abb64fb63a74078b5688dbf588644",
+      "sha256": "23baf5491b4c7bdf56c659d0addd90a6bf434175bd6d7637d61c41919e5da28a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/baguette-basket@1",
+      "original": "https://grab3d.com/dl/baguette-basket/baguette-basket.glb",
+      "inputHash": "9fbf52729a61cd4dd8f1f61b5d4d196d6f9f5640816b5f14d418368f84656770",
+      "sha256": "a30cfaafe39b35e78f1fb1a30b729a4ff2ae767dd204604322d854f2020291c8",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/bread-shelf-bakery@1",
+      "original": "https://grab3d.com/dl/bread-shelf-bakery/bread-shelf-bakery.glb",
+      "inputHash": "77b738b44469ff0dbe514e431e730c973918a79ccd1d9d947274a145f7fc4722",
+      "sha256": "b6dd2ab6da004cf0c399bc6a217a4bf05fad0023f4c0c3314347954ce4f84e5a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/bakery-cookie-jar@1",
+      "original": "https://grab3d.com/dl/bakery-cookie-jar/bakery-cookie-jar.glb",
+      "inputHash": "c85064f5f458e99accd3df42def90f2bb70f4b52b4eec909a34a6f9d59dfdd71",
+      "sha256": "442de40179eafbf791f0330f3910e6ec0329ebf22bc84954f7f4a44c09340a0e",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/bakery-oven-deck@1",
+      "original": "https://grab3d.com/dl/bakery-oven-deck/bakery-oven-deck.glb",
+      "inputHash": "1026d12d0256938a590dcdf31031a492044b69dd291c35c7b1f100ef6fff0530",
+      "sha256": "24d14c38d105aab82b547ae533a468d302b7145b5d8c57797792eff598c4c30a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/cafe-chair-bentwood@1",
+      "original": "https://grab3d.com/dl/cafe-chair-bentwood/cafe-chair-bentwood.glb",
+      "inputHash": "461a5563fe135a5e099b5edce3d22a69234510085c8e2d006f77dd9eafdfda8c",
+      "sha256": "be7a8c6ac19fed9266a551ad1f9c8a8ff9a891dc3315ac2d0cce0b0deb76404d",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/cafe-armchair@1",
+      "original": "https://grab3d.com/dl/cafe-armchair/cafe-armchair.glb",
+      "inputHash": "d0e9c4bf97130dab97a11b5a60111762ad925256ba08b7c47ec8c457c642d92e",
+      "sha256": "0d8a759884cd31b4d5b9dd279ffe5d1859c05917bd1d884127bbc8302b4d0834",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/cafe-awning-front@1",
+      "original": "https://grab3d.com/dl/cafe-awning-front/cafe-awning-front.glb",
+      "inputHash": "c186544dd540dfa44825feac0e3bc65b263545cbf694659be5fc02f4795370b1",
+      "sha256": "1a67ced5e74fd30e77d10c2205b315bf269e2181150ee312698fea9303138854",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/cafe-building@1",
+      "original": "https://grab3d.com/dl/cafe-building/cafe-building.glb",
+      "inputHash": "b7961c1ace591be4b08d8e4cc9bf679c08c644802d7559aad7c8514c132dd709",
+      "sha256": "3ddbbb915c7b8bd9f2349d0b7650ffd889dff9fb0f80b64a619b6c69975c797e",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/cash-register-cafe@1",
+      "original": "https://grab3d.com/dl/cash-register-cafe/cash-register-cafe.glb",
+      "inputHash": "225c3d00ced7e70e0cb1a7dc86a814ddf3251bf54f5dbcf9e2047095079eb7f9",
+      "sha256": "8442fd96a029d7d90d07ed504a2ed3e53fe0c8c31e49bf480532c6763d18c249",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/cafe-menu-chalkboard-blank@1",
+      "original": "https://grab3d.com/dl/cafe-menu-chalkboard-blank/cafe-menu-chalkboard-blank.glb",
+      "inputHash": "c77a153d414d133f900185ec2c0fd39c24b801cba6f4c7c5a72940d4c06299f5",
+      "sha256": "06e15c83179f02a280e1b3303aaad1fde03e6f07ca4562df82f9cd550af7f741",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/cafe-coffee-grinder@1",
+      "original": "https://grab3d.com/dl/cafe-coffee-grinder/cafe-coffee-grinder.glb",
+      "inputHash": "3394833091b3d62fdad3f5a02573ed4b345b9faed22132997b6bbc46a1c89122",
+      "sha256": "5321da7c721b59b7671daaf444035333ab074af695cdd0dbff06ad402a48663b",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/cafe-counter@1",
+      "original": "https://grab3d.com/dl/cafe-counter/cafe-counter.glb",
+      "inputHash": "e7bf78f4fe4e401d3fd14113e8c789f3dc4fedfd4c63ea5177df6da5bca59a88",
+      "sha256": "318db1048112b632c4da5d30048253bc01e5988b3826eeec56df11dbfbbf54b1",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/coffee-cup-saucer@1",
+      "original": "https://grab3d.com/dl/coffee-cup-saucer/coffee-cup-saucer.glb",
+      "inputHash": "3335ab4b13aab797dfc25260f124c8a267f0cb7b8538d74bf6569a09b3a21965",
+      "sha256": "185cf63bbefc14b608470eedfc915fbf0abb98323ddf790a25b75c848c336a75",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/cinnamon-roll-plate@1",
+      "original": "https://grab3d.com/dl/cinnamon-roll-plate/cinnamon-roll-plate.glb",
+      "inputHash": "a3b0ce6a8fc317a82c1d11f1b15026bfd6ed5a0f313dfc4102193d9415d130b0",
+      "sha256": "2bd9fffd2a31fcfa344d3b8f445c034138e64b860661096697ae3fa82d0875e3",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/coffee-bean-sack@1",
+      "original": "https://grab3d.com/dl/coffee-bean-sack/coffee-bean-sack.glb",
+      "inputHash": "6bf5af73a643aa6c210ccaec23154c074b8631290f5b49359434f88e932df7d5",
+      "sha256": "a40f93afae4a85657650b57d37a177063c1e5d6cc903ed226467971248756a3d",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/espresso-machine@1",
+      "original": "https://grab3d.com/dl/espresso-machine/espresso-machine.glb",
+      "inputHash": "5ef2c25e706ff752a1ad8d70731d49c9974462233aceeeac6d9c5cfec8fb2f81",
+      "sha256": "09fa582b8a5de1e0dc0c7a36a8018cd195cc54564e6f677cccfa0fd8eb2b0904",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/cafe-pendant-lamp@1",
+      "original": "https://grab3d.com/dl/cafe-pendant-lamp/cafe-pendant-lamp.glb",
+      "inputHash": "f0110718a6f9acbcea9f16d22f1c627874cc66a8840e2afbeed3a6b1f8f22618",
+      "sha256": "12a81c2bad5f1d79f30d4ef4208ad0683536b727ceb9265751a91b6f4c0abffd",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/croissant-plate@1",
+      "original": "https://grab3d.com/dl/croissant-plate/croissant-plate.glb",
+      "inputHash": "72253362d7d4bb4bfddad9c131e5e45a79ff48c77d0a2006d9ee771745b127d8",
+      "sha256": "ceeb1d4da9d79773650d3f7fd9d7510ddb43551e5ec4713c48e5341abf14d406",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/cupcake-stand@1",
+      "original": "https://grab3d.com/dl/cupcake-stand/cupcake-stand.glb",
+      "inputHash": "afc725754932197a406c65af4574191bf75dfcee600bf78e20bd0456b22d2044",
+      "sha256": "fc4c801cec9836e2b85d379427a2015fc6b08b6472310eb58d38b8c6fab3911b",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/donut-display@1",
+      "original": "https://grab3d.com/dl/donut-display/donut-display.glb",
+      "inputHash": "1fdfdb2840a284bca1f591273278efb961eb9f4be2b6c4b34804fa2c69c061a5",
+      "sha256": "eceebbf41037997054de7f54929fe013cb0b31281295c0afc83c49f872a7ff37",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/dough-mixer@1",
+      "original": "https://grab3d.com/dl/dough-mixer/dough-mixer.glb",
+      "inputHash": "b3e0abba7e06402d44f335e8695a4000a92b0cba0a5d37da9b3445a8ccd046cc",
+      "sha256": "c5d4f9dc890d51fa450dddac471ff497f45cdb463d1b2ec7f5cf981764d6e8c8",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/latte-glass@1",
+      "original": "https://grab3d.com/dl/latte-glass/latte-glass.glb",
+      "inputHash": "fec0a9f4178dc25bdb9bdb7c6a5ecce0aeb1ace4f734accbf4489fa075adbdf7",
+      "sha256": "7f58e2a8046263d3676a562eef6b3d60d61924933929d37647c08557f0c23050",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/bistro-table@1",
+      "original": "https://grab3d.com/dl/bistro-table/bistro-table.glb",
+      "inputHash": "f79312a127289c7cc3a4489cb8cbfffe5abb528ebbd9a716f747834554c88d7c",
+      "sha256": "7758dc1d47c416ddf41883b731f8032c4ea42db82c40c2648329c67fe798730b",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/milkshake-glass@1",
+      "original": "https://grab3d.com/dl/milkshake-glass/milkshake-glass.glb",
+      "inputHash": "502ae43aff05f77846b91b5895b52a62444e68f8b62ff7d0423bb8f0744ed59e",
+      "sha256": "8d8a8aafe8d7a822e58f46cfdc49a5bded3a610f5899cf0f9acd1e5e2625d4fd",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/layer-cake-slice@1",
+      "original": "https://grab3d.com/dl/layer-cake-slice/layer-cake-slice.glb",
+      "inputHash": "bdc7c5ca328abca0a6cba690e1dfac4c593299cf819eb9530180e86d780d41b4",
+      "sha256": "6db235f3d4c3c29627f0a62fcf52cacc3ab834e4289ace1fbdd3a28029e68378",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/pastry-display-case@1",
+      "original": "https://grab3d.com/dl/pastry-display-case/pastry-display-case.glb",
+      "inputHash": "551297722a43286b19cdd2dd6adc8f4603a2527b2a10e9460cd911ddde139b94",
+      "sha256": "530b72ba7e1436d990548899f2a9d6fa440318344be8921456adb179aec184b1",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/pour-over-coffee-set@1",
+      "original": "https://grab3d.com/dl/pour-over-coffee-set/pour-over-coffee-set.glb",
+      "inputHash": "17772d81f2fd556a5c572e37e22a627d10ab77283084e3aa5174f3d61639c218",
+      "sha256": "ccc6db703b2e1c621a6260684b86706b8e1f784b98eacdfa686921a690f08a5c",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/cafe-sidewalk-table-set@1",
+      "original": "https://grab3d.com/dl/cafe-sidewalk-table-set/cafe-sidewalk-table-set.glb",
+      "inputHash": "49b9a3c2a34c3700c2f4b3cfa60d8fcde7393330b0bf96ba67effa4cd6a851ee",
+      "sha256": "ff73408b8d1326c0c83d55356bcbfb760832e20a7553a5b72401da0327d18d52",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/tea-pot-set@1",
+      "original": "https://grab3d.com/dl/tea-pot-set/tea-pot-set.glb",
+      "inputHash": "cfb47446728272be7ed2857446ac91caeaa104e6688e7c0a593d718ff7792caa",
+      "sha256": "850666b9111b05670f6dfc5b00b3d2d2e51c819ef8ed751e4f894c7219cfcbd3",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cafe/tip-jar@1",
+      "original": "https://grab3d.com/dl/tip-jar/tip-jar.glb",
+      "inputHash": "aaec4ea32205c60f066946a47d1ac8b71718ae61e95891fc082070f43f0a7cb9",
+      "sha256": "8b941f1c6d20041774eca74ddb8fb8b4609d48833b693dc493b861d53ad9acb7",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "grab3d/home-office@1",
+      "original": "https://grab3d.com/dl/home-office/home-office.glb",
+      "inputHash": "09d84b048d45354928ea94c53312f0bd7ff697261075c226a90666b5353dbae4",
+      "sha256": "409fcef514b69bdce1f5c6dbbea4375b2d5a58fa6f7d1628382caebb95c20df4",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/convertible@1",
+      "original": "https://grab3d.com/dl/convertible/convertible.glb",
+      "inputHash": "38466b05880ac721517177aa3b0ce19200202ce790cb41c64ff1c7459f19c27b",
+      "sha256": "0875d657acbb4f1d82af631c72116491397be37636708e3b6398a1cda9a5e2bb",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/armored-truck@1",
+      "original": "https://grab3d.com/dl/armored-truck/armored-truck.glb",
+      "inputHash": "d39ee9987681c8b8d6d7a89cd6db218ed40effc2de32107e36877b66492ee22c",
+      "sha256": "84e814d2c89c13c697acc330330141769b07bcb838549adef18b3164754796ba",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/atv-quad@1",
+      "original": "https://grab3d.com/dl/atv-quad/atv-quad.glb",
+      "inputHash": "fa07b477cd927072c6121c4870736f3494e3587c957c396bd01ec49468cc1ac2",
+      "sha256": "1f752764bbabf4d029deb6e27ee433ad0008a2d68519ef4671e2332fceda68d9",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/camper-van@1",
+      "original": "https://grab3d.com/dl/camper-van/camper-van.glb",
+      "inputHash": "a1b048d67a4521a5ef1f779a9726e9b040738d53f4867804c3b8bcf3a42b56ad",
+      "sha256": "e4621de094905e99984b002c592c7da69ae75fbf4b9634443478d98c8d1a302e",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/car-transporter@1",
+      "original": "https://grab3d.com/dl/car-transporter/car-transporter.glb",
+      "inputHash": "c55ad3eb2a4570a3aa1b591478d4227ac69f6f8747199968500dc974cac27288",
+      "sha256": "ae9eaf3d5ccd4c526bd46cc218cd2b5916daa0f34cbbacb9970446a122f5c977",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/compact-car@1",
+      "original": "https://grab3d.com/dl/compact-car/compact-car.glb",
+      "inputHash": "485a12d20e17cd5688f65b9a6ee6325e2d7089dde79553f65ee473f55a38a79f",
+      "sha256": "455e580e5be6463366431b0d8514471c8c43801eeb29f4eca31e245cb15aeddb",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/coupe@1",
+      "original": "https://grab3d.com/dl/coupe/coupe.glb",
+      "inputHash": "916abde62feaf95f1a0171277013c6adbe84461967016ad1900b508b0094c4b1",
+      "sha256": "6d3712e07ed04f7cb8208de46834cd094242f641752f25d0cc3d20e4a808ce2a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/dragster@1",
+      "original": "https://grab3d.com/dl/dragster/dragster.glb",
+      "inputHash": "f005d70c820286a8bf3a7658c1a7095194c02cfe24acf9561e1e43de9460cd4d",
+      "sha256": "9740ce1bf8b251f2815458a08b6addb618f0d3ecb0fde4d11b6b8a975780d1eb",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/dune-buggy@1",
+      "original": "https://grab3d.com/dl/dune-buggy/dune-buggy.glb",
+      "inputHash": "0fe4ebb21f8a77702c140c912efc562ccd43cc4089e5bfe4653ce366f33f88c2",
+      "sha256": "5cfa03316f77c8ece47d572495c80ecea299b9204671ce912a64124ca959000f",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/electric-car@1",
+      "original": "https://grab3d.com/dl/electric-car/electric-car.glb",
+      "inputHash": "8153199eac19abe67fc035c3b457fe635a5c41ed04478f8eeaf4d0b9c43329f2",
+      "sha256": "a1cc0d01660b8d71cd6abfbf2a95ff0894a3e364ef20d39460270b805be4fa4f",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/food-truck@1",
+      "original": "https://grab3d.com/dl/food-truck/food-truck.glb",
+      "inputHash": "3ed02645945f4e1788fc7e5a25b91af29115580d07eaa8fe4f93151d8aa0dc03",
+      "sha256": "64e37147bb5efa847f5fb471267903a16977abf13dbe90a9849220cf62a7a800",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/golf-cart@1",
+      "original": "https://grab3d.com/dl/golf-cart/golf-cart.glb",
+      "inputHash": "fdf83d7a9717514a3b63fb6aca56ccdb098f8abb380e2973490f20746137334a",
+      "sha256": "a6a300e25260141119760cf66b07dc575ae8a0c1ccc494bba0d6f2f12d239798",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/lowrider@1",
+      "original": "https://grab3d.com/dl/lowrider/lowrider.glb",
+      "inputHash": "c66b5a5b47089699d99b17da776581991de1cd99875a2d19e3e2172bd5d43722",
+      "sha256": "c8d90669b13ca03e4229381a527ed823c553d5a1f4b49033bdd3337e7f9e9488",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/mail-truck@1",
+      "original": "https://grab3d.com/dl/mail-truck/mail-truck.glb",
+      "inputHash": "b53e6292d8ae28e3092f46e333e2010560f3ca3efa8d5a899a01c63e97af9b44",
+      "sha256": "2b41d30bf926b12185baa31972a6141d6d8f73d46f821f2e135044f4e9c73157",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/microcar@1",
+      "original": "https://grab3d.com/dl/microcar/microcar.glb",
+      "inputHash": "deab3f57a8ab6640f8bc435178f0801c2d38e7992fb4b32ade9594a11bce8ca6",
+      "sha256": "1e9c8d9ef5df4cd68a5855284593b1a5fbaaa3f1a1070ae180137e6a8668ff5e",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/minibus@1",
+      "original": "https://grab3d.com/dl/minibus/minibus.glb",
+      "inputHash": "f40d7b6e2734e8a50f17df3c564c1a272cf0192584db525c4b8532553dafa1ff",
+      "sha256": "00a2c65412a3af8fd2e2f4ee3172f03dfbc5500287bf73466f410301c2543955",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/minivan@1",
+      "original": "https://grab3d.com/dl/minivan/minivan.glb",
+      "inputHash": "a0a37dc39538d13d5f4f94bcd3acb728e378259be71c252e8b3b44c9725d6436",
+      "sha256": "e6c08b0bf5058176de2cc2209d9635dd8debf362b15097efc1606d2143117733",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/monster-truck@1",
+      "original": "https://grab3d.com/dl/monster-truck/monster-truck.glb",
+      "inputHash": "0d8f272006245a54656bea5de7b44b0f535ec6d761f64a0044d8d88f2d2c9380",
+      "sha256": "6b94a2978ca42cd15b2af3cf9c33470c0a134f08590fc6b64ead70333de53ea9",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/motorhome@1",
+      "original": "https://grab3d.com/dl/motorhome/motorhome.glb",
+      "inputHash": "c25ae561a590a482e9c13eac4defbfa8ace9ea4e7b1888d9d73d2bffaece831b",
+      "sha256": "816c55902e2a7af9ad4f1e873fc8f4fde753fce2e70c470f5aed0cba692d4bd9",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/muscle-car@1",
+      "original": "https://grab3d.com/dl/muscle-car/muscle-car.glb",
+      "inputHash": "d3409591ad13f8f43914e44c9e504a3acb19b21560029ee3231894dffb278502",
+      "sha256": "2722fae2df0baf5f9d161d294644e2dec786cedfd984a23b412cfe4920f3c400",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/off-road-4x4@1",
+      "original": "https://grab3d.com/dl/off-road-4x4/off-road-4x4.glb",
+      "inputHash": "58e4b3f6e1bf16a37bacf171d5d40b914429a37e7ff41cbe65dd71004688bfa9",
+      "sha256": "b8ee4dd61bdd6f30411710513c4c6a90048686df4c32fcdfb1a72abe964df759",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/rally-car@1",
+      "original": "https://grab3d.com/dl/rally-car/rally-car.glb",
+      "inputHash": "96301ed4a42b05ce21913b91a4180b249275f1c9c8b8f3957916e5d114be78a8",
+      "sha256": "0334416d00ab94563cdb08c62799219cb19ced72e9d488503c48dd2af99aa92f",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/snowmobile@1",
+      "original": "https://grab3d.com/dl/snowmobile/snowmobile.glb",
+      "inputHash": "f738d67c8f3c5dc5d668afe38724843ec98acaf475df2b795691cf51b900a4e4",
+      "sha256": "d12c302f32cf434a5b195962cda6c20a9470b8db866695b01a5019824b66ab5c",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/station-wagon@1",
+      "original": "https://grab3d.com/dl/station-wagon/station-wagon.glb",
+      "inputHash": "e8e5c05ce2ddb21d86fbee9c4ab5bfcf9ef0ed40d4bfd41862cf60b0a7eb51ef",
+      "sha256": "9c6ea744b41fdaa1a3330a3ecfcaaf0da8a2d8b208b5840fe034f1f7b662dc47",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/limousine@1",
+      "original": "https://grab3d.com/dl/limousine/limousine.glb",
+      "inputHash": "e940327ad0f43935ef62ae084be72f04cc9bcfb294b1066f9a6a1266baa7fab3",
+      "sha256": "e095cd3f31b2304fe17cdbc7085f64dfd4e700ce5b246ba2ebaba534295897f0",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/tanker-truck@1",
+      "original": "https://grab3d.com/dl/tanker-truck/tanker-truck.glb",
+      "inputHash": "0251f353981d0a5bf4c30323bb49445911ebe82c73efe35353fe984842afc49b",
+      "sha256": "d9a68a0699f897a7b525b683a3bf448c55aab827379f52a27709802d3e43f3a2",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/travel-trailer@1",
+      "original": "https://grab3d.com/dl/travel-trailer/travel-trailer.glb",
+      "inputHash": "32a01e30e625528b981e54cbf1388000c3d64d738e8c8be65da5daa9da98ef03",
+      "sha256": "58a72fef639995bad6059c4d44188a05ae109b528166f55b34f5f0e7bc09a172",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/tuk-tuk@1",
+      "original": "https://grab3d.com/dl/tuk-tuk/tuk-tuk.glb",
+      "inputHash": "3e8e7c1851179acd8ac6ca2952fac992e24e426c509ec448dcf620ce8ab0469e",
+      "sha256": "ca801d68b55734d7bb4ed0297b3e4de33bf653ff3e4fc3bc6dfaed7cfd220b6f",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/utility-trailer@1",
+      "original": "https://grab3d.com/dl/utility-trailer/utility-trailer.glb",
+      "inputHash": "4661d1e32005b92b0c328ce89ae63ad0dd7e2b1b8302c26ad3e9f6c3c0752c8c",
+      "sha256": "f226b2002afbbe860dc4254fa76eee7bd7360fbb507f5beaad1b38eafc5ad41c",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-cars/vintage-truck@1",
+      "original": "https://grab3d.com/dl/vintage-truck/vintage-truck.glb",
+      "inputHash": "091e548927630616b367b765eb8a808c834cf2d606725e4b96b0f268bf1ac5db",
+      "sha256": "9bfe13a2ff396d3def9339806cec9c5ab1374ad270437f9a3eecb3e26d5584f2",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/ambulance@1",
+      "original": "https://grab3d.com/dl/ambulance/ambulance.glb",
+      "inputHash": "c049679027476a9bc3c0f67b639158ee4646d0dc218f787de4060e275b57a3d2",
+      "sha256": "0dc5845019bac5a6d6d6280964f067d25217d45147b370b0dc2b1fd85232b52e",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/bmx-bike@1",
+      "original": "https://grab3d.com/dl/bmx-bike/bmx-bike.glb",
+      "inputHash": "eaf15e84216ea67e53fd15499bb65a137ebd625f32e0f83b12e2193d50897956",
+      "sha256": "e90395328f85f2d46123711ba5a26d9670153f2c514382dae3d46efda28f65a1",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/e-scooter@1",
+      "original": "https://grab3d.com/dl/e-scooter/e-scooter.glb",
+      "inputHash": "f5ccd5aa90674e108a3e5407e849e8751987430967ba529fd385c6b4656bb521",
+      "sha256": "a7d5a1b8d7100fbfda3f62343c6a3ec470929bb8cb5fcf7020a4aa837da69037",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/kick-scooter@1",
+      "original": "https://grab3d.com/dl/kick-scooter/kick-scooter.glb",
+      "inputHash": "bd503ef8ed30fc7fb7a525daa07b2dde8365c93a4e0630699ddcd360fb41b3a2",
+      "sha256": "c06cd4ec86a5900fd7588bc36bb92dc9ee5e3f4cff4608e772a6c3a5c08aeb0a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/longboard@1",
+      "original": "https://grab3d.com/dl/longboard/longboard.glb",
+      "inputHash": "5be8973c96417407e8a03c7810e70ba505fd4fe6e3a1404fb9edb7250c96757e",
+      "sha256": "115f8bff797e13ce7f3c3c4a9f5ae8c5a3fa3f129e046ea64ca3d263e90b74ea",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/moped@1",
+      "original": "https://grab3d.com/dl/moped/moped.glb",
+      "inputHash": "7b1b10c9a0ccf8e61cd5b2fe23db3b2c5e184782069cc8d2d67fd038c06e80ca",
+      "sha256": "2486d1b217f306066440cbe1ed612eb4e0e1cfba307404e81548b9a57faa73cc",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/mountain-bike@1",
+      "original": "https://grab3d.com/dl/mountain-bike/mountain-bike.glb",
+      "inputHash": "7fab87be7fab8604141d13094dd3ecd902622fbbfd574c426946ba71201791d9",
+      "sha256": "ee76f07047294aba49cc31ac82969ee2370d19599ee41114869bfe0b0c5bb6a8",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/bicycle@1",
+      "original": "https://grab3d.com/dl/bicycle/bicycle.glb",
+      "inputHash": "6e39a4268fb722dd181e451679557a4a47eefe4cdd921fe70a41638354336f3a",
+      "sha256": "e466445d79586a6e87774c949d55399780ce7662b143c92ce4e8120ecac3d3e5",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/cement-mixer@1",
+      "original": "https://grab3d.com/dl/cement-mixer/cement-mixer.glb",
+      "inputHash": "9be4013477f70306fe22925e0e4b21ee88bdba1192a0d7918bf4d3561942d223",
+      "sha256": "f66a7ed48693a3ebde3a27d7a5af55e885e584ff94769bc99a224ce0b7d16699",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/city-bus@1",
+      "original": "https://grab3d.com/dl/city-bus/city-bus.glb",
+      "inputHash": "42ad77fe1d2b5c4843299057e926be4cf088138ed984d966a8073b7e2c7a49f4",
+      "sha256": "965dde6894945f7a003b7c1630c2fe988b2887db7fd14b4362682b7c4511eb13",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/classic-car@1",
+      "original": "https://grab3d.com/dl/classic-car/classic-car.glb",
+      "inputHash": "b9cac1475394582c388fcdbeca42c661481b5bb4daf19c434a2d5f36ff4a9248",
+      "sha256": "5a1b6ddb79eeda77337a7c8bc5257a39c15672e7788714d88f68a07a799259ae",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/delivery-van@1",
+      "original": "https://grab3d.com/dl/delivery-van/delivery-van.glb",
+      "inputHash": "9c803de197b13b28071ebfa95658bc00838fae079f3ef1818a16c10a3da5aa7d",
+      "sha256": "0fdd9bd4dcd500692b6a32f5ab2dc1f4194015e331ac892f9be1c0c61523a570",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/dump-truck@1",
+      "original": "https://grab3d.com/dl/dump-truck/dump-truck.glb",
+      "inputHash": "857592a26a3ae81000378b1ecf1b80c3681f8ecc222cd1c9a49630dff876be00",
+      "sha256": "3ca58e240891b0d7d4360b9e2428068b0c8c166701adf80ffe657e1617e6d7bd",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/excavator@1",
+      "original": "https://grab3d.com/dl/excavator/excavator.glb",
+      "inputHash": "a8a81d84e4c2f3d17ca56e7ab3268a6ebe121b6d7500708945267a7ed6af87b7",
+      "sha256": "c54d8379fbdde6af05ed7df7e72890f5800350359bd9ad6fff5cbe98a2234c6f",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/fire-truck@1",
+      "original": "https://grab3d.com/dl/fire-truck/fire-truck.glb",
+      "inputHash": "7bfedd1369dceb725528a502435f9448f81c50e96630e456831ab2b2dbd28717",
+      "sha256": "bd866efda214ad3d62e370fe3fdac957e45bfb94c74573b5b14d096cd017ffa8",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/fishing-boat@1",
+      "original": "https://grab3d.com/dl/fishing-boat/fishing-boat.glb",
+      "inputHash": "951d908c45f11b3ecc857d2ccb319720d091361fb2f8348fc4c0141a4f37d1c5",
+      "sha256": "2bf7e239d2eb5c91f43346f4a339666f534a8ddc634a5ba0857502e3cfb6ed9e",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/forklift@1",
+      "original": "https://grab3d.com/dl/forklift/forklift.glb",
+      "inputHash": "8553423995ae7d2248e78afec1d48d5d7f4e329dc2a9af409ddc5ee390d86e8a",
+      "sha256": "6d534ebe67df1be418b9fdcf4f0d9db07777bb9658942ae62cec30d58c8e3cec",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/garbage-truck@1",
+      "original": "https://grab3d.com/dl/garbage-truck/garbage-truck.glb",
+      "inputHash": "653cd3efbefa05bfb23be4835a3126f60619fe874b6a5b207987c18512955d32",
+      "sha256": "b1cca205debdcd6feb84453e945f781a7733850bca04756589ff61bc19a81d0c",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/hatchback@1",
+      "original": "https://grab3d.com/dl/hatchback/hatchback.glb",
+      "inputHash": "1ec155c3d9ea994947719423e9bdf66ae6998b75253740f5dbd07e02c1030ec8",
+      "sha256": "13bd235a22ce0f3ae30b73adb2da0ade7b54c27ca967ebc58a496a1b13e476ce",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/helicopter@1",
+      "original": "https://grab3d.com/dl/helicopter/helicopter.glb",
+      "inputHash": "8c0d91e0dd9c95a7a3db0bc24fe06a63186fd01aa0dc8e62b167842bc2ecd3aa",
+      "sha256": "481c6409bbefb49023d01aebbc266d991e6a5f856189e2ea74e72a9557281c98",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/hot-air-balloon@1",
+      "original": "https://grab3d.com/dl/hot-air-balloon/hot-air-balloon.glb",
+      "inputHash": "628bcbaf328181336e55681dd102d6712f1ab7aa981eeaf164c719e54e8812a6",
+      "sha256": "b5601c8bc77b63d0140550406fb5de392c8f6c08c87fbda0a5a3b1f83f978f59",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/ice-cream-truck@1",
+      "original": "https://grab3d.com/dl/ice-cream-truck/ice-cream-truck.glb",
+      "inputHash": "7bc7cb0df3a5a8aab0ff28b4025a22a09e64a341473afa4c5641062c354d9dc9",
+      "sha256": "5aea89fed2b4cd4bef3dbe384bbd0510883d4965aaf33c5883fc467b2e0dd26d",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/scooter@1",
+      "original": "https://grab3d.com/dl/scooter/scooter.glb",
+      "inputHash": "da62e055db8658ddb29877144851e071fc667b454320dfa605588762be4b9ec6",
+      "sha256": "ce0091f50f098631f5ea78fbfede9b9e3ff5f25571bc071af7dbc9fb9789da8a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/motorcycle@1",
+      "original": "https://grab3d.com/dl/motorcycle/motorcycle.glb",
+      "inputHash": "ee0720933b0d09e0837a4daf5cfafe2d72b43ee35c5db3a5fc8b37486fb4e383",
+      "sha256": "e04bfb18224926b7b1e1fa3944b61e4cb7f655bfd275af3cb32615b134ce7ac7",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/pickup-truck@1",
+      "original": "https://grab3d.com/dl/pickup-truck/pickup-truck.glb",
+      "inputHash": "2f7857c8405552b355cdd1a7ef941d03ef60d1988bd1c24e5b8cffea82d6c3fb",
+      "sha256": "503c6f1d5f7fc0cb41bd41c00e752535439efb5aa87158ce4ab620fbd18c0e89",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/police-car@1",
+      "original": "https://grab3d.com/dl/police-car/police-car.glb",
+      "inputHash": "b1719f04577c3569f97a347612206232c8067d9316ee87e66968c2f1526ad507",
+      "sha256": "d9bb3440d1036026b9b748f4dcc39aa0bbc4c0a0a9cdc943c030110459e22f6b",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/propeller-plane@1",
+      "original": "https://grab3d.com/dl/propeller-plane/propeller-plane.glb",
+      "inputHash": "44d9d3877e1c1368a158a764373cbb00eccac150b7fb1fe7af83fc921b0fb76d",
+      "sha256": "96cae14d8e1dd04437162919f893e3656204d69ec8ba9ae51bff7a5ad3f184b9",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/school-bus@1",
+      "original": "https://grab3d.com/dl/school-bus/school-bus.glb",
+      "inputHash": "fc29fa32ad61cb7fe1b7edce479f8dc5d80ce6eafc3558b657291b3ce9fb29a2",
+      "sha256": "2c914732525cbe8d066a2bd466df9b058560519693714b3463e4564723733b23",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/sedan@1",
+      "original": "https://grab3d.com/dl/sedan/sedan.glb",
+      "inputHash": "a821779ae7dcac962f85cbe10bd2ab433381a6a88c11bda4f06a4bbd346c9262",
+      "sha256": "41c5aec2504374436ee227c2e6e4804d15e0a3159c0c54f6b31bab9747351673",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/semi-truck@1",
+      "original": "https://grab3d.com/dl/semi-truck/semi-truck.glb",
+      "inputHash": "dd44db382a807c0b86c3e822c6d36bddd9c1e3ead62627e52ee978efc755edc0",
+      "sha256": "c06f316efdd8845b3fc6a034064f006f16b0ac55eae09d7fa0e7ace0ce2e0b3f",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/skateboard@1",
+      "original": "https://grab3d.com/dl/skateboard/skateboard.glb",
+      "inputHash": "f3da107bbcf49d45f259e17bcb0770f07966a4b4e301ed5da00d141738a1ea0f",
+      "sha256": "e33e7163179243456ef25c98790e6bb2bc7d78fe9f8cba17483ee0aca831026e",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/sports-car@1",
+      "original": "https://grab3d.com/dl/sports-car/sports-car.glb",
+      "inputHash": "0bcd58581de6982f9cb3f1bf64140b2cf53c8c3d91bddecd9fe71cc8354cabe9",
+      "sha256": "bdcf1ce2c5acf654615c731bee35a306c049bced29c4d317e8290b00c35b2ca6",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/steam-train@1",
+      "original": "https://grab3d.com/dl/steam-train/steam-train.glb",
+      "inputHash": "8d5647159ed4167708c9a2d6ba4d0158c5e2b97ded78ac54b16e5df7cf20ec74",
+      "sha256": "e8fa4357994f961b9c93c3665265ae152fc583846ac17b10f7990eb5608e696b",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/suv@1",
+      "original": "https://grab3d.com/dl/suv/suv.glb",
+      "inputHash": "56565b2b4bfc4c52f0d71b01f02f9022c817c7e98c2152f0c0dccb8ab44c77aa",
+      "sha256": "e21b89d5973a7a7fcab2205876b1d7927ce0f3c69fc3dd2d93775c01d2c5d53a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/taxi@1",
+      "original": "https://grab3d.com/dl/taxi/taxi.glb",
+      "inputHash": "823505c7c9752bfb77dcc990f444ab395f05c2c1e481a4fb80735a689ad42d0b",
+      "sha256": "be15d9530b012ad05815a190631bfd4f0d1759d3e270f3e1acc7b7061611f10e",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-vehicles/tractor@1",
+      "original": "https://grab3d.com/dl/tractor/tractor.glb",
+      "inputHash": "67eefa2748276d0554373691b4002239c66823ed84fae256793173b307d05d6f",
+      "sha256": "e2cd1d633f97b178e065e051fff63387a314b8463631035693c2213bd0de8e11",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1950s-sedan@1",
+      "original": "https://grab3d.com/dl/1950s-sedan/1950s-sedan.glb",
+      "inputHash": "41c83367e34271d8f5a7d4567d756079303cd8513226c8029fab6a18d73e35f9",
+      "sha256": "67ed4c5f216584d2312701931ff9bb5e684c61aa1621258401160afe0d634ead",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1950s-pickup-truck@1",
+      "original": "https://grab3d.com/dl/1950s-pickup-truck/1950s-pickup-truck.glb",
+      "inputHash": "16dfcb7588d8e33f87dfb0848eae11b61a14afea14de192d70ee8a646536b024",
+      "sha256": "56bd7b25076edd073b6d4245b66aa0f22e3b1674e33f943582f5d831a52bbef5",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1950s-roadster@1",
+      "original": "https://grab3d.com/dl/1950s-roadster/1950s-roadster.glb",
+      "inputHash": "239ec42134c02cb66d1fc8c4ad6cf7cca2f046052334b4655a4d63018ae21333",
+      "sha256": "254e5b7d2da4abc4afedb62989054776dc445dca5bf93f5d475c447ca004ca71",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1950s-station-wagon@1",
+      "original": "https://grab3d.com/dl/1950s-station-wagon/1950s-station-wagon.glb",
+      "inputHash": "a61c12a73f303ce7042f83a7337d08297ca470cc418a9ac3dad67868939e0022",
+      "sha256": "70f64e195e4bd00e71220f39fd6a52ce512c04dfddd1bd5fb8d2356d8f246caa",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1960s-compact-car@1",
+      "original": "https://grab3d.com/dl/1960s-compact-car/1960s-compact-car.glb",
+      "inputHash": "3f9e9dcd141d9b8c7b48cd3618a375d12e46fd97b755994b177060f7cdaa3f6a",
+      "sha256": "c5a199219fcada6d2b7ab2ab3beb55fae9a9414a56dedbc41995867a865c19e9",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1960s-convertible@1",
+      "original": "https://grab3d.com/dl/1960s-convertible/1960s-convertible.glb",
+      "inputHash": "ccf1e7efb6da7afe373c1c84b78f93111e0aead2b4ad168220082b835464e61c",
+      "sha256": "667e3e34087c1df811875e1580f4827f71b880e8ddd0a926daa50779bea09dd8",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1960s-microbus@1",
+      "original": "https://grab3d.com/dl/1960s-microbus/1960s-microbus.glb",
+      "inputHash": "56f084ca1abed409a284d493176f62606e75c5d713c0215108682f96e2917844",
+      "sha256": "75c63fde4c22dbe0b2908c59a5a5168ab5492e15a504ee7458899618a63154a4",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1960s-sports-car@1",
+      "original": "https://grab3d.com/dl/1960s-sports-car/1960s-sports-car.glb",
+      "inputHash": "e2d88dd6eed3bb1d0f1ff7b239f1c8ccc66ba81347bd42f023d5a2046cfd8251",
+      "sha256": "93c9b4735647d97d1b2ba9184653ed5633b36b279403c0041e5f91e0dc1b82e5",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1970s-coupe@1",
+      "original": "https://grab3d.com/dl/1970s-coupe/1970s-coupe.glb",
+      "inputHash": "58f59c5db6836880b7b8dd829c8e7a6445edcc5e9092921626f87d527a0da482",
+      "sha256": "ea18893d77848290f8221638b42763cd18bc0996d7da84a22323438ea6feae9d",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1970s-hatchback@1",
+      "original": "https://grab3d.com/dl/1970s-hatchback/1970s-hatchback.glb",
+      "inputHash": "50c61cc3b3f1cb16cd30b9bf65b1c9951611532c62fb3353d32368495249c45b",
+      "sha256": "034256ec01392832d7d2ce4aaab4dc3708e7301e5a92275983230bb84c87c385",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1970s-pickup-truck@1",
+      "original": "https://grab3d.com/dl/1970s-pickup-truck/1970s-pickup-truck.glb",
+      "inputHash": "aea301232c051319ad0bdf529fc8cfad960a554d6dbb66d922218d4d7ab0a755",
+      "sha256": "dbfc6a9e169d5cb1db143953d1e6ca73b077f7d52ef8f5bcb8090bb6425f70c7",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1970s-sedan@1",
+      "original": "https://grab3d.com/dl/1970s-sedan/1970s-sedan.glb",
+      "inputHash": "2bf5856abdbe462e41b12213ed5875db9d4a88cab1803c760b70a0d8b5373393",
+      "sha256": "22d99f84d0cf1c148d6b3ca7f674698fad49d9c691d7a10b0e50aceab423e8e4",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1980s-hatchback@1",
+      "original": "https://grab3d.com/dl/1980s-hatchback/1980s-hatchback.glb",
+      "inputHash": "59447d7f98e191efe367e20d68285e4085b9e1c6880c622e06a535f13c09cae4",
+      "sha256": "80c8bd3b0470cc2ac9b3faf2430180f48c43fd4158cf786d0a9dbfb517ffd01f",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1980s-sedan@1",
+      "original": "https://grab3d.com/dl/1980s-sedan/1980s-sedan.glb",
+      "inputHash": "3c68f031d3d6833aa8c8b6bcceb636b4d7f18842815c2043a2bc1f44d7753a44",
+      "sha256": "01a26fe2fea7321d9f515450795f34133f7de1a2ee7bf5e610af2d3f215862d4",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1980s-sports-car@1",
+      "original": "https://grab3d.com/dl/1980s-sports-car/1980s-sports-car.glb",
+      "inputHash": "97eec0fb81cc33222da4c641fa80661ff615fe6b2e99cfd9f5adb98f096edda2",
+      "sha256": "fa40f2afff4083ced317b1298179ddfcc44f5c9705e949ed1bb62a5b3e28112e",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1980s-station-wagon@1",
+      "original": "https://grab3d.com/dl/1980s-station-wagon/1980s-station-wagon.glb",
+      "inputHash": "4feeeb8eaf21855f52a5977e888cd265dc3e561f2426c1460ce7a45fa4511fd5",
+      "sha256": "52a4b4c305574b7f4bfd14f237b89ab4eed848ab6c2a0b12bc3683157b2fed6f",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1980s-van@1",
+      "original": "https://grab3d.com/dl/1980s-van/1980s-van.glb",
+      "inputHash": "ad6cbf869cd8d29354f5e64e9357c969671cb9afa7fc35cdc4c6946afeb8a34c",
+      "sha256": "288304f050e89d852b8c43db346f8bbdd42a48b2bc5bc578d36698a288dcd165",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1990s-compact-car@1",
+      "original": "https://grab3d.com/dl/1990s-compact-car/1990s-compact-car.glb",
+      "inputHash": "e499009a4920598a6d0cfd6f5d388eb8561adc007a7badea1336aef95aef925d",
+      "sha256": "4472cc37eaa2b004263f6f4a4c81e11a1a4d2c588e4b42a041f72a5229fba328",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1990s-delivery-van@1",
+      "original": "https://grab3d.com/dl/1990s-delivery-van/1990s-delivery-van.glb",
+      "inputHash": "7dca6bd72ff67fb2fa044ae101d02e0897b7ea19fcf0a42372d9a23533b461c9",
+      "sha256": "23234b6f93949533260bb2f1df2ee90b369ae47816f21171534632977c5e5e09",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1990s-hatchback@1",
+      "original": "https://grab3d.com/dl/1990s-hatchback/1990s-hatchback.glb",
+      "inputHash": "5cd53b004909ae00192ebdb3d7a297022a63caecc55fa234dc42b1173596177b",
+      "sha256": "2b46c7799589a8c688ae151f25eebe2d92f27834aa8d45e729e7bf9c0fc49069",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1990s-minivan@1",
+      "original": "https://grab3d.com/dl/1990s-minivan/1990s-minivan.glb",
+      "inputHash": "09acfcffc9d5c5d7ab353a0fc4026c85dac4ebdcf7dd3286b6b8318ebdcad22d",
+      "sha256": "b6634adca6377c3bd8d41594bbd5fb64e53bf02b48e4af833423768c4fba0680",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1990s-off-roader@1",
+      "original": "https://grab3d.com/dl/1990s-off-roader/1990s-off-roader.glb",
+      "inputHash": "658077c9067957173bc380c2b339b999b485342af6aafbf920e51772b6643b7a",
+      "sha256": "b176d91656a811d3a493dd8aeb8b03e17c721db13d90eb43b9e5324503e2c303",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1990s-pickup-truck@1",
+      "original": "https://grab3d.com/dl/1990s-pickup-truck/1990s-pickup-truck.glb",
+      "inputHash": "6717acf895b3f47657eb92962c452ebe8ad08f066d7849c32cc6a506ed68ee79",
+      "sha256": "94d50c9d9a2c5befd9e643d146bd86f5c803ffb853962bed85c8d04f7fc0c283",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1990s-police-car@1",
+      "original": "https://grab3d.com/dl/1990s-police-car/1990s-police-car.glb",
+      "inputHash": "3b32c1c4e6413b9a6c938240dc7b51b83f72d60afac00607f2df3268ad131a72",
+      "sha256": "c05dd49b4b8a38d36708489901cadcab25339dbb0ea4ea15d5326badf97e04f8",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1990s-sedan@1",
+      "original": "https://grab3d.com/dl/1990s-sedan/1990s-sedan.glb",
+      "inputHash": "91e8486ffbe598da286439b9dabefbd6663a1fc33f7cc9c247b316534b5ef4b5",
+      "sha256": "eeaa2f475327cf4355b5de6dab55c6d712834e94c8d9d65532ab2d69b6ac0dc3",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1990s-sports-car@1",
+      "original": "https://grab3d.com/dl/1990s-sports-car/1990s-sports-car.glb",
+      "inputHash": "d42cbc1c71c7d6c91b85315196f8633ad0053de465377d46c7af3c7982e6fa51",
+      "sha256": "f0122262631c9157e4ed792d0346cf360b08170790e92fb6d3d711e1888bb9f9",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1990s-station-wagon@1",
+      "original": "https://grab3d.com/dl/1990s-station-wagon/1990s-station-wagon.glb",
+      "inputHash": "533527d691309a568a020c9996baa8d8ea1cc668154b0af34142ef3773b12f00",
+      "sha256": "186b416bee69405441b555cad66af3d10c3b0683b6bfde6fe582837f692c8e1d",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1990s-suv@1",
+      "original": "https://grab3d.com/dl/1990s-suv/1990s-suv.glb",
+      "inputHash": "6de5880316e6d27e40f3294428b16a31251af6d59af2d20d7884cbb23414da99",
+      "sha256": "5858f9940ef9191bd9b1e0dc586bbb36424c37a6be0a26627dd1516a471aa154",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/1990s-taxi@1",
+      "original": "https://grab3d.com/dl/1990s-taxi/1990s-taxi.glb",
+      "inputHash": "0e7735285c043ebb84f509f2574cb5a1dd855ed3e651a6cd7f2ad5e015b713f1",
+      "sha256": "784b8c95a70aa3f2ac845524cc5c63de2ba6efc873b024379e74f05131663604",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-retro-cars/atomic-age-car@1",
+      "original": "https://grab3d.com/dl/atomic-age-car/atomic-age-car.glb",
+      "inputHash": "6e91195c6f8b938bee5aa5627550a36533aac93fcd30ab1a39c10188d45465ae",
+      "sha256": "aa4f08dae4a7e71b0908d88b6e0ddfdace7413743de5a322770081951f7fe7a9",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/corner-shop@1",
+      "original": "https://grab3d.com/dl/corner-shop/corner-shop.glb",
+      "inputHash": "232b382ff1a6a36e65e69bb6cad25f4ca38fb63c3555eb80ec961f97bf321023",
+      "sha256": "68a7a5ecb843d7a0b6f19ab12abdc164388c926be4bd87a4a24de4c7f1877240",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/art-deco-skyscraper@1",
+      "original": "https://grab3d.com/dl/art-deco-skyscraper/art-deco-skyscraper.glb",
+      "inputHash": "d0b61bc72bffc5435521f4987e1fdedd785e4ecbdc4ff6dbc879b4c3d8705e8c",
+      "sha256": "99fd93997a7ff809a4d873a95cefc97ab85863dfdb2fc4ce69a0ff21dd60f191",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/bookstore@1",
+      "original": "https://grab3d.com/dl/bookstore/bookstore.glb",
+      "inputHash": "6957b3a85eeba886533920bae2b85fef8761860068546b66aaef0d96c605bcd5",
+      "sha256": "6903990d33511b94072fdbe419d052b1325a90f04bb991b81117e72342da27fa",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/brownstone-house@1",
+      "original": "https://grab3d.com/dl/brownstone-house/brownstone-house.glb",
+      "inputHash": "35dc8c496a6208dbe69182118150ae0afcff3dd1648b3619992b38995f8c5f98",
+      "sha256": "15959a588d17379225bf1b15cdbb09c542e61f209af42760e474e9688ce85a85",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/bus-station@1",
+      "original": "https://grab3d.com/dl/bus-station/bus-station.glb",
+      "inputHash": "f6b49b1634c353935cc5201fa412831b8a2cf7946a7526f2736142442e54e027",
+      "sha256": "c4cf61984c8374ffabae06973095d854414146905a2c69af75a65395803d7923",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/car-dealership@1",
+      "original": "https://grab3d.com/dl/car-dealership/car-dealership.glb",
+      "inputHash": "f16b3c39082c7b3db853ab378634ecab13eb0c577b11f218c7637473b66cfc5d",
+      "sha256": "d67518b0f00e7ab297ee11b08c4d5fbc053f1c46a7f1257eeb90663b4e5dfaea",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/city-hall@1",
+      "original": "https://grab3d.com/dl/city-hall/city-hall.glb",
+      "inputHash": "a664557c813652cb4955ebb8eefb46b359d5ad24650ec886097bbb45bc2efe48",
+      "sha256": "ef0fcc19ddff59b32363b52f57d18a350118b2b05c91d651e983722d13e26cf3",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/city-park@1",
+      "original": "https://grab3d.com/dl/city-park/city-park.glb",
+      "inputHash": "4ca0e5f17b5d9bf111234bd846f3f19a7ef515b4252d829307c938c9c0923258",
+      "sha256": "b8dc703cc717aac17b23ae902b54d13ef5df763dc8110e2949d6113467494308",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/city-plaza@1",
+      "original": "https://grab3d.com/dl/city-plaza/city-plaza.glb",
+      "inputHash": "b816ba93fe3b5284db9cfdad34d608d9ae767572278c33e73abb6c6fc18d6a92",
+      "sha256": "e8cd00dae5d98bd14fdb833c39312a91118c6591cdbc6a7742651f2a41451383",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/construction-site@1",
+      "original": "https://grab3d.com/dl/construction-site/construction-site.glb",
+      "inputHash": "75aac361033bfa29054a68f2f09290c47be1ccfefb1839f56ab0cd51d3675f95",
+      "sha256": "6c8dedcf293f09297f5ee0a16717eb9528b44b516beee74da2bcde79ab3c6fac",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/convenience-store@1",
+      "original": "https://grab3d.com/dl/convenience-store/convenience-store.glb",
+      "inputHash": "443c8cf9a9df48e6cb9570d73404824691ed9fd8154b6ce6dd6e56b5195a830d",
+      "sha256": "203bb86fecbdf07f1a2e4010b88fbc525ab56eadd3d69d69e21d32dbd4694a44",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/department-store@1",
+      "original": "https://grab3d.com/dl/department-store/department-store.glb",
+      "inputHash": "9223aa82b30149cfc1967c569c7e5ec75c56f814cea4a89846cfdd0f95c10731",
+      "sha256": "76c1f4804f2a740f768ee7ec2291ebddd577e5ed3d13e32db8a73fa10f4480d3",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/fitness-center@1",
+      "original": "https://grab3d.com/dl/fitness-center/fitness-center.glb",
+      "inputHash": "1106881ac48dce068bf702c7bcceb38b6524b2d0ed413ddf811e5b20c91a8fe5",
+      "sha256": "33fe192b3fb336e3220379343e4bdc714710ba50e5cd1ca79091d059e230baff",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/high-rise-apartment@1",
+      "original": "https://grab3d.com/dl/high-rise-apartment/high-rise-apartment.glb",
+      "inputHash": "b04e27a22dcbb88a8ef1ea04bf57be91e45e79bb3dec2968cc71287d76a42e4f",
+      "sha256": "712d1fa607df535b3a1dc46c9d62d3cf730fede6cdc42db848ae40109cf764dc",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/hotel@1",
+      "original": "https://grab3d.com/dl/hotel/hotel.glb",
+      "inputHash": "10cbbb0d8397c0fc28cc7faafd9274c02811b381678fc2b4b0e7a83795490145",
+      "sha256": "241a2c3247fa21927cb38338e1a78efe64c6434c3350cd471ee7e2fc31e09ea3",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/laundromat@1",
+      "original": "https://grab3d.com/dl/laundromat/laundromat.glb",
+      "inputHash": "3502af821194cfa2190a668755d0913dab79a79680c7f5d126de555ec5a3de02",
+      "sha256": "efd0b752c225c4455f2f1fd364e9206647426f35801c3e2525d8eb1b9bf5c9e6",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/market-hall@1",
+      "original": "https://grab3d.com/dl/market-hall/market-hall.glb",
+      "inputHash": "c7efb2c270cb1472deee94b0a3fc66c7464dcc40f2d81b0cc2d3f445d5bb20c1",
+      "sha256": "f474e1c8d4c21538c1e5211d31fa3e9cd84cbafcd5cfa0977fda36a3b498d0e1",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/mixed-use-building@1",
+      "original": "https://grab3d.com/dl/mixed-use-building/mixed-use-building.glb",
+      "inputHash": "ab2d56aa86a786ebb775be7e7304bdcd97762b2dd75a725efb94cd2b3e6a26b9",
+      "sha256": "5cb67705e2a8b86eb10a38131473b517c4b8559825b05f68635752742905c8a0",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/newsstand-kiosk@1",
+      "original": "https://grab3d.com/dl/newsstand-kiosk/newsstand-kiosk.glb",
+      "inputHash": "a21bc49510571f2de49c08681e76dfb6f3ded83c0d289fc80ae201182edeb171",
+      "sha256": "f2f3ab3adaac342206ab58b5c2e9797a7460f4adee442c9d6d42ca5017fe0060",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/office-tower@1",
+      "original": "https://grab3d.com/dl/office-tower/office-tower.glb",
+      "inputHash": "80e235a84cbb011a9057af7e2c29442e7aad56542a3807199025f7a89d7889b7",
+      "sha256": "f68f6915081e4fe3caef9cc1d0192725c17605e2e88a94cdb8ef111a9bb1f738",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/parking-lot@1",
+      "original": "https://grab3d.com/dl/parking-lot/parking-lot.glb",
+      "inputHash": "4edde281f8080287f64597915818c24f0f212fac4b0495e153fd3d3cab336182",
+      "sha256": "dee4454d94cde0f7fcfd3c40a71dbd6b15c5c2d68c6fc4c540aba8f443378ee5",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/pharmacy@1",
+      "original": "https://grab3d.com/dl/pharmacy/pharmacy.glb",
+      "inputHash": "916aba382f84bbd71e93bbf0c7e0ecbe0cc14f293716d6a79ac772337afd540b",
+      "sha256": "54475ef30c0165512aec1ff4c379770111502283e9783af5ee9dffa5cf18a1b1",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/pizzeria@1",
+      "original": "https://grab3d.com/dl/pizzeria/pizzeria.glb",
+      "inputHash": "391d577ca16b5ca6a90282f8c5bd503d6f16776b194517dc4fe3bde2a574ecfb",
+      "sha256": "73e3b1d9a54cd8bf6feb27dedadbe84b4a0a8cf35b28985d831d04eeb72a7f66",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/post-office@1",
+      "original": "https://grab3d.com/dl/post-office/post-office.glb",
+      "inputHash": "109de052cffc54edd5e5fe36facd3c156dad313a13964bb2dd3555b72bf33f16",
+      "sha256": "1f08c34b76085ef6c27f23d0f4e6fcd69f2d6f99d69786bb2baa057674726786",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/shopping-mall@1",
+      "original": "https://grab3d.com/dl/shopping-mall/shopping-mall.glb",
+      "inputHash": "7b9b219afd82f6bedd44c55dd0950ad25cd2717ffee4d78391c20baf24f15d9b",
+      "sha256": "45bbdce0a67f644457d6ac76ff1362686a4653255c28bddadbc81e41a967deaa",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/shopping-street@1",
+      "original": "https://grab3d.com/dl/shopping-street/shopping-street.glb",
+      "inputHash": "18403ed4cab6a871a5cfac09e15cf66bf94d0e38c8e750f8783069e042bd552e",
+      "sha256": "b5f6266683726d3dba85c5bb9cee61fe588bdb331ac266a258f1c43c6a9a3976",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/skyscraper-under-construction@1",
+      "original": "https://grab3d.com/dl/skyscraper-under-construction/skyscraper-under-construction.glb",
+      "inputHash": "3784f9da7b62ddf4102856a58d961d0adecf7033de4acafa75722df846d1d675",
+      "sha256": "72be7de599d0923726ea4dd6c380a48d3dd952df5fb522de0d73a2c6ea99bd05",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/theater@1",
+      "original": "https://grab3d.com/dl/theater/theater.glb",
+      "inputHash": "bf2e947330b706b078f2781ae798eaefc7a85f6cdd7096944e2db037d30656e6",
+      "sha256": "98ab24bbdcfd92e84e4cda3948ad0d381fdef4753b61903373cec30039d7c593",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/tram-stop@1",
+      "original": "https://grab3d.com/dl/tram-stop/tram-stop.glb",
+      "inputHash": "c4be28d821f0380082b1d84f8d68bcebcc7426aa3997b22bc8bfcb3acce15773",
+      "sha256": "28b99b4e5d71bcceab5c323505c476ccd2b94eb909f45d5bf7241aeb48cbae82",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-downtown-city/walk-up-apartment@1",
+      "original": "https://grab3d.com/dl/walk-up-apartment/walk-up-apartment.glb",
+      "inputHash": "a86b4ccc8f0ec7dd0dee5e9efb0387852561eab8021a3fa71a0beacdea7e57b3",
+      "sha256": "22a5de41f79515243613d7486b3984d49c712386db26eef530e67dbb4246b55f",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/jet-engine@1",
+      "original": "https://grab3d.com/dl/jet-engine/jet-engine.glb",
+      "inputHash": "4566253964da18a7a4efd51f517494f0114441e01b2e24c833d4b5430f6d95da",
+      "sha256": "ea17af8ca4fea4179b6608f40d8e1438dcd97e503b92952179d7f8701d01c683",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/ball-bearing@1",
+      "original": "https://grab3d.com/dl/ball-bearing/ball-bearing.glb",
+      "inputHash": "3971de68543f848a8aaa78a7cb5e4fbcbc2a9d674fe1d0ecbcfaf6370cbd2737",
+      "sha256": "8dcdb7e9e961f34d3f238d8ff716341d21a1b9be4915478bb1a510299f68cba6",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/bevel-gear@1",
+      "original": "https://grab3d.com/dl/bevel-gear/bevel-gear.glb",
+      "inputHash": "b2229c0c875cfff0d916d6c3868d1bb8a2eb7e68c8a86e0ff55dd8e9ab660a62",
+      "sha256": "ea403f52ce50e56c92cfd8382454335fd433dd48773644f32f690c7cc9ed42cd",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/shackle@1",
+      "original": "https://grab3d.com/dl/shackle/shackle.glb",
+      "inputHash": "9764b6ac42a67a9b6f1813431f32ba28ec810b482112cb36115241e2158381d0",
+      "sha256": "b4006b9f9ad3270b19d4214015fb1baa82da349f0a041fd5046792007359f7c0",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/door-hinge@1",
+      "original": "https://grab3d.com/dl/door-hinge/door-hinge.glb",
+      "inputHash": "626e6c8bfd1c41ca49caf851504f4e372890734f8570722db3babc3ec232afb8",
+      "sha256": "a79e5ec0ea13ac87633cf106ac33449be56d64002ced180cbc1b3b2b43c7d846",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/camshaft@1",
+      "original": "https://grab3d.com/dl/camshaft/camshaft.glb",
+      "inputHash": "de7386d0c178a38da1d41d3f487e4add397708e447dd4e11f1fc22becd231dab",
+      "sha256": "a9714f6a2500630d5eaf51983afe44a56346edef31779f012cdb3041548dee4a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/sprocket@1",
+      "original": "https://grab3d.com/dl/sprocket/sprocket.glb",
+      "inputHash": "b60cfe5ef090bac8053ae6b9211fcf728afc179ffa5959816eb4012569985091",
+      "sha256": "e4747b3d65b7c9cb85f96e260986b7a9ab62bcf7591dc44b51cf34bc8764ff7b",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/coil-spring@1",
+      "original": "https://grab3d.com/dl/coil-spring/coil-spring.glb",
+      "inputHash": "872f0dc60d6cbbdbaff3776256ba87ce7f688e18a97d4efde3cb28115d3b0cbc",
+      "sha256": "e10c546ede928f304d486c35046230e76f593009b9d118aea57e8d59d9bc1b3c",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/connecting-rod@1",
+      "original": "https://grab3d.com/dl/connecting-rod/connecting-rod.glb",
+      "inputHash": "5bf77bc401b4fdc9d70d8d30745f4e9a19f6f351bb1c22b76fbaa3949ed52651",
+      "sha256": "edf068cf9f617ce7c3be9322b8436f93d60469fbb15dfecb4dc3a9fa01ce9fea",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/differential@1",
+      "original": "https://grab3d.com/dl/differential/differential.glb",
+      "inputHash": "6715a55688ca3374b101f772707232c0588282ed9855a4445b7ebe8277b60835",
+      "sha256": "1febb86fc6ae2573440220ae822ed16362f6c7a1b06e36f278e3fe57fdea7c8c",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/flat-washer@1",
+      "original": "https://grab3d.com/dl/flat-washer/flat-washer.glb",
+      "inputHash": "24063fde3ced98da19619d19425c420ca6c31daa828f1ba8f60b5442db3b389e",
+      "sha256": "8e7e773582ad0ec9cfbc67a87eed14ed2647c23b2ba8a0db8dded9d0a119ec01",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/flywheel@1",
+      "original": "https://grab3d.com/dl/flywheel/flywheel.glb",
+      "inputHash": "98c35daa9e649209dbcddce85304db98f4be8a1d2b823cafdf1999bdfdc42d25",
+      "sha256": "47cdc9ab07f5ae583d2f45ad33e2ab2d4d696100637c358aaed961c189a3e90d",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/gear-set@1",
+      "original": "https://grab3d.com/dl/gear-set/gear-set.glb",
+      "inputHash": "b730a288a2e6d760d87e1347ff68f1aab0a122c80b45d1411cef2b01680a7a78",
+      "sha256": "9ab6798a07659bf381fbb8fae81de8c4a62c13915b6df2652730a0dadad66b41",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/helical-gear@1",
+      "original": "https://grab3d.com/dl/helical-gear/helical-gear.glb",
+      "inputHash": "0d8a8a2154def91d94056626e4531905f5bf971657fa1a9f506011a664175958",
+      "sha256": "01fd9f28fd282a9f40947bb34f8ab63011dece21c05bd626a65d8c1236cad356",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/hex-bolt@1",
+      "original": "https://grab3d.com/dl/hex-bolt/hex-bolt.glb",
+      "inputHash": "71961a01246dff172e90e747d1819a5198b152467f12c090f7572c7c00dcece0",
+      "sha256": "9eb2716e6cc1c5c6549761c1f60fa4f086ef2e5d67a88c2c3159d353a1360593",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/eye-bolt@1",
+      "original": "https://grab3d.com/dl/eye-bolt/eye-bolt.glb",
+      "inputHash": "697c47ca5ffbe50a1ec996e477013b2ceaefc9fe917dfe8a303010ce7b3aa2ff",
+      "sha256": "9a8bdd7922df77810b0e758a88b05464e5958d6c8d510e46980959defad1f954",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/nail@1",
+      "original": "https://grab3d.com/dl/nail/nail.glb",
+      "inputHash": "0403fbe8b4b48c231370469da877f1d8d46eb9071240b72f982f1f924c87bc96",
+      "sha256": "acf9c9f20d5f16226136fa1dc4a705ebbd51668b50ade595c2230b5bea054b58",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/flange@1",
+      "original": "https://grab3d.com/dl/flange/flange.glb",
+      "inputHash": "b51aba4acc3fd778c4cd4a64d01b529eacf80108aef286a2ace0f89baa040b25",
+      "sha256": "dcb8503e5dc1358dd71a6472f5a8e330e6aa9d40fc1e289b67ddacff15c892ef",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/impeller@1",
+      "original": "https://grab3d.com/dl/impeller/impeller.glb",
+      "inputHash": "9bfe79467e356edc5c21aed2491bc8a02c23e6da10c8c07f355433a053bbff27",
+      "sha256": "b1c4831d6a8d3da72040fd68147a6d18fa8555ec174ceacece7768c061743003",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/rack-and-pinion@1",
+      "original": "https://grab3d.com/dl/rack-and-pinion/rack-and-pinion.glb",
+      "inputHash": "1f0268e265010cfc0981ea7e7c2602821ec71cef2d8873388dc6d11882437cdf",
+      "sha256": "3b7987df65e38862edf8d1f2ced4da87bd4b6ef805a9970c6a0ec08923381e8e",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/rivet@1",
+      "original": "https://grab3d.com/dl/rivet/rivet.glb",
+      "inputHash": "b7396fe04b98a2ecc6e693b72f1e3ca0bed3be9d3d92426e3b06785bd2a13966",
+      "sha256": "701beb750d5bed1f76f3fe040c43958d0ef8c8ea9277b57c10813447f7510903",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/roller-bearing@1",
+      "original": "https://grab3d.com/dl/roller-bearing/roller-bearing.glb",
+      "inputHash": "7835239e7f07e2ee0706f0830263c55ed1053c857571ab9d13644c28429d1315",
+      "sha256": "0a484b48c2b6761c6ef617abb1323e915d2713a25bf3663125dac211052a18b1",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/servo-motor@1",
+      "original": "https://grab3d.com/dl/servo-motor/servo-motor.glb",
+      "inputHash": "b87c94778b214f0adae229bbef2290000b849ed0705e601099ce22dcf7c280a2",
+      "sha256": "8ead649faeaafccab451df564fb5c9b6a174e65a8e813f4bb0bcb44bfa515d33",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/propeller@1",
+      "original": "https://grab3d.com/dl/propeller/propeller.glb",
+      "inputHash": "0ecda0bb62f449c537f2fac3cf0be77c57cb6ab168ca55de14dfed469b2c6d5a",
+      "sha256": "17c423c22a294ecaa1abb1ecd5c3a1700fc334d0f3628387d63ee7244dce75c7",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/spur-gear@1",
+      "original": "https://grab3d.com/dl/spur-gear/spur-gear.glb",
+      "inputHash": "281319fb037a25034491902648064d62f7571c13201b4735739ff55b47cc6dee",
+      "sha256": "c17383e8fce8f918d9dbbcb2b67990c6641163765c283fc534eef5d27c4400a5",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/stepper-motor@1",
+      "original": "https://grab3d.com/dl/stepper-motor/stepper-motor.glb",
+      "inputHash": "5959976396fa29c1c167723a8827fa1d4ce6913cf3eaf9e78d0faf556bd7729a",
+      "sha256": "94ab065774997da36f468a0df3936e1e606aefcad03686ff09de41fa99ceed81",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/turnbuckle@1",
+      "original": "https://grab3d.com/dl/turnbuckle/turnbuckle.glb",
+      "inputHash": "2525208bcdd2cc416c9215a371590e14db1f2dfec5f3e676bbdc79aab12b6369",
+      "sha256": "61c446465864b6073931d1c8f90701708fc0ac204f9d480a353a053d3735aff8",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/pulley@1",
+      "original": "https://grab3d.com/dl/pulley/pulley.glb",
+      "inputHash": "04805c77fdf8a061512226fed3ce4e9acd91c7893f87a9068b06591e79f2e57d",
+      "sha256": "6d2562b7cba95f4a6d317fe99b2d88be4016bf5a63902a3f8f37bca882f0c2a7",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/screw@1",
+      "original": "https://grab3d.com/dl/screw/screw.glb",
+      "inputHash": "c92ce9f847038724b626bfe3c70d14bd3e386f10d6e04e34721e675e40c088b9",
+      "sha256": "2c6cdf5be18cf3fea6040f4ef9cc50d726f158d3ba62d28fb44d4e884b7141e9",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-mechanical-parts/worm-gear@1",
+      "original": "https://grab3d.com/dl/worm-gear/worm-gear.glb",
+      "inputHash": "bc9b5a2bd9654f75b437f2b9e936da8f7fbec69c73ea09844bb619b49951c3ea",
+      "sha256": "7b692d3d0e88b5be1e5bf8231f96ced874c89473cf10cfaccce9a70c92e2835d",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-stamping-press@1",
+      "original": "https://grab3d.com/dl/factory-stamping-press/factory-stamping-press.glb",
+      "inputHash": "1f05828b41330266eb5e4454503f88f3b9c86736c1b31b3e2c9d56da12dac47f",
+      "sha256": "c520f0b80e131d6d106c20cd583df2228a9d52834a723c4f9092c41d2438b02c",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-conveyor-bridge@1",
+      "original": "https://grab3d.com/dl/factory-conveyor-bridge/factory-conveyor-bridge.glb",
+      "inputHash": "d8907ee490228ddff63d2c1b23c22a608b738d80e13341d24ad41324a888024c",
+      "sha256": "3def29efd738d2eb072c985aac2fe0c6d85db9c6d6abb452033c6cf79336cbca",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-conveyor-end-stop@1",
+      "original": "https://grab3d.com/dl/factory-conveyor-end-stop/factory-conveyor-end-stop.glb",
+      "inputHash": "1d182d1548ad63a086fced9e425389a20560df29bc7bb4bbec311627e4076a13",
+      "sha256": "8ea2b07be5a3fe2b0d0f6354e6c49230b778603cd88833eba7f9aeff3459646f",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-pallet-empty-stack@1",
+      "original": "https://grab3d.com/dl/factory-pallet-empty-stack/factory-pallet-empty-stack.glb",
+      "inputHash": "73451ab5790f422cae9698ea2916fd4b6574747868169f8225a4c956e8c14ff0",
+      "sha256": "a0056fd53bd3813e2a056d94883aadfa09642dea7776a91a60f536d1ef1e4108",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-assembler-machine@1",
+      "original": "https://grab3d.com/dl/factory-assembler-machine/factory-assembler-machine.glb",
+      "inputHash": "8cde389e5eca06fedea4f92c3e674a26e73ae1b45a66a518d583c081ed16f3c9",
+      "sha256": "b4cc35c19688a2482b96659d64e1d0b2b1f5565625699babbad77019bc192721",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-box-packer@1",
+      "original": "https://grab3d.com/dl/factory-box-packer/factory-box-packer.glb",
+      "inputHash": "d053727ce0bcfac5cfad32fa95eff01fea2a9e40f60860b4722e9a3bc11dc0c0",
+      "sha256": "1dc28a7ce87a52b050bc9b34b56fd38f72f39c37b6a32a467d440a175743f24b",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-conveyor-curve@1",
+      "original": "https://grab3d.com/dl/factory-conveyor-curve/factory-conveyor-curve.glb",
+      "inputHash": "60dee352b22e9b3928b6d5e36979c76b9e7a090737d06212d96e45cb033e98b4",
+      "sha256": "f9e5e8d781c90138615cbfd6b6935f3e1ae1178a10bbbaa1d3abd0b3f681d33c",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-conveyor-incline@1",
+      "original": "https://grab3d.com/dl/factory-conveyor-incline/factory-conveyor-incline.glb",
+      "inputHash": "13137db9a409e7ee008d73e9b699192f156f6726175173093669b5fe1635e10b",
+      "sha256": "6df1b6d64d20d037869947d19013d56cd01937d812226e11bd5689d24f5f0d8e",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-conveyor-merger@1",
+      "original": "https://grab3d.com/dl/factory-conveyor-merger/factory-conveyor-merger.glb",
+      "inputHash": "323ea1ee6cd45d6f2d1b7552af702e6eef86369e8cac6d2c3d460ac42e8327a4",
+      "sha256": "255136614573ec7a62e70e9307d52ab7fd5c3d0ed0e5bda05033b2fa7c4400f9",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-conveyor-splitter@1",
+      "original": "https://grab3d.com/dl/factory-conveyor-splitter/factory-conveyor-splitter.glb",
+      "inputHash": "b7fc619573d213788d1223c1d4a9b773f508d22b194c5aff2592a85f134874d1",
+      "sha256": "7426c82839f1ee215bf32d6c05f73bb8ac36ddeb569adb31d7c6bd75d9658771",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-conveyor-straight@1",
+      "original": "https://grab3d.com/dl/factory-conveyor-straight/factory-conveyor-straight.glb",
+      "inputHash": "565956929456f87a6fa3260a416748d7eccdbb05db3a67989aafade12d03d4ef",
+      "sha256": "6971fb783464e755c3ff1cc36aa373c873e36c39765af3ee967ad86a32c91ed2",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-cutting-station@1",
+      "original": "https://grab3d.com/dl/factory-cutting-station/factory-cutting-station.glb",
+      "inputHash": "e85d1b22699843cec705c4516fb7a2456d5a7d93da77bb26a6223453e95b665a",
+      "sha256": "5ac6895cf89265ff40261d93663eff28fa65170df2a558cf7fe2463862389e91",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-floor-tile-module@1",
+      "original": "https://grab3d.com/dl/factory-floor-tile-module/factory-floor-tile-module.glb",
+      "inputHash": "7624a3eb0b26aa4d5fb77c1e8302928688ba1a032edb49821fc207c96ca6f653",
+      "sha256": "c8f2fc387f34bf9bfa83039b88de9584964008da75113d18b15388b7a6a7a2e7",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-liquid-tank-pair@1",
+      "original": "https://grab3d.com/dl/factory-liquid-tank-pair/factory-liquid-tank-pair.glb",
+      "inputHash": "4b3f3d9b7f25bf2202c9fb8fba89b45bda9ef35e7fb2b7dd0c6f253ccce366df",
+      "sha256": "5ea06c785b03977d331a6d1cb44ffea97eb65cee735275510f980cb39ab388a9",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-material-silo@1",
+      "original": "https://grab3d.com/dl/factory-material-silo/factory-material-silo.glb",
+      "inputHash": "c89dd24cdb4c0b64aa135789e0ec475658f48256c6d40a4db72f8bbc1403bf30",
+      "sha256": "63574d48ddb37e1b094cfd7ca7f29bee9ec3c9c94f2f50819ecd62fd3a44d89b",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-material-spawner@1",
+      "original": "https://grab3d.com/dl/factory-material-spawner/factory-material-spawner.glb",
+      "inputHash": "b380a33a681fa564c51d95eee55330e48b6c2169a14a4b79578f539f7b5d8857",
+      "sha256": "0063a062513204d5e53fd9569341fdb5d8b5d77930068c1a21d4e627927e04d4",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-paint-booth@1",
+      "original": "https://grab3d.com/dl/factory-paint-booth/factory-paint-booth.glb",
+      "inputHash": "5fbee56c9713139aa53134c728d8642ba54662e69fdc85639d5c09a1bd1bb621",
+      "sha256": "840f6f738ecdb97e7a6e34391449dff27006eb845da3fea01d204734eb38e29b",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-product-box-set@1",
+      "original": "https://grab3d.com/dl/factory-product-box-set/factory-product-box-set.glb",
+      "inputHash": "04b305679534a481a2d0e7b0bca358292ac35897b0908418a3136a7a462e63de",
+      "sha256": "43b42b491eac6604f5ff0bd3b418944b41cc1356612d0c96379071149585af31",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-roller-conveyor@1",
+      "original": "https://grab3d.com/dl/factory-roller-conveyor/factory-roller-conveyor.glb",
+      "inputHash": "f5183182135c3f82aff3a96f0e8492205cf731b0a08785b27dbae9bf8e19e3dc",
+      "sha256": "2269fc8aad43d8be72ca19c8f9212bbc0bbac2211ce2a3de4a4571ce10aa1773",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-safety-rail-segment@1",
+      "original": "https://grab3d.com/dl/factory-safety-rail-segment/factory-safety-rail-segment.glb",
+      "inputHash": "f3baa7521aff56952f39ec1557e54d4ac8eeec1d2bab9e33fae7bfee0294d4c6",
+      "sha256": "3367929db1d6c068d7df4cf66d9cf49b6089de36c183e366e8d5447478708350",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-smelter-furnace@1",
+      "original": "https://grab3d.com/dl/factory-smelter-furnace/factory-smelter-furnace.glb",
+      "inputHash": "2db054f0508c2bc78058a7f35f1bafe34bc67cf2aaff548e7685a559d08f1e10",
+      "sha256": "a1fba8ce75620d21cf0dfbde802a90a47eb417f3036630d1b3718fbca10b7ed0",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-sorting-machine@1",
+      "original": "https://grab3d.com/dl/factory-sorting-machine/factory-sorting-machine.glb",
+      "inputHash": "b6fb3943336c50d6fc1c6fbca3a594dfed2f609a8fdecc39301f410c92ae5de9",
+      "sha256": "1b410c26ee3fbf929e6ebf105b4bc9c800a03d8cd7636fd94bbba9caee42fe9f",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-pallet-loaded@1",
+      "original": "https://grab3d.com/dl/factory-pallet-loaded/factory-pallet-loaded.glb",
+      "inputHash": "d1faa1ea91c26300574295b3eac22aae69956d0d9271e90dbf511b87050ba906",
+      "sha256": "99393023253bd254d4baff6003f2441bf72e271364b4c509554061b45f9feb2e",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-robot-arm-palletizer@1",
+      "original": "https://grab3d.com/dl/factory-robot-arm-palletizer/factory-robot-arm-palletizer.glb",
+      "inputHash": "116d62664d3d26f67e0cd9fab423a6a5199e45ecb12e1255f02fe0a13379b6b3",
+      "sha256": "516877e792300ae57fbeb9dfa4efeb66225fb7656012d9205afa72978a023791",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-parts-bin-rack@1",
+      "original": "https://grab3d.com/dl/factory-parts-bin-rack/factory-parts-bin-rack.glb",
+      "inputHash": "c5d531de0142b375aacf04adec39ee3e5a711efde9663c7711983e42c1aa812a",
+      "sha256": "6e130d03b79c949eb1ebdc10047b23b3b6aafd9d238e42f09d7b8e7a38bd1d3a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-power-node-pylon@1",
+      "original": "https://grab3d.com/dl/factory-power-node-pylon/factory-power-node-pylon.glb",
+      "inputHash": "096263eff1eac56932cb085f8aa30940f88337f92bebde68d6e3691b3ec56043",
+      "sha256": "afeed2a8f46a5ddfb5371c0feaba0a491332f44dbd8b365c5ddd1adf42ad54ce",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-quality-scanner-gate@1",
+      "original": "https://grab3d.com/dl/factory-quality-scanner-gate/factory-quality-scanner-gate.glb",
+      "inputHash": "882e5a22ef91c65da29703d7aa508bc0a6daa342992fe90b2fddbe4a129a25ff",
+      "sha256": "bd8f61afc890c84ec67b02ce237756300296577469fb58eeb2bfaaf888557d93",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-raw-material-crates@1",
+      "original": "https://grab3d.com/dl/factory-raw-material-crates/factory-raw-material-crates.glb",
+      "inputHash": "066771e9a1c64cba4a15f196fbd05b415b82792c40a00ead9cec03b1d0ac0716",
+      "sha256": "5caabbcc4c09f0e5775a71ec17c78ca79e2362a4fbd00220d545c6f310545faf",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-robot-arm-picker@1",
+      "original": "https://grab3d.com/dl/factory-robot-arm-picker/factory-robot-arm-picker.glb",
+      "inputHash": "ee964918f57ea1b2c7191fa30fb17b8c52fb5300e653753242cd0b08636c1b87",
+      "sha256": "5331f41c58ea490f1ee7df077e97ecbf17ea373eb55a4c148adf91d7cbec2e2f",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-factory-automation/factory-status-light-tower@1",
+      "original": "https://grab3d.com/dl/factory-status-light-tower/factory-status-light-tower.glb",
+      "inputHash": "6b04f82882c427fd2221725d42b1a2780caf1909ef97c957250e4eef2db95218",
+      "sha256": "bcf6795bea19d80a6582636b5c60e55d25139d11fac6d924fa087b9ed27f094b",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/crystal-ball-stand@1",
+      "original": "https://grab3d.com/dl/crystal-ball-stand/crystal-ball-stand.glb",
+      "inputHash": "ed41b4abb7184ca94128eea590cdbfe2d3fce4f5c2d26c5fa112dc89d9f7a4ef",
+      "sha256": "8f3c4a906da950e22ab82b7c1a4e545c01a823be394c4e819f71750b6ebd0b95",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/alchemist-workbench@1",
+      "original": "https://grab3d.com/dl/alchemist-workbench/alchemist-workbench.glb",
+      "inputHash": "5bc1430f9af4186d5a815c826dbbc3d1eceab3d8ff1c2ec4a90c9f848bb72e37",
+      "sha256": "4c6d5c3334f4dc0add5c468e1ee6d18270650f73833e0a2dc163bdb7b26d38d2",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/alchemy-scale@1",
+      "original": "https://grab3d.com/dl/alchemy-scale/alchemy-scale.glb",
+      "inputHash": "9180de12caa0b48aa6d679dd4c22fe45315a55e39e2831c13322232123eaef8b",
+      "sha256": "66ef4cdd30bf2b36fea2d8fb6280ed67e2fea9d29cb282230eda493b489859a4",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/alchemy-lab-table@1",
+      "original": "https://grab3d.com/dl/alchemy-lab-table/alchemy-lab-table.glb",
+      "inputHash": "62391e028b278c8adb42fbb1d05051ac86fccbfacd060061742acf40d7fd35be",
+      "sha256": "f7b0229325480994662b116a811b3d663b68c73ac85f5848fea9d1d41176e448",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/bubbling-cauldron@1",
+      "original": "https://grab3d.com/dl/bubbling-cauldron/bubbling-cauldron.glb",
+      "inputHash": "c0149a63119df25b01510d4b76c169d63ee35fd40fa9a7e40ee3832f5c8d7c13",
+      "sha256": "72f3ef626fcca9a8ff3abcd85ffa5c6e4fdc7194f3e3712e81139f99994a8c83",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/star-chart-globe@1",
+      "original": "https://grab3d.com/dl/star-chart-globe/star-chart-globe.glb",
+      "inputHash": "142392ff2884e88b6d80ad19d0b2e2ec05b90eca2047dc41a8f28597183ee221",
+      "sha256": "249567c827e615ed5a2e2d209a7a21475a888cb14167c898063495cb77a1d8c9",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/distillation-alembic@1",
+      "original": "https://grab3d.com/dl/distillation-alembic/distillation-alembic.glb",
+      "inputHash": "c8f7e24437bdd4e45814863acf61b59e4631df9b92543d8f73ffa1b6b336dd92",
+      "sha256": "e1abebc2b8797dc95152c0106f1b436f95b12cb814cbddc80ade4412ab08a072",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/enchanted-candle-set@1",
+      "original": "https://grab3d.com/dl/enchanted-candle-set/enchanted-candle-set.glb",
+      "inputHash": "05279f1483c906aac82c94764e5f50b7e045776dff7dd40580158f7a01c2c4f3",
+      "sha256": "052ae4b48b374b5b27a56d82aaafb602e1b39522e03a1fc373ab02a474ae3105",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/magic-chest-glowing@1",
+      "original": "https://grab3d.com/dl/magic-chest-glowing/magic-chest-glowing.glb",
+      "inputHash": "203779cf3a69d38d08b4e00d5f724c5484c8d9c76c7b90a45ebca59929d29ade",
+      "sha256": "bc40d9e3b63d825348afab63705f61081d56eac982854ab49abcd848b72649a4",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/glowing-mushroom-jar@1",
+      "original": "https://grab3d.com/dl/glowing-mushroom-jar/glowing-mushroom-jar.glb",
+      "inputHash": "d01e799a12f443c38603058a9d3fa33b9bc0c939bce3fa7936cb2a5cb83c383f",
+      "sha256": "c15b7bbe47f5f9b50a5f6fbe3db9f663e5d221cda1eae2703b885615c19c088d",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/herb-drying-rack@1",
+      "original": "https://grab3d.com/dl/herb-drying-rack/herb-drying-rack.glb",
+      "inputHash": "83acf869a68cb1195636f53d5d6e93b35889ce71f765cabc9f62c17b821cffa5",
+      "sha256": "36a285166fc5be42bc3693693de56aeec1166a2f8e1a866e630c38bfccee0fb6",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/ingredient-jar-shelf@1",
+      "original": "https://grab3d.com/dl/ingredient-jar-shelf/ingredient-jar-shelf.glb",
+      "inputHash": "51ab298d6bb322edde9986c63b121134872f3ed3ef72a4afc8a99547b9cb8341",
+      "sha256": "2822c7885e02c5f452c2504fd20aaaea309e268d832c3e30ed7f0ed063a0b315",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/crystal-cluster-magic@1",
+      "original": "https://grab3d.com/dl/crystal-cluster-magic/crystal-cluster-magic.glb",
+      "inputHash": "9ebfe6889899c76a944e0bc5781dd5f6e5fa0a941a1fecbca3c5cc4ce8b3369b",
+      "sha256": "8bad9d390b0f4f17666c52b8bac69266044478841cfe7913d45d8f45c86a0940",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/herb-garden-pot@1",
+      "original": "https://grab3d.com/dl/herb-garden-pot/herb-garden-pot.glb",
+      "inputHash": "43b37e030363d74898ec25d8fb796fab06db75bb2b5a5a8140cc07505cf3b5bc",
+      "sha256": "fbab97f8fc58315f1e87921aa671f105d7b6651547c6353757f8d24ec00674bd",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/hourglass-magic@1",
+      "original": "https://grab3d.com/dl/hourglass-magic/hourglass-magic.glb",
+      "inputHash": "4fa52556809cd6566641b7987c8b1631f8bb934a56f26227ea0dab0b4588da62",
+      "sha256": "806faf77e609ec3e25dbecacd7d293de7ec6498d4bc8b3ae9ea2a34d4dade778",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/magic-orb-pedestal@1",
+      "original": "https://grab3d.com/dl/magic-orb-pedestal/magic-orb-pedestal.glb",
+      "inputHash": "c7f1fed05499fad4cb1e4a66451b5eb249706597012b6307e5111fc0244ab806",
+      "sha256": "4e4dd7aa8421114271f48f085a8ffdf749f788a333c8f3b05d281c97fe37e95b",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/magic-scroll-rack@1",
+      "original": "https://grab3d.com/dl/magic-scroll-rack/magic-scroll-rack.glb",
+      "inputHash": "ca03aca35110ac9fb6161e2f1e47364746bc57459c1e2104e5302c4f3d5be1d1",
+      "sha256": "5bd7f1a136efc8b120eb1163683f6846dee2fbb0fe3bcffb5fe10383a914b15a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/magic-wand-box@1",
+      "original": "https://grab3d.com/dl/magic-wand-box/magic-wand-box.glb",
+      "inputHash": "d166f459f07f388919dbd65502265c3be5ecdc1c7f39c4b005af51bd71520c8d",
+      "sha256": "4490896293a7fc58aa694c95a80e2360896c760b074692a30563473644bbf2f4",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/mortar-and-pestle-herbs@1",
+      "original": "https://grab3d.com/dl/mortar-and-pestle-herbs/mortar-and-pestle-herbs.glb",
+      "inputHash": "2c90ef0b48157f698ac4e8b369f9c8eab01dd615f83985fd478c985252b31a8c",
+      "sha256": "f6502b448dfcb09921702179698d9794824570b9f45bf13aadc2eec48f8dd895",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/spell-book-open@1",
+      "original": "https://grab3d.com/dl/spell-book-open/spell-book-open.glb",
+      "inputHash": "81967c70b2818c5c84e2b9b7f656afc4d0e054c5d14ff79f6303579ca516ce57",
+      "sha256": "d1b129de0d79ffe10292f912d9a0a3fae7572d45749af675b1cb0e68ec903e18",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/owl-perch-stand@1",
+      "original": "https://grab3d.com/dl/owl-perch-stand/owl-perch-stand.glb",
+      "inputHash": "06caa0245e05e5593172e95694a356b03a0c6c1c1debc41f8fb66daecaba29a7",
+      "sha256": "65d969431bf4cae74e18c39641f33a75f34eb17015dee7adb55faeeec1f964f6",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/potion-crate@1",
+      "original": "https://grab3d.com/dl/potion-crate/potion-crate.glb",
+      "inputHash": "4c920af20f442dd659a5970511a39f1d1e4c6993328506ed3fc3dccc6197ff29",
+      "sha256": "99672c44e1be28502b23325efeabbd24526808f3b93489d3cb05d547f6ce5492",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/potion-shop-counter@1",
+      "original": "https://grab3d.com/dl/potion-shop-counter/potion-shop-counter.glb",
+      "inputHash": "d167ea2a3c48bf440511b54fde96dd109b0df85ee098e2f6c5183bb0a383bae9",
+      "sha256": "a2249d448810c479f4431d695993095123825f62741d38b9336fe4b580bd013b",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/potion-shop-sign-bottle@1",
+      "original": "https://grab3d.com/dl/potion-shop-sign-bottle/potion-shop-sign-bottle.glb",
+      "inputHash": "5c2ac199e5a8188eb68f368f49f3f0ac528092e2a1766cbe655796f638f73ba4",
+      "sha256": "9ec2458c93e4521df3efe14cffd963f216089f8b91f6d6dbce73b907f901611a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/potion-flask-set@1",
+      "original": "https://grab3d.com/dl/potion-flask-set/potion-flask-set.glb",
+      "inputHash": "c241a5ec26eb4e109238f5c8d6982aa33c83727b9d5f755155d83fc69fbe0b51",
+      "sha256": "092ba170255ef5766173ac8db8aed48eee4b768cb7a44ad037c0f39f40e73543",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/potion-bottle-round@1",
+      "original": "https://grab3d.com/dl/potion-bottle-round/potion-bottle-round.glb",
+      "inputHash": "ece331ce7f2f416c161c94c0cbfd1337a6a6679069540849a276bf2aedff6b0a",
+      "sha256": "387cd1af26c2e051522a9c07c3c757e598f590efc23706f916ffc56eefb62693",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/rune-stone-set@1",
+      "original": "https://grab3d.com/dl/rune-stone-set/rune-stone-set.glb",
+      "inputHash": "7dfa61ddcd8fe1fec35d5b8cbbddc9f7f03cf0924f258060869dc6b030a01250",
+      "sha256": "2d62f126107ff68cd83575c26c74b2cad71058ba489dab323aa4f37c5221c589",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/spell-book-stack@1",
+      "original": "https://grab3d.com/dl/spell-book-stack/spell-book-stack.glb",
+      "inputHash": "bc5e2fb8c5e68402fa6930392008d740f917ea920304153d5a22a1cbee62713d",
+      "sha256": "3a85c9e2fd1334fd599a9f3f9aecb1e15e9b0471ba0725f1779e9160fa217949",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/potion-bottle-tall@1",
+      "original": "https://grab3d.com/dl/potion-bottle-tall/potion-bottle-tall.glb",
+      "inputHash": "fbc2aa92b7745aaf3c69dc3392e1989e7c89aa3b1ccf06016b321016de1198eb",
+      "sha256": "ead6378df61f2af2e6dc5351af46cc83f86682d1973932383e43754a6c51c91a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-alchemy/wizard-staff-stand@1",
+      "original": "https://grab3d.com/dl/wizard-staff-stand/wizard-staff-stand.glb",
+      "inputHash": "7ef34a21b4619fb0b6483ec8934402091ba3f045ba15d6e4c50e970ef718e863",
+      "sha256": "261431e9fa0ed00f81573519b59646668625f83c9e94a084e73c7ca21e4bf4fd",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-cow@1",
+      "original": "https://grab3d.com/dl/cute-cow/cute-cow.glb",
+      "inputHash": "f373cc66e528c6661955e53bc80f98fbb19a839266412c4ffb764059aa038a70",
+      "sha256": "fe51981d7ef0c0631343b006d0c313b494638937495bb782e7e1ffcf291b864a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-bear@1",
+      "original": "https://grab3d.com/dl/cute-bear/cute-bear.glb",
+      "inputHash": "e57fef2ff09f3d6d86e12c51f521290ef900abe8980671ec76b0a15bc35e79b4",
+      "sha256": "e2e2501e6b173b487dfa449ac06c1fc0368853ef82865d8860b07fa742ff716a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-bee@1",
+      "original": "https://grab3d.com/dl/cute-bee/cute-bee.glb",
+      "inputHash": "f2d95de48f270ecc867ff4f06aa5622c4f2ed4e05baf9c8d316b60efd775422a",
+      "sha256": "4c93593b89f8e789defd834b464ec9a8bb74333d8a004573465da1b7dd1a7d17",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-butterfly@1",
+      "original": "https://grab3d.com/dl/cute-butterfly/cute-butterfly.glb",
+      "inputHash": "e3cba71fb5c2e4e5acc4e2b023f61ad663343f4d06c2706baca18b69060d3a46",
+      "sha256": "b6d7f8ec68c0b7cc3e85540e9a3b5d16dbeb4ef2828bc1d1c54e0704b763aed5",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-cat@1",
+      "original": "https://grab3d.com/dl/cute-cat/cute-cat.glb",
+      "inputHash": "71c056ba0670d9f1b0d009344f2101127570eba071f00df61e24680acb6c4f58",
+      "sha256": "dd6dc2ad591dfe64dfe3878bf3428d42dbce35c99d650d31a08207a380b7f86b",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-chicken@1",
+      "original": "https://grab3d.com/dl/cute-chicken/cute-chicken.glb",
+      "inputHash": "4bd3ab86dd86b0c9f249003d7a9c9130459f00dcf51dd96938cc3fd23f2204cf",
+      "sha256": "b00508405ea06ab2c05dd6e7aaed7af70157f42076b4f1cf2d24a3e588348e60",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-deer@1",
+      "original": "https://grab3d.com/dl/cute-deer/cute-deer.glb",
+      "inputHash": "d3fd2d9242e1cd0adb2ac0b050d9b79bc1482cccd81a12c95d70a4307cedbf85",
+      "sha256": "55c4b93bc53cdf01650563461effd957a636dd133e76178db612959cbb4571ed",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-dog@1",
+      "original": "https://grab3d.com/dl/cute-dog/cute-dog.glb",
+      "inputHash": "6fd91cfe024db41041c9804483c5cb86af8333030441bd8e8e7649f6b29da22d",
+      "sha256": "e2f2014f63073058acc1e68799a20fc1e9b8a0e0e84f5687bf9864f9e1415505",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-duck@1",
+      "original": "https://grab3d.com/dl/cute-duck/cute-duck.glb",
+      "inputHash": "73424fa9854d742a9b0cece59858a32239d23bc91198c09ac40edac8529e5c6a",
+      "sha256": "b01954fd3a73edeac58dcec7d3e0220aec68ee35fcafc7de14457d05cceb79ce",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-fox@1",
+      "original": "https://grab3d.com/dl/cute-fox/cute-fox.glb",
+      "inputHash": "5ccf4138c33225fa55d6c59efc4dc4e62199709c31c233abdd0ed1c7c84c1c42",
+      "sha256": "6dd5380fb2ac3698bed624d682a9a83f8195ac28eeec58acabbc123dca92a9a7",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-frog@1",
+      "original": "https://grab3d.com/dl/cute-frog/cute-frog.glb",
+      "inputHash": "0f6cbd8e1b392711410994c21eb5f3643792302cf7af78aa35fb33df450bfa19",
+      "sha256": "239c2d5f78971f27fae898c0e4c0a7cba138682c3a9e9a7f66fe84ae4a758436",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-goat@1",
+      "original": "https://grab3d.com/dl/cute-goat/cute-goat.glb",
+      "inputHash": "a9d8d55554e7df5e1c0f2f6036f2161bb604ead0a3f18c5355f6df9ffbe30bd9",
+      "sha256": "460c87b686f71883cdc89b129943bf46046c48e5912f2fee1f23c212148e39f6",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-goldfish@1",
+      "original": "https://grab3d.com/dl/cute-goldfish/cute-goldfish.glb",
+      "inputHash": "ea94f34b02070cef2ce169189990722c853c0deea5d1dede923fe9a754817203",
+      "sha256": "2907af6d1417a2cbc872b48d1735a83b5a4088ebd2e54b21086607babe6ec322",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-hamster@1",
+      "original": "https://grab3d.com/dl/cute-hamster/cute-hamster.glb",
+      "inputHash": "a246d3e8b2aeceb02f54c54f6087bf91b6013010b67ad7bcd483396c0dad89c3",
+      "sha256": "c34e64729e0e04e8f95f9ef375626060bacd4772610093c5cc14d0763f0c0d6a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-hedgehog@1",
+      "original": "https://grab3d.com/dl/cute-hedgehog/cute-hedgehog.glb",
+      "inputHash": "c0f1a4c498dd47f029c648a5a26b89ad67678017a4252a45be4d25c058d30ed5",
+      "sha256": "ec207d0bb9ef12a50f111cd3d182133d4d16319668e2d6770e01dce87e53bdf3",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-horse@1",
+      "original": "https://grab3d.com/dl/cute-horse/cute-horse.glb",
+      "inputHash": "c80e03d3f39aa8716af0961542614ffb360ec30b714165e7e83865e90ad2452f",
+      "sha256": "a62a8578383314390d687a0d5e8dffe964dd1ae13ff4a3c5706577b7727cddd5",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-kitten@1",
+      "original": "https://grab3d.com/dl/cute-kitten/cute-kitten.glb",
+      "inputHash": "e4de1d40ac5e57594475da4b8ef2a044a60d955159efe16fe396252c79e9a6cd",
+      "sha256": "7db5d1e6e23eddaf447155de8f139d91e72c752dc4758d2244a7a1b366abcace",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-mouse@1",
+      "original": "https://grab3d.com/dl/cute-mouse/cute-mouse.glb",
+      "inputHash": "b786185972a7b2dcc1013d7c04ed2861cd1e6956f1b5cd63502fa99b40d4dbc3",
+      "sha256": "1f23fd8fc6a8c0029f501991ca0c00f63643cbaeac698b545cbcf86bf4d4b8d9",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-owl@1",
+      "original": "https://grab3d.com/dl/cute-owl/cute-owl.glb",
+      "inputHash": "bef69bbd71dd7d1df7d5abe2f39801e45b442a21262161e27b916f331a2b77d0",
+      "sha256": "ea71315ca4572811aa01eeab43cdcbb878f95d72d5466e085cfe2cc2fab1e8ac",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-parrot@1",
+      "original": "https://grab3d.com/dl/cute-parrot/cute-parrot.glb",
+      "inputHash": "b09c4bdab63257442d1856702692dce8e9bea1ab55a7d950fd3005ebe42f88f3",
+      "sha256": "7d6fc74ee11ecc858ab0a22d1e7621d7e6bb9bb0b1402cff72b79b08e5ea51ad",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-penguin@1",
+      "original": "https://grab3d.com/dl/cute-penguin/cute-penguin.glb",
+      "inputHash": "3a5ef4058e4418b3525266e52af57c59a21b158f861e43390c2ac03352a7ed32",
+      "sha256": "237954f941b16d41b6cb804f28214252bfb13d39e0fe12a826057b9f7507f8a0",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-pig@1",
+      "original": "https://grab3d.com/dl/cute-pig/cute-pig.glb",
+      "inputHash": "79b863bc0a335f130222d639426c2a293536f6d983ea2a5254d54e68c8766cef",
+      "sha256": "7e751e5f3674c8ab22427ad63e6fb86cb2767543b1e0de156ad8ab4e8c202400",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-puppy@1",
+      "original": "https://grab3d.com/dl/cute-puppy/cute-puppy.glb",
+      "inputHash": "c6a7fd60eed22c23928c63c0a83819d21ee57c09c8cd9eb920681d450b45c58c",
+      "sha256": "d0849a21e24f950854dbe69cdf9945efdad49552b93e6ebfeea51e56e90f2945",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-rabbit@1",
+      "original": "https://grab3d.com/dl/cute-rabbit/cute-rabbit.glb",
+      "inputHash": "89f9f9ac2844b1e3e473327a92350e65079e6b4d361ba35b1d0d8f98b5bb2617",
+      "sha256": "6a1656b57fdfb3f4dfdc65f2c887ce656515d9d4fc12f06fe2136b45d28529b2",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-raccoon@1",
+      "original": "https://grab3d.com/dl/cute-raccoon/cute-raccoon.glb",
+      "inputHash": "ce39d80c3898e6945870ec08fcafa69d7fee109542c2f119334db6c62a4eb84c",
+      "sha256": "c5128377829fd4c10b323f959b72f29a2e6f3cb57a584e469612e056267e07a0",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-rooster@1",
+      "original": "https://grab3d.com/dl/cute-rooster/cute-rooster.glb",
+      "inputHash": "a3ddf0c21425f2f936159ec39bd4fa9b552d6aa8febf776d6d0998c8c1f33325",
+      "sha256": "7988114dbaae5768555f2673ec3af7465fc198bbbac3bc3386c1efda15cdd739",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-sheep@1",
+      "original": "https://grab3d.com/dl/cute-sheep/cute-sheep.glb",
+      "inputHash": "2aea57c5d5d016b753438b6e2204dcd852a59f51f4150f39142b355ade7b4bce",
+      "sha256": "e82e8dade84465f4e727c9e1db33ae44fc0b465a4231482bee63e6e4dba11bc9",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-snail@1",
+      "original": "https://grab3d.com/dl/cute-snail/cute-snail.glb",
+      "inputHash": "53b6e7b66f256242748fdad9e0d269fda77e61133bf983314037b614fd1f62bd",
+      "sha256": "525a1bca73ed9653e83a7c204650c0a93d2c1115a1fdcc0e5d73704f4b8c0b5e",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-squirrel@1",
+      "original": "https://grab3d.com/dl/cute-squirrel/cute-squirrel.glb",
+      "inputHash": "35b325ba83b095770fd0e6765faf5b422c7928f04dbcd5e3eff914b17a73f704",
+      "sha256": "0fd9a5acd3087674f865405a5aafe227699624a0edfa9038174268b039e98823",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-animals/cute-turtle@1",
+      "original": "https://grab3d.com/dl/cute-turtle/cute-turtle.glb",
+      "inputHash": "856ebc36006e20871f4f1f68fba6ff22cf93bad339b80b909f6c8731714922cd",
+      "sha256": "3f77f8b39f727c20794143852873e44fd8dc523935c102c68594e13f81420715",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/mushroom-fairy-house@1",
+      "original": "https://grab3d.com/dl/mushroom-fairy-house/mushroom-fairy-house.glb",
+      "inputHash": "c92e5b5ea884cea5a21b81ca7e2d3e9a7830a5104748f83a96fef4d15aac1afa",
+      "sha256": "f21194bded8c9c9d5d3b00311c8149784829d8b62379981880f8a4063d690209",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/acorn-cottage@1",
+      "original": "https://grab3d.com/dl/acorn-cottage/acorn-cottage.glb",
+      "inputHash": "a0940ead71f540b2a6f45c7ea12d38abc45e8fae9f135c9accff6367ef0c03fb",
+      "sha256": "735b889b0190ec08daa754394a462f8a81a2b889a8072bcd47f3f6ff1389793d",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/berry-basket-cart@1",
+      "original": "https://grab3d.com/dl/berry-basket-cart/berry-basket-cart.glb",
+      "inputHash": "290195b77998dabe44500bb9e6d71a22f727d571c75cf3d876b0eadb6f7ec8e6",
+      "sha256": "76abd27c7297a0531a23b7f8ee5334962fa2691aa85c43d64b77725f21121c1b",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/bluebell-arch@1",
+      "original": "https://grab3d.com/dl/bluebell-arch/bluebell-arch.glb",
+      "inputHash": "8628ed48224be16cb67bde513d822d9c34edd96df9a9411fa8976655fd75b123",
+      "sha256": "d637743e864b9b7293b0d7d276185c316a72bafad7dc16fb291906282185a356",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/crystal-pond@1",
+      "original": "https://grab3d.com/dl/crystal-pond/crystal-pond.glb",
+      "inputHash": "a5be9fd88fded09fd4e23fe3b20954e1a4a133309616f3ab487507979dd617ed",
+      "sha256": "e4bfe9f7d6463e4e6391480e0e7876572aa01e29f1bd583348a3a711a113e1bf",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/dewdrop-fountain@1",
+      "original": "https://grab3d.com/dl/dewdrop-fountain/dewdrop-fountain.glb",
+      "inputHash": "109efaa13f8cd8ccf776eb3d729cbc746851977aa10c21258ed32c5e83055c80",
+      "sha256": "345fcea06f80d14e79847fb84f52ca58665b29facfd3dd877d2eba531a7997a1",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/enchanted-glowing-tree@1",
+      "original": "https://grab3d.com/dl/enchanted-glowing-tree/enchanted-glowing-tree.glb",
+      "inputHash": "c93b3e4fe2d1ae4469effc6d305bf68e130ab3b31244cae035f7035264f83c27",
+      "sha256": "fa8e6624b7aee2e35ce6401b3dc201b1fc5e98757e8c999a98b6a5292d898085",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/fairy-door-tree@1",
+      "original": "https://grab3d.com/dl/fairy-door-tree/fairy-door-tree.glb",
+      "inputHash": "16673d7932c1ec883ea60fd2674d2d274fe7169371e05d6343c999457d4f4e78",
+      "sha256": "5fdfad397679bcbc03156724f8d2deabda542e0e256f5ba64665b032cecf919d",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/fairy-lantern-flower@1",
+      "original": "https://grab3d.com/dl/fairy-lantern-flower/fairy-lantern-flower.glb",
+      "inputHash": "d178fdd71676a7d383624b5466faec0446316f28c216edd7b722cd6afdb290d7",
+      "sha256": "e3c694bde5a56b4013af47f306485481ea4074961d531ef0943306a05ec8bb50",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/fairy-market-stall@1",
+      "original": "https://grab3d.com/dl/fairy-market-stall/fairy-market-stall.glb",
+      "inputHash": "9160a8a4ecd30260f78746a5d9ebfda72f3e6640b6bc9c274a2fbafa3e28559a",
+      "sha256": "5ff00ba21b2bd0212d772fa2bb31e58279e623f3e1a6268187eae13d24885114",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/fairy-stepping-stones@1",
+      "original": "https://grab3d.com/dl/fairy-stepping-stones/fairy-stepping-stones.glb",
+      "inputHash": "666e354231c6438e5104eec106fd71f633aff0e740f9e5d8b41f6000569f6aed",
+      "sha256": "6f25aca545508760927ff7b9f31b49a61ec6de8ddc97da5fa76d5fdcfc02cd9f",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/fairy-vine-swing@1",
+      "original": "https://grab3d.com/dl/fairy-vine-swing/fairy-vine-swing.glb",
+      "inputHash": "4ad4d3ec7543291d4ee3f11b0c2c596302a292792b45a28fc169812ecd9e19bd",
+      "sha256": "b66933f65a3c069ebf113dff17b2b9d4cd92d5022c3a15eb30a6ccf63456411c",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/fairy-wishing-well@1",
+      "original": "https://grab3d.com/dl/fairy-wishing-well/fairy-wishing-well.glb",
+      "inputHash": "ee52941d099ac4d902cc1e060139521c8d28e11765bd18bfc2d119f479e0ec36",
+      "sha256": "416650dc878b4946e94fdfcf6d85a730d699bf851a5bd19b60b48c118f355bfd",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/fairy-workshop-table@1",
+      "original": "https://grab3d.com/dl/fairy-workshop-table/fairy-workshop-table.glb",
+      "inputHash": "5fda49220d0faeac6a6570b3ff9fb47828af6819d756083fafaa8968c51370c5",
+      "sha256": "7fa53dc51135360b3547e912f4c1a158183abec5f4833021349b22c8711b4c60",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/flower-petal-bed@1",
+      "original": "https://grab3d.com/dl/flower-petal-bed/flower-petal-bed.glb",
+      "inputHash": "09bac2a28374bf444e8842b8d70e1f8d6b455c1a0f3ffcfc6521fef83b58cb8c",
+      "sha256": "dccda464f1718d93148acbe176f5479ed465659e76cd2fba2a00404c022e42a2",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/giant-fern-cluster@1",
+      "original": "https://grab3d.com/dl/giant-fern-cluster/giant-fern-cluster.glb",
+      "inputHash": "850848ff9e7efe1968edf8076ffeb4919631e59d662313fb65c29142bafc80ae",
+      "sha256": "bc8970587ad08f21a50a4226d17b20046b0fbfb8ea4af96290d0ddced0aea862",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/glow-jar-lantern@1",
+      "original": "https://grab3d.com/dl/glow-jar-lantern/glow-jar-lantern.glb",
+      "inputHash": "88e13f28c2140331d4cdaa991e00ef0dcdcb9cc9f6c500abf29edb193eee84e2",
+      "sha256": "c602d7184d9444a157030616327bde3635740503ef1f16216e9d77e7f268a59f",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/glowing-mushroom-cluster@1",
+      "original": "https://grab3d.com/dl/glowing-mushroom-cluster/glowing-mushroom-cluster.glb",
+      "inputHash": "a1e549e2f9e99fa5c3b27d37d7dfbe8592506bb70b6127978b177202483011d2",
+      "sha256": "bbde9994e7a91254818e6c5960023a6bf2bdbd9953e64a571239bbff919fd763",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/hollow-log-tunnel@1",
+      "original": "https://grab3d.com/dl/hollow-log-tunnel/hollow-log-tunnel.glb",
+      "inputHash": "f33ab3123d135a21ed6663915ff4d50ad11a8d0d73bcade71897af8aec4233c6",
+      "sha256": "e884617d0f4455673d72090e08322c74d2bd6f690d40c7cdebf75c9764701327",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/leaf-umbrella-stand@1",
+      "original": "https://grab3d.com/dl/leaf-umbrella-stand/leaf-umbrella-stand.glb",
+      "inputHash": "0edb3b423d0765a60a9099b72bbb76ddbd88d0f181e14032a5647a8ea5cfe027",
+      "sha256": "39ecd27b20e8e70666011bd7a97f6a5c9fb8e0d096f63ef68e073a62f5bc4a4e",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/moonflower-lamp@1",
+      "original": "https://grab3d.com/dl/moonflower-lamp/moonflower-lamp.glb",
+      "inputHash": "dab6feb0fbcab0537ba9655e8641b7b07c4045f5cbe66692706fd7cecbcb0bc4",
+      "sha256": "41d4e02426c38f83d45c90a8bf5c1c02b96684d355d1fa28208622fd71329d86",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/moss-log-bench@1",
+      "original": "https://grab3d.com/dl/moss-log-bench/moss-log-bench.glb",
+      "inputHash": "7b6864eff667f343b7345442bb944eec5b96046b631df6f24dd5a79a78d68878",
+      "sha256": "91656043294f1d4df87e7c8c19de116ed5d6392c719cb0d0e0ef329993c006fb",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/pebble-path-tiles@1",
+      "original": "https://grab3d.com/dl/pebble-path-tiles/pebble-path-tiles.glb",
+      "inputHash": "9d251e146de5338ca34c77c943afafdc9e53d717a18122bd57e1b29b8c52d3e4",
+      "sha256": "4044afc0df21819806494e272ffa83332b89fff3e5288b69eee120e9ea714a32",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/pinecone-tower@1",
+      "original": "https://grab3d.com/dl/pinecone-tower/pinecone-tower.glb",
+      "inputHash": "2543ce1fe0c2fae27c7f1ca034be67f4003b6bff2c933b30d448fded68d12107",
+      "sha256": "5be772d68f1bc5f647a6e45c0e7fae0bcbaa64bd08fdd773da043189b454d0ac",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/ribbon-wish-tree@1",
+      "original": "https://grab3d.com/dl/ribbon-wish-tree/ribbon-wish-tree.glb",
+      "inputHash": "4e0543215ba6db7be4a103d1d813bb131c2380de30b6bccf9adc619c1721718f",
+      "sha256": "9d269e055eb72fc84cfbc8997629540ba62b117d5550bba0cfa87cee8f09ea46",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/snail-shell-cottage@1",
+      "original": "https://grab3d.com/dl/snail-shell-cottage/snail-shell-cottage.glb",
+      "inputHash": "aa1bc1d3c6d101d3d0379ce37bd600390868a1ed08d2bcbe884f7204ab88c4bd",
+      "sha256": "e423cad92b4810e2a4cfcd37c503f91494c3d68c85f053ff12b185e15ecf0b8f",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/teacup-fairy-house@1",
+      "original": "https://grab3d.com/dl/teacup-fairy-house/teacup-fairy-house.glb",
+      "inputHash": "ae7016c5685c3f4c137f19930655782b6be06dfa5ba603892e0db1bd0207b59b",
+      "sha256": "d130d99edd4bf01af1cfa69276a89e2de847a4f873b4a29183a98bf8c7c884ea",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/toadstool-table-set@1",
+      "original": "https://grab3d.com/dl/toadstool-table-set/toadstool-table-set.glb",
+      "inputHash": "5ea3739976b9c617ac145000cf54d5bab12087e91f127f5fe969f2cb57bdb429",
+      "sha256": "eeb9d81aa1fbc028928e6ad44f72cc4a3d14f6580a938787db524b54a4245ce6",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/tree-stump-house@1",
+      "original": "https://grab3d.com/dl/tree-stump-house/tree-stump-house.glb",
+      "inputHash": "4c5b3b8d31f0cc62fc6cc177ddf41a90d66b4faa33091f081c079aaf0729fe14",
+      "sha256": "ad63a4872f85969c504cd3470f8577a15a6193a1175c9e9cf9548b889daa9dd9",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-fairy-village/twig-fairy-bridge@1",
+      "original": "https://grab3d.com/dl/twig-fairy-bridge/twig-fairy-bridge.glb",
+      "inputHash": "e028f9afd96caced5f2e2d1c1941a5263334022cbcec2b4d5125b01359f5a2f3",
+      "sha256": "b5357b086b1fef42f7f9ce81d1fec306fdf6461ffb1f59363ec99831eeed0fb9",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-japanese-garden/japanese-bridge@1",
+      "original": "https://grab3d.com/dl/japanese-bridge/japanese-bridge.glb",
+      "inputHash": "b9be40f7da3f61a455cfb26df7411bc8e005bc98bedfd1eba4b195141edf8555",
+      "sha256": "bad61393f8df79e0fc16b3cc3cec140150d8ac454efe4bc0a39adc673933e42a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-japanese-garden/bento-box@1",
+      "original": "https://grab3d.com/dl/bento-box/bento-box.glb",
+      "inputHash": "9eb0c3487404538cf24d9efde27902935b83bf967598b1fe8b5e81ec505b0456",
+      "sha256": "8ee898dd44f6ebc9eecc8ee8eaf2e2a3b46b2a09203d6da9288098128c0e5cb3",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-japanese-garden/folding-fan@1",
+      "original": "https://grab3d.com/dl/folding-fan/folding-fan.glb",
+      "inputHash": "91253b0a03a2130c17626f7e3048187d37bd3fb49fd3862c439889ddc1141763",
+      "sha256": "dd33ded3ddc0ba5858115b475a545c177d3e3cd41f571ea84ccbdc222f7d7c20",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-japanese-garden/japanese-lantern@1",
+      "original": "https://grab3d.com/dl/japanese-lantern/japanese-lantern.glb",
+      "inputHash": "cfae0306ce32f53738a4cc29ae26a57688ebd35aebe7ba4280e145f20e749b1d",
+      "sha256": "fb5a3952eec89be980455dacb7801c96d23ada0bc3bb3330efadb9a2b7fcfad7",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-japanese-garden/japanese-teapot@1",
+      "original": "https://grab3d.com/dl/japanese-teapot/japanese-teapot.glb",
+      "inputHash": "1497a1b6a5332e1f3a79d2eb07d2b74e8bbba6c55845c33845db87e00289791f",
+      "sha256": "2c26771e18d455d7e5b4ee4eb3144eba0bccc1459ffc8321b24e6fe181ed404a",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-japanese-garden/ramen-stand@1",
+      "original": "https://grab3d.com/dl/ramen-stand/ramen-stand.glb",
+      "inputHash": "d323a241e463e362a207e41f86c13ab91a107efd3fe07e01c4581b4d74fb929b",
+      "sha256": "ded8e06ddf0d04f8dc255e02f69ed3a7704bb4a695c4f0be559aa186d679b41c",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-japanese-garden/stone-lantern@1",
+      "original": "https://grab3d.com/dl/stone-lantern/stone-lantern.glb",
+      "inputHash": "989999d34b9c962c6bc2659e5d89626f00defd3878a07a18977aa2c49e3bc1bd",
+      "sha256": "b8b32464d9c4c85dcc4a5848ff1d7634d7c4663e2222d21c952c5636f58e50e9",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-japanese-garden/tatami-mat@1",
+      "original": "https://grab3d.com/dl/tatami-mat/tatami-mat.glb",
+      "inputHash": "c9208e7a53fc3f76792808c7211b34591f44d6f14f502f55575d78b980ea3138",
+      "sha256": "6ef248036ded82c4362a401bb2f0f248fba865e291e0b2461e298793b7a350e8",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-japanese-garden/zen-garden@1",
+      "original": "https://grab3d.com/dl/zen-garden/zen-garden.glb",
+      "inputHash": "9190d00fa61536fa671d22357b74bf3e9622f52e42f1cda83df2109aa96c5676",
+      "sha256": "995701c256c01a625b839cd181bd69ad8a7ebcd5b9c193846aa9541fa5a19901",
+      "conversion": "texture-resize"
+    },
+    {
+      "id": "cozy-parts/book-red@1",
+      "original": "https://grab3d.com/dl/book-stack/book-stack.glb",
+      "inputHash": "c9139b6e744a49243fff823bdc34197f951d4f76b8855f3b41c8a6d46dfd8410",
+      "sha256": "17341e11fb1863a68184eab268d43048d4226b9a7dcc86d73b1bbeb7d1d14cba",
+      "conversion": "texture-resize + mesh extraction",
+      "part": {
+        "source": "book-stack",
+        "nodes": {
+          "0": [
+            2
+          ],
+          "1": [
+            2
+          ]
+        },
+        "color": [
+          0.85,
+          0.09,
+          0.055
+        ],
+        "align": true
+      }
+    },
+    {
+      "id": "cozy-parts/block-red@1",
+      "original": "https://grab3d.com/dl/toy-blocks/toy-blocks.glb",
+      "inputHash": "356965fa90a4bd356164a27fb9bbd57cf9aab0a9cc776504959c8c6656083a59",
+      "sha256": "45ee4794ca76a48777fed5a64304b88e220fd7e6b531f913a2700e3e42f8db40",
+      "conversion": "texture-resize + mesh extraction",
+      "part": {
+        "source": "toy-blocks",
+        "nodes": {
+          "0": [
+            6
+          ]
+        },
+        "color": [
+          0.85,
+          0.09,
+          0.055
+        ],
+        "align": false
+      }
+    },
+    {
+      "id": "cozy-parts/book-blue@1",
+      "original": "https://grab3d.com/dl/book-stack/book-stack.glb",
+      "inputHash": "c9139b6e744a49243fff823bdc34197f951d4f76b8855f3b41c8a6d46dfd8410",
+      "sha256": "9b6f12618186510df7aa42c7e3a7f0752b6807b1d11c6302c88cbecc8c65873e",
+      "conversion": "texture-resize + mesh extraction",
+      "part": {
+        "source": "book-stack",
+        "nodes": {
+          "0": [
+            2
+          ],
+          "1": [
+            2
+          ]
+        },
+        "color": [
+          0.045,
+          0.32,
+          0.76
+        ],
+        "align": true
+      }
+    },
+    {
+      "id": "cozy-parts/block-blue@1",
+      "original": "https://grab3d.com/dl/toy-blocks/toy-blocks.glb",
+      "inputHash": "356965fa90a4bd356164a27fb9bbd57cf9aab0a9cc776504959c8c6656083a59",
+      "sha256": "a60558d9168c1c795b07e82b695de786cc949ae4b13c43b0eb119396b204e0f2",
+      "conversion": "texture-resize + mesh extraction",
+      "part": {
+        "source": "toy-blocks",
+        "nodes": {
+          "0": [
+            6
+          ]
+        },
+        "color": [
+          0.045,
+          0.32,
+          0.76
+        ],
+        "align": false
+      }
+    },
+    {
+      "id": "cozy-parts/book-green@1",
+      "original": "https://grab3d.com/dl/book-stack/book-stack.glb",
+      "inputHash": "c9139b6e744a49243fff823bdc34197f951d4f76b8855f3b41c8a6d46dfd8410",
+      "sha256": "713d54e31e63665f56aa580aa9aa67be0b584390e0795423cc039b9b9b36d9e1",
+      "conversion": "texture-resize + mesh extraction",
+      "part": {
+        "source": "book-stack",
+        "nodes": {
+          "0": [
+            2
+          ],
+          "1": [
+            2
+          ]
+        },
+        "color": [
+          0.035,
+          0.58,
+          0.32
+        ],
+        "align": true
+      }
+    },
+    {
+      "id": "cozy-parts/block-green@1",
+      "original": "https://grab3d.com/dl/toy-blocks/toy-blocks.glb",
+      "inputHash": "356965fa90a4bd356164a27fb9bbd57cf9aab0a9cc776504959c8c6656083a59",
+      "sha256": "c7a24253e7f8996bbafd9bbe4132264ae1bb0a6bf932540403c92092ca9a6ca5",
+      "conversion": "texture-resize + mesh extraction",
+      "part": {
+        "source": "toy-blocks",
+        "nodes": {
+          "0": [
+            6
+          ]
+        },
+        "color": [
+          0.035,
+          0.58,
+          0.32
+        ],
+        "align": false
+      }
+    },
+    {
+      "id": "cozy-parts/block-yellow@1",
+      "original": "https://grab3d.com/dl/toy-blocks/toy-blocks.glb",
+      "inputHash": "356965fa90a4bd356164a27fb9bbd57cf9aab0a9cc776504959c8c6656083a59",
+      "sha256": "dba68c1cc0e07c43158a5ca82880dc19dff4f17d6c36e8bbc2c853c56c097433",
+      "conversion": "texture-resize + mesh extraction",
+      "part": {
+        "source": "toy-blocks",
+        "nodes": {
+          "0": [
+            6
+          ]
+        },
+        "color": [
+          1,
+          0.56,
+          0.04
+        ],
+        "align": false
+      }
+    },
+    {
+      "id": "cozy-parts/plank-gold@1",
+      "original": "https://grab3d.com/dl/toy-blocks/toy-blocks.glb",
+      "inputHash": "356965fa90a4bd356164a27fb9bbd57cf9aab0a9cc776504959c8c6656083a59",
+      "sha256": "c27445b59513ce28b00315d05f0a2128d5b80dbbea2e288783566b30fe5b73bb",
+      "conversion": "texture-resize + mesh extraction",
+      "part": {
+        "source": "toy-blocks",
+        "nodes": {
+          "0": [
+            13
+          ]
+        },
+        "color": [
+          1,
+          0.52,
+          0.035
+        ],
+        "align": true
+      }
+    },
+    {
+      "id": "cozy-parts/plank-teal@1",
+      "original": "https://grab3d.com/dl/toy-blocks/toy-blocks.glb",
+      "inputHash": "356965fa90a4bd356164a27fb9bbd57cf9aab0a9cc776504959c8c6656083a59",
+      "sha256": "66f406ceb7fefa95e098c6c078835e6a644bc25545adb44bc86ab400d1f35bcb",
+      "conversion": "texture-resize + mesh extraction",
+      "part": {
+        "source": "toy-blocks",
+        "nodes": {
+          "0": [
+            13
+          ]
+        },
+        "color": [
+          0.035,
+          0.48,
+          0.53
+        ],
+        "align": true
+      }
+    },
+    {
+      "id": "cozy-parts/tabletop@1",
+      "original": "https://grab3d.com/dl/kids-desk-and-chair/kids-desk-and-chair.glb",
+      "inputHash": "e09d8830e94fd71c4ce630b4490cb69e2c8aa3928d1bc1fe5d85bc5d38d5bff1",
+      "sha256": "b0e829a7e984295ad6de49d3fe86c08dbb4211313ce3c3e960d935fe8dd91965",
+      "conversion": "texture-resize + mesh extraction",
+      "part": {
+        "source": "kids-desk-and-chair",
+        "nodes": {
+          "0": [
+            0
+          ]
+        },
+        "color": null,
+        "align": false
+      }
+    },
+    {
+      "id": "cozy-parts/locomotive@1",
+      "original": "https://grab3d.com/dl/wooden-train/wooden-train.glb",
+      "inputHash": "d4f7f11323f2087d2c182437b9b5e1df40ec3f1e51e36bd93666e735d2987b51",
+      "sha256": "da499d067077930984f14d23fe1cb1a2f1b8671cb9fcef6779de14097bfd38fa",
+      "conversion": "texture-resize + mesh extraction",
+      "part": {
+        "source": "wooden-train",
+        "nodes": {
+          "0": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "1": null,
+          "2": null,
+          "3": null,
+          "4": null
+        },
+        "color": null,
+        "align": false
+      }
+    },
+    {
+      "id": "cozy-parts/railway@1",
+      "original": "https://grab3d.com/dl/steam-train/steam-train.glb",
+      "inputHash": "8d5647159ed4167708c9a2d6ba4d0158c5e2b97ded78ac54b16e5df7cf20ec74",
+      "sha256": "884875f3c00abd82c4c4600b031563193b8ea8d5855a953c37d78eb083d8cb2f",
+      "conversion": "texture-resize + mesh extraction",
+      "part": {
+        "source": "steam-train",
+        "nodes": {
+          "3": null
+        },
+        "color": null,
+        "align": false
+      }
+    },
+    {
+      "id": "cozy-parts/mug@1",
+      "original": "https://grab3d.com/dl/coffee-cup-saucer/coffee-cup-saucer.glb",
+      "inputHash": "3335ab4b13aab797dfc25260f124c8a267f0cb7b8538d74bf6569a09b3a21965",
+      "sha256": "a6c6ab58b268c1d864068786cbcec0b9358b020672ba53b7d3ccf85a4ab64361",
+      "conversion": "texture-resize + mesh extraction",
+      "part": {
+        "source": "coffee-cup-saucer",
+        "nodes": {
+          "1": null
+        },
+        "color": null,
+        "align": false
+      }
+    },
+    {
+      "id": "cozy-parts/saucer@1",
+      "original": "https://grab3d.com/dl/coffee-cup-saucer/coffee-cup-saucer.glb",
+      "inputHash": "3335ab4b13aab797dfc25260f124c8a267f0cb7b8538d74bf6569a09b3a21965",
+      "sha256": "7d34d964e938f1f81819c0f926d4c733a446a0b13cea15633dadf97775b902d2",
+      "conversion": "texture-resize + mesh extraction",
+      "part": {
+        "source": "coffee-cup-saucer",
+        "nodes": {
+          "0": [
+            0
+          ]
+        },
+        "color": null,
+        "align": false
+      }
+    },
+    {
+      "id": "cozy-parts/crayon-a@1",
+      "original": "https://grab3d.com/dl/crayon-set/crayon-set.glb",
+      "inputHash": "99c149f4731048ba5a8ee5de33741504dab2f9d188f55cf7c9ed14409662caa4",
+      "sha256": "18a3464d40c16bc7d43d021c2405f0ee41cc162813eebfdff32f7c029da03e48",
+      "conversion": "texture-resize + mesh extraction",
+      "part": {
+        "source": "crayon-set",
+        "nodes": {
+          "0": [
+            6
+          ]
+        },
+        "color": null,
+        "align": true
+      }
+    },
+    {
+      "id": "cozy-parts/crayon-b@1",
+      "original": "https://grab3d.com/dl/crayon-set/crayon-set.glb",
+      "inputHash": "99c149f4731048ba5a8ee5de33741504dab2f9d188f55cf7c9ed14409662caa4",
+      "sha256": "68460c137f7a052e534d4ed8bb19eec224a71cf99cd42ea17e2ee1ed0564dd6f",
+      "conversion": "texture-resize + mesh extraction",
+      "part": {
+        "source": "crayon-set",
+        "nodes": {
+          "0": [
+            15
+          ]
+        },
+        "color": null,
+        "align": true
+      }
+    },
+    {
+      "id": "cozy-parts/pencil-pot@1",
+      "original": "https://grab3d.com/dl/toothbrush-holder/toothbrush-holder.glb",
+      "inputHash": "71ca1ecdfed62f93e9a5c7b747e795a882337b94dc262666a6d84fd73ebe6ee9",
+      "sha256": "b526828575ba5ca3caf0726c573c34f2849cdb0d46390069ee9c393b8b15fed1",
+      "conversion": "texture-resize + mesh extraction",
+      "part": {
+        "source": "toothbrush-holder",
+        "nodes": {
+          "0": [
+            11
+          ]
+        },
+        "color": null,
+        "align": false
+      }
+    },
+    {
+      "id": "cozy-parts/marble@1",
+      "original": "https://grab3d.com/dl/ball-bearing/ball-bearing.glb",
+      "inputHash": "3971de68543f848a8aaa78a7cb5e4fbcbc2a9d674fe1d0ecbcfaf6370cbd2737",
+      "sha256": "c504af0f02a86f01f7ccf51bfeab3dbf9b6bf8bd66c43df651ecc2c3971ec7b0",
+      "conversion": "texture-resize + mesh extraction",
+      "part": {
+        "source": "ball-bearing",
+        "nodes": {
+          "1": [
+            20
+          ]
+        },
+        "color": [
+          0.93,
+          0.045,
+          0.16
+        ],
+        "align": false
+      }
+    },
+    {
+      "id": "cozy-parts/carton@1",
+      "original": "https://grab3d.com/dl/factory-conveyor-straight/factory-conveyor-straight.glb",
+      "inputHash": "565956929456f87a6fa3260a416748d7eccdbb05db3a67989aafade12d03d4ef",
+      "sha256": "f90f63f70f8bed52747e2a90265253e824fa86a8ffcad7d9b651f59874876fcb",
+      "conversion": "texture-resize + mesh extraction",
+      "part": {
+        "source": "factory-conveyor-straight",
+        "nodes": {
+          "1": [
+            0
+          ]
+        },
+        "color": null,
+        "align": false
+      }
     }
-  }
+  ]
 }

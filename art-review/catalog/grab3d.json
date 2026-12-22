@@ -1,0 +1,2892 @@
+{
+  "license": "CC0-1.0",
+  "terms": "https://grab3d.com/license/",
+  "records": [
+    {
+      "pack": "cozy-home",
+      "slug": "acoustic-guitar",
+      "page": "https://grab3d.com/models/music/acoustic-guitar/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "clothes-iron",
+      "page": "https://grab3d.com/models/electronics/clothes-iron/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "door-handle",
+      "page": "https://grab3d.com/models/props/door-handle/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "doorbell",
+      "page": "https://grab3d.com/models/props/doorbell/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "dustpan",
+      "page": "https://grab3d.com/models/props/dustpan/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "broom",
+      "page": "https://grab3d.com/models/props/broom/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "mop",
+      "page": "https://grab3d.com/models/props/mop/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "spray-bottle",
+      "page": "https://grab3d.com/models/props/spray-bottle/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "apple",
+      "page": "https://grab3d.com/models/food/apple/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "banana",
+      "page": "https://grab3d.com/models/food/banana/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "bathroom-sink",
+      "page": "https://grab3d.com/models/furniture/bathroom-sink/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "bathtub",
+      "page": "https://grab3d.com/models/furniture/bathtub/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "cake",
+      "page": "https://grab3d.com/models/food/cake/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "book-stack",
+      "page": "https://grab3d.com/models/props/book-stack/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "bookshelf",
+      "page": "https://grab3d.com/models/furniture/bookshelf/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "speaker",
+      "page": "https://grab3d.com/models/electronics/speaker/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "burger",
+      "page": "https://grab3d.com/models/food/burger/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "camera",
+      "page": "https://grab3d.com/models/electronics/camera/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "candy-set",
+      "page": "https://grab3d.com/models/food/candy-set/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "clothes-hanger",
+      "page": "https://grab3d.com/models/props/clothes-hanger/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "clothesline",
+      "page": "https://grab3d.com/models/props/clothesline/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "cuckoo-clock",
+      "page": "https://grab3d.com/models/furniture/cuckoo-clock/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "dinner-plate",
+      "page": "https://grab3d.com/models/food/dinner-plate/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "donut",
+      "page": "https://grab3d.com/models/food/donut/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "bed",
+      "page": "https://grab3d.com/models/furniture/bed/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "window",
+      "page": "https://grab3d.com/models/furniture/window/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "vase",
+      "page": "https://grab3d.com/models/furniture/vase/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "door",
+      "page": "https://grab3d.com/models/furniture/door/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "kitchen-table-set",
+      "page": "https://grab3d.com/models/furniture/kitchen-table-set/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "laptop",
+      "page": "https://grab3d.com/models/electronics/laptop/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "lava-lamp",
+      "page": "https://grab3d.com/models/furniture/lava-lamp/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "keyboard",
+      "page": "https://grab3d.com/models/electronics/keyboard/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "microphone",
+      "page": "https://grab3d.com/models/electronics/microphone/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "office-chair",
+      "page": "https://grab3d.com/models/furniture/office-chair/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "potted-cactus",
+      "page": "https://grab3d.com/models/nature/potted-cactus/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "power-outlet",
+      "page": "https://grab3d.com/models/electronics/power-outlet/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "refrigerator",
+      "page": "https://grab3d.com/models/food/refrigerator/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "oven",
+      "page": "https://grab3d.com/models/food/oven/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "sofa",
+      "page": "https://grab3d.com/models/furniture/sofa/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "table-lamp",
+      "page": "https://grab3d.com/models/furniture/table-lamp/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "television",
+      "page": "https://grab3d.com/models/electronics/television/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "toilet",
+      "page": "https://grab3d.com/models/furniture/toilet/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "upright-piano",
+      "page": "https://grab3d.com/models/music/upright-piano/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "blinds",
+      "page": "https://grab3d.com/models/furniture/blinds/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "thermostat",
+      "page": "https://grab3d.com/models/electronics/thermostat/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-home",
+      "slug": "wardrobe",
+      "page": "https://grab3d.com/models/furniture/wardrobe/",
+      "kit": "https://grab3d.com/kits/cozy-home/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "abacus",
+      "page": "https://grab3d.com/models/toys/abacus/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "mobile-hanging",
+      "page": "https://grab3d.com/models/toys/mobile-hanging/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "play-mat",
+      "page": "https://grab3d.com/models/toys/play-mat/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "baby-bib",
+      "page": "https://grab3d.com/models/props/baby-bib/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "baby-bottle",
+      "page": "https://grab3d.com/models/props/baby-bottle/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "baby-crib",
+      "page": "https://grab3d.com/models/furniture/baby-crib/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "baby-mobile",
+      "page": "https://grab3d.com/models/toys/baby-mobile/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "baby-rattle",
+      "page": "https://grab3d.com/models/toys/baby-rattle/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "building-bricks",
+      "page": "https://grab3d.com/models/toys/building-bricks/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "crayon-set",
+      "page": "https://grab3d.com/models/toys/crayon-set/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "diaper",
+      "page": "https://grab3d.com/models/props/diaper/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "doll-house",
+      "page": "https://grab3d.com/models/toys/doll-house/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "fidget-spinner",
+      "page": "https://grab3d.com/models/toys/fidget-spinner/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "jack-in-the-box",
+      "page": "https://grab3d.com/models/toys/jack-in-the-box/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "kids-bookshelf",
+      "page": "https://grab3d.com/models/furniture/kids-bookshelf/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "kids-desk-and-chair",
+      "page": "https://grab3d.com/models/furniture/kids-desk-and-chair/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "kite",
+      "page": "https://grab3d.com/models/toys/kite/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "marble-run",
+      "page": "https://grab3d.com/models/toys/marble-run/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "music-box",
+      "page": "https://grab3d.com/models/music/music-box/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "origami-set",
+      "page": "https://grab3d.com/models/toys/origami-set/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "pacifier",
+      "page": "https://grab3d.com/models/props/pacifier/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "piggy-bank",
+      "page": "https://grab3d.com/models/toys/piggy-bank/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "play-tent",
+      "page": "https://grab3d.com/models/toys/play-tent/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "puzzle-pieces",
+      "page": "https://grab3d.com/models/toys/puzzle-pieces/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "rocking-horse",
+      "page": "https://grab3d.com/models/toys/rocking-horse/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "rubber-duck",
+      "page": "https://grab3d.com/models/toys/rubber-duck/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "shape-sorter",
+      "page": "https://grab3d.com/models/toys/shape-sorter/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "spinning-top",
+      "page": "https://grab3d.com/models/toys/spinning-top/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "stacking-rings",
+      "page": "https://grab3d.com/models/toys/stacking-rings/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "teddy-bear",
+      "page": "https://grab3d.com/models/toys/teddy-bear/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "toy-blocks",
+      "page": "https://grab3d.com/models/toys/toy-blocks/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "toy-box",
+      "page": "https://grab3d.com/models/toys/toy-box/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "toy-car",
+      "page": "https://grab3d.com/models/toys/toy-car/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "toy-drum",
+      "page": "https://grab3d.com/models/toys/toy-drum/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "toy-robot",
+      "page": "https://grab3d.com/models/toys/toy-robot/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "toy-rocket",
+      "page": "https://grab3d.com/models/toys/toy-rocket/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "wooden-train",
+      "page": "https://grab3d.com/models/toys/wooden-train/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "xylophone",
+      "page": "https://grab3d.com/models/toys/xylophone/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-kids-room-toys",
+      "slug": "yo-yo",
+      "page": "https://grab3d.com/models/toys/yo-yo/",
+      "kit": "https://grab3d.com/kits/cozy-kids-room-toys/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "toothbrush-holder",
+      "page": "https://grab3d.com/models/props/toothbrush-holder/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "bath-mat",
+      "page": "https://grab3d.com/models/furniture/bath-mat/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "bath-towel",
+      "page": "https://grab3d.com/models/props/bath-towel/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "faucet",
+      "page": "https://grab3d.com/models/furniture/faucet/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "bathroom-scale",
+      "page": "https://grab3d.com/models/props/bathroom-scale/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "comb",
+      "page": "https://grab3d.com/models/props/comb/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "cosmetic-jar",
+      "page": "https://grab3d.com/models/props/cosmetic-jar/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "hair-dryer",
+      "page": "https://grab3d.com/models/electronics/hair-dryer/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "hairbrush",
+      "page": "https://grab3d.com/models/props/hairbrush/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "hand-dryer",
+      "page": "https://grab3d.com/models/electronics/hand-dryer/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "lipstick",
+      "page": "https://grab3d.com/models/props/lipstick/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "makeup-brush",
+      "page": "https://grab3d.com/models/props/makeup-brush/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "nail-polish",
+      "page": "https://grab3d.com/models/props/nail-polish/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "perfume-bottle",
+      "page": "https://grab3d.com/models/props/perfume-bottle/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "plunger",
+      "page": "https://grab3d.com/models/props/plunger/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "pump-bottle",
+      "page": "https://grab3d.com/models/props/pump-bottle/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "razor",
+      "page": "https://grab3d.com/models/props/razor/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "shampoo-bottle",
+      "page": "https://grab3d.com/models/props/shampoo-bottle/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "shower-curtain",
+      "page": "https://grab3d.com/models/furniture/shower-curtain/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "shower-head",
+      "page": "https://grab3d.com/models/furniture/shower-head/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "soap-bar",
+      "page": "https://grab3d.com/models/props/soap-bar/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "soap-dispenser",
+      "page": "https://grab3d.com/models/props/soap-dispenser/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "tissue-box",
+      "page": "https://grab3d.com/models/props/tissue-box/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "toothbrush",
+      "page": "https://grab3d.com/models/props/toothbrush/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "toothpaste",
+      "page": "https://grab3d.com/models/props/toothpaste/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "urinal",
+      "page": "https://grab3d.com/models/furniture/urinal/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "bidet",
+      "page": "https://grab3d.com/models/furniture/bidet/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-bathroom",
+      "slug": "sauna",
+      "page": "https://grab3d.com/models/furniture/sauna/",
+      "kit": "https://grab3d.com/kits/cozy-bathroom/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "bread-loaf",
+      "page": "https://grab3d.com/models/food/bread-loaf/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "baguette",
+      "page": "https://grab3d.com/models/food/baguette/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "dish-rack",
+      "page": "https://grab3d.com/models/food/dish-rack/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "dishwasher",
+      "page": "https://grab3d.com/models/food/dishwasher/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "mushroom-food",
+      "page": "https://grab3d.com/models/food/mushroom-food/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "fish-plate",
+      "page": "https://grab3d.com/models/food/fish-plate/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "juice-carton",
+      "page": "https://grab3d.com/models/food/juice-carton/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "kitchen-cabinet",
+      "page": "https://grab3d.com/models/furniture/kitchen-cabinet/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "kitchen-counter",
+      "page": "https://grab3d.com/models/furniture/kitchen-counter/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "knife-block",
+      "page": "https://grab3d.com/models/food/knife-block/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "milk-bottle",
+      "page": "https://grab3d.com/models/food/milk-bottle/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "pasta-plate",
+      "page": "https://grab3d.com/models/food/pasta-plate/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "pitcher",
+      "page": "https://grab3d.com/models/food/pitcher/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "pots-and-pans",
+      "page": "https://grab3d.com/models/food/pots-and-pans/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "range-hood",
+      "page": "https://grab3d.com/models/food/range-hood/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "roast-chicken",
+      "page": "https://grab3d.com/models/food/roast-chicken/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "salad-bowl",
+      "page": "https://grab3d.com/models/food/salad-bowl/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "soup-bowl",
+      "page": "https://grab3d.com/models/food/soup-bowl/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "steak-plate",
+      "page": "https://grab3d.com/models/food/steak-plate/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "table-setting",
+      "page": "https://grab3d.com/models/food/table-setting/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "tea-cup",
+      "page": "https://grab3d.com/models/food/tea-cup/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "cafe-table",
+      "page": "https://grab3d.com/models/furniture/cafe-table/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "cheese-wheel",
+      "page": "https://grab3d.com/models/food/cheese-wheel/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "sandwich",
+      "page": "https://grab3d.com/models/food/sandwich/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "coffee-machine",
+      "page": "https://grab3d.com/models/food/coffee-machine/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "cooking-pot",
+      "page": "https://grab3d.com/models/food/cooking-pot/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "croissant",
+      "page": "https://grab3d.com/models/food/croissant/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "cupcake",
+      "page": "https://grab3d.com/models/food/cupcake/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "cutlery-set",
+      "page": "https://grab3d.com/models/food/cutlery-set/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "cutting-board",
+      "page": "https://grab3d.com/models/food/cutting-board/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "fried-egg",
+      "page": "https://grab3d.com/models/food/fried-egg/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "frying-pan",
+      "page": "https://grab3d.com/models/food/frying-pan/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "hot-dog",
+      "page": "https://grab3d.com/models/food/hot-dog/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "ice-cream-cone",
+      "page": "https://grab3d.com/models/food/ice-cream-cone/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "kitchen-blender",
+      "page": "https://grab3d.com/models/food/kitchen-blender/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "macaron-set",
+      "page": "https://grab3d.com/models/food/macaron-set/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "microwave",
+      "page": "https://grab3d.com/models/food/microwave/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "mixing-bowl",
+      "page": "https://grab3d.com/models/food/mixing-bowl/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "pancake-stack",
+      "page": "https://grab3d.com/models/food/pancake-stack/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "picnic-basket",
+      "page": "https://grab3d.com/models/food/picnic-basket/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "pizza",
+      "page": "https://grab3d.com/models/food/pizza/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "ramen-bowl",
+      "page": "https://grab3d.com/models/food/ramen-bowl/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "rolling-pin",
+      "page": "https://grab3d.com/models/food/rolling-pin/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "salt-and-pepper-shakers",
+      "page": "https://grab3d.com/models/food/salt-and-pepper-shakers/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "serving-tray",
+      "page": "https://grab3d.com/models/food/serving-tray/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "sushi-set",
+      "page": "https://grab3d.com/models/food/sushi-set/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "taco",
+      "page": "https://grab3d.com/models/food/taco/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "tea-kettle",
+      "page": "https://grab3d.com/models/food/tea-kettle/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "teapot",
+      "page": "https://grab3d.com/models/food/teapot/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "toaster",
+      "page": "https://grab3d.com/models/food/toaster/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-kitchen-food",
+      "slug": "watermelon-slice",
+      "page": "https://grab3d.com/models/food/watermelon-slice/",
+      "kit": "https://grab3d.com/kits/cozy-kitchen-food/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "baguette-basket",
+      "page": "https://grab3d.com/models/food/baguette-basket/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "bread-shelf-bakery",
+      "page": "https://grab3d.com/models/furniture/bread-shelf-bakery/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "bakery-cookie-jar",
+      "page": "https://grab3d.com/models/food/bakery-cookie-jar/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "bakery-oven-deck",
+      "page": "https://grab3d.com/models/food/bakery-oven-deck/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "cafe-chair-bentwood",
+      "page": "https://grab3d.com/models/furniture/cafe-chair-bentwood/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "cafe-armchair",
+      "page": "https://grab3d.com/models/furniture/cafe-armchair/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "cafe-awning-front",
+      "page": "https://grab3d.com/models/buildings/cafe-awning-front/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "cafe-building",
+      "page": "https://grab3d.com/models/buildings/cafe-building/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "cash-register-cafe",
+      "page": "https://grab3d.com/models/props/cash-register-cafe/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "cafe-menu-chalkboard-blank",
+      "page": "https://grab3d.com/models/props/cafe-menu-chalkboard-blank/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "cafe-coffee-grinder",
+      "page": "https://grab3d.com/models/food/cafe-coffee-grinder/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "cafe-counter",
+      "page": "https://grab3d.com/models/furniture/cafe-counter/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "coffee-cup-saucer",
+      "page": "https://grab3d.com/models/food/coffee-cup-saucer/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "cinnamon-roll-plate",
+      "page": "https://grab3d.com/models/food/cinnamon-roll-plate/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "coffee-bean-sack",
+      "page": "https://grab3d.com/models/food/coffee-bean-sack/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "espresso-machine",
+      "page": "https://grab3d.com/models/food/espresso-machine/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "cafe-pendant-lamp",
+      "page": "https://grab3d.com/models/furniture/cafe-pendant-lamp/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "croissant-plate",
+      "page": "https://grab3d.com/models/food/croissant-plate/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "cupcake-stand",
+      "page": "https://grab3d.com/models/food/cupcake-stand/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "donut-display",
+      "page": "https://grab3d.com/models/food/donut-display/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "dough-mixer",
+      "page": "https://grab3d.com/models/food/dough-mixer/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "latte-glass",
+      "page": "https://grab3d.com/models/food/latte-glass/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "bistro-table",
+      "page": "https://grab3d.com/models/furniture/bistro-table/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "milkshake-glass",
+      "page": "https://grab3d.com/models/food/milkshake-glass/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "layer-cake-slice",
+      "page": "https://grab3d.com/models/food/layer-cake-slice/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "pastry-display-case",
+      "page": "https://grab3d.com/models/furniture/pastry-display-case/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "pour-over-coffee-set",
+      "page": "https://grab3d.com/models/food/pour-over-coffee-set/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "cafe-sidewalk-table-set",
+      "page": "https://grab3d.com/models/furniture/cafe-sidewalk-table-set/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "tea-pot-set",
+      "page": "https://grab3d.com/models/food/tea-pot-set/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "cozy-cafe",
+      "slug": "tip-jar",
+      "page": "https://grab3d.com/models/props/tip-jar/",
+      "kit": "https://grab3d.com/kits/cozy-cafe/"
+    },
+    {
+      "pack": "grab3d",
+      "slug": "home-office",
+      "page": "https://grab3d.com/models/furniture/home-office/",
+      "kit": "https://grab3d.com/models/furniture/home-office/"
+    },
+    {
+      "pack": "grab3d",
+      "slug": "teddy-bear",
+      "page": "https://grab3d.com/models/toys/teddy-bear/",
+      "kit": "https://grab3d.com/models/toys/teddy-bear/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "convertible",
+      "page": "https://grab3d.com/models/vehicles/convertible/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "armored-truck",
+      "page": "https://grab3d.com/models/vehicles/armored-truck/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "atv-quad",
+      "page": "https://grab3d.com/models/vehicles/atv-quad/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "camper-van",
+      "page": "https://grab3d.com/models/vehicles/camper-van/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "car-transporter",
+      "page": "https://grab3d.com/models/vehicles/car-transporter/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "compact-car",
+      "page": "https://grab3d.com/models/vehicles/compact-car/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "coupe",
+      "page": "https://grab3d.com/models/vehicles/coupe/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "dragster",
+      "page": "https://grab3d.com/models/vehicles/dragster/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "dune-buggy",
+      "page": "https://grab3d.com/models/vehicles/dune-buggy/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "electric-car",
+      "page": "https://grab3d.com/models/vehicles/electric-car/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "food-truck",
+      "page": "https://grab3d.com/models/vehicles/food-truck/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "golf-cart",
+      "page": "https://grab3d.com/models/vehicles/golf-cart/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "lowrider",
+      "page": "https://grab3d.com/models/vehicles/lowrider/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "mail-truck",
+      "page": "https://grab3d.com/models/vehicles/mail-truck/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "microcar",
+      "page": "https://grab3d.com/models/vehicles/microcar/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "minibus",
+      "page": "https://grab3d.com/models/vehicles/minibus/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "minivan",
+      "page": "https://grab3d.com/models/vehicles/minivan/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "monster-truck",
+      "page": "https://grab3d.com/models/vehicles/monster-truck/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "motorhome",
+      "page": "https://grab3d.com/models/vehicles/motorhome/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "muscle-car",
+      "page": "https://grab3d.com/models/vehicles/muscle-car/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "off-road-4x4",
+      "page": "https://grab3d.com/models/vehicles/off-road-4x4/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "rally-car",
+      "page": "https://grab3d.com/models/vehicles/rally-car/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "snowmobile",
+      "page": "https://grab3d.com/models/vehicles/snowmobile/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "station-wagon",
+      "page": "https://grab3d.com/models/vehicles/station-wagon/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "limousine",
+      "page": "https://grab3d.com/models/vehicles/limousine/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "tanker-truck",
+      "page": "https://grab3d.com/models/vehicles/tanker-truck/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "travel-trailer",
+      "page": "https://grab3d.com/models/vehicles/travel-trailer/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "tuk-tuk",
+      "page": "https://grab3d.com/models/vehicles/tuk-tuk/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "utility-trailer",
+      "page": "https://grab3d.com/models/vehicles/utility-trailer/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-cars",
+      "slug": "vintage-truck",
+      "page": "https://grab3d.com/models/vehicles/vintage-truck/",
+      "kit": "https://grab3d.com/kits/cozy-cars/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "ambulance",
+      "page": "https://grab3d.com/models/vehicles/ambulance/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "bmx-bike",
+      "page": "https://grab3d.com/models/vehicles/bmx-bike/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "e-scooter",
+      "page": "https://grab3d.com/models/vehicles/e-scooter/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "kick-scooter",
+      "page": "https://grab3d.com/models/vehicles/kick-scooter/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "longboard",
+      "page": "https://grab3d.com/models/sports/longboard/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "moped",
+      "page": "https://grab3d.com/models/vehicles/moped/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "mountain-bike",
+      "page": "https://grab3d.com/models/vehicles/mountain-bike/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "bicycle",
+      "page": "https://grab3d.com/models/vehicles/bicycle/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "cement-mixer",
+      "page": "https://grab3d.com/models/vehicles/cement-mixer/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "city-bus",
+      "page": "https://grab3d.com/models/vehicles/city-bus/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "classic-car",
+      "page": "https://grab3d.com/models/vehicles/classic-car/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "delivery-van",
+      "page": "https://grab3d.com/models/vehicles/delivery-van/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "dump-truck",
+      "page": "https://grab3d.com/models/vehicles/dump-truck/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "excavator",
+      "page": "https://grab3d.com/models/vehicles/excavator/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "fire-truck",
+      "page": "https://grab3d.com/models/vehicles/fire-truck/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "fishing-boat",
+      "page": "https://grab3d.com/models/vehicles/fishing-boat/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "forklift",
+      "page": "https://grab3d.com/models/vehicles/forklift/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "garbage-truck",
+      "page": "https://grab3d.com/models/vehicles/garbage-truck/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "hatchback",
+      "page": "https://grab3d.com/models/vehicles/hatchback/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "helicopter",
+      "page": "https://grab3d.com/models/vehicles/helicopter/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "hot-air-balloon",
+      "page": "https://grab3d.com/models/vehicles/hot-air-balloon/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "ice-cream-truck",
+      "page": "https://grab3d.com/models/vehicles/ice-cream-truck/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "scooter",
+      "page": "https://grab3d.com/models/vehicles/scooter/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "motorcycle",
+      "page": "https://grab3d.com/models/vehicles/motorcycle/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "pickup-truck",
+      "page": "https://grab3d.com/models/vehicles/pickup-truck/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "police-car",
+      "page": "https://grab3d.com/models/vehicles/police-car/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "propeller-plane",
+      "page": "https://grab3d.com/models/vehicles/propeller-plane/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "school-bus",
+      "page": "https://grab3d.com/models/vehicles/school-bus/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "sedan",
+      "page": "https://grab3d.com/models/vehicles/sedan/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "semi-truck",
+      "page": "https://grab3d.com/models/vehicles/semi-truck/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "skateboard",
+      "page": "https://grab3d.com/models/sports/skateboard/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "sports-car",
+      "page": "https://grab3d.com/models/vehicles/sports-car/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "steam-train",
+      "page": "https://grab3d.com/models/vehicles/steam-train/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "suv",
+      "page": "https://grab3d.com/models/vehicles/suv/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "taxi",
+      "page": "https://grab3d.com/models/vehicles/taxi/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-vehicles",
+      "slug": "tractor",
+      "page": "https://grab3d.com/models/vehicles/tractor/",
+      "kit": "https://grab3d.com/kits/cozy-vehicles/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1950s-sedan",
+      "page": "https://grab3d.com/models/vehicles/1950s-sedan/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1950s-pickup-truck",
+      "page": "https://grab3d.com/models/vehicles/1950s-pickup-truck/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1950s-roadster",
+      "page": "https://grab3d.com/models/vehicles/1950s-roadster/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1950s-station-wagon",
+      "page": "https://grab3d.com/models/vehicles/1950s-station-wagon/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1960s-compact-car",
+      "page": "https://grab3d.com/models/vehicles/1960s-compact-car/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1960s-convertible",
+      "page": "https://grab3d.com/models/vehicles/1960s-convertible/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1960s-microbus",
+      "page": "https://grab3d.com/models/vehicles/1960s-microbus/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1960s-sports-car",
+      "page": "https://grab3d.com/models/vehicles/1960s-sports-car/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1970s-coupe",
+      "page": "https://grab3d.com/models/vehicles/1970s-coupe/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1970s-hatchback",
+      "page": "https://grab3d.com/models/vehicles/1970s-hatchback/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1970s-pickup-truck",
+      "page": "https://grab3d.com/models/vehicles/1970s-pickup-truck/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1970s-sedan",
+      "page": "https://grab3d.com/models/vehicles/1970s-sedan/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1980s-hatchback",
+      "page": "https://grab3d.com/models/vehicles/1980s-hatchback/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1980s-sedan",
+      "page": "https://grab3d.com/models/vehicles/1980s-sedan/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1980s-sports-car",
+      "page": "https://grab3d.com/models/vehicles/1980s-sports-car/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1980s-station-wagon",
+      "page": "https://grab3d.com/models/vehicles/1980s-station-wagon/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1980s-van",
+      "page": "https://grab3d.com/models/vehicles/1980s-van/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1990s-compact-car",
+      "page": "https://grab3d.com/models/vehicles/1990s-compact-car/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1990s-delivery-van",
+      "page": "https://grab3d.com/models/vehicles/1990s-delivery-van/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1990s-hatchback",
+      "page": "https://grab3d.com/models/vehicles/1990s-hatchback/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1990s-minivan",
+      "page": "https://grab3d.com/models/vehicles/1990s-minivan/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1990s-off-roader",
+      "page": "https://grab3d.com/models/vehicles/1990s-off-roader/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1990s-pickup-truck",
+      "page": "https://grab3d.com/models/vehicles/1990s-pickup-truck/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1990s-police-car",
+      "page": "https://grab3d.com/models/vehicles/1990s-police-car/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1990s-sedan",
+      "page": "https://grab3d.com/models/vehicles/1990s-sedan/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1990s-sports-car",
+      "page": "https://grab3d.com/models/vehicles/1990s-sports-car/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1990s-station-wagon",
+      "page": "https://grab3d.com/models/vehicles/1990s-station-wagon/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1990s-suv",
+      "page": "https://grab3d.com/models/vehicles/1990s-suv/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "1990s-taxi",
+      "page": "https://grab3d.com/models/vehicles/1990s-taxi/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-retro-cars",
+      "slug": "atomic-age-car",
+      "page": "https://grab3d.com/models/vehicles/atomic-age-car/",
+      "kit": "https://grab3d.com/kits/cozy-retro-cars/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "corner-shop",
+      "page": "https://grab3d.com/models/buildings/corner-shop/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "art-deco-skyscraper",
+      "page": "https://grab3d.com/models/buildings/art-deco-skyscraper/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "bookstore",
+      "page": "https://grab3d.com/models/buildings/bookstore/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "brownstone-house",
+      "page": "https://grab3d.com/models/buildings/brownstone-house/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "bus-station",
+      "page": "https://grab3d.com/models/buildings/bus-station/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "car-dealership",
+      "page": "https://grab3d.com/models/buildings/car-dealership/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "city-hall",
+      "page": "https://grab3d.com/models/buildings/city-hall/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "city-park",
+      "page": "https://grab3d.com/models/city/city-park/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "city-plaza",
+      "page": "https://grab3d.com/models/city/city-plaza/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "construction-site",
+      "page": "https://grab3d.com/models/city/construction-site/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "convenience-store",
+      "page": "https://grab3d.com/models/buildings/convenience-store/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "department-store",
+      "page": "https://grab3d.com/models/buildings/department-store/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "fitness-center",
+      "page": "https://grab3d.com/models/buildings/fitness-center/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "high-rise-apartment",
+      "page": "https://grab3d.com/models/buildings/high-rise-apartment/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "hotel",
+      "page": "https://grab3d.com/models/buildings/hotel/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "laundromat",
+      "page": "https://grab3d.com/models/buildings/laundromat/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "market-hall",
+      "page": "https://grab3d.com/models/buildings/market-hall/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "mixed-use-building",
+      "page": "https://grab3d.com/models/buildings/mixed-use-building/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "newsstand-kiosk",
+      "page": "https://grab3d.com/models/buildings/newsstand-kiosk/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "office-tower",
+      "page": "https://grab3d.com/models/buildings/office-tower/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "parking-lot",
+      "page": "https://grab3d.com/models/city/parking-lot/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "pharmacy",
+      "page": "https://grab3d.com/models/buildings/pharmacy/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "pizzeria",
+      "page": "https://grab3d.com/models/buildings/pizzeria/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "post-office",
+      "page": "https://grab3d.com/models/buildings/post-office/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "shopping-mall",
+      "page": "https://grab3d.com/models/buildings/shopping-mall/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "shopping-street",
+      "page": "https://grab3d.com/models/buildings/shopping-street/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "skyscraper-under-construction",
+      "page": "https://grab3d.com/models/buildings/skyscraper-under-construction/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "theater",
+      "page": "https://grab3d.com/models/buildings/theater/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "tram-stop",
+      "page": "https://grab3d.com/models/city/tram-stop/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-downtown-city",
+      "slug": "walk-up-apartment",
+      "page": "https://grab3d.com/models/buildings/walk-up-apartment/",
+      "kit": "https://grab3d.com/kits/cozy-downtown-city/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "jet-engine",
+      "page": "https://grab3d.com/models/vehicles/jet-engine/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "ball-bearing",
+      "page": "https://grab3d.com/models/tools/ball-bearing/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "bevel-gear",
+      "page": "https://grab3d.com/models/tools/bevel-gear/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "shackle",
+      "page": "https://grab3d.com/models/tools/shackle/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "door-hinge",
+      "page": "https://grab3d.com/models/tools/door-hinge/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "camshaft",
+      "page": "https://grab3d.com/models/vehicles/camshaft/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "sprocket",
+      "page": "https://grab3d.com/models/tools/sprocket/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "coil-spring",
+      "page": "https://grab3d.com/models/tools/coil-spring/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "connecting-rod",
+      "page": "https://grab3d.com/models/vehicles/connecting-rod/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "differential",
+      "page": "https://grab3d.com/models/vehicles/differential/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "flat-washer",
+      "page": "https://grab3d.com/models/tools/flat-washer/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "flywheel",
+      "page": "https://grab3d.com/models/vehicles/flywheel/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "gear-set",
+      "page": "https://grab3d.com/models/tools/gear-set/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "helical-gear",
+      "page": "https://grab3d.com/models/tools/helical-gear/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "hex-bolt",
+      "page": "https://grab3d.com/models/tools/hex-bolt/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "eye-bolt",
+      "page": "https://grab3d.com/models/tools/eye-bolt/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "nail",
+      "page": "https://grab3d.com/models/tools/nail/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "flange",
+      "page": "https://grab3d.com/models/tools/flange/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "impeller",
+      "page": "https://grab3d.com/models/tools/impeller/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "rack-and-pinion",
+      "page": "https://grab3d.com/models/tools/rack-and-pinion/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "rivet",
+      "page": "https://grab3d.com/models/tools/rivet/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "roller-bearing",
+      "page": "https://grab3d.com/models/tools/roller-bearing/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "servo-motor",
+      "page": "https://grab3d.com/models/electronics/servo-motor/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "propeller",
+      "page": "https://grab3d.com/models/vehicles/propeller/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "spur-gear",
+      "page": "https://grab3d.com/models/tools/spur-gear/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "stepper-motor",
+      "page": "https://grab3d.com/models/electronics/stepper-motor/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "turnbuckle",
+      "page": "https://grab3d.com/models/tools/turnbuckle/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "pulley",
+      "page": "https://grab3d.com/models/tools/pulley/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "screw",
+      "page": "https://grab3d.com/models/tools/screw/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-mechanical-parts",
+      "slug": "worm-gear",
+      "page": "https://grab3d.com/models/tools/worm-gear/",
+      "kit": "https://grab3d.com/kits/cozy-mechanical-parts/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-stamping-press",
+      "page": "https://grab3d.com/models/tools/factory-stamping-press/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-conveyor-bridge",
+      "page": "https://grab3d.com/models/tools/factory-conveyor-bridge/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-conveyor-end-stop",
+      "page": "https://grab3d.com/models/tools/factory-conveyor-end-stop/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-pallet-empty-stack",
+      "page": "https://grab3d.com/models/props/factory-pallet-empty-stack/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-assembler-machine",
+      "page": "https://grab3d.com/models/tools/factory-assembler-machine/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-box-packer",
+      "page": "https://grab3d.com/models/tools/factory-box-packer/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-conveyor-curve",
+      "page": "https://grab3d.com/models/tools/factory-conveyor-curve/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-conveyor-incline",
+      "page": "https://grab3d.com/models/tools/factory-conveyor-incline/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-conveyor-merger",
+      "page": "https://grab3d.com/models/tools/factory-conveyor-merger/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-conveyor-splitter",
+      "page": "https://grab3d.com/models/tools/factory-conveyor-splitter/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-conveyor-straight",
+      "page": "https://grab3d.com/models/tools/factory-conveyor-straight/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-cutting-station",
+      "page": "https://grab3d.com/models/tools/factory-cutting-station/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-floor-tile-module",
+      "page": "https://grab3d.com/models/buildings/factory-floor-tile-module/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-liquid-tank-pair",
+      "page": "https://grab3d.com/models/buildings/factory-liquid-tank-pair/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-material-silo",
+      "page": "https://grab3d.com/models/buildings/factory-material-silo/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-material-spawner",
+      "page": "https://grab3d.com/models/tools/factory-material-spawner/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-paint-booth",
+      "page": "https://grab3d.com/models/tools/factory-paint-booth/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-product-box-set",
+      "page": "https://grab3d.com/models/props/factory-product-box-set/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-roller-conveyor",
+      "page": "https://grab3d.com/models/tools/factory-roller-conveyor/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-safety-rail-segment",
+      "page": "https://grab3d.com/models/props/factory-safety-rail-segment/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-smelter-furnace",
+      "page": "https://grab3d.com/models/tools/factory-smelter-furnace/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-sorting-machine",
+      "page": "https://grab3d.com/models/tools/factory-sorting-machine/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-pallet-loaded",
+      "page": "https://grab3d.com/models/props/factory-pallet-loaded/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-robot-arm-palletizer",
+      "page": "https://grab3d.com/models/electronics/factory-robot-arm-palletizer/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-parts-bin-rack",
+      "page": "https://grab3d.com/models/tools/factory-parts-bin-rack/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-power-node-pylon",
+      "page": "https://grab3d.com/models/props/factory-power-node-pylon/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-quality-scanner-gate",
+      "page": "https://grab3d.com/models/tools/factory-quality-scanner-gate/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-raw-material-crates",
+      "page": "https://grab3d.com/models/props/factory-raw-material-crates/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-robot-arm-picker",
+      "page": "https://grab3d.com/models/electronics/factory-robot-arm-picker/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-factory-automation",
+      "slug": "factory-status-light-tower",
+      "page": "https://grab3d.com/models/electronics/factory-status-light-tower/",
+      "kit": "https://grab3d.com/kits/cozy-factory-automation/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "crystal-ball-stand",
+      "page": "https://grab3d.com/models/props/crystal-ball-stand/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "alchemist-workbench",
+      "page": "https://grab3d.com/models/furniture/alchemist-workbench/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "alchemy-scale",
+      "page": "https://grab3d.com/models/props/alchemy-scale/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "alchemy-lab-table",
+      "page": "https://grab3d.com/models/furniture/alchemy-lab-table/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "bubbling-cauldron",
+      "page": "https://grab3d.com/models/props/bubbling-cauldron/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "star-chart-globe",
+      "page": "https://grab3d.com/models/props/star-chart-globe/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "distillation-alembic",
+      "page": "https://grab3d.com/models/props/distillation-alembic/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "enchanted-candle-set",
+      "page": "https://grab3d.com/models/props/enchanted-candle-set/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "magic-chest-glowing",
+      "page": "https://grab3d.com/models/props/magic-chest-glowing/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "glowing-mushroom-jar",
+      "page": "https://grab3d.com/models/props/glowing-mushroom-jar/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "herb-drying-rack",
+      "page": "https://grab3d.com/models/furniture/herb-drying-rack/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "ingredient-jar-shelf",
+      "page": "https://grab3d.com/models/furniture/ingredient-jar-shelf/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "crystal-cluster-magic",
+      "page": "https://grab3d.com/models/nature/crystal-cluster-magic/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "herb-garden-pot",
+      "page": "https://grab3d.com/models/nature/herb-garden-pot/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "hourglass-magic",
+      "page": "https://grab3d.com/models/props/hourglass-magic/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "magic-orb-pedestal",
+      "page": "https://grab3d.com/models/props/magic-orb-pedestal/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "magic-scroll-rack",
+      "page": "https://grab3d.com/models/furniture/magic-scroll-rack/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "magic-wand-box",
+      "page": "https://grab3d.com/models/props/magic-wand-box/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "mortar-and-pestle-herbs",
+      "page": "https://grab3d.com/models/props/mortar-and-pestle-herbs/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "spell-book-open",
+      "page": "https://grab3d.com/models/props/spell-book-open/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "owl-perch-stand",
+      "page": "https://grab3d.com/models/props/owl-perch-stand/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "potion-crate",
+      "page": "https://grab3d.com/models/props/potion-crate/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "potion-shop-counter",
+      "page": "https://grab3d.com/models/furniture/potion-shop-counter/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "potion-shop-sign-bottle",
+      "page": "https://grab3d.com/models/city/potion-shop-sign-bottle/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "potion-flask-set",
+      "page": "https://grab3d.com/models/props/potion-flask-set/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "potion-bottle-round",
+      "page": "https://grab3d.com/models/props/potion-bottle-round/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "rune-stone-set",
+      "page": "https://grab3d.com/models/props/rune-stone-set/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "spell-book-stack",
+      "page": "https://grab3d.com/models/props/spell-book-stack/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "potion-bottle-tall",
+      "page": "https://grab3d.com/models/props/potion-bottle-tall/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-alchemy",
+      "slug": "wizard-staff-stand",
+      "page": "https://grab3d.com/models/props/wizard-staff-stand/",
+      "kit": "https://grab3d.com/kits/cozy-alchemy/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-cow",
+      "page": "https://grab3d.com/models/animals/cute-cow/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-bear",
+      "page": "https://grab3d.com/models/animals/cute-bear/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-bee",
+      "page": "https://grab3d.com/models/animals/cute-bee/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-butterfly",
+      "page": "https://grab3d.com/models/animals/cute-butterfly/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-cat",
+      "page": "https://grab3d.com/models/animals/cute-cat/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-chicken",
+      "page": "https://grab3d.com/models/animals/cute-chicken/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-deer",
+      "page": "https://grab3d.com/models/animals/cute-deer/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-dog",
+      "page": "https://grab3d.com/models/animals/cute-dog/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-duck",
+      "page": "https://grab3d.com/models/animals/cute-duck/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-fox",
+      "page": "https://grab3d.com/models/animals/cute-fox/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-frog",
+      "page": "https://grab3d.com/models/animals/cute-frog/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-goat",
+      "page": "https://grab3d.com/models/animals/cute-goat/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-goldfish",
+      "page": "https://grab3d.com/models/animals/cute-goldfish/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-hamster",
+      "page": "https://grab3d.com/models/animals/cute-hamster/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-hedgehog",
+      "page": "https://grab3d.com/models/animals/cute-hedgehog/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-horse",
+      "page": "https://grab3d.com/models/animals/cute-horse/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-kitten",
+      "page": "https://grab3d.com/models/animals/cute-kitten/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-mouse",
+      "page": "https://grab3d.com/models/animals/cute-mouse/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-owl",
+      "page": "https://grab3d.com/models/animals/cute-owl/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-parrot",
+      "page": "https://grab3d.com/models/animals/cute-parrot/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-penguin",
+      "page": "https://grab3d.com/models/animals/cute-penguin/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-pig",
+      "page": "https://grab3d.com/models/animals/cute-pig/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-puppy",
+      "page": "https://grab3d.com/models/animals/cute-puppy/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-rabbit",
+      "page": "https://grab3d.com/models/animals/cute-rabbit/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-raccoon",
+      "page": "https://grab3d.com/models/animals/cute-raccoon/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-rooster",
+      "page": "https://grab3d.com/models/animals/cute-rooster/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-sheep",
+      "page": "https://grab3d.com/models/animals/cute-sheep/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-snail",
+      "page": "https://grab3d.com/models/animals/cute-snail/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-squirrel",
+      "page": "https://grab3d.com/models/animals/cute-squirrel/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-animals",
+      "slug": "cute-turtle",
+      "page": "https://grab3d.com/models/animals/cute-turtle/",
+      "kit": "https://grab3d.com/kits/cozy-animals/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "mushroom-fairy-house",
+      "page": "https://grab3d.com/models/buildings/mushroom-fairy-house/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "acorn-cottage",
+      "page": "https://grab3d.com/models/buildings/acorn-cottage/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "berry-basket-cart",
+      "page": "https://grab3d.com/models/vehicles/berry-basket-cart/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "bluebell-arch",
+      "page": "https://grab3d.com/models/nature/bluebell-arch/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "crystal-pond",
+      "page": "https://grab3d.com/models/nature/crystal-pond/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "dewdrop-fountain",
+      "page": "https://grab3d.com/models/props/dewdrop-fountain/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "enchanted-glowing-tree",
+      "page": "https://grab3d.com/models/nature/enchanted-glowing-tree/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "fairy-door-tree",
+      "page": "https://grab3d.com/models/nature/fairy-door-tree/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "fairy-lantern-flower",
+      "page": "https://grab3d.com/models/props/fairy-lantern-flower/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "fairy-market-stall",
+      "page": "https://grab3d.com/models/buildings/fairy-market-stall/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "fairy-stepping-stones",
+      "page": "https://grab3d.com/models/props/fairy-stepping-stones/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "fairy-vine-swing",
+      "page": "https://grab3d.com/models/toys/fairy-vine-swing/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "fairy-wishing-well",
+      "page": "https://grab3d.com/models/props/fairy-wishing-well/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "fairy-workshop-table",
+      "page": "https://grab3d.com/models/furniture/fairy-workshop-table/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "flower-petal-bed",
+      "page": "https://grab3d.com/models/furniture/flower-petal-bed/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "giant-fern-cluster",
+      "page": "https://grab3d.com/models/nature/giant-fern-cluster/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "glow-jar-lantern",
+      "page": "https://grab3d.com/models/props/glow-jar-lantern/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "glowing-mushroom-cluster",
+      "page": "https://grab3d.com/models/nature/glowing-mushroom-cluster/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "hollow-log-tunnel",
+      "page": "https://grab3d.com/models/nature/hollow-log-tunnel/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "leaf-umbrella-stand",
+      "page": "https://grab3d.com/models/furniture/leaf-umbrella-stand/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "moonflower-lamp",
+      "page": "https://grab3d.com/models/furniture/moonflower-lamp/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "moss-log-bench",
+      "page": "https://grab3d.com/models/furniture/moss-log-bench/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "pebble-path-tiles",
+      "page": "https://grab3d.com/models/props/pebble-path-tiles/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "pinecone-tower",
+      "page": "https://grab3d.com/models/buildings/pinecone-tower/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "ribbon-wish-tree",
+      "page": "https://grab3d.com/models/nature/ribbon-wish-tree/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "snail-shell-cottage",
+      "page": "https://grab3d.com/models/buildings/snail-shell-cottage/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "teacup-fairy-house",
+      "page": "https://grab3d.com/models/buildings/teacup-fairy-house/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "toadstool-table-set",
+      "page": "https://grab3d.com/models/furniture/toadstool-table-set/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "tree-stump-house",
+      "page": "https://grab3d.com/models/buildings/tree-stump-house/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-fairy-village",
+      "slug": "twig-fairy-bridge",
+      "page": "https://grab3d.com/models/buildings/twig-fairy-bridge/",
+      "kit": "https://grab3d.com/kits/cozy-fairy-village/"
+    },
+    {
+      "pack": "cozy-japanese-garden",
+      "slug": "japanese-bridge",
+      "page": "https://grab3d.com/models/buildings/japanese-bridge/",
+      "kit": "https://grab3d.com/kits/cozy-japanese-garden/"
+    },
+    {
+      "pack": "cozy-japanese-garden",
+      "slug": "bento-box",
+      "page": "https://grab3d.com/models/food/bento-box/",
+      "kit": "https://grab3d.com/kits/cozy-japanese-garden/"
+    },
+    {
+      "pack": "cozy-japanese-garden",
+      "slug": "folding-fan",
+      "page": "https://grab3d.com/models/props/folding-fan/",
+      "kit": "https://grab3d.com/kits/cozy-japanese-garden/"
+    },
+    {
+      "pack": "cozy-japanese-garden",
+      "slug": "japanese-lantern",
+      "page": "https://grab3d.com/models/props/japanese-lantern/",
+      "kit": "https://grab3d.com/kits/cozy-japanese-garden/"
+    },
+    {
+      "pack": "cozy-japanese-garden",
+      "slug": "japanese-teapot",
+      "page": "https://grab3d.com/models/food/japanese-teapot/",
+      "kit": "https://grab3d.com/kits/cozy-japanese-garden/"
+    },
+    {
+      "pack": "cozy-japanese-garden",
+      "slug": "ramen-stand",
+      "page": "https://grab3d.com/models/buildings/ramen-stand/",
+      "kit": "https://grab3d.com/kits/cozy-japanese-garden/"
+    },
+    {
+      "pack": "cozy-japanese-garden",
+      "slug": "stone-lantern",
+      "page": "https://grab3d.com/models/props/stone-lantern/",
+      "kit": "https://grab3d.com/kits/cozy-japanese-garden/"
+    },
+    {
+      "pack": "cozy-japanese-garden",
+      "slug": "tatami-mat",
+      "page": "https://grab3d.com/models/furniture/tatami-mat/",
+      "kit": "https://grab3d.com/kits/cozy-japanese-garden/"
+    },
+    {
+      "pack": "cozy-japanese-garden",
+      "slug": "zen-garden",
+      "page": "https://grab3d.com/models/nature/zen-garden/",
+      "kit": "https://grab3d.com/kits/cozy-japanese-garden/"
+    }
+  ]
+}

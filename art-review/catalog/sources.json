@@ -10,8 +10,10 @@
       "gallery": [
         1,
         2,
+        3,
         4,
-        5
+        5,
+        6
       ],
       "tags": [
         "书房",
@@ -32,35 +34,7 @@
       "homepage": "https://grab3d.com/kits/",
       "termsOrExample": "https://grab3d.com/license/",
       "licenseNote": "CC0，可修改、分发原件",
-      "reviewNote": "实测 8 件。优先用独立道具；整室适合布景，不能默认拆分。部分为 AI 辅助，逐件登记来源。"
-    },
-    {
-      "id": "polyhaven",
-      "name": "Poly Haven",
-      "tier": "priority",
-      "gallery": [
-        1,
-        2,
-        4,
-        5
-      ],
-      "tags": [
-        "写实",
-        "文具",
-        "书桌",
-        "绿植",
-        "盆栽",
-        "食物",
-        "面包",
-        "光照",
-        "环境",
-        "材质"
-      ],
-      "types": "模型 / HDRI / PBR",
-      "homepage": "https://polyhaven.com/models",
-      "termsOrExample": "https://polyhaven.com/license",
-      "licenseNote": "模型、材质、HDRI 为 CC0",
-      "reviewNote": "已有 11 件基线。扩充真实文具、面包、植物、室内光照。预览图不在资产许可内，禁未授权抓取，API 另有条款。"
+      "reviewNote": "此处八件记录属于早期研究。当前入库范围以 grab3d.json、approved.json 和资产目录为准。"
     },
     {
       "id": "innerscene",
@@ -272,7 +246,7 @@
       "homepage": "https://three.ws/docs/object-library.md",
       "termsOrExample": "https://three.ws/docs/media-api.md",
       "licenseNote": "目录声明 CC0，追溯原始许可",
-      "reviewNote": "检索网页优化版；与 Poly Haven 有重合，按原作 ID 和哈希去重。"
+      "reviewNote": "检索网页优化版；可能有重复，按原作 ID 和哈希去重。"
     },
     {
       "id": "mint",

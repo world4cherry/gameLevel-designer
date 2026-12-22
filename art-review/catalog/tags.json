@@ -1,6 +1,212 @@
 {
- "kenney-food":["厨房","餐饮","可移动"],"kenney-furniture":["室内","家具"],"kenney-marble":["游乐场","弹珠轨道","机关"],"kenney-train":["铁路","交通"],"polyhaven":["写实","生活"],"quaternius":["低多边形","室内"],
- "words":{
- "^pen$":["笔","钢笔","文具","可移动"],"pen-holder":["笔筒","文具"],"tea-":["茶具"],"^tea-pot":["茶壶"],"saucer":["杯碟"],"ceramic":["陶瓷"],"lemon":["柠檬"],"^table|^desk|wooden-table":["桌子","桌面"],"^desk|office-desk":["书桌","办公"],"bookcase|bookshelf":["书柜"],"^books?$|^book-|notebook":["书本","书籍","可移动"],"cup|mug|glass":["杯子","水杯","餐具"],"coffee":["咖啡"],"lamp|light":["灯具","照明"],"lamp-.*table":["台灯"],"kitchen|fridge|stove|sink":["厨房"],"fridge":["冰箱"],"computer|keyboard|mouse|laptop":["电脑","办公"],"bear|teddy|toy|pillow":["玩具","可移动"],"bear":["小熊"],"trash|bin":["垃圾桶"],"sofa|lounge":["客厅","沙发"],"cabinet|closet|drawer":["储物柜"],"chair|stool|bench":["椅子"],"plant|tree|cactus|flower|fern":["绿植","植物"],"bed":["卧室"],"door|window|wall|floor":["建筑"],"box|crate|barrel":["箱子","容器"],"plate|fork|spoon|bowl|knife|pan-|pot-|chopstick":["餐具"],"cake|pie|croissant|donut|muffin|cookie|pudding|waffle|ice-cream":["甜品","食品"],"burger|pizza|sandwich|fries|sushi|bread|salad":["食品"],"apple|pear|grapes|orange|banana|melon|strawberry|lemon|cherries|coconut":["水果","食品"],"apple":["苹果"],"burger":["汉堡"],"soda|juice|milk|wine|bottle":["饮料"],"marble-":["球","弹珠"],"railroad|track|spline":["铁轨","轨道"],"train-":["列车","火车"],"locomotive|diesel":["车头"],"carriage":["车厢"],"straight":["直轨"],"curve|bend|corner":["弯轨"],"ramp|bump|hill":["坡道"],"support":["支架"],"fan-":["风扇"],"banner":["旗帜"]
- }
+  "apple": [
+    "苹果",
+    "水果"
+  ],
+  "banana": [
+    "香蕉",
+    "水果"
+  ],
+  "chair": [
+    "椅子",
+    "家具"
+  ],
+  "desk": [
+    "书桌",
+    "桌子",
+    "家具"
+  ],
+  "office": [
+    "书房",
+    "办公",
+    "家具"
+  ],
+  "table": [
+    "桌子",
+    "家具"
+  ],
+  "tabletop": [
+    "桌面",
+    "桌子",
+    "家具"
+  ],
+  "lamp": [
+    "灯",
+    "台灯"
+  ],
+  "book": [
+    "书",
+    "图书"
+  ],
+  "cake": [
+    "蛋糕",
+    "甜品"
+  ],
+  "donut": [
+    "甜甜圈"
+  ],
+  "sofa": [
+    "沙发",
+    "家具"
+  ],
+  "bed": [
+    "床",
+    "家具"
+  ],
+  "teddy": [
+    "玩具熊",
+    "泰迪熊",
+    "小熊"
+  ],
+  "bear": [
+    "熊"
+  ],
+  "potted": [
+    "盆栽",
+    "绿植"
+  ],
+  "vase": [
+    "花瓶"
+  ],
+  "cute-bee": [
+    "蜜蜂"
+  ],
+  "bee": [
+    "蜜蜂"
+  ],
+  "duck": [
+    "鸭子"
+  ],
+  "cat": [
+    "猫"
+  ],
+  "dog": [
+    "狗"
+  ],
+  "crayon": [
+    "蜡笔",
+    "笔"
+  ],
+  "pencil-pot": [
+    "笔筒"
+  ],
+  "marble": [
+    "弹珠",
+    "球"
+  ],
+  "bearing": [
+    "轴承"
+  ],
+  "block": [
+    "积木",
+    "方块"
+  ],
+  "blocks": [
+    "积木",
+    "方块"
+  ],
+  "plank": [
+    "木板",
+    "积木"
+  ],
+  "car": [
+    "汽车",
+    "小车",
+    "轿车"
+  ],
+  "cars": [
+    "汽车"
+  ],
+  "convertible": [
+    "敞篷车"
+  ],
+  "truck": [
+    "卡车",
+    "货车"
+  ],
+  "van": [
+    "面包车"
+  ],
+  "bus": [
+    "公交车"
+  ],
+  "taxi": [
+    "出租车"
+  ],
+  "gear": [
+    "齿轮"
+  ],
+  "conveyor": [
+    "传送带"
+  ],
+  "robot": [
+    "机器人"
+  ],
+  "arm": [
+    "机械臂"
+  ],
+  "locomotive": [
+    "火车头",
+    "列车"
+  ],
+  "train": [
+    "火车",
+    "列车"
+  ],
+  "railway": [
+    "铁轨",
+    "轨道"
+  ],
+  "mug": [
+    "杯子",
+    "咖啡杯"
+  ],
+  "cup": [
+    "杯子"
+  ],
+  "saucer": [
+    "杯垫"
+  ],
+  "bread": [
+    "面包"
+  ],
+  "burger": [
+    "汉堡"
+  ],
+  "box": [
+    "箱子"
+  ],
+  "carton": [
+    "纸箱"
+  ],
+  "pot": [
+    "罐"
+  ],
+  "potion": [
+    "药水"
+  ],
+  "bottle": [
+    "瓶子"
+  ],
+  "teapot": [
+    "茶壶"
+  ],
+  "mushroom": [
+    "蘑菇"
+  ],
+  "house": [
+    "房子"
+  ],
+  "red": [
+    "红色"
+  ],
+  "blue": [
+    "蓝色"
+  ],
+  "green": [
+    "绿色"
+  ],
+  "yellow": [
+    "黄色"
+  ]
 }
