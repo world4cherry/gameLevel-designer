@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "title": "积木实验场",
+  "task": "拖空白处转动视角，滚轮或双指缩放。把三块彩色积木叠稳一秒。",
+  "credit": "Grab3D · Cozy",
+  "palette": {
+    "sky": "#ECF3E7",
+    "accent": "#24796F",
+    "base": "#FFF0C6"
+  },
+  "navigation": [],
+  "placements": [
+    {
+      "asset": "cozy-parts/tabletop@1",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "extent": 8,
+      "yaw": 0,
+      "pivot": "center",
+      "stretch": [
+        1.0,
+        1.285714,
+        1.3125
+      ],
+      "bind": "mat"
+    },
+    {
+      "asset": "cozy-parts/book-blue@1",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "extent": 1.9,
+      "yaw": 0,
+      "pivot": "center",
+      "stretch": [
+        0.99031,
+        0.765497,
+        1.0
+      ],
+      "bind": "book-blue"
+    },
+    {
+      "asset": "cozy-parts/book-red@1",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "extent": 1.9,
+      "yaw": 0,
+      "pivot": "center",
+      "stretch": [
+        0.99031,
+        0.765497,
+        1.0
+      ],
+      "bind": "book-red"
+    },
+    {
+      "asset": "cozy-parts/crayon-a@1",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "extent": 1.94,
+      "yaw": 0,
+      "pivot": "center",
+      "stretch": [
+        0.939062,
+        1.0,
+        0.954299
+      ],
+      "bind": "pen-gold"
+    },
+    {
+      "asset": "cozy-parts/crayon-b@1",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "extent": 1.94,
+      "yaw": 0,
+      "pivot": "center",
+      "stretch": [
+        0.939062,
+        1.0,
+        0.954299
+      ],
+      "bind": "pen-plum"
+    },
+    {
+      "asset": "cozy-parts/mug@1",
+      "position": [
+        0.048426,
+        0,
+        0.027959
+      ],
+      "extent": 1.395418,
+      "yaw": -30,
+      "pivot": "center",
+      "bind": "mug"
+    },
+    {
+      "asset": "cozy-parts/block-red@1",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "extent": 0.86,
+      "yaw": 0,
+      "pivot": "center",
+      "stretch": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bind": "cube-0"
+    },
+    {
+      "asset": "cozy-parts/block-yellow@1",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "extent": 0.86,
+      "yaw": 0,
+      "pivot": "center",
+      "stretch": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bind": "cube-1"
+    },
+    {
+      "asset": "cozy-parts/block-blue@1",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "extent": 0.86,
+      "yaw": 0,
+      "pivot": "center",
+      "stretch": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bind": "cube-2"
+    },
+    {
+      "asset": "cozy-parts/plank-teal@1",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "extent": 2.65,
+      "yaw": 90,
+      "pivot": "center",
+      "stretch": [
+        0.282645,
+        1.902115,
+        1.0
+      ],
+      "bind": "rail"
+    },
+    {
+      "asset": "cozy-parts/plank-teal@1",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "extent": 1.65,
+      "yaw": 0,
+      "pivot": "center",
+      "stretch": [
+        0.453945,
+        3.054912,
+        1.0
+      ],
+      "bind": "side"
+    },
+    {
+      "asset": "cozy-parts/plank-gold@1",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "extent": 1.94,
+      "yaw": 90,
+      "pivot": "center",
+      "stretch": [
+        2.625394,
+        1.979619,
+        1.0
+      ],
+      "bind": "step"
+    },
+    {
+      "asset": "cozy-parts/carton@1",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "extent": 0.78,
+      "yaw": 0,
+      "pivot": "center",
+      "stretch": [
+        1.0,
+        0.77607,
+        0.858974
+      ],
+      "bind": "slider"
+    },
+    {
+      "asset": "cozy-parts/marble@1",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "extent": 0.68,
+      "yaw": 0,
+      "pivot": "center",
+      "stretch": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bind": "ball"
+    }
+  ],
+  "models": [
+    {
+      "parts": [
+        {
+          "at": [
+            0,
+            0.009,
+            -3.3
+          ],
+          "size": [
+            7.6,
+            0.013,
+            0.04
+          ],
+          "color": "#409589",
+          "shape": "box"
+        },
+        {
+          "at": [
+            0,
+            0.009,
+            3.3
+          ],
+          "size": [
+            7.6,
+            0.013,
+            0.04
+          ],
+          "color": "#409589",
+          "shape": "box"
+        }
+      ]
+    }
+  ]
+}

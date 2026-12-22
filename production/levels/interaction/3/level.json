@@ -8,7 +8,11 @@
     "task": "拖动推积木，长按半秒拿起。叠稳三层保持一秒。",
     "art": "art@1",
     "template": "studio@1",
-    "gravity": [0, -9.81, 0],
+    "gravity": [
+      0,
+      -9.81,
+      0
+    ],
     "camera": "orthographic",
     "orbit": {
       "minPitch": 30,
@@ -21,8 +25,16 @@
     {
       "id": "mat",
       "prefab": "box@1",
-      "position": [0, -0.2, 0],
-      "size": [8, 0.4, 7],
+      "position": [
+        0,
+        -0.2,
+        0
+      ],
+      "size": [
+        8,
+        0.4,
+        7
+      ],
       "physics": {
         "type": "fixed",
         "material": "wood",
@@ -32,8 +44,16 @@
     {
       "id": "rail",
       "prefab": "box@1",
-      "position": [-2.2, 0.42, -2.93],
-      "size": [2.65, 0.84, 0.25],
+      "position": [
+        -2.2,
+        0.42,
+        -2.93
+      ],
+      "size": [
+        2.65,
+        0.84,
+        0.25
+      ],
       "physics": {
         "type": "fixed",
         "material": "wood",
@@ -43,8 +63,16 @@
     {
       "id": "side",
       "prefab": "box@1",
-      "position": [-3.4, 0.42, -1.98],
-      "size": [0.25, 0.84, 1.65],
+      "position": [
+        -3.4,
+        0.42,
+        -1.98
+      ],
+      "size": [
+        0.25,
+        0.84,
+        1.65
+      ],
       "physics": {
         "type": "fixed",
         "material": "wood",
@@ -54,8 +82,16 @@
     {
       "id": "step",
       "prefab": "box@1",
-      "position": [2.64, 0.32, -2.15],
-      "size": [1.94, 0.64, 1.7],
+      "position": [
+        2.64,
+        0.32,
+        -2.15
+      ],
+      "size": [
+        1.94,
+        0.64,
+        1.7
+      ],
       "physics": {
         "type": "fixed",
         "material": "wood",
@@ -68,8 +104,16 @@
       "tags": [
         "blocks"
       ],
-      "size": [0.86, 0.86, 0.86],
-      "position": [-1.53, 0.43, 0.08],
+      "size": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "position": [
+        -1.53,
+        0.43,
+        0.08
+      ],
       "color": "#E65C42",
       "physics": {
         "type": "dynamic",
@@ -101,8 +145,16 @@
       "tags": [
         "blocks"
       ],
-      "size": [0.86, 0.86, 0.86],
-      "position": [0, 0.43, 0.08],
+      "size": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "position": [
+        0,
+        0.43,
+        0.08
+      ],
       "color": "#2584C3",
       "physics": {
         "type": "dynamic",
@@ -134,8 +186,16 @@
       "tags": [
         "blocks"
       ],
-      "size": [0.86, 0.86, 0.86],
-      "position": [1.53, 0.43, 0.08],
+      "size": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "position": [
+        1.53,
+        0.43,
+        0.08
+      ],
       "color": "#F2AD27",
       "physics": {
         "type": "dynamic",
@@ -168,9 +228,21 @@
         "supplies",
         "book"
       ],
-      "position": [-2.49, 0.11, 2.08],
-      "rotation": [0, 8, 0],
-      "size": [1.35, 0.22, 1.9],
+      "position": [
+        -2.49,
+        0.11,
+        2.08
+      ],
+      "rotation": [
+        0,
+        8,
+        0
+      ],
+      "size": [
+        1.35,
+        0.22,
+        1.9
+      ],
       "color": "#3A86DB",
       "physics": {
         "type": "dynamic",
@@ -203,9 +275,21 @@
         "supplies",
         "book"
       ],
-      "position": [-0.78, 0.11, 2.17],
-      "rotation": [0, -4, 0],
-      "size": [1.35, 0.22, 1.9],
+      "position": [
+        -0.78,
+        0.11,
+        2.17
+      ],
+      "rotation": [
+        0,
+        -4,
+        0
+      ],
+      "size": [
+        1.35,
+        0.22,
+        1.9
+      ],
       "color": "#D74C49",
       "physics": {
         "type": "dynamic",
@@ -238,9 +322,21 @@
         "supplies",
         "pen"
       ],
-      "position": [1.92, 0.112, 1.65],
-      "rotation": [90, 0, 90],
-      "size": [0.22, 1.94, 0.22],
+      "position": [
+        1.92,
+        0.112,
+        1.65
+      ],
+      "rotation": [
+        90,
+        0,
+        90
+      ],
+      "size": [
+        0.22,
+        1.94,
+        0.22
+      ],
       "color": "#FFAE35",
       "physics": {
         "type": "dynamic",
@@ -254,7 +350,11 @@
         "angularDamping": 12,
         "collider": {
           "shape": "cylinder",
-          "size": [0.22, 1.94, 0.22]
+          "size": [
+            0.22,
+            1.94,
+            0.22
+          ]
         }
       },
       "behaviors": [
@@ -277,9 +377,21 @@
         "supplies",
         "pen"
       ],
-      "position": [2.17, 0.112, 2.41],
-      "rotation": [90, 0, 90],
-      "size": [0.22, 1.94, 0.22],
+      "position": [
+        2.17,
+        0.112,
+        2.41
+      ],
+      "rotation": [
+        90,
+        0,
+        90
+      ],
+      "size": [
+        0.22,
+        1.94,
+        0.22
+      ],
       "color": "#8C56B5",
       "physics": {
         "type": "dynamic",
@@ -293,7 +405,11 @@
         "angularDamping": 12,
         "collider": {
           "shape": "cylinder",
-          "size": [0.22, 1.94, 0.22]
+          "size": [
+            0.22,
+            1.94,
+            0.22
+          ]
         }
       },
       "behaviors": [
@@ -316,9 +432,21 @@
         "supplies",
         "mug"
       ],
-      "position": [2.64, 1.112, -2.15],
-      "rotation": [0, 0, 0],
-      "size": [1.1, 0.94, 1.1],
+      "position": [
+        2.64,
+        1.112,
+        -2.15
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        1.28,
+        0.94,
+        1.28
+      ],
       "color": "#FFCC62",
       "physics": {
         "type": "dynamic",
@@ -333,23 +461,55 @@
         "parts": [
           {
             "shape": "cylinder",
-            "size": [1.04, 0.94, 1.04],
-            "offset": [0, 0, 0]
+            "size": [
+              1.28,
+              0.94,
+              1.28
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ]
           },
           {
             "shape": "box",
-            "size": [0.36, 0.13, 0.14],
-            "offset": [0.68, 0.245, 0]
+            "size": [
+              0.27,
+              0.136,
+              0.142
+            ],
+            "offset": [
+              0.684,
+              0.231,
+              0
+            ]
           },
           {
             "shape": "box",
-            "size": [0.36, 0.13, 0.14],
-            "offset": [0.68, -0.215, 0]
+            "size": [
+              0.25,
+              0.135,
+              0.142
+            ],
+            "offset": [
+              0.61,
+              -0.168,
+              0
+            ]
           },
           {
             "shape": "box",
-            "size": [0.14, 0.46, 0.14],
-            "offset": [0.85, 0.015, 0]
+            "size": [
+              0.139,
+              0.31,
+              0.142
+            ],
+            "offset": [
+              0.773,
+              0.038,
+              0
+            ]
           }
         ]
       },
@@ -369,8 +529,16 @@
     {
       "id": "ball",
       "prefab": "ball@1",
-      "position": [-2.34, 0.34, -1.74],
-      "size": [0.68, 0.68, 0.68],
+      "position": [
+        -2.34,
+        0.34,
+        -1.74
+      ],
+      "size": [
+        0.68,
+        0.68,
+        0.68
+      ],
       "physics": {
         "type": "dynamic",
         "material": "rubber",
@@ -398,8 +566,16 @@
     {
       "id": "slider",
       "prefab": "box@1",
-      "position": [-0.55, 0.26, -1.74],
-      "size": [0.78, 0.52, 0.67],
+      "position": [
+        -0.55,
+        0.26,
+        -1.74
+      ],
+      "size": [
+        0.78,
+        0.52,
+        0.67
+      ],
       "physics": {
         "type": "dynamic",
         "material": "metal",

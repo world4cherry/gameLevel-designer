@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "木桌上的果实",
   "task": "将苹果拖出条纹区",
-  "credit": "Poly Haven   /   Still Life",
+  "credit": "Grab3D · Cozy",
   "palette": {
     "sky": "#ded8c9",
     "base": "#b59979",
@@ -36,7 +36,7 @@
   ],
   "placements": [
     {
-      "asset": "polyhaven/wooden-table-02@1",
+      "asset": "cozy-parts/tabletop@1",
       "position": [
         0,
         0.25,
@@ -46,88 +46,88 @@
       "yaw": 0,
       "pivot": "top",
       "stretch": [
-        1,
-        0.52,
-        1.4
+        1.0,
+        1.607143,
+        1.3125
       ],
       "bind": "floor"
     },
     {
-      "asset": "polyhaven/food-apple-01@1",
+      "asset": "cozy-home/apple@1",
       "position": [
         0,
-        -0.575,
+        -0.54,
         0
       ],
-      "extent": 1.27,
-      "yaw": 0,
+      "extent": 1.08,
+      "yaw": -12,
       "pivot": "base",
       "bind": "payload"
     },
     {
-      "asset": "polyhaven/potted-plant-04@1",
+      "asset": "cozy-home/banana@1",
       "position": [
-        -2.78,
+        -3,
         0,
-        -2.27
+        -2.4
       ],
-      "extent": 2.12,
-      "yaw": 0,
+      "extent": 1.68,
+      "yaw": 10,
       "pivot": "base"
     },
     {
-      "asset": "polyhaven/tea-pot@1",
+      "asset": "cozy-home/cake@1",
       "position": [
-        2.43,
+        -1.53,
         0,
-        -2.45
+        -2.49
       ],
-      "extent": 1.93,
-      "yaw": -60,
+      "extent": 1.28,
+      "yaw": -9,
       "pivot": "base"
     },
     {
-      "asset": "polyhaven/tea-saucer@1",
+      "asset": "cozy-kitchen-food/tea-cup@1",
       "position": [
-        2.47,
+        2.89,
         0,
-        2.18
+        -2.36
       ],
-      "extent": 1.54,
-      "yaw": 0,
+      "extent": 1.5,
+      "yaw": -15,
       "pivot": "base"
     },
     {
-      "asset": "polyhaven/tea-cup@1",
+      "asset": "cozy-cafe/coffee-cup-saucer@1",
       "position": [
-        2.47,
-        0.095,
-        2.18
+        3,
+        0,
+        2.3
       ],
-      "extent": 1.13,
-      "yaw": 60,
+      "extent": 1.25,
+      "yaw": 16,
       "pivot": "base"
     },
     {
-      "asset": "polyhaven/pen-holder@1",
+      "asset": "cozy-home/donut@1",
       "position": [
-        -3.18,
+        -3,
         0,
-        2.06
+        2.2
       ],
-      "extent": 1.04,
-      "yaw": 0,
+      "extent": 1.3,
+      "yaw": 12,
       "pivot": "base"
     },
     {
-      "asset": "polyhaven/pen@1",
+      "asset": "cozy-home/cake@1",
       "position": [
-        -1.75,
-        0,
-        2.42
+        1.51,
+        -0.0,
+        -2.56
       ],
-      "extent": 1.67,
-      "yaw": 42,
+      "extent": 0.92,
+      "yaw": 15,
       "pivot": "base"
     }
   ]

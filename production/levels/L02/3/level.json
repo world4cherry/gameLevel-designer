@@ -5,7 +5,11 @@
   "id": "L02",
   "scene": {
     "template": "studio@1",
-    "gravity": [0, -9.81, 0],
+    "gravity": [
+      0,
+      -9.81,
+      0
+    ],
     "art": "art@1",
     "camera": "orthographic",
     "title": "清理铁轨",
@@ -22,9 +26,21 @@
       "id": "rock",
       "prefab": "rock@1",
       "color": "#82909A",
-      "size": [1.15, 1.15, 1.15],
-      "position": [-1.68, 0.655, 0.05],
-      "rotation": [0, 0, 0],
+      "size": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "position": [
+        -1.68,
+        0.675,
+        0.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
       "tags": [
         "obstacle"
       ],
@@ -55,9 +71,21 @@
       "id": "crate",
       "prefab": "box@1",
       "color": "#CC8541",
-      "size": [1.15, 1.15, 1.15],
-      "position": [0.16, 0.655, -0.1],
-      "rotation": [0, 0, 0],
+      "size": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "position": [
+        0.16,
+        0.675,
+        -0.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
       "tags": [
         "obstacle"
       ],
@@ -88,9 +116,21 @@
       "id": "log",
       "prefab": "box@1",
       "color": "#90502A",
-      "size": [0.8, 1.88, 0.8],
-      "position": [2.15, 0.48, 0.04],
-      "rotation": [0, 23, 90],
+      "size": [
+        0.66,
+        1.88,
+        0.66
+      ],
+      "position": [
+        2.15,
+        0.43,
+        0.04
+      ],
+      "rotation": [
+        0,
+        23,
+        90
+      ],
       "tags": [
         "obstacle"
       ],
@@ -106,7 +146,11 @@
         "angularDamping": 4.5,
         "collider": {
           "shape": "cylinder",
-          "size": [0.8, 1.88, 0.8]
+          "size": [
+            0.66,
+            1.88,
+            0.66
+          ]
         }
       },
       "behaviors": [
@@ -125,20 +169,68 @@
       "id": "train",
       "prefab": "box@1",
       "color": "#E24D35",
-      "position": [-3.65, 0.755, 0],
-      "size": [1.8, 1.35, 1.15],
+      "position": [
+        -3.65,
+        0.755,
+        0
+      ],
+      "size": [
+        1.8,
+        1.35,
+        1.15
+      ],
       "physics": {
-        "type": "fixed"
+        "type": "fixed",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              1.8,
+              1.087822,
+              0.590625
+            ],
+            "offset": [
+              0,
+              -0.111089,
+              0
+            ]
+          }
+        ]
       }
     },
     {
       "id": "ground",
       "prefab": "box@1",
-      "position": [0, -0.17, 0],
-      "size": [8, 0.5, 7],
+      "position": [
+        0,
+        -0.17,
+        0
+      ],
+      "size": [
+        9.2,
+        0.5,
+        7
+      ],
       "physics": {
         "type": "fixed",
         "material": "stone"
+      }
+    },
+    {
+      "id": "rail-bed",
+      "position": [
+        0,
+        0.09,
+        0
+      ],
+      "size": [
+        9.1,
+        0.02,
+        0.594
+      ],
+      "prefab": "box@1",
+      "physics": {
+        "type": "fixed"
       }
     }
   ],
@@ -146,8 +238,16 @@
     {
       "id": "track",
       "shape": "box",
-      "center": [0, 1, 0],
-      "size": [8, 4, 2.2]
+      "center": [
+        0,
+        1,
+        0
+      ],
+      "size": [
+        8,
+        4,
+        2.2
+      ]
     }
   ],
   "winCondition": {
@@ -181,7 +281,11 @@
       "message": "轨道畅通，列车安全通过！",
       "motion": {
         "target": "train",
-        "to": [4.65, 0.755, 0],
+        "to": [
+          4.65,
+          0.755,
+          0
+        ],
         "seconds": 3.6,
         "finish": {
           "axis": "x",

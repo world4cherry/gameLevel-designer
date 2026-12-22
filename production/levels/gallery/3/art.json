@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "列车出库",
   "task": "将机车拖出条纹区",
-  "credit": "Kenney   /   Train",
+  "credit": "Grab3D · Cozy",
   "palette": {
     "sky": "#c9dedd",
     "base": "#748f87",
@@ -36,170 +36,142 @@
   ],
   "placements": [
     {
-      "asset": "kenney-train/train-locomotive-a@1",
+      "asset": "cozy-parts/tabletop@1",
       "position": [
         0,
-        -0.575,
+        0.25,
         0
       ],
-      "extent": 1.57,
-      "yaw": 68,
+      "extent": 8,
+      "yaw": 0,
+      "pivot": "top",
+      "stretch": [
+        1.0,
+        1.607143,
+        1.3125
+      ],
+      "bind": "floor"
+    },
+    {
+      "asset": "cozy-parts/locomotive@1",
+      "position": [
+        0,
+        -0.3475,
+        0
+      ],
+      "extent": 1.15,
+      "yaw": 180,
       "pivot": "base",
       "bind": "payload"
     },
     {
-      "asset": "kenney-train/railroad-straight@1",
+      "asset": "cozy-kids-room-toys/toy-car@1",
       "position": [
+        -3,
         0,
-        -0.02,
-        -2.45
+        -2.4
       ],
-      "extent": 7.96,
-      "yaw": 90,
-      "pivot": "top"
-    },
-    {
-      "asset": "kenney-train/railroad-straight@1",
-      "position": [
-        0,
-        -0.02,
-        2.45
-      ],
-      "extent": 7.96,
-      "yaw": 90,
-      "pivot": "top"
-    },
-    {
-      "asset": "kenney-train/train-carriage-coal@1",
-      "position": [
-        -2.79,
-        0,
-        -2.45
-      ],
-      "extent": 1.76,
-      "yaw": 90,
+      "extent": 1.68,
+      "yaw": 10,
       "pivot": "base"
     },
     {
-      "asset": "kenney-train/train-carriage-wood@1",
+      "asset": "cozy-factory-automation/factory-product-box-set@1",
       "position": [
-        -0.92,
+        -1.53,
         0,
-        -2.45
+        -2.49
       ],
-      "extent": 1.76,
-      "yaw": 90,
+      "extent": 1.28,
+      "yaw": -9,
       "pivot": "base"
     },
     {
-      "asset": "kenney-train/train-carriage-container-blue@1",
+      "asset": "cozy-kids-room-toys/wooden-train@1",
       "position": [
-        0.98,
+        2.89,
         0,
-        -2.45
+        -2.36
       ],
-      "extent": 1.76,
-      "yaw": 90,
+      "extent": 1.5,
+      "yaw": -15,
       "pivot": "base"
     },
     {
-      "asset": "kenney-train/train-carriage-tank@1",
+      "asset": "cozy-kids-room-toys/toy-rocket@1",
       "position": [
-        2.76,
+        3,
         0,
-        -2.45
+        2.3
       ],
-      "extent": 1.76,
-      "yaw": 90,
+      "extent": 1.25,
+      "yaw": 16,
       "pivot": "base"
     },
     {
-      "asset": "kenney-train/train-electric-city-a@1",
+      "asset": "cozy-kids-room-toys/toy-robot@1",
       "position": [
-        -2.73,
+        -3,
         0,
-        2.51
+        2.2
       ],
-      "extent": 2.04,
-      "yaw": 90,
+      "extent": 1.3,
+      "yaw": 12,
       "pivot": "base"
     },
     {
-      "asset": "kenney-train/train-electric-city-b@1",
+      "asset": "cozy-factory-automation/factory-product-box-set@1",
       "position": [
-        -0.64,
-        0,
-        2.51
+        1.51,
+        -0.0,
+        -2.56
       ],
-      "extent": 2.04,
-      "yaw": 90,
-      "pivot": "base"
-    },
-    {
-      "asset": "kenney-train/train-electric-city-c@1",
-      "position": [
-        1.47,
-        0,
-        2.51
-      ],
-      "extent": 2.04,
-      "yaw": 90,
+      "extent": 0.92,
+      "yaw": 15,
       "pivot": "base"
     }
   ],
   "assets": [
     {
-      "id": "kenney-train/train-locomotive-a@1",
-      "sha256": "20a08cd6279db65d8118935fc51f5a84533c48f1d883c05948196b7067983a08",
-      "bytes": 167160,
+      "id": "cozy-parts/tabletop@1",
+      "sha256": "b0e829a7e984295ad6de49d3fe86c08dbb4211313ce3c3e960d935fe8dd91965",
+      "bytes": 89160,
       "license": "CC0-1.0"
     },
     {
-      "id": "kenney-train/railroad-straight@1",
-      "sha256": "1c70e62386e6f8b92797f6130679450a59e315c89943c23961ab6acafad46afb",
-      "bytes": 47436,
+      "id": "cozy-parts/locomotive@1",
+      "sha256": "da499d067077930984f14d23fe1cb1a2f1b8671cb9fcef6779de14097bfd38fa",
+      "bytes": 248068,
       "license": "CC0-1.0"
     },
     {
-      "id": "kenney-train/train-carriage-coal@1",
-      "sha256": "d6aae1d9e5d582540df0677780c4df04bae6525620af43c22fc890101fbc17b6",
-      "bytes": 122864,
+      "id": "cozy-kids-room-toys/toy-car@1",
+      "sha256": "88f1a518555ed0eae342225b8fd6585ece3ff69f596f825a6f97bdab799643ca",
+      "bytes": 391408,
       "license": "CC0-1.0"
     },
     {
-      "id": "kenney-train/train-carriage-wood@1",
-      "sha256": "4ae953fb770fb43323740464035c70b9740f01d17ca24752b8333db43e4f65e8",
-      "bytes": 117988,
+      "id": "cozy-factory-automation/factory-product-box-set@1",
+      "sha256": "43b42b491eac6604f5ff0bd3b418944b41cc1356612d0c96379071149585af31",
+      "bytes": 409992,
       "license": "CC0-1.0"
     },
     {
-      "id": "kenney-train/train-carriage-container-blue@1",
-      "sha256": "c7447f6adf305215c8a810c2e888587ee54d2b5676d1064deb9fe1b3511f7651",
-      "bytes": 128788,
+      "id": "cozy-kids-room-toys/wooden-train@1",
+      "sha256": "625037cd244580f1c6b8b1112fd9801c9cbc0a2688fc4f730359a23ed12fe03f",
+      "bytes": 478692,
       "license": "CC0-1.0"
     },
     {
-      "id": "kenney-train/train-carriage-tank@1",
-      "sha256": "2c059807041dcdb28d33d3f8b1fe20946ceac5eb255cba4af77e0750a708f4b8",
-      "bytes": 119384,
+      "id": "cozy-kids-room-toys/toy-rocket@1",
+      "sha256": "1393f1867d9530ea653dae5b057ba95f2c160ce2ccc22a3e94338232e102cb59",
+      "bytes": 378732,
       "license": "CC0-1.0"
     },
     {
-      "id": "kenney-train/train-electric-city-a@1",
-      "sha256": "685845ddbbe92723c23ff8d006caf35964cc9fe11f3a36464bd184ca921f8ca8",
-      "bytes": 116800,
-      "license": "CC0-1.0"
-    },
-    {
-      "id": "kenney-train/train-electric-city-b@1",
-      "sha256": "ac39dfe5b735dcc5fe87208b8b5f2b7db877d0c122596b3fa29f8eb8bb9874e7",
-      "bytes": 148324,
-      "license": "CC0-1.0"
-    },
-    {
-      "id": "kenney-train/train-electric-city-c@1",
-      "sha256": "4b885f648e0b68e6fc0559eb8771ef450336c107fa2855b6d59c7108c910cea6",
-      "bytes": 133976,
+      "id": "cozy-kids-room-toys/toy-robot@1",
+      "sha256": "77ea01d7357227a75b984d8bd8f5d216e2041b3098401be72f8739dba7ce6c64",
+      "bytes": 462404,
       "license": "CC0-1.0"
     }
   ]

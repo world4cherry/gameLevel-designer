@@ -3,49 +3,300 @@
   "levelId": "L01",
   "revision": 1,
   "seed": 61501,
-  "source": "工坊原创程序化几何",
-  "license": "LicenseRef-Workshop-Internal",
-  "externalAssets": [],
+  "source": "catalog/assets.json",
+  "license": "CC0-1.0",
+  "externalAssets": [
+    {
+      "id": "cozy-parts/tabletop@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/furniture/kids-desk-and-chair/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/kids-desk-and-chair/kids-desk-and-chair.glb",
+      "inputHash": "e09d8830e94fd71c4ce630b4490cb69e2c8aa3928d1bc1fe5d85bc5d38d5bff1",
+      "sha256": "b0e829a7e984295ad6de49d3fe86c08dbb4211313ce3c3e960d935fe8dd91965",
+      "bytes": 89160,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize + mesh extraction",
+      "size": [
+        0.72,
+        0.028,
+        0.48
+      ],
+      "center": [
+        0,
+        0.526485,
+        -0.1350738
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-parts/pencil-pot@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/props/toothbrush-holder/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/toothbrush-holder/toothbrush-holder.glb",
+      "inputHash": "71ca1ecdfed62f93e9a5c7b747e795a882337b94dc262666a6d84fd73ebe6ee9",
+      "sha256": "b526828575ba5ca3caf0726c573c34f2849cdb0d46390069ee9c393b8b15fed1",
+      "bytes": 229076,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize + mesh extraction",
+      "size": [
+        0.0750074,
+        0.1056593,
+        0.0750074
+      ],
+      "center": [
+        -0.0011185,
+        0.0528296,
+        0.0065144
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-parts/saucer@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/food/coffee-cup-saucer/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/coffee-cup-saucer/coffee-cup-saucer.glb",
+      "inputHash": "3335ab4b13aab797dfc25260f124c8a267f0cb7b8538d74bf6569a09b3a21965",
+      "sha256": "7d34d964e938f1f81819c0f926d4c733a446a0b13cea15633dadf97775b902d2",
+      "bytes": 168684,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize + mesh extraction",
+      "size": [
+        0.1523344,
+        0.0191196,
+        0.1523344
+      ],
+      "center": [
+        0,
+        0.0095598,
+        0
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-home/potted-cactus@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/nature/potted-cactus/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/potted-cactus/potted-cactus.glb",
+      "inputHash": "72a15728bd7234b521958ce67129059e5f72d279ad62f839142fc36b929c1825",
+      "sha256": "a8834b16778e2567f4ee11afa6bce8d620581874b449c1c13744fb1c6ee94010",
+      "bytes": 882148,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize",
+      "size": [
+        0.2098391,
+        0.4005218,
+        0.178539
+      ],
+      "center": [
+        0,
+        0.2002609,
+        0
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-parts/book-red@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/props/book-stack/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/book-stack/book-stack.glb",
+      "inputHash": "c9139b6e744a49243fff823bdc34197f951d4f76b8855f3b41c8a6d46dfd8410",
+      "sha256": "17341e11fb1863a68184eab268d43048d4226b9a7dcc86d73b1bbeb7d1d14cba",
+      "bytes": 51660,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize + mesh extraction",
+      "size": [
+        0.17076,
+        0.036,
+        0.2380001
+      ],
+      "center": [
+        0.0115709,
+        0.088,
+        0.0129795
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-parts/book-green@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/props/book-stack/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/book-stack/book-stack.glb",
+      "inputHash": "c9139b6e744a49243fff823bdc34197f951d4f76b8855f3b41c8a6d46dfd8410",
+      "sha256": "713d54e31e63665f56aa580aa9aa67be0b584390e0795423cc039b9b9b36d9e1",
+      "bytes": 51664,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize + mesh extraction",
+      "size": [
+        0.17076,
+        0.036,
+        0.2380001
+      ],
+      "center": [
+        0.0115709,
+        0.088,
+        0.0129795
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-parts/book-blue@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/props/book-stack/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/book-stack/book-stack.glb",
+      "inputHash": "c9139b6e744a49243fff823bdc34197f951d4f76b8855f3b41c8a6d46dfd8410",
+      "sha256": "9b6f12618186510df7aa42c7e3a7f0752b6807b1d11c6302c88cbecc8c65873e",
+      "bytes": 51660,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize + mesh extraction",
+      "size": [
+        0.17076,
+        0.036,
+        0.2380001
+      ],
+      "center": [
+        0.0115709,
+        0.088,
+        0.0129795
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-parts/crayon-a@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/toys/crayon-set/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/crayon-set/crayon-set.glb",
+      "inputHash": "99c149f4731048ba5a8ee5de33741504dab2f9d188f55cf7c9ed14409662caa4",
+      "sha256": "18a3464d40c16bc7d43d021c2405f0ee41cc162813eebfdff32f7c029da03e48",
+      "bytes": 111640,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize + mesh extraction",
+      "size": [
+        0.0111101,
+        0.0920007,
+        0.0109327
+      ],
+      "center": [
+        -0.0285184,
+        0.0640947,
+        -0.0155515
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-parts/crayon-b@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/toys/crayon-set/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/crayon-set/crayon-set.glb",
+      "inputHash": "99c149f4731048ba5a8ee5de33741504dab2f9d188f55cf7c9ed14409662caa4",
+      "sha256": "68460c137f7a052e534d4ed8bb19eec224a71cf99cd42ea17e2ee1ed0564dd6f",
+      "bytes": 111640,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize + mesh extraction",
+      "size": [
+        0.0111101,
+        0.0920007,
+        0.0109327
+      ],
+      "center": [
+        0.0104183,
+        0.0702544,
+        -0.0144922
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-parts/mug@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/food/coffee-cup-saucer/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/coffee-cup-saucer/coffee-cup-saucer.glb",
+      "inputHash": "3335ab4b13aab797dfc25260f124c8a267f0cb7b8538d74bf6569a09b3a21965",
+      "sha256": "a6c6ab58b268c1d864068786cbcec0b9358b020672ba53b7d3ccf85a4ab64361",
+      "bytes": 199724,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize + mesh extraction",
+      "size": [
+        0.0977306,
+        0.0658346,
+        0.0898981
+      ],
+      "center": [
+        0.0099162,
+        0.0377545,
+        -0.012
+      ],
+      "suggestedCollider": "box"
+    }
+  ],
   "unit": "m",
   "axes": "XYZ, +Y up",
   "origin": "world or bound body center",
   "colliders": "level.json",
-  "parts": 267,
+  "parts": 55,
   "files": [
     {
+      "name": "acceptance.json",
+      "bytes": 6044,
+      "sha256": "9d350873ba7f2a99887bc4e49cadcbab4412f532ae1123cc64d5657e0e642752",
+      "runtime": false
+    },
+    {
       "name": "art.json",
-      "bytes": 74235,
-      "sha256": "ae6ac61290b976ca0edc096d0679ed80b1a8569a12a47fb74abd7082783ff7f0",
+      "bytes": 20964,
+      "sha256": "b708c7e1ac4d25345747c17e67ddbaf4d64a8fef324094266fafda2babfd2c9f",
       "runtime": true
     },
     {
       "name": "layout.json",
-      "bytes": 46811,
-      "sha256": "a1c36027feb36391dcaf4ed4b6f170893f300ce38a26d09096bc0cf847a5a5bb",
+      "bytes": 19108,
+      "sha256": "1d6890a7ca63868d48fe9cc21a6e21162e018430c097f3b57d115c32bcea8607",
       "runtime": false
     },
     {
       "name": "level.json",
-      "bytes": 8116,
-      "sha256": "0063a3e54913f2ccf3db77f01addadc8f093d343377c405db53361f135591a22",
+      "bytes": 10865,
+      "sha256": "bdfb2cdae10501152443867b73e1ecd283f94732e2d977a1ba30e50aeac41807",
       "runtime": true
     },
     {
       "name": "preview.webp",
-      "bytes": 40896,
-      "sha256": "da83b1f4199fc6b4dac18b2e3a52b553a0d84a1a0ef434d53c283ba2e1acc374",
+      "bytes": 35822,
+      "sha256": "0619360ebf4dd90b51f75fd15d93553e297f667b6505bf64b69836a42f243473",
       "runtime": false
     },
     {
       "name": "solution.json",
       "bytes": 2250,
       "sha256": "29080a2200bebc3c0034d3229a79dd65416efa87b567785e3fd7ef79b3d1b11d",
-      "runtime": false
-    },
-    {
-      "name": "acceptance.json",
-      "bytes": 6044,
-      "sha256": "9d350873ba7f2a99887bc4e49cadcbab4412f532ae1123cc64d5657e0e642752",
       "runtime": false
     }
   ]

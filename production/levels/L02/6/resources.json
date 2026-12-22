@@ -3,49 +3,200 @@
   "levelId": "L02",
   "revision": 6,
   "seed": 61502,
-  "source": "工坊原创程序化几何",
-  "license": "LicenseRef-Workshop-Internal",
-  "externalAssets": [],
+  "source": "catalog/assets.json",
+  "license": "CC0-1.0",
+  "externalAssets": [
+    {
+      "id": "cozy-parts/tabletop@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/furniture/kids-desk-and-chair/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/kids-desk-and-chair/kids-desk-and-chair.glb",
+      "inputHash": "e09d8830e94fd71c4ce630b4490cb69e2c8aa3928d1bc1fe5d85bc5d38d5bff1",
+      "sha256": "b0e829a7e984295ad6de49d3fe86c08dbb4211313ce3c3e960d935fe8dd91965",
+      "bytes": 89160,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize + mesh extraction",
+      "size": [
+        0.72,
+        0.028,
+        0.48
+      ],
+      "center": [
+        0,
+        0.526485,
+        -0.1350738
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-parts/locomotive@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/toys/wooden-train/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/wooden-train/wooden-train.glb",
+      "inputHash": "d4f7f11323f2087d2c182437b9b5e1df40ec3f1e51e36bd93666e735d2987b51",
+      "sha256": "da499d067077930984f14d23fe1cb1a2f1b8671cb9fcef6779de14097bfd38fa",
+      "bytes": 248068,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize + mesh extraction",
+      "size": [
+        0.128,
+        0.0773562,
+        0.042
+      ],
+      "center": [
+        -0.09215,
+        0.0474781,
+        0
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-parts/railway@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/vehicles/steam-train/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/steam-train/steam-train.glb",
+      "inputHash": "8d5647159ed4167708c9a2d6ba4d0158c5e2b97ded78ac54b16e5df7cf20ec74",
+      "sha256": "884875f3c00abd82c4c4600b031563193b8ea8d5855a953c37d78eb083d8cb2f",
+      "bytes": 89340,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize + mesh extraction",
+      "size": [
+        2.5500008,
+        0.3,
+        11.2000008
+      ],
+      "center": [
+        -1e-7,
+        0.15,
+        0
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-parts/plank-gold@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/toys/toy-blocks/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/toy-blocks/toy-blocks.glb",
+      "inputHash": "356965fa90a4bd356164a27fb9bbd57cf9aab0a9cc776504959c8c6656083a59",
+      "sha256": "c27445b59513ce28b00315d05f0a2128d5b80dbbea2e288783566b30fe5b73bb",
+      "bytes": 13028,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize + mesh extraction",
+      "size": [
+        0.0400577,
+        0.02,
+        0.1200144
+      ],
+      "center": [
+        -0.0352907,
+        0.07,
+        -0.0332519
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-parts/plank-teal@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/toys/toy-blocks/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/toy-blocks/toy-blocks.glb",
+      "inputHash": "356965fa90a4bd356164a27fb9bbd57cf9aab0a9cc776504959c8c6656083a59",
+      "sha256": "66f406ceb7fefa95e098c6c078835e6a644bc25545adb44bc86ab400d1f35bcb",
+      "bytes": 13032,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize + mesh extraction",
+      "size": [
+        0.0400577,
+        0.02,
+        0.1200144
+      ],
+      "center": [
+        -0.0352907,
+        0.07,
+        -0.0332519
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-home/potted-cactus@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/nature/potted-cactus/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/potted-cactus/potted-cactus.glb",
+      "inputHash": "72a15728bd7234b521958ce67129059e5f72d279ad62f839142fc36b929c1825",
+      "sha256": "a8834b16778e2567f4ee11afa6bce8d620581874b449c1c13744fb1c6ee94010",
+      "bytes": 882148,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize",
+      "size": [
+        0.2098391,
+        0.4005218,
+        0.178539
+      ],
+      "center": [
+        0,
+        0.2002609,
+        0
+      ],
+      "suggestedCollider": "box"
+    }
+  ],
   "unit": "m",
   "axes": "XYZ, +Y up",
   "origin": "world or bound body center",
   "colliders": "level.json",
-  "parts": 436,
+  "parts": 64,
   "files": [
     {
+      "name": "acceptance.json",
+      "bytes": 20305,
+      "sha256": "3af41663c092080268a8bcb502780afb47a589c9e023329bd010b7dd02e39f10",
+      "runtime": false
+    },
+    {
       "name": "art.json",
-      "bytes": 147721,
-      "sha256": "56011e84e6d942f28989976a57e826df17e91faf407c0d6e96ed84a39528f2a0",
+      "bytes": 21026,
+      "sha256": "94c6d6e7416fe7152a7b64abb2f748b32b5a2fb7499287e0961df5836954be60",
       "runtime": true
     },
     {
       "name": "layout.json",
-      "bytes": 147705,
-      "sha256": "de3fb3e1e0a0548336915c7b6882a4d20d930e20afcdce01689c032190884341",
+      "bytes": 19899,
+      "sha256": "65cd2d8e4b4d006e0066b3b391c77ea1a5aab6dfc0236b388474fea8d9d8a2a3",
       "runtime": false
     },
     {
       "name": "level.json",
-      "bytes": 6863,
-      "sha256": "905a20c77cf390c0a8fec8933001bd737d478ea2a59ca0d56e9afa55f397b505",
+      "bytes": 7143,
+      "sha256": "a108bc92ab8edb2e8cbba36c6e3333987820fe161e5f39c1291b45b65c8da8e1",
       "runtime": true
     },
     {
       "name": "preview.webp",
-      "bytes": 44678,
-      "sha256": "bacfc8c3e9897d737728df4df12de6b582a902f53765bd9ee447c35e557497f9",
+      "bytes": 37726,
+      "sha256": "6d412c1be5cdd13466577579ec78ada09ef5077cf384236b7a5b13efc7ded3b4",
       "runtime": false
     },
     {
       "name": "solution.json",
       "bytes": 5054,
       "sha256": "46fdfe763a5d1f3768f976cf81d88053f8b461795343766bd742ef015bd80248",
-      "runtime": false
-    },
-    {
-      "name": "acceptance.json",
-      "bytes": 20305,
-      "sha256": "3af41663c092080268a8bcb502780afb47a589c9e023329bd010b7dd02e39f10",
       "runtime": false
     }
   ]

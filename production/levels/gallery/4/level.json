@@ -54,7 +54,15 @@
         "friction": 0.6,
         "restitution": 0.24,
         "damping": 1,
-        "lockRotation": true
+        "lockRotation": true,
+        "collider": {
+          "shape": "ball",
+          "size": [
+            1.15,
+            1.15,
+            1.15
+          ]
+        }
       },
       "behaviors": [
         {

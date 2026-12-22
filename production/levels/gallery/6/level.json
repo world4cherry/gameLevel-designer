@@ -39,9 +39,9 @@
         "cargo"
       ],
       "size": [
-        1.15,
-        1.15,
-        1.15
+        1.07479,
+        1.08,
+        1.00984
       ],
       "position": [
         0,
@@ -54,7 +54,15 @@
         "friction": 0.6,
         "restitution": 0.24,
         "damping": 1,
-        "lockRotation": true
+        "lockRotation": true,
+        "collider": {
+          "shape": "cylinder",
+          "size": [
+            1.07479,
+            1.08,
+            1.07479
+          ]
+        }
       },
       "behaviors": [
         {

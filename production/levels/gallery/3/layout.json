@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "列车出库",
   "task": "将机车拖出条纹区",
-  "credit": "Kenney   /   Train",
+  "credit": "Grab3D · Cozy",
   "palette": {
     "sky": "#c9dedd",
     "base": "#748f87",
@@ -36,114 +36,98 @@
   ],
   "placements": [
     {
-      "asset": "kenney-train/train-locomotive-a@1",
+      "asset": "cozy-parts/tabletop@1",
       "position": [
         0,
-        -0.575,
+        0.25,
         0
       ],
-      "extent": 1.57,
-      "yaw": 68,
+      "extent": 8,
+      "yaw": 0,
+      "pivot": "top",
+      "stretch": [
+        1.0,
+        1.607143,
+        1.3125
+      ],
+      "bind": "floor"
+    },
+    {
+      "asset": "cozy-parts/locomotive@1",
+      "position": [
+        0,
+        -0.3475,
+        0
+      ],
+      "extent": 1.15,
+      "yaw": 180,
       "pivot": "base",
       "bind": "payload"
     },
     {
-      "asset": "kenney-train/railroad-straight@1",
+      "asset": "cozy-kids-room-toys/toy-car@1",
       "position": [
+        -3,
         0,
-        -0.02,
-        -2.45
+        -2.4
       ],
-      "extent": 7.96,
-      "yaw": 90,
-      "pivot": "top"
-    },
-    {
-      "asset": "kenney-train/railroad-straight@1",
-      "position": [
-        0,
-        -0.02,
-        2.45
-      ],
-      "extent": 7.96,
-      "yaw": 90,
-      "pivot": "top"
-    },
-    {
-      "asset": "kenney-train/train-carriage-coal@1",
-      "position": [
-        -2.79,
-        0,
-        -2.45
-      ],
-      "extent": 1.76,
-      "yaw": 90,
+      "extent": 1.68,
+      "yaw": 10,
       "pivot": "base"
     },
     {
-      "asset": "kenney-train/train-carriage-wood@1",
+      "asset": "cozy-factory-automation/factory-product-box-set@1",
       "position": [
-        -0.92,
+        -1.53,
         0,
-        -2.45
+        -2.49
       ],
-      "extent": 1.76,
-      "yaw": 90,
+      "extent": 1.28,
+      "yaw": -9,
       "pivot": "base"
     },
     {
-      "asset": "kenney-train/train-carriage-container-blue@1",
+      "asset": "cozy-kids-room-toys/wooden-train@1",
       "position": [
-        0.98,
+        2.89,
         0,
-        -2.45
+        -2.36
       ],
-      "extent": 1.76,
-      "yaw": 90,
+      "extent": 1.5,
+      "yaw": -15,
       "pivot": "base"
     },
     {
-      "asset": "kenney-train/train-carriage-tank@1",
+      "asset": "cozy-kids-room-toys/toy-rocket@1",
       "position": [
-        2.76,
+        3,
         0,
-        -2.45
+        2.3
       ],
-      "extent": 1.76,
-      "yaw": 90,
+      "extent": 1.25,
+      "yaw": 16,
       "pivot": "base"
     },
     {
-      "asset": "kenney-train/train-electric-city-a@1",
+      "asset": "cozy-kids-room-toys/toy-robot@1",
       "position": [
-        -2.73,
+        -3,
         0,
-        2.51
+        2.2
       ],
-      "extent": 2.04,
-      "yaw": 90,
+      "extent": 1.3,
+      "yaw": 12,
       "pivot": "base"
     },
     {
-      "asset": "kenney-train/train-electric-city-b@1",
+      "asset": "cozy-factory-automation/factory-product-box-set@1",
       "position": [
-        -0.64,
-        0,
-        2.51
+        1.51,
+        -0.0,
+        -2.56
       ],
-      "extent": 2.04,
-      "yaw": 90,
-      "pivot": "base"
-    },
-    {
-      "asset": "kenney-train/train-electric-city-c@1",
-      "position": [
-        1.47,
-        0,
-        2.51
-      ],
-      "extent": 2.04,
-      "yaw": 90,
+      "extent": 0.92,
+      "yaw": 15,
       "pivot": "base"
     }
   ]

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "弹珠乐园",
   "task": "将弹珠拖出条纹区",
-  "credit": "Kenney   /   Marble",
+  "credit": "Grab3D · Cozy",
   "palette": {
     "sky": "#dcd9f7",
     "base": "#9988c4",
@@ -36,152 +36,142 @@
   ],
   "placements": [
     {
-      "asset": "kenney-marble/marble-center-butterfly-high@1",
+      "asset": "cozy-parts/tabletop@1",
+      "position": [
+        0,
+        0.25,
+        0
+      ],
+      "extent": 8,
+      "yaw": 0,
+      "pivot": "top",
+      "stretch": [
+        1.0,
+        1.607143,
+        1.3125
+      ],
+      "bind": "floor"
+    },
+    {
+      "asset": "cozy-parts/marble@1",
       "position": [
         0,
         -0.575,
         0
       ],
-      "extent": 1.23,
-      "yaw": 0,
+      "extent": 1.15,
+      "yaw": -12,
       "pivot": "base",
       "bind": "payload"
     },
     {
-      "asset": "kenney-marble/straight@1",
+      "asset": "cozy-kids-room-toys/marble-run@1",
       "position": [
         -3,
         0,
-        2.58
+        -2.4
       ],
-      "extent": 1.5,
-      "yaw": 90,
+      "extent": 1.68,
+      "yaw": 10,
       "pivot": "base"
     },
     {
-      "asset": "kenney-marble/straight@1",
+      "asset": "cozy-kids-room-toys/toy-blocks@1",
       "position": [
-        -1.5,
+        -1.53,
         0,
-        2.58
+        -2.49
       ],
-      "extent": 1.5,
-      "yaw": 90,
+      "extent": 1.28,
+      "yaw": -9,
       "pivot": "base"
     },
     {
-      "asset": "kenney-marble/straight@1",
+      "asset": "cozy-kids-room-toys/rubber-duck@1",
       "position": [
+        2.89,
         0,
-        0,
-        2.58
+        -2.36
       ],
       "extent": 1.5,
-      "yaw": 90,
+      "yaw": -15,
       "pivot": "base"
     },
     {
-      "asset": "kenney-marble/straight@1",
-      "position": [
-        1.5,
-        0,
-        2.58
-      ],
-      "extent": 1.5,
-      "yaw": 90,
-      "pivot": "base"
-    },
-    {
-      "asset": "kenney-marble/straight@1",
+      "asset": "cozy-kids-room-toys/stacking-rings@1",
       "position": [
         3,
         0,
-        2.58
+        2.3
       ],
-      "extent": 1.5,
-      "yaw": 90,
+      "extent": 1.25,
+      "yaw": 16,
       "pivot": "base"
     },
     {
-      "asset": "kenney-marble/fan-standing-two@1",
+      "asset": "cozy-kids-room-toys/spinning-top@1",
       "position": [
-        -2.8,
+        -3,
         0,
-        -2.47
+        2.2
       ],
-      "extent": 1.82,
-      "yaw": 0,
+      "extent": 1.3,
+      "yaw": 12,
       "pivot": "base"
     },
     {
-      "asset": "kenney-marble/tree-large@1",
+      "asset": "cozy-kids-room-toys/toy-blocks@1",
       "position": [
-        2.96,
-        0,
-        -2.31
+        1.51,
+        -0.0,
+        -2.56
       ],
-      "extent": 2.1,
-      "yaw": 0,
-      "pivot": "base"
-    },
-    {
-      "asset": "kenney-marble/tree@1",
-      "position": [
-        1.94,
-        0,
-        -2.6
-      ],
-      "extent": 1.48,
-      "yaw": 0,
-      "pivot": "base"
-    },
-    {
-      "asset": "kenney-marble/banner-high@1",
-      "position": [
-        -0.35,
-        0,
-        -2.71
-      ],
-      "extent": 1.85,
-      "yaw": 0,
+      "extent": 0.92,
+      "yaw": 15,
       "pivot": "base"
     }
   ],
   "assets": [
     {
-      "id": "kenney-marble/marble-center-butterfly-high@1",
-      "sha256": "08d2093c64d495d62f0d2e240f1a51e22094eee574dcce842fcab85b4b84f6f5",
-      "bytes": 42260,
+      "id": "cozy-parts/tabletop@1",
+      "sha256": "b0e829a7e984295ad6de49d3fe86c08dbb4211313ce3c3e960d935fe8dd91965",
+      "bytes": 89160,
       "license": "CC0-1.0"
     },
     {
-      "id": "kenney-marble/straight@1",
-      "sha256": "e9183946f1322e1657e5e7b8187bf61309f36c9f7f33fd923b2587376ce197ac",
-      "bytes": 13200,
+      "id": "cozy-parts/marble@1",
+      "sha256": "c504af0f02a86f01f7ccf51bfeab3dbf9b6bf8bd66c43df651ecc2c3971ec7b0",
+      "bytes": 9116,
       "license": "CC0-1.0"
     },
     {
-      "id": "kenney-marble/fan-standing-two@1",
-      "sha256": "9bb0136f0e41dd0bc0a3e9751f6f88e0213c76a6bb6727048c7bc01fab48aab9",
-      "bytes": 24640,
+      "id": "cozy-kids-room-toys/marble-run@1",
+      "sha256": "a3f34b7b0ced1f30b382854410bbedc90c659323df97f9be303b6e344d859548",
+      "bytes": 537084,
       "license": "CC0-1.0"
     },
     {
-      "id": "kenney-marble/tree-large@1",
-      "sha256": "732b899ff70698fc456eb444347bf96f7774a34e26a44aed06ee7a1282533b68",
-      "bytes": 17872,
+      "id": "cozy-kids-room-toys/toy-blocks@1",
+      "sha256": "7a8f9dbf8213d84b4ef3cd7f72f89ab0aeb6feafc3a3278646df0b61192289db",
+      "bytes": 358272,
       "license": "CC0-1.0"
     },
     {
-      "id": "kenney-marble/tree@1",
-      "sha256": "d7ed0f543311a18393c7f8e0b68cd5c5f751751826c7f934500a1cfd1f15408b",
-      "bytes": 17860,
+      "id": "cozy-kids-room-toys/rubber-duck@1",
+      "sha256": "c4586e8426da86724e4596d944c33350139ab252e24ff7fc629b11ef0e1b4738",
+      "bytes": 178820,
       "license": "CC0-1.0"
     },
     {
-      "id": "kenney-marble/banner-high@1",
-      "sha256": "72c618dcd87f0d071e0193367e17bc88ac4fae48ecd3745afec52363abbe3b63",
-      "bytes": 15656,
+      "id": "cozy-kids-room-toys/stacking-rings@1",
+      "sha256": "f26a67dcc3460a42b0824efaa126027ae3a267c3565dc4a54e5c262f5a6de25a",
+      "bytes": 363036,
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cozy-kids-room-toys/spinning-top@1",
+      "sha256": "6462f6bfeb0b6739b49a198ddb9611853c1a4f2cdbb69523340f7d5ea30335ee",
+      "bytes": 330060,
       "license": "CC0-1.0"
     }
   ]

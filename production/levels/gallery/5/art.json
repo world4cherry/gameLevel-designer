@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "窗边花房",
   "task": "将盆栽拖出条纹区",
-  "credit": "Quaternius   /   House Interior",
+  "credit": "Grab3D · Cozy",
   "palette": {
     "sky": "#d6e5d0",
     "base": "#ccb894",
@@ -36,7 +36,7 @@
   ],
   "placements": [
     {
-      "asset": "quaternius/table-round-large@1",
+      "asset": "cozy-parts/tabletop@1",
       "position": [
         0,
         0.25,
@@ -46,155 +46,132 @@
       "yaw": 0,
       "pivot": "top",
       "stretch": [
-        1,
-        0.52,
-        1.65
+        1.0,
+        1.607143,
+        1.3125
       ],
       "bind": "floor"
     },
     {
-      "asset": "quaternius/houseplant-1@1",
+      "asset": "cozy-home/potted-cactus@1",
       "position": [
         0,
-        -0.575,
+        -0.72,
         0
       ],
-      "extent": 1.47,
-      "yaw": 14,
+      "extent": 1.44,
+      "yaw": -12,
       "pivot": "base",
       "bind": "payload"
     },
     {
-      "asset": "quaternius/houseplant-4@1",
+      "asset": "cozy-home/vase@1",
       "position": [
-        -3.02,
+        -3,
         0,
-        -2.35
+        -2.4
       ],
-      "extent": 2.13,
-      "yaw": 0,
+      "extent": 1.68,
+      "yaw": 10,
       "pivot": "base"
     },
     {
-      "asset": "quaternius/houseplant-3@1",
+      "asset": "cozy-alchemy/herb-garden-pot@1",
       "position": [
-        -1.78,
+        -1.53,
         0,
-        -2.14
+        -2.49
       ],
-      "extent": 1.31,
-      "yaw": 0,
+      "extent": 1.28,
+      "yaw": -9,
       "pivot": "base"
     },
     {
-      "asset": "quaternius/houseplant-5@1",
+      "asset": "cozy-kitchen-food/teapot@1",
       "position": [
-        2.54,
+        2.89,
         0,
-        -2.28
+        -2.36
       ],
-      "extent": 2.34,
-      "yaw": 0,
+      "extent": 1.5,
+      "yaw": -15,
       "pivot": "base"
     },
     {
-      "asset": "quaternius/light-desk@1",
+      "asset": "cozy-home/book-stack@1",
       "position": [
-        -2.9,
+        3,
         0,
-        2.34
+        2.3
       ],
-      "extent": 1.38,
-      "yaw": 24,
+      "extent": 1.25,
+      "yaw": 16,
       "pivot": "base"
     },
     {
-      "asset": "quaternius/plate-1@1",
+      "asset": "cozy-home/table-lamp@1",
       "position": [
-        2.38,
+        -3,
         0,
-        2.36
+        2.2
       ],
-      "extent": 1.38,
-      "yaw": 0,
+      "extent": 1.3,
+      "yaw": 12,
       "pivot": "base"
     },
     {
-      "asset": "quaternius/fork@1",
+      "asset": "cozy-alchemy/herb-garden-pot@1",
       "position": [
-        1.42,
-        0,
-        2.38
+        1.51,
+        -0.0,
+        -2.56
       ],
-      "extent": 1.15,
-      "yaw": 6,
-      "pivot": "base"
-    },
-    {
-      "asset": "quaternius/spoon@1",
-      "position": [
-        3.31,
-        0,
-        2.35
-      ],
-      "extent": 1.22,
-      "yaw": -7,
+      "extent": 0.92,
+      "yaw": 15,
       "pivot": "base"
     }
   ],
   "assets": [
     {
-      "id": "quaternius/table-round-large@1",
-      "sha256": "f71a87cffbb017f6b01eb2120eb9bdcc667f92ed190644ef9cd033042f7b1d53",
-      "bytes": 43632,
+      "id": "cozy-parts/tabletop@1",
+      "sha256": "b0e829a7e984295ad6de49d3fe86c08dbb4211313ce3c3e960d935fe8dd91965",
+      "bytes": 89160,
       "license": "CC0-1.0"
     },
     {
-      "id": "quaternius/houseplant-1@1",
-      "sha256": "da6286f399d730bfcf60636488b52b02305f3be6bf978ef3161cb13501165b77",
-      "bytes": 21356,
+      "id": "cozy-home/potted-cactus@1",
+      "sha256": "a8834b16778e2567f4ee11afa6bce8d620581874b449c1c13744fb1c6ee94010",
+      "bytes": 882148,
       "license": "CC0-1.0"
     },
     {
-      "id": "quaternius/houseplant-4@1",
-      "sha256": "e9ff589a17de6bebae01c0691d9aad41c1f99ff8ca919fe6e8c1e330582e5cf0",
-      "bytes": 26900,
+      "id": "cozy-home/vase@1",
+      "sha256": "1a9139765250db09746747ea4209666161af2d6c40122348aed1a3a358d15d26",
+      "bytes": 1041396,
       "license": "CC0-1.0"
     },
     {
-      "id": "quaternius/houseplant-3@1",
-      "sha256": "91f7f801ae252fd38c15fbddf7fbac085fd41ffe31267a4c58cae08e8d5a60d3",
-      "bytes": 34968,
+      "id": "cozy-alchemy/herb-garden-pot@1",
+      "sha256": "fbab97f8fc58315f1e87921aa671f105d7b6651547c6353757f8d24ec00674bd",
+      "bytes": 824080,
       "license": "CC0-1.0"
     },
     {
-      "id": "quaternius/houseplant-5@1",
-      "sha256": "a2c8b29a8461256bf0c734d90bc627de136b67698bd17e26457c660dd3b76ebc",
-      "bytes": 40632,
+      "id": "cozy-kitchen-food/teapot@1",
+      "sha256": "d914802601457edfa8c7d502ccb9a76807fc866589823e1cb6269006b49371ab",
+      "bytes": 413140,
       "license": "CC0-1.0"
     },
     {
-      "id": "quaternius/light-desk@1",
-      "sha256": "c0c4d1c0019ec5a4f4e150b3279ea90ef685681b4885f53b90d9d4eccba07ed7",
-      "bytes": 31336,
+      "id": "cozy-home/book-stack@1",
+      "sha256": "df0c0e079544f248c77847470de842b4a397eb80de7002d4f4a837210bb35278",
+      "bytes": 249148,
       "license": "CC0-1.0"
     },
     {
-      "id": "quaternius/plate-1@1",
-      "sha256": "67264938eadc19902ad341f4dc20633e34c4650feaf9299ac0b860ad7e21dbac",
-      "bytes": 10876,
-      "license": "CC0-1.0"
-    },
-    {
-      "id": "quaternius/fork@1",
-      "sha256": "094784521af0093b0d229031d01c095d1c2b3c9a6169248a1d5a2fa978787bd2",
-      "bytes": 14556,
-      "license": "CC0-1.0"
-    },
-    {
-      "id": "quaternius/spoon@1",
-      "sha256": "47ff1279609f3f3529801db8c72882edb776ad4b97b7c68693a56fdf06604c21",
-      "bytes": 10272,
+      "id": "cozy-home/table-lamp@1",
+      "sha256": "200050c77f3103eb5aa204010eec81fe4c94d504c3ba5c5c3f540189f5bb8e5f",
+      "bytes": 398376,
       "license": "CC0-1.0"
     }
   ]

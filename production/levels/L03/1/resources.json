@@ -3,49 +3,250 @@
   "levelId": "L03",
   "revision": 1,
   "seed": 42,
-  "source": "工坊原创程序化几何",
-  "license": "LicenseRef-Workshop-Internal",
-  "externalAssets": [],
+  "source": "catalog/assets.json",
+  "license": "CC0-1.0",
+  "externalAssets": [
+    {
+      "id": "cozy-parts/tabletop@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/furniture/kids-desk-and-chair/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/kids-desk-and-chair/kids-desk-and-chair.glb",
+      "inputHash": "e09d8830e94fd71c4ce630b4490cb69e2c8aa3928d1bc1fe5d85bc5d38d5bff1",
+      "sha256": "b0e829a7e984295ad6de49d3fe86c08dbb4211313ce3c3e960d935fe8dd91965",
+      "bytes": 89160,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize + mesh extraction",
+      "size": [
+        0.72,
+        0.028,
+        0.48
+      ],
+      "center": [
+        0,
+        0.526485,
+        -0.1350738
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-kitchen-food/pancake-stack@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/food/pancake-stack/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/pancake-stack/pancake-stack.glb",
+      "inputHash": "6b1d2c6625850e223300a2516ce7e81d16fc970dc5dc434dd041a5454579f2d6",
+      "sha256": "ca9c7533dee25d7b770270eee1060461fc78880f225b035dab6aec95a4e7e348",
+      "bytes": 706848,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize",
+      "size": [
+        0.2323256,
+        0.0892778,
+        0.2323256
+      ],
+      "center": [
+        0,
+        0.0446389,
+        0
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-kitchen-food/tea-cup@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/food/tea-cup/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/tea-cup/tea-cup.glb",
+      "inputHash": "109d6e3ae0cc153573a2f4e9cd26e71677fdf8b80b198934fb3f426230a5e6a2",
+      "sha256": "ffeead01712df4d57035ac025bd492b2ae07cc6df526c642fcef4971f545cf8d",
+      "bytes": 458448,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize",
+      "size": [
+        0.1469388,
+        0.0685919,
+        0.1469388
+      ],
+      "center": [
+        0,
+        0.0342959,
+        0
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-home/banana@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/food/banana/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/banana/banana.glb",
+      "inputHash": "4d54d937c25abaf0eca7066c47be49bd783a93d1e8496d141083f91e1521ef8a",
+      "sha256": "9218eee1ae1d86affb6c2cd5ff6b121d80de324e4d0c2a56e1dc4f0b30012049",
+      "bytes": 408516,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize",
+      "size": [
+        0.1763902,
+        0.0373783,
+        0.0651068
+      ],
+      "center": [
+        0,
+        0.0186891,
+        0
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-home/cake@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/food/cake/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/cake/cake.glb",
+      "inputHash": "fe1d7d171ceae99f10fb01379faace8420000789ffda327895d1e2a1f4a315a5",
+      "sha256": "114b1e43852d3531348f4889123352c06bcc090ce8cb5a16d4a077e4320a0495",
+      "bytes": 1188920,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize",
+      "size": [
+        0.2975669,
+        0.2632597,
+        0.2975669
+      ],
+      "center": [
+        0,
+        0.1316298,
+        0
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-home/potted-cactus@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/nature/potted-cactus/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/potted-cactus/potted-cactus.glb",
+      "inputHash": "72a15728bd7234b521958ce67129059e5f72d279ad62f839142fc36b929c1825",
+      "sha256": "a8834b16778e2567f4ee11afa6bce8d620581874b449c1c13744fb1c6ee94010",
+      "bytes": 882148,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize",
+      "size": [
+        0.2098391,
+        0.4005218,
+        0.178539
+      ],
+      "center": [
+        0,
+        0.2002609,
+        0
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-home/donut@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/food/donut/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/donut/donut.glb",
+      "inputHash": "6e388ca6803fbf63b20f349892f8cfab248db1c2cd5e6ac0b51a4085923f6ffb",
+      "sha256": "29a1758b07de7554ba14df106c07a582bd63d043a5cf8c8c23782ea40ac3e9a9",
+      "bytes": 594644,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize",
+      "size": [
+        0.0960371,
+        0.0290458,
+        0.0960124
+      ],
+      "center": [
+        0,
+        0.0145229,
+        0
+      ],
+      "suggestedCollider": "box"
+    },
+    {
+      "id": "cozy-animals/cute-bee@1",
+      "version": 1,
+      "source": "https://grab3d.com/models/animals/cute-bee/",
+      "author": "Grab3D",
+      "original": "https://grab3d.com/dl/cute-bee/cute-bee.glb",
+      "inputHash": "f2d95de48f270ecc867ff4f06aa5622c4f2ed4e05baf9c8d316b60efd775422a",
+      "sha256": "4c93593b89f8e789defd834b464ec9a8bb74333d8a004573465da1b7dd1a7d17",
+      "bytes": 556736,
+      "license": "CC0-1.0",
+      "proof": "grab3d.json",
+      "proofHash": "52ef0ea12757e1c7b157371e1ac89648a49f1f170cd53fc1eaf09de99edfe226",
+      "conversion": "texture-resize",
+      "size": [
+        0.0603453,
+        0.0585964,
+        0.0842763
+      ],
+      "center": [
+        0,
+        0.0292982,
+        0
+      ],
+      "suggestedCollider": "box"
+    }
+  ],
   "unit": "m",
   "axes": "XYZ, +Y up",
   "origin": "world or bound body center",
   "colliders": "level.json",
-  "parts": 363,
+  "parts": 2,
   "files": [
     {
+      "name": "acceptance.json",
+      "bytes": 1927,
+      "sha256": "b8f828e9f486ea4f6e1b91128d4dcce192acc782a26159ecc2a499f9860ddde6",
+      "runtime": false
+    },
+    {
       "name": "art.json",
-      "bytes": 105334,
-      "sha256": "c31e6f9f4001223a29113c6aae806c0fced0f5a662fb7435d9e60c7647bed873",
+      "bytes": 4329,
+      "sha256": "130812cdb9479855419f436d40b0e8b67352c2cad468e8de9f704bc1750267e2",
       "runtime": true
     },
     {
       "name": "layout.json",
-      "bytes": 65814,
-      "sha256": "b6c29fc9ce0c046f755069d8b5510d69bcc50d2ac9121362a9390bbfd82a7af1",
+      "bytes": 2827,
+      "sha256": "cd7663a9166941b8662e09642cdf0b739f4542c1962ad5ff60571cee42ee69c2",
       "runtime": false
     },
     {
       "name": "level.json",
-      "bytes": 1638,
-      "sha256": "7fd02dc26b57abaa09717c1723b9bb921bb6f167f731028e231de0fff2fdf372",
+      "bytes": 2031,
+      "sha256": "8dc057cd633768145f776880aaa50f1e91e1c95cfd995e1dc8af4e23fed0e626",
       "runtime": true
     },
     {
       "name": "preview.webp",
-      "bytes": 39852,
-      "sha256": "d411c3e63cf08332fd8bae5149b0fc810dcdb6a4f750faaaea9d4a07ba19f9fe",
+      "bytes": 34368,
+      "sha256": "7f5859b201f5919ae5f97e6c72f2dab57c8760d0bc9e5f8033f911149a66831c",
       "runtime": false
     },
     {
       "name": "solution.json",
       "bytes": 592,
       "sha256": "23de614fd3220235590fc0d7c1c461f744c9fd5aa42a92855f090b1699e13439",
-      "runtime": false
-    },
-    {
-      "name": "acceptance.json",
-      "bytes": 1927,
-      "sha256": "b8f828e9f486ea4f6e1b91128d4dcce192acc782a26159ecc2a499f9860ddde6",
       "runtime": false
     }
   ]

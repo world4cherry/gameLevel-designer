@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "午间小食铺",
   "task": "将汉堡拖出条纹区",
-  "credit": "Kenney   /   Food",
+  "credit": "Grab3D · Cozy",
   "palette": {
     "sky": "#f4d4bc",
     "base": "#ffdca6",
@@ -36,114 +36,98 @@
   ],
   "placements": [
     {
-      "asset": "kenney-food/burger-cheese-double@1",
+      "asset": "cozy-parts/tabletop@1",
       "position": [
         0,
-        -0.575,
+        0.25,
         0
       ],
-      "extent": 1.43,
-      "yaw": -14,
+      "extent": 8,
+      "yaw": 0,
+      "pivot": "top",
+      "stretch": [
+        1.0,
+        1.607143,
+        1.3125
+      ],
+      "bind": "floor"
+    },
+    {
+      "asset": "cozy-home/burger@1",
+      "position": [
+        0,
+        -0.45141,
+        0
+      ],
+      "extent": 1.18,
+      "yaw": -12,
       "pivot": "base",
       "bind": "payload"
     },
     {
-      "asset": "kenney-food/fries@1",
+      "asset": "cozy-home/cake@1",
       "position": [
-        -2.77,
+        -3,
         0,
-        -2.36
+        -2.4
       ],
-      "extent": 1.62,
+      "extent": 1.68,
       "yaw": 10,
       "pivot": "base"
     },
     {
-      "asset": "kenney-food/soda@1",
+      "asset": "cozy-home/donut@1",
       "position": [
-        2.86,
+        -1.53,
         0,
-        -2.38
+        -2.49
       ],
-      "extent": 1.91,
-      "yaw": -12,
+      "extent": 1.28,
+      "yaw": -9,
       "pivot": "base"
     },
     {
-      "asset": "kenney-food/bottle-ketchup@1",
+      "asset": "cozy-home/banana@1",
       "position": [
-        -1.55,
+        2.89,
         0,
-        -2.72
+        -2.36
       ],
-      "extent": 1.12,
-      "yaw": 0,
+      "extent": 1.5,
+      "yaw": -15,
       "pivot": "base"
     },
     {
-      "asset": "kenney-food/bottle-musterd@1",
+      "asset": "cozy-kitchen-food/milk-bottle@1",
       "position": [
-        -1.01,
+        3,
         0,
-        -2.76
+        2.3
       ],
-      "extent": 1.06,
-      "yaw": 0,
+      "extent": 1.25,
+      "yaw": 16,
       "pivot": "base"
     },
     {
-      "asset": "kenney-food/donut-sprinkles@1",
+      "asset": "cozy-kitchen-food/tea-cup@1",
       "position": [
-        -2.98,
+        -3,
         0,
-        2.39
+        2.2
       ],
-      "extent": 1.24,
-      "yaw": 0,
+      "extent": 1.3,
+      "yaw": 12,
       "pivot": "base"
     },
     {
-      "asset": "kenney-food/donut-chocolate@1",
+      "asset": "cozy-home/donut@1",
       "position": [
-        -1.8,
-        0,
-        2.72
+        1.51,
+        -0.0,
+        -2.56
       ],
-      "extent": 0.89,
-      "yaw": 0,
-      "pivot": "base"
-    },
-    {
-      "asset": "kenney-food/waffle@1",
-      "position": [
-        2.39,
-        0,
-        2.56
-      ],
-      "extent": 1.26,
+      "extent": 0.92,
       "yaw": 15,
-      "pivot": "base"
-    },
-    {
-      "asset": "kenney-food/strawberry@1",
-      "position": [
-        3.19,
-        0,
-        2
-      ],
-      "extent": 0.64,
-      "yaw": -12,
-      "pivot": "base"
-    },
-    {
-      "asset": "kenney-food/strawberry@1",
-      "position": [
-        1.53,
-        0,
-        2.67
-      ],
-      "extent": 0.52,
-      "yaw": 14,
       "pivot": "base"
     }
   ]

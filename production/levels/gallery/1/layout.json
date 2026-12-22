@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "小熊的书桌",
   "task": "将小熊拖出条纹区",
-  "credit": "Kenney   /   Furniture",
+  "credit": "Grab3D · Cozy",
   "palette": {
     "sky": "#e9deca",
     "base": "#b39472",
@@ -36,7 +36,7 @@
   ],
   "placements": [
     {
-      "asset": "kenney-furniture/table@1",
+      "asset": "cozy-parts/tabletop@1",
       "position": [
         0,
         0.25,
@@ -46,17 +46,17 @@
       "yaw": 0,
       "pivot": "top",
       "stretch": [
-        1,
-        0.52,
-        1.65
+        1.0,
+        1.607143,
+        1.3125
       ],
       "bind": "floor"
     },
     {
-      "asset": "kenney-furniture/bear@1",
+      "asset": "cozy-kids-room-toys/teddy-bear@1",
       "position": [
         0,
-        -0.575,
+        -0.695,
         0
       ],
       "extent": 1.39,
@@ -65,69 +65,69 @@
       "bind": "payload"
     },
     {
-      "asset": "kenney-furniture/lamp-round-table@1",
+      "asset": "cozy-home/table-lamp@1",
       "position": [
         -3,
         0,
         -2.4
       ],
-      "extent": 1.93,
-      "yaw": 0,
+      "extent": 1.68,
+      "yaw": 10,
       "pivot": "base"
     },
     {
-      "asset": "kenney-furniture/books@1",
+      "asset": "cozy-home/book-stack@1",
       "position": [
-        -1.82,
+        -1.53,
+        0,
+        -2.49
+      ],
+      "extent": 1.28,
+      "yaw": -9,
+      "pivot": "base"
+    },
+    {
+      "asset": "cozy-home/potted-cactus@1",
+      "position": [
+        2.89,
         0,
         -2.36
       ],
-      "extent": 1.12,
+      "extent": 1.5,
+      "yaw": -15,
+      "pivot": "base"
+    },
+    {
+      "asset": "cozy-kids-room-toys/crayon-set@1",
+      "position": [
+        3,
+        0,
+        2.3
+      ],
+      "extent": 1.25,
+      "yaw": 16,
+      "pivot": "base"
+    },
+    {
+      "asset": "cozy-kids-room-toys/toy-robot@1",
+      "position": [
+        -3,
+        0,
+        2.2
+      ],
+      "extent": 1.3,
       "yaw": 12,
       "pivot": "base"
     },
     {
-      "asset": "kenney-furniture/plant-small1@1",
+      "asset": "cozy-home/book-stack@1",
       "position": [
-        2.86,
-        0,
-        -2.42
+        1.51,
+        -0.0,
+        -2.56
       ],
-      "extent": 1.53,
-      "yaw": 0,
-      "pivot": "base"
-    },
-    {
-      "asset": "kenney-furniture/laptop@1",
-      "position": [
-        1.54,
-        0,
-        -2.37
-      ],
-      "extent": 1.34,
-      "yaw": -12,
-      "pivot": "base"
-    },
-    {
-      "asset": "kenney-furniture/radio@1",
-      "position": [
-        -2.91,
-        0,
-        2.42
-      ],
-      "extent": 1.26,
-      "yaw": 18,
-      "pivot": "base"
-    },
-    {
-      "asset": "kenney-furniture/books@1",
-      "position": [
-        2.68,
-        0,
-        2.58
-      ],
-      "extent": 1.13,
-      "yaw": -16,
+      "extent": 0.92,
+      "yaw": 15,
       "pivot": "base"
     }
   ]

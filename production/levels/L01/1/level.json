@@ -5,11 +5,15 @@
   "id": "L01",
   "scene": {
     "template": "studio@1",
-    "gravity": [0, -9.81, 0],
+    "gravity": [
+      0,
+      -9.81,
+      0
+    ],
     "art": "art@1",
     "camera": "orthographic",
     "title": "整理书桌",
-    "task": "把书放进同色轮廓，笔插进笔筒，杯子放上杯垫。松手后等半秒。"
+    "task": "书放进同色框，蜡笔按色入筒，杯放碟上。"
   },
   "objects": [
     {
@@ -19,9 +23,21 @@
         "supplies",
         "book"
       ],
-      "position": [-0.75, 0.11, 1.55],
-      "rotation": [0, -18, 0],
-      "size": [1.35, 0.22, 1.9],
+      "position": [
+        -0.75,
+        0.11,
+        1.55
+      ],
+      "rotation": [
+        0,
+        -18,
+        0
+      ],
+      "size": [
+        1.35,
+        0.22,
+        1.9
+      ],
       "color": "#D74C49",
       "physics": {
         "type": "kinematic"
@@ -34,8 +50,16 @@
         },
         {
           "type": "snap",
-          "position": [-2.85, 0.11, -2],
-          "rotation": [0, 0, 0],
+          "position": [
+            -2.85,
+            0.11,
+            -2
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
           "radius": 0.94,
           "lock": true
         }
@@ -48,9 +72,21 @@
         "supplies",
         "book"
       ],
-      "position": [1.15, 0.11, 0.53],
-      "rotation": [0, 12, 0],
-      "size": [1.35, 0.22, 1.9],
+      "position": [
+        1.15,
+        0.11,
+        0.53
+      ],
+      "rotation": [
+        0,
+        12,
+        0
+      ],
+      "size": [
+        1.35,
+        0.22,
+        1.9
+      ],
       "color": "#36A87A",
       "physics": {
         "type": "kinematic"
@@ -63,8 +99,16 @@
         },
         {
           "type": "snap",
-          "position": [-1.05, 0.11, -2],
-          "rotation": [0, 0, 0],
+          "position": [
+            -1.05,
+            0.11,
+            -2
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
           "radius": 0.94,
           "lock": true
         }
@@ -77,9 +121,21 @@
         "supplies",
         "book"
       ],
-      "position": [-2.76, 0.11, 0.87],
-      "rotation": [0, 15, 0],
-      "size": [1.35, 0.22, 1.9],
+      "position": [
+        -2.76,
+        0.11,
+        0.87
+      ],
+      "rotation": [
+        0,
+        15,
+        0
+      ],
+      "size": [
+        1.35,
+        0.22,
+        1.9
+      ],
       "color": "#3A86DB",
       "physics": {
         "type": "kinematic"
@@ -92,8 +148,16 @@
         },
         {
           "type": "snap",
-          "position": [0.75, 0.11, -2],
-          "rotation": [0, 0, 0],
+          "position": [
+            0.75,
+            0.11,
+            -2
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
           "radius": 0.94,
           "lock": true
         }
@@ -106,12 +170,32 @@
         "supplies",
         "pen"
       ],
-      "position": [2.74, 0.11, 1.93],
-      "rotation": [90, 0, 72],
-      "size": [0.22, 1.94, 0.22],
+      "position": [
+        2.74,
+        0.11,
+        1.93
+      ],
+      "rotation": [
+        90,
+        0,
+        72
+      ],
+      "size": [
+        0.22,
+        1.94,
+        0.22
+      ],
       "color": "#FFAE35",
       "physics": {
-        "type": "kinematic"
+        "type": "kinematic",
+        "collider": {
+          "shape": "cylinder",
+          "size": [
+            0.22,
+            1.94,
+            0.22
+          ]
+        }
       },
       "behaviors": [
         {
@@ -121,8 +205,16 @@
         },
         {
           "type": "snap",
-          "position": [2.5, 1.06, -2],
-          "rotation": [0, 0, 0],
+          "position": [
+            2.5,
+            1.08,
+            -2
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
           "radius": 1.32,
           "lock": true
         }
@@ -135,12 +227,32 @@
         "supplies",
         "pen"
       ],
-      "position": [2.53, 0.11, 2.82],
-      "rotation": [90, 0, 100],
-      "size": [0.22, 1.94, 0.22],
+      "position": [
+        2.53,
+        0.11,
+        2.82
+      ],
+      "rotation": [
+        90,
+        0,
+        100
+      ],
+      "size": [
+        0.22,
+        1.94,
+        0.22
+      ],
       "color": "#8C56B5",
       "physics": {
-        "type": "kinematic"
+        "type": "kinematic",
+        "collider": {
+          "shape": "cylinder",
+          "size": [
+            0.22,
+            1.94,
+            0.22
+          ]
+        }
       },
       "behaviors": [
         {
@@ -150,8 +262,16 @@
         },
         {
           "type": "snap",
-          "position": [3, 1.06, -2],
-          "rotation": [0, 0, 0],
+          "position": [
+            3,
+            1.08,
+            -2
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
           "radius": 1.32,
           "lock": true
         }
@@ -164,12 +284,78 @@
         "supplies",
         "mug"
       ],
-      "position": [-2.85, 0.47, 2.7],
-      "rotation": [0, -25, 0],
-      "size": [1.1, 0.94, 1.1],
+      "position": [
+        -2.85,
+        0.47,
+        2.7
+      ],
+      "rotation": [
+        0,
+        -25,
+        0
+      ],
+      "size": [
+        1.28,
+        0.94,
+        1.28
+      ],
       "color": "#FFCC62",
       "physics": {
-        "type": "kinematic"
+        "type": "kinematic",
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              1.28,
+              0.94,
+              1.28
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.27,
+              0.136,
+              0.142
+            ],
+            "offset": [
+              0.684,
+              0.231,
+              0
+            ]
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.25,
+              0.135,
+              0.142
+            ],
+            "offset": [
+              0.61,
+              -0.168,
+              0
+            ]
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.139,
+              0.31,
+              0.142
+            ],
+            "offset": [
+              0.773,
+              0.038,
+              0
+            ]
+          }
+        ]
       },
       "behaviors": [
         {
@@ -179,8 +365,16 @@
         },
         {
           "type": "snap",
-          "position": [2.7, 0.55, 0.35],
-          "rotation": [0, 0, 0],
+          "position": [
+            2.7,
+            0.55,
+            0.35
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
           "radius": 0.94,
           "lock": true
         }
@@ -212,7 +406,11 @@
         {
           "type": "at",
           "target": "book-red",
-          "position": [-2.85, 0.11, -2],
+          "position": [
+            -2.85,
+            0.11,
+            -2
+          ],
           "tolerance": 0.06
         },
         {
@@ -239,7 +437,11 @@
         {
           "type": "at",
           "target": "book-green",
-          "position": [-1.05, 0.11, -2],
+          "position": [
+            -1.05,
+            0.11,
+            -2
+          ],
           "tolerance": 0.06
         },
         {
@@ -266,7 +468,11 @@
         {
           "type": "at",
           "target": "book-blue",
-          "position": [0.75, 0.11, -2],
+          "position": [
+            0.75,
+            0.11,
+            -2
+          ],
           "tolerance": 0.06
         },
         {
@@ -293,7 +499,11 @@
         {
           "type": "at",
           "target": "pen-gold",
-          "position": [2.5, 1.06, -2],
+          "position": [
+            2.5,
+            1.08,
+            -2
+          ],
           "tolerance": 0.06
         },
         {
@@ -320,7 +530,11 @@
         {
           "type": "at",
           "target": "pen-plum",
-          "position": [3, 1.06, -2],
+          "position": [
+            3,
+            1.08,
+            -2
+          ],
           "tolerance": 0.06
         },
         {
@@ -347,7 +561,11 @@
         {
           "type": "at",
           "target": "mug",
-          "position": [2.7, 0.55, 0.35],
+          "position": [
+            2.7,
+            0.55,
+            0.35
+          ],
           "tolerance": 0.06
         },
         {
@@ -377,7 +595,7 @@
   "onWin": [
     {
       "type": "showSuccess",
-      "message": "书摆齐了，笔和杯子也都归位了！"
+      "message": "书摆齐了，蜡笔和杯子也都归位了！"
     }
   ]
 }
