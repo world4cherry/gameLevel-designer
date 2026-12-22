@@ -65,7 +65,7 @@ export async function inspectView(page:Page,dir:string,doc:Doc,size:string,relea
   return {image,state:{initial:observation.frames[0],current:observation.frames.at(-1),projection:observation.projection}}
 }
 
-export function auditInspection(doc:Doc,size:string,record:any){
+export function auditInspection(doc:Doc,size:string,record:any,audience:'internal'|'author'='internal'){
   const o=record?.observation,p=o?.projection
   const ids=doc.level.objects.map(i=>i.id)
   if(!doc.level.objects.some(i=>i.physics.type==='fixed'))ids.push('$base')
@@ -78,6 +78,6 @@ export function auditInspection(doc:Doc,size:string,record:any){
     o.dt!==1/60||o.frames[31].tick!==o.tick||o.frames[0].tick!==0||!o.frames.every((f:any,i:number)=>
       Number.isSafeInteger(f.tick)&&(i===0||i===1&&f.tick>0||i>1&&f.tick===o.frames[i-1].tick+1)&&
       same(f.objects.map((v:any)=>v.id).sort(),ids))||
-    !same(record.report,JSON.parse(JSON.stringify(assistLayout(doc,undefined,o)))))
+    !same(record.report,JSON.parse(JSON.stringify(assistLayout(doc,undefined,o,audience)))))
     throw Error('E_LAYOUT /inspection/'+size+' 请重新采集场景与碰撞对照')
 }

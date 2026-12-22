@@ -46,28 +46,33 @@ export type Body=ReturnType<typeof bodyGeometry>
 
 // Only read verified, static catalog GLBs. No URL resolution or image decoding.
 // Transform every POSITION (including interleaved buffers), like setFromObject(model,true).
-function glbBounds(bytes:Buffer,sha:string){
+export type Primitive={path:string,matrix:Matrix4,points:Float32Array}
+export function glbBounds(bytes:Buffer,sha:string,collect?:(primitive:Primitive)=>void){
   if(createHash('sha256').update(bytes).digest('hex')!==sha)throw Error('E_HASH /models/'+sha)
   const end=20+bytes.readUInt32LE(12),g=JSON.parse(bytes.toString('utf8',20,end))
   const fail=()=>{throw Error('E_MODEL /models/'+sha+' 需要目录内静态 float32 POSITION')}
   if(g.extensionsRequired?.length||g.buffers.length!==1||g.buffers[0].uri||bytes.readUInt32LE(end+4)!==0x004e4942)fail()
   const result=new Box3(),point=new Vector3()
-  function visit(index:number,parent:Matrix4){
+  function visit(index:number,parent:Matrix4,path=''){
+    path+='/nodes/'+index
     const n=g.nodes[index]
     if(n.skin!==undefined||n.extensions?.EXT_mesh_gpu_instancing)fail()
     const local=n.matrix?new Matrix4().fromArray(n.matrix):
       transform(n.translation??zero,new Quaternion().fromArray(n.rotation??[0,0,0,1]),n.scale??one)
     const matrix=parent.clone().multiply(local)
-    for(const p of g.meshes[n.mesh]?.primitives??[]){
+    for(const [j,p] of (g.meshes[n.mesh]?.primitives??[]).entries()){
       const a=g.accessors[p.attributes.POSITION],v=g.bufferViews[a.bufferView]
       if(p.targets||!v||a.sparse||a.componentType!==5126||a.type!=='VEC3'||v.buffer!==0)fail()
+      const points=collect?new Float32Array(a.count*3):null
       let at=end+8+(v.byteOffset??0)+(a.byteOffset??0)
       for(let i=0;i<a.count;i++,at+=v.byteStride??12){
         point.set(bytes.readFloatLE(at),bytes.readFloatLE(at+4),bytes.readFloatLE(at+8))
+        if(points)point.toArray(points,i*3)
         result.expandByPoint(point.applyMatrix4(matrix))
       }
+      if(points)collect!({path:path+'/primitives/'+j,matrix,points})
     }
-    for(const child of n.children??[])visit(child,matrix)
+    for(const child of n.children??[])visit(child,matrix,path)
   }
   for(const index of g.scenes[g.scene??0].nodes)visit(index,new Matrix4())
   if(result.isEmpty()||!Number.isFinite(result.getSize(point).length())||!point.length())fail()
@@ -78,7 +83,7 @@ type Placement={asset:string,position:XYZ,bind?:string,extent:number,yaw:number,
 type Art={assets:{id:string,sha256:string}[],placements:Placement[],models?:Model[],palette:unknown}
 type Visual={path:string,bind:string|null,local:Bounds,details:object}
 
-export function visuals(doc:LayoutSource,tick:number){
+export function visuals(doc:LayoutSource,tick:number,collect?:(sha:string,p:Primitive)=>void){
   const out:Visual[]=[]
   if(!doc.level.scene.art){
     doc.level.objects.forEach((o,i)=>{
@@ -93,7 +98,7 @@ export function visuals(doc:LayoutSource,tick:number){
   const cache=new Map<string,Box3>()
   art.placements.forEach((p,i)=>{
     const sha=art.assets.find(a=>a.id===p.asset)!.sha256
-    if(!cache.has(sha))cache.set(sha,glbBounds(doc.models.get(sha+'.glb')!,sha))
+    if(!cache.has(sha))cache.set(sha,glbBounds(doc.models.get(sha+'.glb')!,sha,collect?p=>collect(sha,p):undefined))
     const raw=cache.get(sha)!,size=raw.getSize(new Vector3()),pivot=raw.getCenter(new Vector3())
     if(p.pivot==='base')pivot.y=raw.min.y
     if(p.pivot==='top')pivot.y=raw.max.y

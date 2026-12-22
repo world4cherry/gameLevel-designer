@@ -4,7 +4,7 @@ import {inspect,observation,stability,thresholds,type Issue} from './layout-insp
 import type {LayoutSource} from './layout-geometry'
 
 /** Read a verified draft and return a separate Level proposal. No file or player writes. */
-export function assistLayout(doc:LayoutSource,plan:unknown={constraints:[]},sample?:unknown){
+export function assistLayout(doc:LayoutSource,plan:unknown={constraints:[]},sample?:unknown,audience:'internal'|'author'='internal'){
   const solution=solveLayout(doc.level,plan),source={...doc,level:solution.level}
   const obs=observation(sample)
   const issues:Issue[]=[]
@@ -28,6 +28,6 @@ export function assistLayout(doc:LayoutSource,plan:unknown={constraints:[]},samp
       {source:'view',hemisphere:1.85,directional:2.1,position:[-4,9,4],shadows:false},
     limits:['碰撞分件与模型按世界轴包围盒筛查，不能证明受力、命中、遮挡或任务归属',
       '初态复用采样相机，屏幕尺寸取视口内投影包围盒。未采样时屏幕风险未知',
-      (typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__?'画面识别度、真机操作舒适度仍需人工复核':'样板、识别、真机舒适度、C03 与 A09 待人工复核')]}
+      (typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__||audience==='author'?'画面识别度、真机操作舒适度仍需人工复核':'样板、识别、真机舒适度、C03 与 A09 待人工复核')]}
 }
 

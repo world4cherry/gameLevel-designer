@@ -9,6 +9,14 @@ import {bodyGeometry,type LayoutSource} from './layout-geometry'
 beforeAll(async()=>{await R.init()})
 const delivery=(key:string)=>verifyDelivery('../production/levels/'+key,{draft:true})
 const source=delivery('lab/1')
+it('recomputes the author report in the desk without changing the geometry or internal text',()=>{
+  const internal=assistLayout(source)
+  const shared=assistLayout(source,undefined,undefined,'author')
+  expect(internal.limits.at(-1)).toContain('C03')
+  expect(shared.limits.at(-1)).toBe('画面识别度、真机操作舒适度仍需人工复核')
+  expect(shared).toEqual({...internal,limits:[...internal.limits.slice(0,-1),shared.limits.at(-1)]})
+})
+
 function fixture():LayoutSource{
   const level=structuredClone(source.level)
   const o=level.objects[1]
