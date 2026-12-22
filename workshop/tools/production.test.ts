@@ -3,7 +3,7 @@ import {execFileSync} from 'node:child_process'
 import {cpSync,existsSync,mkdirSync,mkdtempDisposableSync,readFileSync,readdirSync,realpathSync,writeFileSync} from 'node:fs'
 import {join,resolve} from 'node:path'
 import {deliveryUsage,guardOutput,production,verifyDelivery} from './production'
-import {auditCatalog,checkGlb} from './intake-assets'
+import {auditCatalog,checkGlb,checkOrigins} from './intake-assets'
 
 vi.mock('node:fs',async importOriginal=>{
   const fs=await importOriginal<typeof import('node:fs')>()
@@ -103,11 +103,15 @@ const faults:[string,(data:any)=>void,string][]=[
   ['layout',d=>d.title='mismatch','differs from art.json'],
   ['resources',d=>d.files[0].bytes++,'/files/0/bytes'],
   ['resources',d=>d.files[0].sha256='0'.repeat(64),'/files/0/sha256'],
-  ['resources',d=>d.files[0].runtime=false,'/files/0/runtime'],
+  ['resources',d=>d.files[0].runtime=!d.files[0].runtime,'/files/0/runtime'],
   ['resources',d=>d.files[0].name='../level.json','/files/0/name'],
   ['resources',d=>d.files.pop(),'/files'],
+  ['resources',d=>d.license='unknown','/license'],
+  ['resources',d=>d.externalAssets[0].inputHash='0'.repeat(64),'/externalAssets'],
+  ['resources',d=>d.source='unknown','/source'],
 ]
 it.each(faults)('A07.2 reports %s file and path for rejected input (#%#)',async(name,change,at)=>{
+  out=join(tmp.path,'levels/L01/4')
   await run('init','--from',desk,'--out',out)
   const file=join(out,name+'.json'),data=read(file)
   change(data)
@@ -127,7 +131,28 @@ it('A07.2 copies only the referenced GLBs and rejects a mismatched model',async(
 const gallery='../production/levels/gallery/1',catalog='../art-review/catalog'
 const save=(name:string,value:unknown)=>writeFileSync(name,JSON.stringify(value))
 it('E03 audits the approved offline GLBs, conversion records and licences',()=>{
-  expect(auditCatalog(catalog)).toEqual({assets:739,models:739,bytes:27802192})
+  expect(auditCatalog(catalog)).toEqual({assets:499,models:499,bytes:347574788})
+})
+it('E03 detects inconsistent sources even if a new release updates all file digests',()=>{
+  const {assets}=read(join(catalog,'assets.json')),proof=read(join(catalog,'grab3d.json')),log=read(join(catalog,'approved.json'))
+  expect(proof.records).toHaveLength(481)
+  expect(new Set(proof.records.map((r:{kit:string})=>r.kit)).size).toBe(17)
+  expect(log.approved.filter((r:{part?:unknown})=>r.part)).toHaveLength(19)
+  const testProof=()=>checkOrigins(assets,proof,log)
+  expect(testProof).not.toThrow()
+  proof.records.push(proof.records[0])
+  expect(testProof).toThrow('E_PROOF')
+  proof.records.pop()
+  assets.at(-1).inputHash=log.approved.at(-1).inputHash=assets[0].inputHash
+  expect(testProof).toThrow('E_PROOF')
+})
+it('E03 rejects extra object files before verifying the individual GLBs',()=>{
+  const alt=join(tmp.path,'catalog')
+  mkdirSync(join(alt,'objects'),{recursive:true})
+  for(const name of ['assets.json','approved.json','grab3d.json'])cpSync(join(catalog,name),join(alt,name))
+  for(const row of read(join(alt,'assets.json')).assets)writeFileSync(join(alt,'objects',row.sha256+'.glb'),'')
+  writeFileSync(join(alt,'objects','extra.glb'),'')
+  expect(()=>auditCatalog(alt)).toThrow('E_CATALOG /objects')
 })
 it('E03 validates all existing revisions without regenerating their manifests',()=>{
   for(const id of ['L01','L02','L03'])for(const revision of [1,2,3,4,6])
@@ -142,6 +167,9 @@ it('E03 draft is explicit and requires valid data even outside the current group
   cpSync(join(lab,'preview.webp'),join(out,'preview.webp'))
   expect(()=>verifyDelivery(out)).toThrow('E_MISSING /resources.json')
   const resources=verifyDelivery(out,{draft:true}).resources
+  expect(resources.source).toContain('Grab3D Cozy')
+  expect(resources.license).toBe('CC0-1.0')
+  expect(resources.externalAssets).toEqual([])
   save(join(out,'resources.json'),resources)
   expect(verifyDelivery(out).resources.files).toHaveLength(4)
   cpSync(join(gallery,'preview.webp'),join(out,'preview.webp'))
@@ -156,8 +184,8 @@ it('E03 reports a missing or altered proof, altered catalogue and missing delive
   mkdirSync(alt)
   cpSync(join(catalog,'assets.json'),join(alt,'assets.json'))
   const draft={catalog:alt,draft:true}
-  expect(()=>verifyDelivery(gallery,draft)).toThrow(/E_PROOF.*furniture-kit-license.txt/)
-  writeFileSync(join(tmp.path,'furniture-kit-license.txt'),'CC0')
+  expect(()=>verifyDelivery(gallery,draft)).toThrow(/E_PROOF.*grab3d.json/)
+  writeFileSync(join(alt,'grab3d.json'),'CC0')
   expect(()=>verifyDelivery(gallery,draft)).toThrow(/E_PROOF.*expected/)
   const altered=read(join(alt,'assets.json'))
   altered.assets[0].inputHash='0'.repeat(64)
@@ -189,10 +217,7 @@ it('E03 rejects stale layouts, duplicate asset IDs and untrusted conversion meta
 it('E03 cross-level shared model bytes count once, every declared limit is enforced',()=>{
   const docs=[gallery,'../production/levels/gallery/2'].map(path=>verifyDelivery(path,{draft:true}))
   expect(read(join(gallery,'art.json')).placements.length).toBeGreaterThan(docs[0].models.size)
-  // Published fixtures use distinct packs. Simulate a shared asset in the
-  // metering inputs only, without manufacturing another level or revision.
-  const [name,model]=[...docs[0].models][0]
-  docs[1].models.set(name,model)
+  // The two scenes share the Cozy tabletop.
   const duplicates=[...docs[0].models].filter(([name])=>docs[1].models.has(name))
   const usage=deliveryUsage(docs,123)
   const shared=duplicates.reduce((n,[,model])=>n+model.length,0)

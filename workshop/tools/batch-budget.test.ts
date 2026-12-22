@@ -74,12 +74,13 @@ it('checks no cap, equality, one byte over, zero, unknown keys and invalid limit
   expect(()=>measureApproved(id,{...policy,bytes:1} as BudgetPolicy)).toThrow('E_BUDGET')
 })
 it('rejects contradictions with the issued budget rather than silently taking a larger cap',()=>{
-  pack({installation:1e6,level:1e6,collection:1e6})
+  const limit=deliveryUsage([verifyDelivery('../production/levels/L01/6')]).collection
+  pack({installation:1e6,level:limit,collection:limit})
   const {policy}=setup()
-  policy.members[0].budget={installation:1e6,level:1e6}
-  policy.collection=2e6
+  policy.members[0].budget={installation:1e6,level:limit}
+  policy.collection=limit+1
   expect(()=>measureApproved(id,policy)).toThrow('limits/collection')
-  policy.collection=1e6
+  policy.collection=limit
   expect(measureApproved(id,policy).usage.collection).toBeGreaterThan(0)
 })
 it('recalculates only the approved versions, retaining the complete ordered previous set',()=>{
@@ -89,7 +90,10 @@ it('recalculates only the approved versions, retaining the complete ordered prev
   const {usage,levels}=measureApproved(id,policy)
   expect(levels[0].previous).toBe('L01@4')
   expect(usage.levels.map(v=>v.key)).toEqual(['L01@6','L02@6'])
-  expect(usage.collection).toBe(usage.levels[0].bytes+usage.levels[1].bytes)
+  const [desk,rail]=['L01','L02'].map(id=>verifyDelivery('../production/levels/'+id+'/6'))
+  const shared=[...desk.models].reduce((n,[k,b])=>n+(rail.models.has(k)?b.length:0),0)
+  expect(shared).toBeGreaterThan(0)
+  expect(usage.collection).toBe(usage.levels[0].bytes+usage.levels[1].bytes-shared)
   expect(()=>measureApproved(id,{...policy,defaultKey:'L02@6'})).toThrow('E_BUDGET')
   expect(()=>measureApproved(id,{...policy,members:policy.members.slice(1)})).toThrow('E_BUDGET')
   snapshot.members.pop()

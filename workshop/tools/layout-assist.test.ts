@@ -73,11 +73,11 @@ it('resolves actual gallery vertices, top/base/center pivots, stretch, yaw and l
   const [table,bear,lamp]=assistLayout(doc).initial.models
   expect(table.world.max[1]).toBeCloseTo(0)
   expect(table.local.max[0]-table.local.min[0]).toBeCloseTo(8)
-  expect(bear.world.min[1]).toBeCloseTo(1.425)
+  expect(bear.world.min[1]).toBeCloseTo(1.305)
   expect(bear.world.max[0]).toBeCloseTo(bear.local.max[2])
   const m=bear.details as {pivotPoint:XYZ,toLocal:number[],scale:XYZ}
   const p=new Vector3(...m.pivotPoint).applyMatrix4(new Matrix4().fromArray(m.toLocal))
-  expect(p.y).toBeCloseTo(-.575)
+  expect(p.y).toBeCloseTo(-.695)
   expect(m.scale[0]/m.scale[1]).toBeCloseTo(1.6)
   expect(m.toLocal[2]).toBeCloseTo(-Math.sin(-12*Math.PI/180)*m.scale[0])
   expect((lamp.world.min[1]+lamp.world.max[1])/2).toBeCloseTo(art.placements[2].position[1])

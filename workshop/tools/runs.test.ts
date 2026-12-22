@@ -39,9 +39,10 @@ it.each([[],['--all','--scope',''],['--all','--scope','wrong'],['--all','--mode'
 it('A07.3 missing official revision and trimmed negative cases cannot shrink a suite',async()=>{
   mkdirSync('.cache',{recursive:true})
   using tmp=mkdtempDisposableSync('.cache/suite-')
-  const {scope,jobs}=schedule(['--all','--levels',tmp.path],root)
+  const {scope,jobs}=schedule(['--all','--levels',tmp.path+'/levels'],root)
   await expect(checkScope(scope,jobs)).rejects.toThrow('E_MISSING')
-  const dir=tmp.path+'/L01/6'
+  cpSync('../production/models',tmp.path+'/models',{recursive:true})
+  const dir=tmp.path+'/levels/L01/6'
   cpSync(root+'/L01/6',dir,{recursive:true})
   const acceptance=read(dir+'/acceptance.json')
   acceptance.cases.pop()

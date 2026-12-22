@@ -127,7 +127,7 @@ for(const [dx,dy] of [[0,-120],[0,0],[0,170],[140,45],[-281.25,45],[562.5,45]]){
   assert(placed.locked)
 }
 console.log('visible targets OK')
-const hole=art.models.flatMap(o=>o.bind?[]:o.parts).find(v=>v.shape==='cylinder'&&v.color==='#4D4145')
+const hole=art.models.flatMap(o=>o.bind?[]:o.parts).find(v=>v.shape==='ring'&&v.color==='#db392e')
 for(const [dx,dy] of [[0,-120],[0,0],[562.5,-120],[-281.25,-120],[281.25,-120]]){
   await load('L01&v=4')
   await turn(dx,dy)
@@ -145,7 +145,7 @@ for(const [dx,dy] of [[0,-120],[0,0],[562.5,-120],[-281.25,-120],[281.25,-120]])
   idle(placed)
 }
 console.log('raised opening OK')
-const plumHole=art.models.flatMap(o=>o.bind?[]:o.parts).find(v=>v.color==='#4D4145'&&v.at[0]>hole.at[0])
+const plumHole=art.models.flatMap(o=>o.bind?[]:o.parts).find(v=>v.color==='#027349'&&v.at[0]>hole.at[0])
 for(const offset of [.55,.85]){
   await load('L01&v=4')
   await turn(281.25,-120)

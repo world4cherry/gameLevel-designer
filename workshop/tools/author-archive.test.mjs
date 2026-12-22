@@ -37,5 +37,5 @@ it('rejects embedded attempts and private values without rejecting protocol desc
     JSON.stringify({path:'C:\\Users\\guest\\private'}),'/home/runner/work/result.json','hidden-17@3'])
     expect(()=>auditPublicFile('examples.txt',Buffer.from(value))).toThrow()
   auditPublicFile('Solution.schema.json',Buffer.from('{"steps":{"type":"array"}}'))
-  auditPublicFile('catalog/assets.json',Buffer.from('{"id":"polyhaven/food-apple-01@1"}'))
+  auditPublicFile('catalog/assets.json',Buffer.from('{"id":"cozy-home/apple@1"}'))
 })

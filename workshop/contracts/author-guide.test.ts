@@ -72,7 +72,7 @@ const design={
   recovery:'重新摆放，保持中断清零，可重置',observation:'无人提示时能否理解书本横排不限定顺序',questions:[],
   goals:[
     ['横排','三本书横排对齐，顺序不限',['drag','row'],'换序整齐','错行','X 顺序、Z 差及姿态','移开回退'],
-    ['笔','笔入筒',['drag','snap','at','angle'],'两支入筒','倾斜在筒外','位置和角度','重新拿起'],
+    ['笔','蜡笔按色入筒',['drag','snap','at','angle'],'两支入筒','倾斜在筒外','位置和角度','重新拿起'],
     ['杯','杯放垫',['drag','snap','at','angle'],'直立到位','杯未放下','中心和倾角','重新放置'],
     ['释放','长按拿起',['hold','all','targetsValid','allReleased','still'],'释放后稳定','手托','速度与保持时长','计时重启']
   ].map(([id,requirement,refs,positive,negative,measure,feedback])=>({

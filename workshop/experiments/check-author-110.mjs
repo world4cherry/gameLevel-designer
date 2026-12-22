@@ -33,6 +33,7 @@ function setup(id,rev){
   const {path}=call('create',id)
   const target=resolve(root,path,'..',String(rev))
   if(rev!==1)renameSync(join(root,path),target)
+  const payload=read(resolve('../production/levels',id,''+rev,'level.json')).objects.find(o=>o.id==='payload')
   for(const file of ['level.json','solution.json','acceptance.json','layout.json']){
     const from=resolve('../production/levels',id,''+rev,file)
     if(!existsSync(from))continue
@@ -40,7 +41,7 @@ function setup(id,rev){
     if(id==='lab'||id==='gallery'){
       for(const steps of [d.steps??[],...(d.cases??[]).map(c=>c.steps)])for(const a of steps){
         if(a.x===undefined)continue
-        a.world=[(a.x-195)*9.5/390,id==='lab'?.6:.575,0]
+        a.world=[(a.x-195)*9.5/390,id==='lab'?.6:payload.size[1]/2,0]
         delete a.x
         delete a.y
       }
@@ -51,11 +52,11 @@ function setup(id,rev){
 }
 const key='lab@1',work=setup('lab',1),project=resolve(work,'..')
 const query=join(work,key+'.fit.json')
-put(query,{category:'bear',style:'low-poly',size:[.389711,.45,.2475],space:[.51,.6,.6],maxBytes:11884,tolerance:.01})
+put(query,{category:'bear',style:'cozy',size:[.2195,.3217,.2242],space:[.51,.6,.6],maxBytes:372320,tolerance:.01})
 const match=call('fit',key)
-assert.equal(match.candidates.find(x=>x.id==='kenney-furniture/bear@1')?.bytes,11884)
-put(query,{...read(query),maxBytes:11883})
-assert(call('fit',key).rejected.some(x=>x.id==='kenney-furniture/bear@1'&&x.reasons.includes('预算')))
+assert.equal(match.candidates.find(x=>x.id==='cozy-kids-room-toys/teddy-bear@1')?.bytes,372320)
+put(query,{...read(query),maxBytes:372319})
+assert(call('fit',key).rejected.some(x=>x.id==='cozy-kids-room-toys/teddy-bear@1'&&x.reasons.includes('预算')))
 const old=call('visual',key)
 assert.equal(old.stage,'graybox')
 assert(old.issues.some(x=>x.code==='missing-sample'))
