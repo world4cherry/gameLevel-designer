@@ -1,0 +1,681 @@
+{
+  "schemaVersion": 1,
+  "batch": "R12.1",
+  "scope": "uncommitted engineering candidate only",
+  "build": {
+    "schemaVersion": 1,
+    "version": "1.0.1-rc.1",
+    "state": "engineering-candidate",
+    "origin": {
+      "branch": "main",
+      "commit": "7fd494dc02c30c3c412211abb6f7dccd8cb67c20",
+      "dirty": true,
+      "inputs": "7ef7fa139709d5a4bc35a3bf36af6936f170453396f450195cd3bf0328f2961a",
+      "lock": "74bc04b895e0b3f9360680c17685c97a4ccd8b5d6985dc93d829cb305443a197"
+    },
+    "node": "v24.16.0",
+    "npm": "npm/11.13.0 node/v24.16.0 win32 x64 workspaces/false",
+    "platform": "win32",
+    "arch": "x64",
+    "zlib": "1.3.1-e00f703",
+    "sha256": "e38999c96d33c2b48b056a01f8fea17fb7b5236a63dd060e65fc49c0beb1d022",
+    "bytes": 20625183,
+    "files": 996,
+    "players": {
+      "release": "ebfbf6db8aa686b87ef71dfdca2ff9de927c5c343bd677d2ffae24e140918634",
+      "observe": "febf89b6fd11179ae1721ecb539ac0d585318b4cdbf49de5e570e2d177bb8ef8"
+    },
+    "audit": {
+      "assets": 739,
+      "models": 739,
+      "bytes": 27802192
+    },
+    "protocols": "544225fc3a5b4de0bb92d5da118f4e68b3b2fb9a50aeb74b4926cc8d73a7ee49",
+    "authorLock": "5eb1431aa7ce48bd7d6b52c35a920d54b31f8d4f8b7c3d5ea648366183563177",
+    "pins": "c7e4cbf6816f6ed614480e26761211f283091b623af9a9c5c049b3afea78d904",
+    "contents": "1f418cfa1a8f8edc32447c18e0c942fc468d4da7b8df4ce70dd8359c8d70d9cd"
+  },
+  "buildRecordSha256": "4fb96e3d17e3409cb6cc0de89e77d353faf67a5a579ea596f8916207eb4e4073",
+  "prior": {
+    "AI-Level-Authoring-v1-camera.zip": "9b380dbe2889b0c12d395988e6b383a581c2e92cddfef79d0119b527823028a6",
+    "AI-Level-Authoring-v1.zip": "a8efb64e595f9fd0818474d6bc8a733ef0834d64c0d67986bd0e6e115f781a1c",
+    "maintenance-v1-d838c71.zip": "2bf252d10b998c1bc5e374bf5f010fb7779c37e67927693f216d6fb60b135518"
+  },
+  "changesFromCamera": {
+    "CONTENTS.sha256": "changed",
+    "README.md": "changed",
+    "docs/QUICKSTART.md": "changed",
+    "docs/TROUBLESHOOTING.md": "changed",
+    "package-lock.json": "changed",
+    "package.json": "changed",
+    "runtime-manifest.json": "changed",
+    "runtime/contracts/author.mjs": "changed",
+    "runtime/contracts/cli.mjs": "changed",
+    "runtime/dist-test.tsv": "changed",
+    "runtime/dist-test/assets/index-CP-k6rZV.js": "added",
+    "runtime/dist-test/assets/index-DDm6Hedb.js": "removed",
+    "runtime/dist-test/index.html": "changed",
+    "runtime/dist.tsv": "changed",
+    "runtime/dist/assets/index-B3z1Ttfs.js": "removed",
+    "runtime/dist/assets/index-gei1U63p.js": "added",
+    "runtime/dist/index.html": "changed",
+    "runtime/kit.json": "changed",
+    "runtime/package.json": "changed",
+    "runtime/tools/compose.mjs": "changed",
+    "runtime/tools/kit.mjs": "changed",
+    "runtime/tools/replay.mjs": "changed",
+    "runtime/tools/serve.mjs": "changed"
+  },
+  "sourceFilesExcludingReports": {
+    "01-产品需求.md": "c7144c2f520d246cc2961c9b8fadfe778f46928aff44ccbc86b176d277b0e665",
+    "02-验收标准.md": "948092cb1789e9f80f5c3c282050fbc88e30f53ffe6db6db97b9bdcd8f8f1866",
+    "05-后续工作任务计划.md": "dd7863b4794ad91df469b711b53b1ee9a20079191bea39462447b98cfe5333de",
+    "06-游戏开发团队.md": "28e7ce79db89ce2c6b243156da1a00077f5fcbf0cd04fcc8f723d182ac2f203c",
+    "21-R12工坊发行与AI生产可靠性专项.md": "319917d2e7276cc7b90cb3320b2ba8a96d9bb2f2ce4db0e23646662ef3f00bf6",
+    "workshop/R12.md": "388e3cf49ad981d8caea63f21096b32aa31786c3ea74b6b72e0cb1f86e764125",
+    "workshop/author-player/index.html": "f9c9f511cb4fdcc16990fe1fe1f0ee9e705f21706bf0994c81f61c93527dbeb4",
+    "workshop/author/.gitattributes": "a483ffe6a62ad0103c13cff7a885b78224d6c3d0da0aa4ca8d552bc33a2382f0",
+    "workshop/author/.gitignore": "e204e26cd2d7df71af20bb8b891c637161d73d0cda4b73dec21cc289c0a6176d",
+    "workshop/author/AGENTS.md.template": "6a76ca1e9873eda6572d050bc004c47356259b48e932ef6e8d0b0266be4f2927",
+    "workshop/author/README.md": "ad866c46e02c075a26b5d40f358421c71ab23d33ea1aad2ac1996393b9abc504",
+    "workshop/author/docs/ASSETS.md": "874acdc1cb9dcb3b5f1e052c9681463f012206464993186f0da65156d80d3564",
+    "workshop/author/docs/CAPABILITIES.md": "fb73aab6d70858583ba85969788f427621847938add7becc89e158f6bc40e846",
+    "workshop/author/docs/EXPORT.md": "3ffb425a8bf46f34a3ff1a9d8a20e4c254c0c42e8bb56969baf37b032015d2d7",
+    "workshop/author/docs/INTERACTION.md": "594d125d7857cd1d85632fe2aa3051c8be552746ca9dc4ee8d519166edab9654",
+    "workshop/author/docs/LAYOUT.md": "b381037774d429050a7d2fdca65a83c3ae69a309a9c738793dc3175454a83d22",
+    "workshop/author/docs/LEVEL-DESIGN.md": "6ef68decc5979bdd890aafecf6d26c1eba2cb8f09beb805424ac48384c6e24bc",
+    "workshop/author/docs/LEVEL-FORMAT.md": "b8ce37465fb985f9084b1d9a6d3d883b9b20265645432b345187752b4f82cd40",
+    "workshop/author/docs/LIMITATIONS.md": "b960bbf909ed39819a26601e033cfbd4a78e5f590f3338ef82c1c0cebdf36f0b",
+    "workshop/author/docs/QUICKSTART.md": "37ec7be9f396dcfdecb5cedcc25896f92813692027847ef931f9f664517b624f",
+    "workshop/author/docs/TESTING.md": "f28914090355fcb02b79e259b6ec80b286e1738ed79dfe2a1f9c87f7fad8ddd6",
+    "workshop/author/docs/TROUBLESHOOTING.md": "76088758312663c81b214373f95bddbdf6db2f5146caa57ec1f77083d230196a",
+    "workshop/author/licenses/ASSETS.md": "3cacbc443cbc7e5766da6cb9f5bd037c1460229a9aaa686141cbf0a7967f3966",
+    "workshop/author/licenses/LIBRARIES.md": "e94dba0fd92918e7e9f8ee394c80cf04fa5ec3fa33b17a0c5c319aeb2ba3d41c",
+    "workshop/author/licenses/ajv.txt": "9b6a90e9be78799534e4030d71b6817271fb99aa10e261f9f9f6dec1cff4177a",
+    "workshop/author/licenses/esbuild.txt": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681",
+    "workshop/author/licenses/fast-deep-equal.txt": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a",
+    "workshop/author/licenses/fast-uri.txt": "df7464922225c9b286167fa692d305e5ba98bf71613525d4d031649a344a3f3f",
+    "workshop/author/licenses/json-schema-traverse.txt": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a",
+    "workshop/author/licenses/rapier3d-compat.txt": "4c05555705e3efde601fb1252ae48f1d63992af8a8fb8947745b7fa834e8f519",
+    "workshop/author/licenses/require-from-string.txt": "6ee0feb1f6ef996ff5a68600f8cf98909cf412d39ef3cdceaefd87d636fa1b7f",
+    "workshop/author/licenses/three.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+    "workshop/author/licenses/vite.txt": "e373c2e74cd342b9e74d0b8813a8fddf3c9788515669a79c2ac238195673d38b",
+    "workshop/author/package-lock.json": "47c6e059fd09c5ed2e848e877d19190ac6056f0f1d5f6f12a068d11b56ebf70d",
+    "workshop/author/package.json": "791888b5c76f5c153d416f3042f67d24ebe75a8ca0e889dd6a9c107fd4076f37",
+    "workshop/author/tests/author.test.mjs.template": "5d4e1d0b85e999159b2af1995013b62f8cbcd8a5cc89a85c13b5a6c2d5cca25a",
+    "workshop/author/tools/files.mjs": "10f51ceea2663f4030c7936731abc0375f2ce438e67e48b83e7c0272c081cd96",
+    "workshop/author/tools/level.mjs": "f18673f8897686710196b67c82cabe4c720213fbaa885c95f379a582fb429b10",
+    "workshop/author/tools/pack.mjs": "a3f5ddc96ce82c974e127b15300743b1a896e5c210fcf50c674a0d3f1f8332c2",
+    "workshop/author/tools/play.mjs": "b9048f8673ea31d3585a341aa697b287c3a6505174629d11167b8ece068bfc3d",
+    "workshop/author/tools/site.mjs": "01030b220ae96c1b950767b09cd6f56a2aa4f022eae9d94b2b239803c4c2d1af",
+    "workshop/contracts/author-guide.ts": "426ab3ed3643923c48470eddb78cf4bd1a4548f1a1ee671b296da7cbebbf149c",
+    "workshop/contracts/author.ts": "9f55b0ed304835e9de378705888653be0df61462d4098ba1e64fcba054d743d1",
+    "workshop/contracts/cli.ts": "39a82bb47d54e3c48237d1ea1f694a7af1e35fe8fc7b87446cdc54c90ad557a3",
+    "workshop/experiments/check-author-cli.py": "45b58bc0a585687f4f622099d1227cf90891c6d5e57b879211627384c259590d",
+    "workshop/experiments/check-author-player.mjs": "abecd97ac0477e040d3d704bd5f35451aaa99df1f15906b86038948691e0c219",
+    "workshop/experiments/verify-author-zip.py": "7536b43a6aa7bbc068c8873fb77241a8c02e0bcd5cc9ea23710abd5ebc43144f",
+    "workshop/package.json": "ad1043832dd4dda31988301d167f1b972e33d605ae7fc9a720eb2ff12d6e0c2b",
+    "workshop/player/main.ts": "923e0c143841ca924eea286549bf3c133e533e92034d4e371d31400ae2bb15ee",
+    "workshop/player/navigation.test.ts": "9b7ee93427c3ca33ecffb81c404be42b526aecf17410e489c95078ea7a40c4b7",
+    "workshop/player/navigation.ts": "c899d12be7d5c9cfa05b79c74bed1282e7f8df4f0f90e85899c0db4842c512cf",
+    "workshop/tools/author-archive.mjs": "6a359f63738092e505333523ae28dba6ebf811ea90fa7c03d018d3afd719555b",
+    "workshop/tools/author-archive.test.mjs": "2e6888800070f5c340700a14008ce8a02ddfb6cea1d268114ae206644009cb56",
+    "workshop/tools/author-capture.ts": "f1cb08c8c2d14aadc5133c43d4d96997addc2afc7096a80393b87fd2fc865e56",
+    "workshop/tools/author-diagnosis.ts": "ab423706b33dbe656de8f7dbdbe6341b21063173d7c775a00676e51209ad2f7a",
+    "workshop/tools/author-kit.ts": "02598c854796f87470f6f8eca653515a6a121781839aeacf2d0699621a0a42df",
+    "workshop/tools/author-tools.test.ts": "2057e38f7de9cb178e4f43e00e138e3ad4d643cf7bb668d6c75abd2ee4822415",
+    "workshop/tools/compose.ts": "d9fbfa1ebf840949481e80bf26211597185bcefcfc0412749b560dadaa99226c",
+    "workshop/tools/drag-clock.test.ts": "6cee5405517220f208f55e998e6ff0e7da9c7073f06ebc5c619ebeb550f1eecf",
+    "workshop/tools/kit-diagnosis.ts": "9ce8f30e1838bb561ae3b53923e7425d98c32d4aed60eab1c833c08a2fb69b84",
+    "workshop/tools/kit-materials.ts": "2dc6f2ae064ca110dabf62e8441ae03822c50e32520d1af47bd934cbdde78266",
+    "workshop/tools/kit.ts": "a370229364e5923d63ddb6ae2efeaca84a75f71ec2dce5025a97617144b58123",
+    "workshop/tools/layout-assist.ts": "4e3616a314d5b1b3ddd5c7b685acea6d053bf90926967023d829d1c8eba83b5d",
+    "workshop/tools/production.ts": "c535928d551d828632f6cb066b7f1a978389fa5e3ee92668803644adf75d42ab",
+    "workshop/tools/release-author.mjs": "7ebde3a08b60cdd078103a942556b876ee916c7a28c03ce36ce8f3e15cacb2a8",
+    "workshop/tools/release-catalog.mjs": "c9f7d8cf5a5371b26906c450270a59f5bab8b54e6c2f829606ff12af515bc629",
+    "workshop/tools/release-players.mjs": "ebe444887e6a664b9013f3a9ba499967b8e3cd42c168a0e2477cd127ec1604e4",
+    "workshop/tools/release-tools.mjs": "cec1af742fc859c234dd78bb48ec549bacb1a4e261f9ba66c0645058a7664a84",
+    "workshop/tools/replay-browser.ts": "bac72191e71a9a36662309a17a134d5e0876921414997ddb17f3051a63d54662",
+    "workshop/tools/replay-core.ts": "9bd1d75ee13b14b8c99fd445a53b9d4b1b80d1d859f526d4728e4175518b1520",
+    "workshop/tools/replay.test.ts": "fca85186a24d08a6a879f25182a66822bda23d66b952ebd082fbcc720e2196a7",
+    "workshop/tools/replay.ts": "58aa17282e747d77e57791015e819dc399fe7e0a17a17fa571a40e1a50ae8d37",
+    "workshop/tools/serve.mjs": "f111abe7ca81fbde93b106a629c57357d611f444a69aa6700de45c75c9c82c8f",
+    "workshop/workbench/catalog/production.ts": "e7227c2bb203a0b596124c0cc0e7d67b1fcac203795f3e80f64ac114cee3dbbd"
+  },
+  "archive": {
+    "entries": 996,
+    "contents": 995,
+    "fixed": 976,
+    "localLinks": 71,
+    "repackedEqual": true
+  },
+  "mainTests": {
+    "targeted": 18,
+    "ordinary": {
+      "passed": 925,
+      "skipped": 5
+    },
+    "observe": {
+      "passed": 931,
+      "skipped": 0
+    }
+  },
+  "publicReplay": {
+    "approved": {
+      "suite": "suite-1797903199036-QWwemh",
+      "cases": 41,
+      "stats": {
+        "rawFiles": 213,
+        "frames": 18453,
+        "draws": 18900,
+        "inputs": 2536,
+        "dispatch": 2536,
+        "settlements": 21,
+        "offset": 3
+      },
+      "hashes": {
+        "plan.json": "8dafd2c8e7e0eb1f0446c445a5a9f16f642ed0702f3346a96a4d9a8faff525d3",
+        "index.json": "e230baeadebdff467542dd2258624dcaf0499e53e157d5040880050b4808e4b9",
+        "run.tsv": "492f5e9251f43ef1e768a3b797b4e4e8ccca241af7053254a09ab9dc42668832",
+        "report.json": "f098903dc8e20e0a6761c5f6e7559c696c6063f27516f9d93783d1015d6b0d5f",
+        "report.md": "ba28d6a763c7ef3a841bbf23a192c30288b06a52cbc7e67da42517be25fd2128"
+      }
+    },
+    "history": {
+      "suite": "suite-1797902172497-MReWjx",
+      "cases": 104,
+      "stats": {
+        "rawFiles": 396,
+        "frames": 35782,
+        "draws": 36595,
+        "inputs": 3388,
+        "dispatch": 3394,
+        "settlements": 24,
+        "offset": 0
+      },
+      "hashes": {
+        "plan.json": "5d530671dac86e4840e0e3603cbdd97263654dbdc8dcc16b8b44b67d141ec73b",
+        "index.json": "ee933ddf95a8e90ccc0bad3fe829053bce41f4b7e66efec79133e202844deb0b",
+        "run.tsv": "ab1eab9d31ebb78f33a0f8fa3dc3791d9161faf32b23e821bb31c4360503b096",
+        "report.json": "e80494871a96f03e807eb2055e2abe3f11329dbc280990b1a209a511f7631c6b",
+        "report.md": "9167577450f604b4fb6575e6b060ea95cc2a523884ed6f42031fb83ca69a7860"
+      }
+    },
+    "lab": {
+      "suite": "suite-1797902988866-ovstd4",
+      "cases": 18,
+      "stats": {
+        "rawFiles": 66,
+        "frames": 3591,
+        "draws": 3649,
+        "inputs": 212,
+        "dispatch": 212,
+        "settlements": 4,
+        "offset": 0
+      },
+      "hashes": {
+        "plan.json": "dec71c3daa639dfef20d361a2e38083beafa39f8efb380789f94d4aa226e8b29",
+        "index.json": "7e18fc3b776aa283f35029c6bb5360b04117128b93461098050cf2f9a9546bff",
+        "run.tsv": "c64db5f2fc397f01958222138fdaf805b364a4d208011a164195c230a8aa2423",
+        "report.json": "0e05c8eb177c8c0e6af9e17b6934826d12b69949961592bcc5d6bdfbf5645527",
+        "report.md": "d82eb2b0f84fd76cf806c87c4c4344bbf0872dd9dbbb5d242bd1549bc95a1537"
+      }
+    },
+    "gallery": {
+      "suite": "suite-1797903065337-kt7FSc",
+      "cases": 24,
+      "stats": {
+        "rawFiles": 162,
+        "frames": 5058,
+        "draws": 5248,
+        "inputs": 276,
+        "dispatch": 276,
+        "settlements": 12,
+        "offset": 0
+      },
+      "hashes": {
+        "plan.json": "546c9e3797c861ad9bcbe7b453eaef1c1b80ec155b55cafcb31af8a9f95cac70",
+        "index.json": "60e82698248d58c72bb4c5490bb48799bb3058b532d3cf032ffdeab244216bca",
+        "run.tsv": "2a482c7c9b98cdf53cb49a9747f526601af0bf9e6bea54fa34f3073c4eaff3af",
+        "report.json": "c6ca2e6debcff541cda34e1b587227382f1884b81bedd051e697326c33aea88e",
+        "report.md": "fa0dde8cd7f49a695253aed039219c51a65ba36398886037d64ae04748f8a96d"
+      }
+    },
+    "touch": {
+      "count": 90,
+      "stats": {
+        "frames": 6974,
+        "draws": 8137,
+        "inputs": 360,
+        "dispatch": 360,
+        "settlements": 90,
+        "offset": 45
+      },
+      "logs": "55a363fe1291127ed07706b34f688227d83b83e02c29ef0bbc0415a7136c4d7e",
+      "history": [
+        {
+          "group": 1,
+          "start": "2026-12-22T09:40:45.1581202+08:00",
+          "finish": "2026-12-22T09:41:52.2325165+08:00",
+          "status": 0
+        },
+        {
+          "group": 2,
+          "start": "2026-12-22T09:42:07.2523038+08:00",
+          "finish": "2026-12-22T09:43:13.1856224+08:00",
+          "status": 0
+        },
+        {
+          "group": 3,
+          "start": "2026-12-22T09:43:28.1923943+08:00",
+          "finish": "2026-12-22T09:44:33.1755099+08:00",
+          "status": 0
+        },
+        {
+          "group": 4,
+          "start": "2026-12-22T09:44:48.1791631+08:00",
+          "finish": "2026-12-22T09:45:53.2989760+08:00",
+          "status": 0
+        },
+        {
+          "group": 5,
+          "start": "2026-12-22T09:46:08.3023701+08:00",
+          "finish": "2026-12-22T09:47:13.7555440+08:00",
+          "status": 0
+        }
+      ],
+      "preflight": [
+        {
+          "browser": "159.0.4402.72",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "inputs": 0,
+          "lag": 1.9000000059604645,
+          "interval": 17.900000005960464
+        },
+        {
+          "browser": "159.0.4402.72",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "inputs": 0,
+          "lag": 2.199999988079071,
+          "interval": 17.899999976158142
+        },
+        {
+          "browser": "159.0.4402.72",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.4502)",
+          "visibility": "visible",
+          "inputs": 0,
+          "lag": 2.199999988079071,
+          "interval": 17.69999998807907
+        }
+      ]
+    },
+    "publicPlan": "f300f72724a57965f0eb30e9d57ae9e31a1de90ab0bbe7116afc690353a7dc3b",
+    "script": "22bea67624a9ee4f05e0641834ad4b6004ba8968888816e61605e450c9a808af",
+    "seal": "2aaf1f42ca8227d6464be1e62580e10cbd83f57aebd9aaa439be480f878acba2",
+    "approval": "1f0abee7becc3d4ac3f76e2b132b3e9e3db7f1ee76587ec5059854444278bf9c",
+    "distinct": 277,
+    "receiptSha256": "5686702622d011c7e8d34a5e0163953e287ee6eba8efeba4e24c43bb1fef84d6",
+    "summarySha256": "9c7db0e8179822fe562c5d7b8701c070fd8779464fad5677e12d40046707e84f",
+    "sealedBefore": [
+      "approved",
+      "touch"
+    ],
+    "privateScope": false
+  },
+  "cli": {
+    "commands": 71,
+    "expectedRejections": 15,
+    "checks": [
+      {
+        "key": "lab@1",
+        "cases": 8,
+        "effectiveKitHash": "b44d03c769afbe56db4edd32de4c047be25e8504f41f1c0cf1994f468666c974",
+        "summaryHash": "20e22c96c9ea5d2e2146dab657293511ca39bb28d553dcbf427592fa5a9e650c",
+        "modes": {
+          "mouse": [
+            "idle",
+            "edge",
+            "held",
+            "solve"
+          ],
+          "touch": [
+            "idle",
+            "edge",
+            "held",
+            "solve"
+          ]
+        }
+      },
+      {
+        "key": "lab@1",
+        "cases": 8,
+        "effectiveKitHash": "b44d03c769afbe56db4edd32de4c047be25e8504f41f1c0cf1994f468666c974",
+        "summaryHash": "24935a1bbac9e1b73aa7557357bc2efed245188a39dba1e1f65a8bca2bd3e871",
+        "modes": {
+          "mouse": [
+            "idle",
+            "edge",
+            "held",
+            "solve"
+          ],
+          "touch": [
+            "idle",
+            "edge",
+            "held",
+            "solve"
+          ]
+        }
+      },
+      {
+        "key": "gallery@1",
+        "cases": 4,
+        "effectiveKitHash": "eb0a74b5810ef6e50555a1a02182b70ea3c04c9b8b717de6b8911f04c742333b",
+        "summaryHash": "2e10feff91f2178d324292d257aa83c6faa01e8dbe724b81a9b0383098143c54",
+        "modes": {
+          "mouse": [
+            "held",
+            "solve"
+          ],
+          "touch": [
+            "held",
+            "solve"
+          ]
+        }
+      },
+      {
+        "key": "L01@6",
+        "cases": 8,
+        "effectiveKitHash": "eb0a74b5810ef6e50555a1a02182b70ea3c04c9b8b717de6b8911f04c742333b",
+        "summaryHash": "254caf6bffb36599f2576fb874855de1ac3d297439000db5d4db36289a69ad40",
+        "modes": {
+          "mouse": [
+            "missing-mug",
+            "misaligned-row",
+            "held-mug",
+            "solve"
+          ],
+          "touch": [
+            "missing-mug",
+            "misaligned-row",
+            "held-mug",
+            "solve"
+          ]
+        }
+      },
+      {
+        "key": "L02@6",
+        "cases": 10,
+        "effectiveKitHash": "eb0a74b5810ef6e50555a1a02182b70ea3c04c9b8b717de6b8911f04c742333b",
+        "summaryHash": "da09e3a2fcc63ec24fdb1dadfc060c6c38714cf3a419a79b0b5cc929bbc4a2d9",
+        "modes": {
+          "mouse": [
+            "blocked-car",
+            "partial-clear",
+            "held-rock",
+            "return-before-clear",
+            "solve"
+          ],
+          "touch": [
+            "blocked-car",
+            "partial-clear",
+            "held-rock",
+            "return-before-clear",
+            "solve"
+          ]
+        }
+      },
+      {
+        "key": "L03@6",
+        "cases": 8,
+        "effectiveKitHash": "eb0a74b5810ef6e50555a1a02182b70ea3c04c9b8b717de6b8911f04c742333b",
+        "summaryHash": "3458a8fc064230c47a1668295f7097f8fa4481145895d799e2fe28226ccdd646",
+        "modes": {
+          "mouse": [
+            "background",
+            "one-only",
+            "same-spot",
+            "solve"
+          ],
+          "touch": [
+            "background",
+            "one-only",
+            "same-spot",
+            "solve"
+          ]
+        }
+      }
+    ],
+    "exports": {
+      "lab@1": "94b89994c1fdb61eda2c69aaa20a82a505ce75a31ea83cdcf6e6de7ece5e29ca",
+      "gallery@1": "218477407787755f1bc11866fa69e5758f170d4a7482deaa9a027c9250e26f65",
+      "L01@6": "08742c3d47ce8c8936b8258e29627d2695575dac61370576a6d442159d6cd4c2",
+      "L02@6": "2e363edb1a511af153f89f6e940e459a42f9a9643266de10458f4b5b7341c564",
+      "L03@6": "f650e2d846bfac7a1f4fa100d901e6f6bd14cdaa24b711973bcd20156be322ff"
+    },
+    "sourceTests": 8,
+    "archiveTests": 8,
+    "kitHash": "eb0a74b5810ef6e50555a1a02182b70ea3c04c9b8b717de6b8911f04c742333b",
+    "captures": {
+      "lab@1": [
+        {
+          "layout-390x844.png": "fb928c280d10da51d1d0c50fcab483bb88afec06cb6b01a2f78e18813065be22",
+          "overlay-390x844.png": "22a69ed57670faaa1c9ce283fcd79e05705a390cc174e1bab485be25286d334e",
+          "layout-360x800.png": "f36926d2b5db721807605d7f298ebfddb3dcebb010e7b87c007be5de5b6c2bc9",
+          "overlay-360x800.png": "e9707c549ba08cd896e49dafcde7be52685cf8e0cde3010da50afabd706ea236",
+          "layout-430x932.png": "503c820d8463a6c72df0c65aae6794a731bad2f0da02fedfaa9fe2305256bee1",
+          "overlay-430x932.png": "5024dc0daa6990e8c9f0a0b3531d9d5fd31cffddd9d092713f8135d51b76189e",
+          "layout-1280x720.png": "8f6ddff1847410008c08d96cf6c5bf96666b52b949c6397fe6c3c272d5d64364",
+          "overlay-1280x720.png": "aa50380714ddd3ef3e995cdde5f6d1e27c8534d94effd72d1b66b0c3869180d3"
+        },
+        {
+          "layout-390x844.png": "fb928c280d10da51d1d0c50fcab483bb88afec06cb6b01a2f78e18813065be22",
+          "overlay-390x844.png": "22a69ed57670faaa1c9ce283fcd79e05705a390cc174e1bab485be25286d334e",
+          "layout-360x800.png": "f36926d2b5db721807605d7f298ebfddb3dcebb010e7b87c007be5de5b6c2bc9",
+          "overlay-360x800.png": "e9707c549ba08cd896e49dafcde7be52685cf8e0cde3010da50afabd706ea236",
+          "layout-430x932.png": "503c820d8463a6c72df0c65aae6794a731bad2f0da02fedfaa9fe2305256bee1",
+          "overlay-430x932.png": "5024dc0daa6990e8c9f0a0b3531d9d5fd31cffddd9d092713f8135d51b76189e",
+          "layout-1280x720.png": "8f6ddff1847410008c08d96cf6c5bf96666b52b949c6397fe6c3c272d5d64364",
+          "overlay-1280x720.png": "aa50380714ddd3ef3e995cdde5f6d1e27c8534d94effd72d1b66b0c3869180d3"
+        }
+      ],
+      "gallery@1": [
+        {
+          "layout-390x844.png": "5ea21283bbf89e9481d4868e07f1d21a1bb558abe4cce7c910df6da65cc31d27",
+          "overlay-390x844.png": "ceda0d8dbd9ac15ff4662d0bf05d6e475ef2f5c63d6e13f34c71f55c47aa917d",
+          "layout-360x800.png": "7d38ede2037f1ab96f9e2258479cbc7a2c36fd945b4db048211eb6397cb19146",
+          "overlay-360x800.png": "13692c1b17588640b5a5b1c1784904b6205653058821c6545bc40bb521bf2019",
+          "layout-430x932.png": "382825c08a5b587e1990a3f01778fdae6449d4c6379861c42f0269b9dd44bf19",
+          "overlay-430x932.png": "28fd39e3ef722f591af8648c143544e83a54b3cabb0951d6b438a214f994924d",
+          "layout-1280x720.png": "3c4a032422d3b98fb293f358a57c90d760ea5739653c8e80b93558e1e3148b17",
+          "overlay-1280x720.png": "7d0d9cec8d290fa74d760048b9b1eb9cda68d01db6c2faede9a6c8dec86b9fce"
+        }
+      ],
+      "L01@6": [
+        {
+          "layout-390x844.png": "e9fb935c2ec189544027e91b577d0b15fb7350883ff42e401a8f4cd88a344d5d",
+          "overlay-390x844.png": "3e95f86a00f3ca823a91e9a8433c42044100101848cd6c70058b4a2a0ac0ca9b",
+          "layout-360x800.png": "265326f79076be08c3205e512a0cd57009ec2531b25dcf245d135ac559cc21c7",
+          "overlay-360x800.png": "0f63d2daf8eb2a1fecc53d23f72715b2c2928a2d13de09a9b07f8c7125714210",
+          "layout-430x932.png": "9042fa3d13e11ef37cc27ce296d23f422148d5f92c93d6dc1a1186aef14258ba",
+          "overlay-430x932.png": "ff0c08fdb147b087602153656c2cb87ed8878540709343e12fd8be2b9e445402",
+          "layout-1280x720.png": "6bccff541155da110f349626be21844eac310c0496b5979199b8a59e151b77cf",
+          "overlay-1280x720.png": "2fb07afe7cedb50ab7ee5e2be4a110762cb4e632afa3aea142134737ea8b4209"
+        }
+      ],
+      "L02@6": [
+        {
+          "layout-390x844.png": "033067870254c248847806d3395c575d2ec40887e5f01b286a4d45b732535f98",
+          "overlay-390x844.png": "3e66a614b346f3d3d16144ddf796ee324cf2a2e25b819b0a4d57c0a819dc84b5",
+          "layout-360x800.png": "c30b03fa0d074c1907630ce1fed542b1f8668f5ae3aaf04602373f33f8c54496",
+          "overlay-360x800.png": "73c7ad8bc24dd67ac8a869fa9cb9470766271879ccb40825c5b689eab69f43e2",
+          "layout-430x932.png": "a0e46935d35ec5bb9d8e1ac3f5196c5e091739c4881a1ff5183afcf7d3e09a4a",
+          "overlay-430x932.png": "9616afd69867dc6a5e6e3989cf8fe1fcc015fe5cf326fd2c64305ce45df8ae9c",
+          "layout-1280x720.png": "bcf7b4145ffc543e3acdfc1f413e0cf655f3893815729bd15e1fc383785611f2",
+          "overlay-1280x720.png": "9ace329738bc48638fe1986d3931d99bc35ff2cdfb008da70667de56e5ffa87e"
+        }
+      ],
+      "L03@6": [
+        {
+          "layout-390x844.png": "4ce38feebb7522bf9ab87f87ca9dfa359db867fdf72ada01cce3f00a75d463d7",
+          "overlay-390x844.png": "098d1ade01f8c1b37a63e093f5da98559b4d35b41b036d51be1b235aace781ca",
+          "layout-360x800.png": "e79a45807f61b35bea2f0e561dd3b082868bf7231996f59d7a738fbaa7f6f45b",
+          "overlay-360x800.png": "b7754b9719c5c42947c8bd1958f3428efa40e88eed39c6fa6a9ba43c5a30155c",
+          "layout-430x932.png": "2bea51a7e3664e6b8d5c392bd825a7394f944ac013d1bab31ee220b895788923",
+          "overlay-430x932.png": "7c0ef3b34eb8a5a2574e1b44aaf5c4564126570021b312a7be67cc0997a94100",
+          "layout-1280x720.png": "6552adef77c54da2bb59883e8c02cd2661ef51389136768a88b8e6d459325610",
+          "overlay-1280x720.png": "c2e8b523e109b9d4185ebdcc9970cccdb7b8c402dda6190b1468383da6a87083"
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "lab",
+      "revision": 1,
+      "requests": 51,
+      "nofiles": 20,
+      "publicBytes": 1,
+      "events": [
+        "preview",
+        "offline",
+        "site"
+      ],
+      "errors": [],
+      "sizes": [
+        "390 × 844",
+        "360 × 800",
+        "430 × 932",
+        "1280 × 720"
+      ]
+    },
+    {
+      "id": "gallery",
+      "revision": 1,
+      "requests": 147,
+      "nofiles": 20,
+      "publicBytes": 9,
+      "events": [
+        "preview",
+        "offline",
+        "site"
+      ],
+      "errors": [],
+      "sizes": [
+        "390 × 844",
+        "360 × 800",
+        "430 × 932",
+        "1280 × 720"
+      ]
+    }
+  ],
+  "passedAfterRetest": {
+    "suite-run.txt": [
+      "approval",
+      "verify",
+      "publish",
+      "restore",
+      "operator",
+      "approved"
+    ],
+    "additional-run.txt": [
+      "author-cli",
+      "player",
+      "basics",
+      "observe-check",
+      "drag",
+      "restart",
+      "desk",
+      "site",
+      "ux",
+      "interaction",
+      "portable1",
+      "portable2",
+      "offline"
+    ],
+    "internal-outcomes.log": [
+      "preflight",
+      "author list object 书本",
+      "choose $QA\\operator\\catalog\\plan.json",
+      "source lab@1",
+      "source gallery@1",
+      "author refs data/levels/lab/1/level.json",
+      "validate Level data/levels/gallery/1/level.json",
+      "author refs data/levels/gallery/1/level.json",
+      "compose data/levels/gallery/1",
+      "compose data/levels/gallery/1 --check",
+      "draft lab@1",
+      "draft gallery@1",
+      "cover lab@1",
+      "check lab@1 E03",
+      "cover gallery@1",
+      "check gallery@1 E03",
+      "usage lab@1 gallery@1"
+    ]
+  },
+  "siteFirstAttempt": {
+    "exit": 1,
+    "reason": "ENOENT: expected a parent directory with site and site.tsv"
+  },
+  "protectedBaseline": {
+    "previousFilesBySha256": 39,
+    "localReviewBySha256": 310,
+    "rawEvidenceBySizeAndMtime": 14513,
+    "changes": 0
+  },
+  "logSha256": {
+    "ordinary.log": "4a2d6a3e2cf7b2790cfa94689e618d231e484b9a823b0f4cd6b0e37733cb1dd3",
+    "ordinary2.log": "81c69d2c57caa38dfae74337e6bab1b420ee1991ac87f7e10fcf87257fe22fc9",
+    "observe2.log": "5329944560e69992d9ace2d29f6196558bcc5aae5cb3995f950406a86e96f50c",
+    "targeted2.log": "862a7b14c953e143a865843678370a8e2295b07f5e4be42bfa7b2be498e8922e",
+    "types2.log": "9863df359032236c131a294cce8099dd606934bcc5961e72bcefe3abf7d8f2d7",
+    "build2.log": "0045faaf8dfb8dddff9b4e538f606f6396437bf614e2cb9c82bdcf0685d3ddd1",
+    "desk-build2.log": "ea885cc583147f7bc602516aeba13906ae23c558a10c595973e568aed91c8ded",
+    "source-doctor.log": "15d3eed378997b7e4668156436fe63c4a44e1d3407e2deba8275a6f6d21be42b",
+    "source-test.log": "7e3bfbf708f3a39c8c14c75537dc27b025f4a057fec42767def9290839c18712",
+    "zip-tests.log": "79c9456668bdf3601459b28e43801a8725545ca341d8bf3a07cf60d41fa2dc0c",
+    "history.log": "8e51952a764b1daff6e32d13fb363f01cecb4654d73814e2b4721bd0cd2e749f",
+    "lab.log": "c61451579cf2689c56d8251a04b25a786eb2867b8e6838a8a7f5ed45a6257fe3",
+    "gallery.log": "a4e3a05587322f34679a808881745bc556990bf69be062151a9110ca829e2702",
+    "approval.log": "3c7b36a0c1c5f4d1d9f8ee4d9f0be3e4944dafb6a8d6c0afe1fd8c87801e669a",
+    "approved.log": "ac88b2458a74e85975fb1249f0afe5f02bafeb76da04248791a837c02f0a8791",
+    "verify.log": "5b134cd228a141507f0a3482daa3083ba8947022affca96e39e4a360a948eb82",
+    "publish.log": "11c51bcd4c6fc76c36e0e9bb25ca3c2b7ae32ee093b6bf03332a829324efa8c5",
+    "restore.log": "7b539ab9b92b80f2fc1abab1eafeb64e83735f8ca8f12c120b774927ead2fa24",
+    "operator.log": "818039f62220fe96ab0a67473f8fd207a9df44f721f7360d4e33624497c4dbac",
+    "touch-current.ps1": "084dbf932b617c2197edd9139caffd6fa18a35b1fc7f6e95649792a6f430b462",
+    "touch-start.log": "a4757fb20422a8608d54243051889fa3e8be99797618e14f7c0c8c2cfd5c417c",
+    "touch-90/run-history.jsonl": "d27d80536ea82c8b960e6376afc1bc02a07077e20707f51881a19e90ce898208",
+    "touch-90/preflight.json": "8a743337386216ff727559ba44dec034d18b879fae505e277c59e2875d1239d9",
+    "final2-A.log": "453cad6ca9d9eacf994f58aef517a2f90a72dae99895a22a044c1ad3534adc64",
+    "final2-B.log": "091ba5b62abcdca6ee5ffbc8324129c502df47321d097f5e91d88fba0b11c0e7",
+    "budget-check.json": "2ee1f7a1c940a2e33f32547eb935d66c6984dbcaf8f695d255c3449e305c1d0c",
+    "inspect.json": "64a7a15a42632a8dd05edf5ca13571b948ddc9104db58fe271374053446ee13a",
+    "boundaries.json": "4841ea28e567a57b2fdca4729107ff1ca7f5071e2d92e093078718619ec867de",
+    "cli.log": "2a4e0c9892b94d06669643ab954e387da1a2fcdf98346e75d2a95b53fba72f36",
+    "解压验收 R12-cli.json": "2c4872658680a94be9e4f40e6e67788a7e38247b88f856f04c40018c40fbf44f",
+    "internal.log": "947c74eff23f5483e7d89e53ef37e2c3ffdd9fedfe4132c3a333ac1ca50a2910",
+    "restore-ci.log": "4acba9c26ffeb948110f8aacba2499bcf0a2518ac0eeb6aef849495e0c4a5aa9",
+    "restore-verify.log": "5b134cd228a141507f0a3482daa3083ba8947022affca96e39e4a360a948eb82",
+    "site-outcome.txt": "55bebb2a108cb08d0070b41e2503296a0a086db6b75c762988905855dde0c18c",
+    "site-reference.log": "79f90344e0c17cdc66490406a49bafc50dcb0530a95a20959d8d908311d54ca8",
+    "site-retry.log": "a64c5f08ae4632714fa5511edc1d9c4e6199fb81af2f18bdce1f5d3c4c8cc139",
+    "suite-run.txt": "9f48fe69da7f4a96ce773c66a22236973d2ad50952cad4994a67a427eeabd2b4",
+    "additional-run.txt": "1e8deab6ce1fc8dd5e14724bd6b8f1663d95f4effadc59806b9b99a1a33087de",
+    "internal-outcomes.log": "fb74c33faeb3329f44df03b90c3f733d7850cf8c8412cd34627fac74f7a5e990",
+    "player.log": "b48471795704bddbc45695cfb236099d3fe127ba4200aa23ea728e03bd790ece",
+    "basics.log": "e186f01df3f9c2d9e54e6ccc81d022cfc39e6e6d91f45442df0063922be8a38b",
+    "observe-check.log": "049f5dd1ff96e831bed6e77f6034f35fd92d338355897bb50ce91ae128c6a5ac",
+    "drag.log": "510226f84e8d27e8a651603ff6b43b85ddf64888abc3b1ef4959b8015cb32d5c",
+    "restart.log": "42092cd0b9cde674a71129e452a83a98863d4ae2cae2b9b86edf418371c72c97",
+    "desk.log": "0734fb0179f643ee01536b34ca34d851703cae15a76b9653a359c7e11226edbb",
+    "site.log": "9dd0916db04f40e52bd8ccc51b37e19bc313faa7769bd5cca3ace436b21f341a",
+    "ux.log": "ac746de1e9aea0c6100b8cdd0b9122f024769b43a943e7fb982254ed3c4f5c34",
+    "interaction.log": "fff7d03de196b4e5030812724b980710652782da7b9eb4698de237e329d58469",
+    "portable1.log": "6140497e0166b1386e1922e8d32925ce91938ef3ab26fda9e33580574fe4beeb",
+    "portable2.log": "faa066efc72efbee46f444597cfc9862aada1c612d97bb5a6962635b3659b148",
+    "offline.log": "5942e1b892bbadbeb71a1d34535c8f2d544cf959dbb07d35ad5ec508bfbec26e",
+    "detached/results.json": "7f474a96088fcb7d3691566278041513f46126ff39b325db3666cfe7849914cc"
+  }
+}
