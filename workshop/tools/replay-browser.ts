@@ -195,6 +195,14 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
       phaseSupport=oscillates?raw.filter((d:any,i:number)=>
         data.tick-d.tick===raw.length-1-i).length:undefined
       const aligned=phaseSupport===undefined||phaseSupport>raw.length/2&&raw.at(-2)?.tick===data.tick-1
+      // A correction can outlive the disturbance in the 22-draw history.
+      // Require a full raw window of consecutive single steps and a measured
+      // near-60 Hz clock. A duplicate, missed draw or drifting clock still
+      // needs the usual correction and phase checks.
+      const nearStep=cadence!==undefined&&Math.abs(cadence-stepMs)<=.25
+      const settled=nearStep&&raw.length===10&&intervals.every(ms=>Math.abs(ms-stepMs)<=.5)&&
+        raw.every((d:any,i:number)=>d.visible[id]&&(!i||
+          d.seq===raw[i-1].seq+1&&d.tick===raw[i-1].tick+1))
       // Keep a two-tick safety margin before the end of the last
       // measured run. On a short zigzag a perfect two-frame delivery can
       // otherwise straddle the next turn. No waypoint or seed is consulted.
@@ -203,12 +211,16 @@ export async function sampleTarget({id,shift,touch,tap,budget}:{
       // On a steady display, wait for a fresh line or sustained uniform
       // motion. Even on a drifting display, avoid spanning the two steps
       // immediately beyond a fresh line of unknown duration.
+      // After the first turn, a fixed fraction of the budget can expire
+      // just before another turn. On a measured 60 Hz display, accept a
+      // sustained straight after a second full window of single draws.
+      const sustained=nearStep?settled&&sinceTurn>=freshTicks+raw.length:
+        sinceTurn>=Math.ceil(.75*Math.min(1200,budget)/(1000/60))
       const early=lastRun===undefined?
         turnedAt===undefined||(drifting?oldest:sinceTurn)<=freshTicks||
-          drifting&&anchored&&sinceTurn>freshTicks+2||
-          sinceTurn>=Math.ceil(.75*Math.min(1200,budget)/(1000/60)):
+          drifting&&anchored&&sinceTurn>freshTicks+2||sustained:
         oldest+2<=lastRun-2||sinceTurn>lastRun+2
-      const inWindow=early&&aligned&&(measuredPair||singles&&(anchored&&age>=2||headroom||!drifting&&correction<0))
+      const inWindow=early&&aligned&&(measuredPair||singles&&(anchored&&age>=2||headroom||settled||!drifting&&correction<0))
       // Measure recent render cost rather than relying on one fast outlier.
       const typical=costs.length>=5?[...costs].sort((a,b)=>a-b)[Math.floor(costs.length/2)]:0
       const interval=cadence??1000/60

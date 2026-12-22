@@ -91,6 +91,45 @@ it('still acquires sustained straight motion following a single early turn',asyn
   expect(p.xy).toEqual([76,200])
 })
 
+function timedTrack(ticks:number[],position:(t:number)=>number,lateUntil=0){
+  let i=1
+  const rows=ticks.map((tick,seq)=>({seq,tick,time:seq*1000/60+1,
+    screen:{target:[position(tick),200]},visible:{target:true}}))
+  vi.stubGlobal('document',{timeline:{get currentTime(){return i*1000/60}}})
+  vi.stubGlobal('performance',{now:()=>rows[i].time+(rows[i].tick<lateUntil?9:1)})
+  vi.stubGlobal('requestAnimationFrame',(fn:()=>void)=>{
+    if(!rows[++i])throw Error('unexpected frame')
+    fn()
+  })
+  vi.stubGlobal('window',{observe:()=>({...rows[i],draws:rows.slice(Math.max(0,i-23),i+1),input:[]})})
+}
+
+it('uses a recovered single-step window while an old double is still in history',async()=>{
+  const ticks=Array.from({length:22},(_,t)=>t).filter(t=>t!==4)
+  const position=(t:number)=>t<12?100+t:122-t
+  timedTrack(ticks,position)
+  const p=await sampleTarget(request)
+  expect(p.sample).toMatchObject({tick:15,phaseAge:10,reason:'steady'})
+  expect(p.xy).toEqual([position(17),200])
+})
+
+it('acquires a settled straight before the budget fallback would project across a turn',async()=>{
+  const position=(t:number)=>t<4?100+t:t<50?106-t:t+7
+  timedTrack(Array.from({length:60},(_,t)=>t),position,16)
+  const p=await sampleTarget(request)
+  expect(p.sample.tick).toBeGreaterThan(16)
+  expect(p.sample.tick+2).toBeLessThan(50)
+  expect(p.xy).toEqual([position(p.sample.tick+2),200])
+})
+
+it('does not revive an unsettled line on the budget fallback alone',async()=>{
+  const ticks=Array.from({length:66},(_,i)=>i===46?45:i)
+  timedTrack(ticks,t=>t<4?100+t:106-t,49)
+  const p=await sampleTarget(request)
+  expect(p.sample.tick).toBeGreaterThanOrEqual(56)
+  expect(p.xy).toEqual([104-p.sample.tick,200])
+})
+
 it('discards the old direction when a two-step draw contains a turn',async()=>{
   const tick=render([60,62,64,63,62,61,62,63,64,65,66,67],-1,6)
   expect((await sampleTarget(request)).xy).toEqual([68,200])
