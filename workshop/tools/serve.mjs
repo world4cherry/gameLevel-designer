@@ -5,28 +5,41 @@ import {readFile} from 'node:fs/promises'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {once} from 'node:events'
-import {randomInt} from 'node:crypto'
 import assert from 'node:assert/strict'
 
-// Windows can allocate a low port (e.g. 6666) that browsers refuse before
-// loading a page. Finalize a dynamic binding before anyone sees the URL.
+// Fetch bad ports above the well-known range (https://fetch.spec.whatwg.org/#port-blocking).
+// Windows can allocate consecutive low ports. Let the OS choose again only
+// when necessary; guessing a high port can hit an excluded range (EACCES).
+const blockedPorts=new Set([
+ 1719,1720,1723,2049,3659,4045,4190,5060,5061,6000,6566,
+ 6665,6666,6667,6668,6669,6679,6697,10080
+])
+async function keepBinding(server,port){
+ if(port>=1024&&!blockedPorts.has(port))return true
+ const closed=once(server,'close')
+ server.close()
+ await closed
+ return false
+}
+
 // A user-specified port is never changed. No navigation or trial is retried.
 export async function browserReady(server,requested=0){
  await once(server,'listening')
  const address=server.address()
- if(requested!==0||!address||typeof address==='string'||address.port>=16384)return
- const closed=once(server,'close')
- server.close()
- await closed
- for(let attempt=1;attempt<=12;attempt++){
+ if(requested!==0||!address||typeof address==='string')return
+ if(await keepBinding(server,address.port))return
+ const limit=12
+ for(let attempt=1;attempt<=limit;attempt++){
   try{
-   server.listen(randomInt(49152,65536),address.address)
+   server.listen(0,address.address)
    await once(server,'listening')
-   return
   }catch(error){
-   if(error.code!=='EADDRINUSE'||attempt===12)throw error
+   if(error.code!=='EADDRINUSE'||attempt===limit)throw error
+   continue
   }
+  if(await keepBinding(server,server.address().port))return
  }
+ throw Error('E_SERVER /port no usable dynamic port after '+limit+' rebinds')
 }
 
 export function preview(build,port=0,first,indexHtml,navigation,levelRoot) {
