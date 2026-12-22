@@ -308,7 +308,15 @@ function previousRun(out){
     if(existsSync(path))return json(path)
   }
 }
-export function batchCLI(args,root){
+// Local reviewers may hold returned revisions. Never rewrite their status,
+// exclude them from the summary, or let a held row exhaust the next limit.
+export function schedule(rows,held=[]){
+  const frozen=new Set(held)
+  return rows.map((row,i)=>[i,row])
+    .filter(([,r])=>r.status!=='passed'&&!frozen.has(r.key))
+    .sort((a,b)=>a[1].attempts-b[1].attempts)
+}
+export function batchCLI(args,root,held=[]){
   const [op,file,pin,dest,limit]=args
   const writing=['run','resume'].includes(op)
   requireOk(op==='plan'?args.length===2:
@@ -335,8 +343,7 @@ export function batchCLI(args,root){
     const rows=plan.rows.map((r,i)=>inspect(out,r,jobs[i].data,pin,last?.rows?.[i]))
     let count=0,pause
     if(!writing&&['space','limit'].includes(last?.pause)&&same(last.rows,rows))pause=last.pause
-    if(writing)for(const [i,row] of rows.entries()){
-      if(row.status==='passed')continue
+    if(writing)for(const [i,row] of schedule(rows,held)){
       if(count>=Number(limit??jobs.length)){pause='limit';break}
       const {bavail,bsize}=statfsSync(out,{bigint:true})
       if(!enough(bavail*bsize,row.bytes,plan.reserveBytes)){pause='space';break}

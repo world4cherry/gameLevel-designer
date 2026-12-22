@@ -1,7 +1,7 @@
 import {it,expect,afterAll} from 'vitest'
 import {join,resolve} from 'node:path'
 import {existsSync,mkdirSync,renameSync,writeFileSync,mkdtempDisposableSync,readFileSync} from 'node:fs'
-import {inspect,parsePlan,allocate,changed,enough,batchCLI,summarize,feedback,evidenceHash} from './batch.mjs'
+import {schedule,inspect,parsePlan,allocate,changed,enough,batchCLI,summarize,feedback,evidenceHash} from './batch.mjs'
 
 const file='one.json',sha256='a'.repeat(64)
 const plan={schemaVersion:1,volumeBytes:2**30,reserveBytes:1,items:[{file,sha256}]}
@@ -90,4 +90,14 @@ it('distinguishes missing or changed first-failure receipts from genuine interru
   expect(changed).toMatchObject({status:'invalid',loss:true})
   writeFileSync(path,bytes)
   expect(check(changed)).toEqual(first)
+})
+
+it('runs untried items before retries and preserves the returned row in the failed total',()=>{
+  const rows=['passed','failed','pending','interrupted','failed'].map((status,i)=>({
+    key:'lab@'+(i+1),attempts:[1,1,0,1,2][i],status,history:[]
+  }))
+  expect(schedule(rows).map(([i])=>i)).toEqual([2,1,3,4])
+  expect(schedule(rows,['lab@2']).map(([i])=>i)).toEqual([2,3,4])
+  expect(summarize(rows)).toMatchObject({passed:1,failed:3,remaining:4,status:'failed'})
+  expect(rows[1].status).toBe('failed')
 })
