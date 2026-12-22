@@ -1,0 +1,633 @@
+{
+  "build": {
+    "schemaVersion": 1,
+    "version": "1.2.0-rc.5",
+    "state": "engineering-candidate",
+    "origin": {
+      "branch": "main",
+      "commit": "d14ed20d67b2b327a3b81f6b0545821cefe0997d",
+      "dirty": true,
+      "inputs": "f7c007c745d58772e8bd1497c27cbae7a9a1c148de54de3355b27215a948e31e",
+      "lock": "ee3a34e7a7d75f49358a15629968bae78186c3c6680644a77398f738c1c430ad"
+    },
+    "node": "v24.16.0",
+    "npm": "npm/11.13.0 node/v24.16.0 win32 x64 workspaces/false",
+    "platform": "win32",
+    "arch": "x64",
+    "zlib": "1.3.1-e00f703",
+    "sha256": "84fc92c76981eed8122b5842255c95c13d4a3e2640c3853a89086d5e1659eae1",
+    "bytes": 196189476,
+    "files": 754,
+    "players": {
+      "release": "0968e02dadd4fea2a67d046915fb7e200fff9702fe8e3c8bb00483b4e6ecc484",
+      "observe": "307330d9678fd9719d1707f77e435ffdf7a1c3c9c75114f1e0a2fe518233dc25"
+    },
+    "audit": {
+      "assets": 499,
+      "models": 499,
+      "bytes": 347574788
+    },
+    "protocols": "544225fc3a5b4de0bb92d5da118f4e68b3b2fb9a50aeb74b4926cc8d73a7ee49",
+    "authorLock": "3dc6eafbbfb1cdc53c2ab6411d39ed696ad0710f9b1eccf3be8d0cc9fb3b4739",
+    "pins": "8213fd99a31cd9fcbec26a90e40d4da84ccb00b81e48c49fe37a5bf09efec6e0",
+    "contents": "8e3cdc8a7442b766a3318af84e44e5d1d0a0c2cfc90fd25f413a094ca7fa6810"
+  },
+  "automated": {
+    "default": {
+      "passed": 1101,
+      "skipped": 6,
+      "sha256": "004a3fd32dda73a803372ddeccca3fa1bb00204402f71a4fa81c68458ed1b660"
+    },
+    "observe": {
+      "passed": 1108,
+      "skipped": 0,
+      "sha256": "55ebf7b332adb369a46c15f8f156989dbf3e33eae39c79d68a8e9eae35d0e20f"
+    }
+  },
+  "suites": [
+    {
+      "scope": "history",
+      "folder": "suite-1797931030450-pceIO9",
+      "report": "e1809ff2282b07b57dedc4eeddf0e7b4d5db735c3273e0da7da5bd7bbecdf1bf",
+      "count": 104,
+      "modes": {
+        "mouse": 52,
+        "touch": 52
+      },
+      "sent": 3396,
+      "received": 3390,
+      "differences": [
+        [
+          "L02",
+          1,
+          "outside-reset",
+          "mouse",
+          36,
+          35
+        ],
+        [
+          "L02",
+          1,
+          "outside-reset",
+          "touch",
+          36,
+          35
+        ],
+        [
+          "L02",
+          2,
+          "outside-reset",
+          "mouse",
+          36,
+          35
+        ],
+        [
+          "L02",
+          2,
+          "outside-reset",
+          "touch",
+          36,
+          35
+        ],
+        [
+          "L02",
+          3,
+          "outside-reset",
+          "mouse",
+          36,
+          35
+        ],
+        [
+          "L02",
+          3,
+          "outside-reset",
+          "touch",
+          36,
+          35
+        ]
+      ],
+      "casesAndFrames": "b64c59ad1b79507ac7aba08d90d5619479ad6cf059c5cecb9ec60bb08244da1a"
+    },
+    {
+      "scope": "gallery",
+      "folder": "suite-1797931860991-esc7gB",
+      "report": "39c1627c3a5b56cc030eaf194d79f8046b226707601fc1250c53a91f332d703f",
+      "count": 24,
+      "modes": {
+        "mouse": 12,
+        "touch": 12
+      },
+      "sent": 276,
+      "received": 276,
+      "differences": [],
+      "casesAndFrames": "d519c8e8ef0f2153c43d9d0eb8a19a8dcbede3959f3429ce626ef209e45d144f"
+    },
+    {
+      "scope": "lab",
+      "folder": "suite-1797932019380-Joup9c",
+      "report": "1dec07120d1c0e4b1ed742ada367678b99800fbda3bd168213bef18889133591",
+      "count": 18,
+      "modes": {
+        "mouse": 9,
+        "touch": 9
+      },
+      "sent": 212,
+      "received": 212,
+      "differences": [],
+      "casesAndFrames": "a64947adab5b196404ab1f193ee6bb0918c706ca0c1c381d84b6aa003f6c70fc"
+    },
+    {
+      "scope": "current",
+      "folder": "suite-1797932113827-bw0eif",
+      "report": "9b4e28a67e272ce7951b80f7d583f3130cf837b002e98a5d2f88de2e0e66af01",
+      "count": 41,
+      "modes": {
+        "mouse": 19,
+        "touch": 22
+      },
+      "sent": 2536,
+      "received": 2536,
+      "differences": [],
+      "casesAndFrames": "eb8f9a1fb467007d6792962e7eb793cf77e8667541ef4b3dc20ae98abda4d47e"
+    },
+    {
+      "scope": "continuous",
+      "groups": [
+        {
+          "folder": "m1-touch-mdIGTx",
+          "index": "1d00970f3d6b79f271e777b5647c62807f5546dd4e45fdb2210acca5e314adcd"
+        },
+        {
+          "folder": "m1-touch-Nbbdkt",
+          "index": "1bd7de62ea2574ab239bb907315e9dd58bc5fe46d4f137aa3f2413f31f9fd540"
+        },
+        {
+          "folder": "m1-touch-v6VSoC",
+          "index": "269c3a51480070618121c20a591a7ae7909b626c482e801385494d776f49bffd"
+        },
+        {
+          "folder": "m1-touch-cDCT1R",
+          "index": "ba72dad2a5cd4851901a10548e7162b7b00b953fc37591fec74ad1170f844990"
+        },
+        {
+          "folder": "m1-touch-v9jHY1",
+          "index": "8b43bdf5ce4f36314f3e0a3d80861ccfc351ae3cfc859d5c6233f11a8249e517"
+        }
+      ],
+      "preflight": [
+        {
+          "browser": "159.0.4402.72",
+          "interval": 17.599999994039536,
+          "lag": 1.4000000059604645,
+          "inputs": 0,
+          "visibility": "visible"
+        },
+        {
+          "browser": "159.0.4402.72",
+          "interval": 17.900000005960464,
+          "lag": 3.399999976158142,
+          "inputs": 0,
+          "visibility": "visible"
+        },
+        {
+          "browser": "159.0.4402.72",
+          "interval": 18,
+          "lag": 4,
+          "inputs": 0,
+          "visibility": "visible"
+        }
+      ],
+      "count": 90,
+      "modes": {
+        "touch": 90
+      },
+      "sent": 360,
+      "received": 360,
+      "differences": [],
+      "casesAndFrames": "f48dccdd9454ee280c254ba1d76ce9b8d545ac85a5bd92cc1505fd58104a9d5f"
+    }
+  ],
+  "buildHash": "f96bfdd2df585866a1b44557c466af14e9382025316179cd9084aff8cdf91649",
+  "distinctCases": 277,
+  "distinctFrames": 277,
+  "cli": {
+    "total": 71,
+    "expectedRejection": 15,
+    "failed": [],
+    "replay": 46,
+    "exports": 5,
+    "transcript": "671ae8b1066e33a0eac79e76f54b30296a06ac3da371297a689b218a95f251a7"
+  },
+  "integration": {
+    "commands": 26,
+    "rejections": 7,
+    "decisions": 3,
+    "probes": 2,
+    "summary": "10c69c886764f26bf5504d71cb4dabae7cf332a5ef4f2633409f967ab18920c3"
+  },
+  "browser": {
+    "basics": 26,
+    "desk": [
+      "stale-clipboard",
+      "diagnostics",
+      "delayed-response-mouse",
+      "settle-reset-mouse",
+      "viewports-navigation",
+      "rehearsal-return-sign-export",
+      "20-rounds",
+      "rehearsal-after-20",
+      "delayed-response-touch",
+      "settle-reset-touch",
+      "touch",
+      "share-loopback-only"
+    ]
+  },
+  "packageTests": 8,
+  "repacked": {
+    "tag": "rc5",
+    "files": 754,
+    "contents": "8e3cdc8a7442b766a3318af84e44e5d1d0a0c2cfc90fd25f413a094ca7fa6810"
+  },
+  "batch": {
+    "events": 29,
+    "expectedNonzero": 9,
+    "pause": "limit",
+    "feedback": {
+      "schemaVersion": 1,
+      "status": "failed",
+      "losses": 0,
+      "passed": 1,
+      "failed": 1,
+      "remaining": 1,
+      "items": [
+        {
+          "index": 1,
+          "status": "passed",
+          "loss": false,
+          "attempts": 1,
+          "latest": {
+            "status": "passed"
+          }
+        },
+        {
+          "index": 2,
+          "status": "failed",
+          "loss": false,
+          "attempts": 1,
+          "firstFailure": {
+            "status": "failed",
+            "phase": "check",
+            "code": "E_CHECK"
+          },
+          "latest": {
+            "status": "failed",
+            "phase": "check",
+            "code": "E_CHECK"
+          }
+        }
+      ]
+    },
+    "restore": "complete",
+    "proofRemoved": "failed",
+    "summary": "ce7373dc78145cb281d5cdfb8edc39ac4cb8906b30398848e984014cd93ece74",
+    "missingFirstReceipt": {
+      "schemaVersion": 1,
+      "status": "review",
+      "losses": 1,
+      "passed": 1,
+      "failed": 0,
+      "remaining": 0,
+      "items": [
+        {
+          "index": 1,
+          "status": "passed",
+          "loss": true,
+          "attempts": 3,
+          "firstFailure": {
+            "status": "missing",
+            "phase": "environment",
+            "code": "E_BROWSER_MISSING"
+          },
+          "latest": {
+            "status": "passed"
+          }
+        }
+      ]
+    }
+  },
+  "finalTests": {
+    "default": "Tests  1102 passed | 6 skipped (1108)",
+    "observe": "Tests  1109 passed (1109)"
+  },
+  "environment": {
+    "schemaVersion": 1,
+    "host": {
+      "node": "v24.16.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "status": "ready",
+    "staticReady": true,
+    "graphicsReady": true,
+    "graphics": "passed",
+    "renderer": "hardware",
+    "stages": {
+      "dependencies": {
+        "status": "passed",
+        "bytes": 381418312
+      },
+      "browser": {
+        "status": "passed",
+        "version": "159.0.4402.72",
+        "source": "msedge"
+      },
+      "fonts": {
+        "status": "passed",
+        "chinese": true,
+        "latin": true
+      },
+      "webgl2": {
+        "status": "passed",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "name": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "readback": {
+        "status": "passed",
+        "inside": [
+          0,
+          255,
+          0,
+          255
+        ],
+        "outside": [
+          0,
+          0,
+          255,
+          255
+        ],
+        "error": 0,
+        "lost": false
+      },
+      "scene": {
+        "status": "passed",
+        "id": "display",
+        "tick": 16,
+        "rendered": 5,
+        "bodies": 1,
+        "point": [
+          320,
+          323.001652976491
+        ]
+      },
+      "screenshot": {
+        "status": "passed",
+        "bytes": 146719,
+        "sha256": "83dd6ebd4456c358d56662cce3bd736aa02de6440597ff224dd46bb8f5ce95ea",
+        "file": "environment.png",
+        "width": 640,
+        "height": 640,
+        "target": [
+          255,
+          54,
+          30,
+          255
+        ],
+        "background": [
+          189,
+          237,
+          229,
+          255
+        ]
+      }
+    },
+    "kitHash": "5e241475f0f545586088b89167ac4f9a40c053e07f9342b6b0db65dcd776a881",
+    "version": "1.2.0-rc.5"
+  },
+  "cozyReconstruction": {
+    "replay": "replay-1797930389331-LoQAfL",
+    "caseNumbers": [
+      4,
+      8
+    ],
+    "separateStaticObservation": "Decorative torus rims share a height and each span 0.515 across 0.500 center spacing. Nominal axial overlap 0.015. This is separate from pen clearance.",
+    "scope": "L01@6 d14ed20 Edge replay observation, one successful solution per mode. Analytic geometry below is reconstructed, not intermediate animation or device capture.",
+    "units": "m and degrees",
+    "buildHash": "307330d9678fd9719d1707f77e435ffdf7a1c3c9c75114f1e0a2fe518233dc25",
+    "contentHash": "816640d3b70247619fd9d6a6870cba5c3d855a3deb421213863fe97dc457cf9a",
+    "centeredDescent": {
+      "crayonMaxRadius": 0.11166016,
+      "innerWallRadiusLowerBound": 0.16622695,
+      "innerWallRadialClearance": 0.05456679,
+      "innerRimRadiusLowerBound": 0.14704531,
+      "rimRadialClearance": 0.03538515,
+      "meshFloorUpperBound": 0.17994392,
+      "meshBottomClearanceApprox": 5.608e-05,
+      "proxySideClearance": [
+        0.065,
+        0.072
+      ],
+      "proxyBottomClearance": 0
+    },
+    "method": "Project all 4896 holder triangles onto XZ. Split floor triangles below 0.179999 from higher triangles. Bound ring by inscribed 40-gon. Fit cylinder and transformed GLB Y support during carry. At last observed drag position sample 1001 slerp poses to upright, bound between samples by arc radius 0.980 m times half-step angle. Measure separation from first locked pen on Z. No reverse order, off-path, or device claims.",
+    "cases": [
+      {
+        "device": "Edge 159.0.4402.72 1280x720 mouse",
+        "frames": 768,
+        "contiguous": true,
+        "settlements": 1,
+        "settlementTick": 767,
+        "down": 6,
+        "visibleMatchedHits": 6,
+        "snaps": 6,
+        "penContactsAgainstEachOtherOrCups": 0,
+        "pens": [
+          {
+            "id": "pen-gold",
+            "grabTick": 402,
+            "carryFromTick": 412,
+            "carryToTick": 487,
+            "carryHeight": 2.29999995,
+            "carryPlanarDisplacement": 3.35074785,
+            "minProxyY": 2.1899798,
+            "minVisualY": 2.18891604,
+            "releaseOffset": 0.63651101,
+            "releaseRayHit": "desktop",
+            "releaseSamePointAsLastMove": true,
+            "lockTick": 488,
+            "releaseAndSnapTogether": true,
+            "axisTiltBeforeDeg": 89.99880974,
+            "lockedUpright": true,
+            "lockedHeight": 1.14999998
+          },
+          {
+            "id": "pen-plum",
+            "grabTick": 522,
+            "carryFromTick": 532,
+            "carryToTick": 612,
+            "carryHeight": 2.29999995,
+            "carryPlanarDisplacement": 4.21853531,
+            "minProxyY": 2.1899668,
+            "minVisualY": 2.18966468,
+            "releaseOffset": 0.62990725,
+            "releaseRayHit": "desktop",
+            "releaseSamePointAsLastMove": true,
+            "lockTick": 613,
+            "releaseAndSnapTogether": true,
+            "axisTiltBeforeDeg": 90.00195826,
+            "lockedUpright": true,
+            "lockedHeight": 1.14999998,
+            "carryProxyYGap": 0.0699668,
+            "carryVisualYGap": 0.06966468,
+            "turnProxyZGapLowerBound": 0.15592649,
+            "turnVisualZGapLowerBound": 0.16787809,
+            "turnInterpolationErrorBound": 0.00108281
+          }
+        ]
+      },
+      {
+        "device": "Edge 159.0.4402.72 390x844 touch",
+        "frames": 822,
+        "contiguous": true,
+        "settlements": 1,
+        "settlementTick": 821,
+        "down": 6,
+        "visibleMatchedHits": 6,
+        "snaps": 6,
+        "penContactsAgainstEachOtherOrCups": 0,
+        "pens": [
+          {
+            "id": "pen-gold",
+            "grabTick": 440,
+            "carryFromTick": 450,
+            "carryToTick": 536,
+            "carryHeight": 2.29999995,
+            "carryPlanarDisplacement": 3.35655138,
+            "minProxyY": 2.1899702,
+            "minVisualY": 2.18870189,
+            "releaseOffset": 0.63617927,
+            "releaseRayHit": "desktop",
+            "releaseSamePointAsLastMove": true,
+            "lockTick": 537,
+            "releaseAndSnapTogether": true,
+            "axisTiltBeforeDeg": 89.99824245,
+            "lockedUpright": true,
+            "lockedHeight": 1.14999998
+          },
+          {
+            "id": "pen-plum",
+            "grabTick": 568,
+            "carryFromTick": 578,
+            "carryToTick": 664,
+            "carryHeight": 2.29999995,
+            "carryPlanarDisplacement": 4.21853585,
+            "minProxyY": 2.1899668,
+            "minVisualY": 2.18966468,
+            "releaseOffset": 0.62990665,
+            "releaseRayHit": "desktop",
+            "releaseSamePointAsLastMove": true,
+            "lockTick": 665,
+            "releaseAndSnapTogether": true,
+            "axisTiltBeforeDeg": 90.00195826,
+            "lockedUpright": true,
+            "lockedHeight": 1.14999998,
+            "carryProxyYGap": 0.0699668,
+            "carryVisualYGap": 0.06966468,
+            "turnProxyZGapLowerBound": 0.15592589,
+            "turnVisualZGapLowerBound": 0.16787749,
+            "turnInterpolationErrorBound": 0.00108281
+          }
+        ]
+      }
+    ]
+  },
+  "player": [
+    {
+      "id": "lab",
+      "revision": 1,
+      "requests": 51,
+      "nofiles": 20,
+      "events": [
+        "preview",
+        "offline",
+        "site"
+      ],
+      "errors": [],
+      "sizes": [
+        "390 × 844",
+        "360 × 800",
+        "430 × 932",
+        "1280 × 720"
+      ],
+      "localBlobs": 0
+    },
+    {
+      "id": "gallery",
+      "revision": 1,
+      "requests": 579,
+      "nofiles": 20,
+      "events": [
+        "preview",
+        "offline",
+        "site"
+      ],
+      "errors": [],
+      "sizes": [
+        "390 × 844",
+        "360 × 800",
+        "430 × 932",
+        "1280 × 720"
+      ],
+      "localBlobs": 432
+    }
+  ],
+  "logs": {
+    "stage-default.log": "004a3fd32dda73a803372ddeccca3fa1bb00204402f71a4fa81c68458ed1b660",
+    "stage-observe.log": "55ebf7b332adb369a46c15f8f156989dbf3e33eae39c79d68a8e9eae35d0e20f",
+    "stage-history.log": "888162eb5e90dae9ea2b981c14be3e880d450f120dc0d59f1e0fbd27b355c42b",
+    "stage-lab.log": "635815ba4cbb0446ef6411782d09f57b87e42af2d6099cff1627bee7e7ff0675",
+    "stage-gallery.log": "211d3cb1db62a3ac9d08f29c8f0d3dffe8a85a65ab1ba150c0e77264848b8f36",
+    "stage-current.log": "610a3503193a4fd5a691c55881135d7c075813556eebb931abdef72d274fd2c2",
+    "stage-desk.log": "7fcdec034cfb6115c416e64be0676df1ea500a5cf0c2876ae5001b4f990fe4c4",
+    "stage-basics.log": "ec2d65a316767d55d693a16f204789ec4415681731fb6444d30e141412048c07"
+  },
+  "reviewRC4": {
+    "hash": "2cb0bad0bba2d23493ba5abcbbc9b32708cf8c3d1511965617cbc79b8fb8ad0d",
+    "transcript": "f2f4729b9ae6537cab5d83f890362ea8bcf6119103d1271ff5ef2a7e5ee9e1ac",
+    "issue": "first failure receipt loss"
+  },
+  "priorStability": {
+    "count": 90,
+    "pass": 89,
+    "case": 60,
+    "seed": 44,
+    "offset": 4,
+    "folder": "replay-1797933796533-q3Ah3c",
+    "error": [
+      "Error: E_OFFSET /steps/1 pointer did not land at the requested event-time offset"
+    ],
+    "sent": 2,
+    "received": 2,
+    "receivedTick": 64,
+    "delayMs": 34.7,
+    "hit": "fly-left",
+    "offsetAtReceipt": [
+      1.71759,
+      0.16145
+    ],
+    "frames": "cb77c43d730296f2e1213e23a196dbaf06f9c7423e643f66b37d9d6a9f55248e",
+    "log": "24e7e7199e9acd0367092732e133d7b50874ddf607136d5751dd7e9936e258d0"
+  },
+  "withdrawnRC3": {
+    "release": "803d9475b25b220e88e3140801f2a396436b08c9a60af8fa00751b9942d67c12",
+    "failed": "gallery@1 export E_STALE",
+    "transcript": "76c9bb0a54bee2b9b2690f75bea41c5720dd7e7d3d9f4d8fbc818528f3bc1fdb"
+  },
+  "preNormalizationInputs": "bc246b927aa842d3b7e2d869e7c8fc8e1d4b5032a4b06581720524c58844f32d",
+  "engineeringReplayScope": "187 + 90 isolated main replays. Only author-side and QA changes followed. The final ZIP has separate CLI, integration, browser reopen and batch exercises.",
+  "verifiedProtection": {
+    "externalSha256": 39,
+    "reviewSha256": 310,
+    "archiveSizeAndMtime": 14513,
+    "differences": 0
+  }
+}

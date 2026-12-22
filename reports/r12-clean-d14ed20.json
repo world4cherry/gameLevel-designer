@@ -1,0 +1,272 @@
+{
+  "build": {
+    "schemaVersion": 1,
+    "version": "1.2.0-rc.2",
+    "state": "built-pending-review",
+    "origin": {
+      "branch": "main",
+      "commit": "d14ed20d67b2b327a3b81f6b0545821cefe0997d",
+      "dirty": false,
+      "inputs": "193963c0a7a07a4d38454b27e2dc805862a77549742a3d5068c614d0557e701e",
+      "lock": "ee3a34e7a7d75f49358a15629968bae78186c3c6680644a77398f738c1c430ad"
+    },
+    "node": "v24.16.0",
+    "npm": "npm/11.13.0 node/v24.16.0 win32 x64 workspaces/false",
+    "platform": "win32",
+    "arch": "x64",
+    "zlib": "1.3.1-e00f703",
+    "sha256": "57c37acfc355237dc4a71bb8eed459aa4e2792a034e1c79c0d87c8c719e3a32f",
+    "bytes": 196165999,
+    "files": 750,
+    "players": {
+      "release": "0968e02dadd4fea2a67d046915fb7e200fff9702fe8e3c8bb00483b4e6ecc484",
+      "observe": "307330d9678fd9719d1707f77e435ffdf7a1c3c9c75114f1e0a2fe518233dc25"
+    },
+    "audit": {
+      "assets": 499,
+      "models": 499,
+      "bytes": 347574788
+    },
+    "protocols": "544225fc3a5b4de0bb92d5da118f4e68b3b2fb9a50aeb74b4926cc8d73a7ee49",
+    "authorLock": "1c5712dbaf49d4bb7a4856f821bb640a2259a656fe440c0ef04d175eac847fd2",
+    "pins": "8213fd99a31cd9fcbec26a90e40d4da84ccb00b81e48c49fe37a5bf09efec6e0",
+    "contents": "979a1f92965e2efe1fe86a4da0ea45b10384855db09ca25836fa3ccefd83153a"
+  },
+  "automated": {
+    "default": {
+      "passed": 1014,
+      "skipped": 6,
+      "sha256": "19fd921f7ce379da9eea82d8a46a9244cba913f942a628268bc9315ec81d495e"
+    },
+    "observe": {
+      "passed": 1021,
+      "skipped": 0,
+      "sha256": "c5b5d89e1401715d19df3ae2ba2eb37b4d1fbb1f809f45dd8e59782905e2d9a8"
+    }
+  },
+  "suites": [
+    {
+      "scope": "history",
+      "folder": "suite-1797929815783-j44wtL",
+      "report": "83586017461c1213381f80d43cffc3bb7418bf0586e4b107b7616df42603f534",
+      "count": 104,
+      "modes": {
+        "mouse": 52,
+        "touch": 52
+      },
+      "sent": 3394,
+      "received": 3388,
+      "differences": [
+        [
+          "L02",
+          1,
+          "outside-reset",
+          "mouse",
+          36,
+          35
+        ],
+        [
+          "L02",
+          1,
+          "outside-reset",
+          "touch",
+          36,
+          35
+        ],
+        [
+          "L02",
+          2,
+          "outside-reset",
+          "mouse",
+          36,
+          35
+        ],
+        [
+          "L02",
+          2,
+          "outside-reset",
+          "touch",
+          36,
+          35
+        ],
+        [
+          "L02",
+          3,
+          "outside-reset",
+          "mouse",
+          36,
+          35
+        ],
+        [
+          "L02",
+          3,
+          "outside-reset",
+          "touch",
+          36,
+          35
+        ]
+      ],
+      "casesAndFrames": "a2b46ae7477c4625567cfd92da65ffb5d7d1e02c97973fd65304d228a1579593"
+    },
+    {
+      "scope": "gallery",
+      "folder": "suite-1797930545785-AQFEfi",
+      "report": "71bb9433a75cce9f6c80c9804ce3fcea19d8319db769a87815ecb6f785e205bd",
+      "count": 24,
+      "modes": {
+        "mouse": 12,
+        "touch": 12
+      },
+      "sent": 276,
+      "received": 276,
+      "differences": [],
+      "casesAndFrames": "fcfbafa468abd4452bec1e17bf46fe8531baafdd2d98bf7145d685db5834af61"
+    },
+    {
+      "scope": "lab",
+      "folder": "suite-1797930687985-DM2obm",
+      "report": "0550e85cca7ea82e2f97e5cc9e5fb65c873ef1616cb156482f7f8cde03a8ebcd",
+      "count": 18,
+      "modes": {
+        "mouse": 9,
+        "touch": 9
+      },
+      "sent": 212,
+      "received": 212,
+      "differences": [],
+      "casesAndFrames": "c71ac7af1d1e685cf906513439650d934bc9a94273744cc23b02274ae7d60aa2"
+    },
+    {
+      "scope": "current",
+      "folder": "suite-1797930781962-Afh6wd",
+      "report": "5527fcafd62609bc6c542bff6556b2cba227a3a60d8bbab2c5ee407b959c2722",
+      "count": 41,
+      "modes": {
+        "mouse": 19,
+        "touch": 22
+      },
+      "sent": 2536,
+      "received": 2536,
+      "differences": [],
+      "casesAndFrames": "a45471805ae87475be20f3df5c63ebff038f755c1c06d91af4bb0cd5cc92e18a"
+    },
+    {
+      "scope": "continuous",
+      "groups": [
+        {
+          "folder": "m1-touch-Dr8XH8",
+          "index": "5524c0a19ea1cf49b730b9e4b474b2e552aa19e507ec6f21640b4b55147b5e3a"
+        },
+        {
+          "folder": "m1-touch-QeLkPA",
+          "index": "068af5f27044f549e2f4d88a48431b5674dceed6de8af1817369f65c9590e885"
+        },
+        {
+          "folder": "m1-touch-D8JkOY",
+          "index": "4427eefca4bf2b104bf275a4f51ec5076151667a33f519e2433f87ed8c455389"
+        },
+        {
+          "folder": "m1-touch-ub0Hc8",
+          "index": "8573ef5f2b532d4812e726bcc491314c90f96dec58154c73e7f6459ab60176fd"
+        },
+        {
+          "folder": "m1-touch-ISyE5m",
+          "index": "6699841039c0d7b3df8f541d991a0b98eebe744f6675f277c47b79c9f81d81ed"
+        }
+      ],
+      "preflight": [
+        {
+          "browser": "159.0.4402.72",
+          "interval": 17.69999998807907,
+          "lag": 1.5,
+          "inputs": 0,
+          "visibility": "visible"
+        },
+        {
+          "browser": "159.0.4402.72",
+          "interval": 17.799999982118607,
+          "lag": 3.5,
+          "inputs": 0,
+          "visibility": "visible"
+        },
+        {
+          "browser": "159.0.4402.72",
+          "interval": 17.700000017881393,
+          "lag": 2.800000011920929,
+          "inputs": 0,
+          "visibility": "visible"
+        }
+      ],
+      "count": 90,
+      "modes": {
+        "touch": 90
+      },
+      "sent": 360,
+      "received": 360,
+      "differences": [],
+      "casesAndFrames": "258c6a8412f2e34c26017e7b43e1821f0d316ae6378e188de51868c096523ca4"
+    }
+  ],
+  "buildHash": "f96bfdd2df585866a1b44557c466af14e9382025316179cd9084aff8cdf91649",
+  "distinctCases": 277,
+  "distinctFrames": 277,
+  "cli": {
+    "total": 61,
+    "expectedRejection": 13,
+    "failed": [
+      [
+        "compose",
+        "gallery@1"
+      ]
+    ],
+    "replay": 42,
+    "exports": 4,
+    "transcript": "218b0c73270956697027ab749dd8832d6459c3a4dea6b095631d342095a6f48d"
+  },
+  "integration": {
+    "commands": 26,
+    "rejections": 7,
+    "decisions": 3,
+    "probes": 2,
+    "summary": "6881e397aa82851fef487737fa147ed6b0fbc1cd928f54c27b9e4e5652a5dcde"
+  },
+  "browser": {
+    "basics": 26,
+    "desk": [
+      "stale-clipboard",
+      "diagnostics",
+      "delayed-response-mouse",
+      "settle-reset-mouse",
+      "viewports-navigation",
+      "rehearsal-return-sign-export",
+      "20-rounds",
+      "rehearsal-after-20",
+      "delayed-response-touch",
+      "settle-reset-touch",
+      "touch",
+      "share-loopback-only"
+    ]
+  },
+  "packageTests": 8,
+  "repacked": {
+    "tag": "src",
+    "files": 750,
+    "contents": "979a1f92965e2efe1fe86a4da0ea45b10384855db09ca25836fa3ccefd83153a"
+  },
+  "logs": {
+    "default.log": "19fd921f7ce379da9eea82d8a46a9244cba913f942a628268bc9315ec81d495e",
+    "observe.log": "c5b5d89e1401715d19df3ae2ba2eb37b4d1fbb1f809f45dd8e59782905e2d9a8",
+    "history.log": "abe0cc19cef50152af4f39fa6bf2d14db8a2eacbe6f34e98e01b422d185271a7",
+    "lab.log": "d9759893652517cd52db4d8f6ca05a9abb095e33dc00b4d460c33503230b42ab",
+    "gallery.log": "424d134505f00a0ff3e248b1bc19c1e9ff454805fb0790f2c17decec6c0896d6",
+    "current.log": "519c9d6adfeefe9762243342bf272df46d24ceb709da3128df552458b500e2c1",
+    "desk.log": "a8f9e94ff5d2f7b1773372772b9e10d86e95f44a1fc884ae09b69c2dd313f01c",
+    "basics.log": "60ec26a60682f84c652cf1d45a8915854c8171682cfb9f4f58819ad530d5181a"
+  },
+  "jsNormalizedControl": {
+    "calls": 71,
+    "rejections": 15,
+    "transcript": "42c973c1004c9d7e0a31855bb82555f402e912f82d35191b595ee0f1b6cc477a",
+    "playerRuns": 2
+  }
+}
