@@ -1,9 +1,54 @@
 {
-  "style":"pbr", "maxBytes":1100000,
-  "slots":[
-    {"keywords":["桌子"],"position":[0,0.25,0],"extent":8,"stretch":[1,0.52,1.4],"pivot":"top","bind":"floor"},
-    {"keywords":["苹果"],"position":[0,-0.575,0],"extent":1.27,"bind":"payload"},
-    {"keywords":["杯子"],"position":[-2.5,0,-2.2],"extent":1.4},
-    {"keywords":["绿植"],"position":[2.55,0,2.2],"extent":1.75}
+  "style": "cozy",
+  "maxBytes": 5000000,
+  "slots": [
+    {
+      "keywords": [
+        "桌面"
+      ],
+      "extent": 8,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "pivot": "top"
+    },
+    {
+      "keywords": [
+        "苹果"
+      ],
+      "extent": 1,
+      "position": [
+        -1,
+        0,
+        0
+      ],
+      "pivot": "base"
+    },
+    {
+      "keywords": [
+        "咖啡杯"
+      ],
+      "extent": 1,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "pivot": "base"
+    },
+    {
+      "keywords": [
+        "绿植"
+      ],
+      "extent": 1,
+      "position": [
+        1,
+        0,
+        0
+      ],
+      "pivot": "base"
+    }
   ]
 }

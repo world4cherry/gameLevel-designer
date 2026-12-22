@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cozy 模型图鉴 · 互动游戏工坊</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 3vw;max-width:1740px;font:16px system-ui,sans-serif;color:#173f3b;background:#f8f5ec}
+header,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px}h1{font-size:25px;margin:0 auto 0 0}small,footer{color:#476561}
+button,select,input{font:inherit;border:1px solid #d3dfd8;background:white;color:inherit;border-radius:12px;padding:9px 13px;min-width:0}
+button,select{cursor:pointer}button:hover{border-color:#207966}button:disabled{opacity:.35}
+#count{margin-left:auto}nav{margin:18px auto}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(176px,100%),1fr));gap:13px}
+.card{padding:0 0 9px;text-align:left;overflow:hidden;background:white;min-width:0}
+.card img{display:block;width:100%;height:clamp(125px,12vw,188px);object-fit:contain;background:#f1f0e9}
+.card b,.card small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:5px 10px 0}
+footer{margin-top:15px;font-size:14px}dialog{border:0;border-radius:20px;max-width:92vw;padding:18px;color:inherit}dialog::backdrop{background:#152b2a99}
+canvas{display:block;width:min(65vh,78vw);max-width:680px;aspect-ratio:1;touch-action:none;border-radius:12px;margin:12px auto}dialog p{font-size:14px}a{color:#086358}#back{margin-left:auto}
+</style>
+<header><h1>Cozy 模型图鉴</h1><small>互动游戏工坊　/　Grab3D · CC0 1.0</small></header>
+<nav><select aria-label="套装"><option value="">全部套装</option></select><input type="search" aria-label="查找模型" placeholder="名称、标签或 ID">
+<button id="first">精选</button><span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></nav>
+<main></main><footer>点击模型可旋转、缩放并查看原始尺寸。图鉴按各自外包框取景，模型间不按等比例展示。</footer>
+<dialog><header><b></b><button id="back">关闭</button></header><canvas></canvas><p></p><a target="_blank" rel="noreferrer">来源页面 ↗</a></dialog>
+<script type="module" src="/viewer.js"></script></html>

@@ -1,109 +1,102 @@
 {
-  "bytes": 993844,
+  "bytes": 1569116,
   "placements": [
     {
-      "asset": "polyhaven/wooden-table-02@1",
+      "asset": "cozy-parts/tabletop@1",
       "position": [
         0,
-        0.25,
+        0,
         0
       ],
       "extent": 8,
-      "bind": "floor",
       "pivot": "top",
-      "yaw": 0,
-      "stretch": [
-        1,
-        0.52,
-        1.4
-      ]
+      "yaw": 0
     },
     {
-      "asset": "polyhaven/food-apple-01@1",
+      "asset": "cozy-home/apple@1",
       "position": [
+        -1,
         0,
-        -0.575,
         0
       ],
-      "extent": 1.27,
-      "bind": "payload",
+      "extent": 1,
       "pivot": "base",
       "yaw": 0
     },
     {
-      "asset": "polyhaven/tea-cup@1",
+      "asset": "cozy-parts/mug@1",
       "position": [
-        -2.5,
         0,
-        -2.2
+        0,
+        0
       ],
-      "extent": 1.4,
+      "extent": 1,
       "pivot": "base",
       "yaw": 0
     },
     {
-      "asset": "polyhaven/potted-plant-04@1",
+      "asset": "cozy-home/potted-cactus@1",
       "position": [
-        2.55,
+        1,
         0,
-        2.2
+        0
       ],
-      "extent": 1.75,
+      "extent": 1,
       "pivot": "base",
       "yaw": 0
     }
   ],
   "items": [
     {
-      "id": "polyhaven/wooden-table-02@1",
-      "source": "https://polyhaven.com/a/wooden_table_02",
+      "id": "cozy-parts/tabletop@1",
+      "source": "https://grab3d.com/models/furniture/kids-desk-and-chair/",
       "license": "CC0-1.0",
-      "bytes": 173616,
+      "bytes": 89160,
       "size": [
-        1.134417,
-        0.799543,
-        0.706025
+        0.72,
+        0.028,
+        0.48
       ],
-      "sha256": "5f572d3a9c6c8b7c8a38080ed257b590ac7b3b3b62a9c92b014525853752cf62",
+      "sha256": "b0e829a7e984295ad6de49d3fe86c08dbb4211313ce3c3e960d935fe8dd91965",
       "suggestedCollider": "box"
     },
     {
-      "id": "polyhaven/food-apple-01@1",
-      "source": "https://polyhaven.com/a/food_apple_01",
+      "id": "cozy-home/apple@1",
+      "source": "https://grab3d.com/models/food/apple/",
       "license": "CC0-1.0",
-      "bytes": 263448,
+      "bytes": 398084,
       "size": [
-        0.097561,
-        0.08539,
-        0.095902
+        0.0877061,
+        0.0881314,
+        0.0824059
       ],
-      "sha256": "33c31220753fd20f6e544e3af952156dca70ca8f54b3dbe99e2f59d051af26ce",
+      "sha256": "f94a598eca465b7e368881f59e4230e1f05e9adba0cff87c213e513b136db19b",
       "suggestedCollider": "box"
     },
     {
-      "id": "polyhaven/tea-cup@1",
-      "source": "https://polyhaven.com/a/tea_set_01",
+      "id": "cozy-parts/mug@1",
+      "source": "https://grab3d.com/models/food/coffee-cup-saucer/",
       "license": "CC0-1.0",
-      "bytes": 186992,
+      "bytes": 199724,
       "size": [
-        0.106918,
-        0.06735,
-        0.132965
+        0.0977306,
+        0.0658346,
+        0.0898981
       ],
-      "sha256": "4e85baa84ea274cd45e91f835845c5d24dca88830a17208e43c701abbceccedf",
+      "sha256": "a6c6ab58b268c1d864068786cbcec0b9358b020672ba53b7d3ccf85a4ab64361",
       "suggestedCollider": "box"
     },
     {
-      "id": "polyhaven/potted-plant-04@1",
-      "source": "https://polyhaven.com/a/potted_plant_04",
+      "id": "cozy-home/potted-cactus@1",
+      "source": "https://grab3d.com/models/nature/potted-cactus/",
       "license": "CC0-1.0",
-      "bytes": 369788,
+      "bytes": 882148,
       "size": [
-        0.167886,
-        0.267458,
-        0.184751
+        0.2098391,
+        0.4005218,
+        0.178539
       ],
-      "sha256": "419a2e7276926c33978ea47ad1df27df903890abb8aa1e42acee2b6d9836eb06",
+      "sha256": "a8834b16778e2567f4ee11afa6bce8d620581874b449c1c13744fb1c6ee94010",
       "suggestedCollider": "box"
     }
   ]
