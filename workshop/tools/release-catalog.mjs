@@ -6,7 +6,7 @@ import {tsImport} from 'tsx/esm/api'
 // A change to the internal catalogue or a new file in author/ does not grant
 // permission to distribute it. Only these named files enter the author kit.
 const documents=['ASSETS','CAPABILITIES','EXPORT','INTERACTION','LAYOUT','LEVEL-DESIGN',
-  'LEVEL-FORMAT','LIMITATIONS','QUICKSTART','TESTING','TROUBLESHOOTING','VISUAL-QUALITY']
+  'LEVEL-FORMAT','LIMITATIONS','QUICKSTART','TESTING','TRANSFER','TROUBLESHOOTING','VISUAL-QUALITY']
 const notices=['ajv','esbuild','fast-deep-equal','fast-uri','json-schema-traverse',
   'noble-hashes','rapier3d-compat','require-from-string','three','vite']
 const templates=['AGENTS.md','tests/author.test.mjs']
@@ -14,8 +14,10 @@ const files=['.gitattributes','.gitignore','package.json','package-lock.json','R
   ...documents.map(n=>'docs/'+n+'.md'),'licenses/ASSETS.md','licenses/LIBRARIES.md',
   ...notices.map(n=>'licenses/'+n+'.txt'),
   ...['files','level','pack','play','site'].map(n=>'tools/'+n+'.mjs')]
-export const authorFiles=Object.freeze(Object.fromEntries(files.map(name=>
-  [name,'author/'+name+(templates.includes(name)?'.template':'')])))
+export const authorFiles=Object.freeze(Object.fromEntries([
+  ...files.map(name=>[name,'author/'+name+(templates.includes(name)?'.template':'')]),
+  ...['environment','transfer','batch'].map(n=>['tools/'+n+'.mjs','tools/'+n+'.mjs'])
+]))
 
 const {auditCatalog,digest}=await tsImport('./intake-assets.ts',import.meta.url)
 const proofs=['assets.json','approved.json','grab3d.json']

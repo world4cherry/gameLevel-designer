@@ -6,7 +6,7 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {constants} from 'node:fs'
 
 const docs=['ASSETS','CAPABILITIES','EXPORT','INTERACTION','LAYOUT','LEVEL-DESIGN','LEVEL-FORMAT',
-  'LIMITATIONS','QUICKSTART','TESTING','TROUBLESHOOTING','VISUAL-QUALITY']
+  'LIMITATIONS','QUICKSTART','TESTING','TRANSFER','TROUBLESHOOTING','VISUAL-QUALITY']
 const publicFiles=['.gitattributes','.gitignore','package.json','package-lock.json','README.md','AGENTS.md',
   'runtime-manifest.json','tests/author.test.mjs',...docs.map(n=>'docs/'+n+'.md')]
 const [name='author-kit',...extra]=process.argv.slice(2)

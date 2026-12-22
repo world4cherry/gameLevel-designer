@@ -29,3 +29,5 @@ npm run level -- create my-game
 - `runtime/`、`licenses/`、`tools/` 为固定发行内容。[素材许可](licenses/ASSETS.md)与[运行库声明](licenses/LIBRARIES.md)随工具交付。
 
 项目和输出默认不进入本工具的版本控制。请单独备份。需要给另一位作者一份空工具包时运行 `npm run pack -- fresh-kit`，仅分发 `bundles/fresh-kit/`。它包含安装好的运行依赖，不带当前项目、操作记录或仓库历史。
+
+无图形环境可先运行 `node tools/level.mjs environment --static`。分层探测、移交、分卷批验和恢复见[跨机续验说明](docs/TRANSFER.md)。

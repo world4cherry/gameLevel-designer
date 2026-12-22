@@ -2,7 +2,6 @@ import {existsSync,mkdirSync,mkdtempSync,readdirSync,writeFileSync,renameSync} f
 import {resolve,join,relative} from 'node:path'
 import {spawnSync} from 'node:child_process'
 import {root,hash,json,normal,folder,walk,verify} from './files.mjs'
-import {preview,exportGame} from './play.mjs'
 
 const [op,...args]=process.argv.slice(2)
 const say=value=>console.log(JSON.stringify(value,null,2))
@@ -12,6 +11,8 @@ const commands=['draft','compose','layout','cover','check','usage','diagnose','v
   'fit','visual','views','review-art','inputs']
 const help=[
   'doctor [--static] | create <id> [seed] | revise <id>@<revision> | list',
+  'environment [--static] | transfer create <id>@<revision> <out.json> | transfer verify|receive <file.json> <sha256>',
+  'batch plan <plan.json> | batch run|resume|status|feedback <plan.json> <sha256> <out> [limit]  见 docs/TRANSFER.md',
   'capabilities [category] | assets <keyword> | choose <file.json>',
   'author list|search|inspect|assets|refs|assess ... | validate <protocol> <file> [level.json]',
   commands.join(' | ')+'  <id>[@<revision>]  (preview 可另加端口)',
@@ -21,7 +22,7 @@ const help=[
 function expect(ok,detail=help.join('\n')){if(!ok)throw Error('E_ARGS '+detail)}
 function identity(key){
   const match=/^([a-zA-Z0-9][a-zA-Z0-9_.-]{0,95})(?:@([1-9]\d{0,9}))?$/.exec(key??'')
-  expect(match&&!match[1].endsWith('.')&&!/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(match[1])&&
+  expect(match&&!match[1].endsWith('.')&&!/^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\.|$)/i.test(match[1])&&
     (!match[2]||Number(match[2])<=2147483647),'需要安全的关卡编号，如 my-game 或 my-game@1')
   return {id:match[1],revision:Number(match[2]||0)}
 }
@@ -103,7 +104,27 @@ function core(action,params,work,kit){
 }
 async function main(){
   if(!op||op==='help'||op==='--help')return console.log(help.join('\n'))
+  if(op==='environment'){
+    expect(!args.length||args.length===1&&args[0]==='--static')
+    const {probeEnvironment}=await import('./environment.mjs')
+    const {verifyInstallation}=await import('./transfer.mjs')
+    const staticOnly=args.length>0
+    let outputDir,error
+    try{outputDir=mkdtempSync(join(folder(root,'.author-check'),'env-'))}catch(e){error=e}
+    const report=await probeEnvironment({root,verify:()=>{if(error)throw error;return verifyInstallation(root)},staticOnly,outputDir})
+    say(report)
+    if(!report.staticReady||!staticOnly&&!report.graphicsReady)process.exitCode=1
+    if(outputDir)store(join(outputDir,'environment.json'),report)
+    return
+  }
   const kit=verify()
+  if(op==='transfer')return say(await (await import('./transfer.mjs')).transferCLI(args,root))
+  if(op==='batch'){
+    const result=await (await import('./batch.mjs')).batchCLI(args,root)
+    say(result)
+    if(['run','resume'].includes(args[0])&&result.status!=='complete')process.exitCode=1
+    return
+  }
   const env={...process.env}
   if(op==='doctor'){
     expect(!args.length||args.length===1&&args[0]==='--static')
@@ -149,10 +170,12 @@ async function main(){
   if(op==='preview'){
     const port=Number(args[1]??0)
     expect(port===0||Number.isInteger(port)&&port>=1024&&port<=65535,'端口应为 0 或 1024–65535')
+    const {preview}=await import('./play.mjs')
     const {url,gameUrl}=await preview({...p,port})
     return say({key,url,gameUrl})
   }
   if(op==='export'){
+    const {exportGame}=await import('./play.mjs')
     const proposal=core('verified',[key],work,kit)
     return say(await exportGame({...p,proposal}))
   }

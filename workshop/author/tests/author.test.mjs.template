@@ -35,7 +35,7 @@ test('查询、能力缺口与组合错误',()=>{
   assert.ok(run(null,'assets','家具').matched>0)
 })
 test('非法路径、设备名和越界修订被拒绝',()=>{
-  for(const s of ['../x','x/y','NUL','con.txt','a.','x@2147483648'])run(/E_ARGS/,'create',s)
+  for(const s of ['../x','x/y','NUL','con.txt','com0','Lpt0.dat','a.','x@2147483648'])run(/E_ARGS/,'create',s)
   assert.equal(existsSync(join(cwd,'x')),false)
 })
 test('建关、拒绝覆盖和空白草稿校验',()=>{

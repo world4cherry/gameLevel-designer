@@ -56,3 +56,5 @@ node tools/level.mjs list
 ```
 
 新修订复制指定版本的源数据，使用下一个可用序号。用返回的键继续编辑、采集和检查。省略 `@修订号` 会选择最新修订，交付时建议显式指定。
+
+无图形环境可先运行 `node tools/level.mjs environment --static`。分层探测、移交、分卷批验和恢复见[跨机续验说明](TRANSFER.md)。
