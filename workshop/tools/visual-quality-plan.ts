@@ -17,6 +17,7 @@ type Foot={part:number,support:string,surface:number,gap:number,tolerance:number
 export type Waypoint={position:XYZ,rotation?:XYZ,lifted?:boolean}
 export type Instance={
   id:string,sample:string,scale?:number,basisRotation?:XYZ,contacts?:Foot[],path?:Waypoint[],
+  facing?:{local:XYZ,world:XYZ,angle:number,part?:number},
   obstacles?:string[]
 }
 export type VisualPlan={
@@ -44,10 +45,11 @@ const sample=obj({
 },['parts','spacing','joints','proxyTolerance','exceptions'])
 const instance=obj({
   id:text,sample:text,scale:positive,basisRotation:xyz,
+  facing:obj({local:xyz,world:xyz,angle:{...distance,maximum:180},part:index},['part']),
   contacts:list(obj({part:index,support:text,surface:index,gap:num,tolerance:distance})),
   path:list(obj({position:xyz,rotation:xyz,lifted:{type:'boolean'}},['rotation','lifted']),128,1),
   obstacles:{...list(text),uniqueItems:true}
-},['scale','basisRotation','contacts','path','obstacles'])
+},['scale','basisRotation','facing','contacts','path','obstacles'])
 const ajv=new Ajv({ownProperties:true})
 const valid=ajv.compile<VisualPlan>(obj({schemaVersion:{const:1},id:text,revision:int,
   stage:{enum:['graybox','sample','instance']},samples:list(sample),instances:list(instance)}))
@@ -63,12 +65,18 @@ export function visualPlan(level:Level,input?:unknown):VisualPlan{
     if(s.exceptions?.some(e=>e.version!==s.version))throw Error('E_VISUAL exception version '+s.id)
     if(s.joints?.some(j=>j.a===j.b)||s.spacing?.some(j=>j.a===j.b))throw Error('E_VISUAL joint '+s.id)
   }
+  for(const i of input.instances)if(i.facing){
+    for(const v of [i.facing.local,i.facing.world]){
+      const length=Math.hypot(...v)
+      if(!Number.isFinite(length)||length<1e-9)throw Error('E_VISUAL facing '+i.id)
+    }
+  }
   return input
 }
 
-type Query={category:string,style?:string,size:XYZ,space:XYZ,maxBytes:number,maxTriangles?:number,tolerance:number,yaw?:number}
+type Query={category:string,exact?:boolean,style?:string,size:XYZ,space:XYZ,maxBytes:number,maxTriangles?:number,tolerance:number,yaw?:number}
 const queryOK=ajv.compile<Query>(obj({category:text,style:text,size,space:size,maxBytes:int,
-  maxTriangles:int,tolerance:tol,yaw:{...num,minimum:-360,maximum:360}},['style','maxTriangles','yaw']))
+  exact:{type:'boolean'},maxTriangles:int,tolerance:tol,yaw:{...num,minimum:-360,maximum:360}},['exact','style','maxTriangles','yaw']))
 type Asset={id:string,tags:string[],roles:string[],style:string,license:string,bytes:number,triangles:number,size:XYZ,sha256:string}
 const rowOK=ajv.compile<Asset>({type:'object',required:['id','tags','roles','style','license','bytes','triangles','size','sha256'],
   properties:{id:text,tags:list(text),roles:list(text),style:text,license:text,bytes:int,triangles:int,
@@ -81,12 +89,15 @@ export function fitMaterials(assets:unknown,query:unknown){
   const rows=Array.isArray(assets)?assets:(assets as {assets?:unknown})?.assets
   if(!Array.isArray(rows))throw Error('E_FIT catalog')
   const {category,style,size:target,space,maxBytes,maxTriangles,tolerance,yaw=0}=query
+  const term=category.trim().toLowerCase()
   const angle=yaw*Math.PI/180,c=yaw%180===0?1:yaw%90===0?0:Math.abs(Math.cos(angle)),s=yaw%180===0?0:Math.abs(Math.sin(angle))
   const candidates=[],rejected=[]
   for(const a of rows){
     if(!rowOK(a)){rejected.push({id:a?.id,reasons:['目录字段或尺寸缺失']});continue}
     const reasons:string[]=[]
-    if(![a.id,...a.tags,...a.roles].some(v=>v.toLowerCase().includes(category.toLowerCase())))reasons.push('类别')
+    const fields=[a.id,...a.tags,...a.roles].map(v=>v.toLowerCase())
+    const partial=!fields.includes(term)
+    if(partial&&(query.exact||!fields.some(v=>v.includes(term))))reasons.push('类别')
     if(style&&style!==a.style)reasons.push('风格')
     if(a.license!=='CC0-1.0')reasons.push('许可')
     if(a.bytes>maxBytes||maxTriangles!==undefined&&a.triangles>maxTriangles)reasons.push('预算')
@@ -98,12 +109,15 @@ export function fitMaterials(assets:unknown,query:unknown){
     if(limit+1e-10<min)reasons.push('比例或 extent 范围')
     if(room+1e-10<min)reasons.push('旋转后的可用空间')
     if(reasons.length){rejected.push({id:a.id,reasons});continue}
-    const scale=Math.min(room,limit,Math.max(min,Math.max(...target)/max))
+    // Minimum worst relative error occurs at equal and opposite errors on
+    // the two extreme ratios. Clamp it to the common feasible interval.
+    const lo=Math.min(...ratios),hi=Math.max(...ratios)
+    const scale=Math.min(room,limit,Math.max(min,2*lo/(1+lo/hi)))
     const size=a.size.map(v=>v*scale),error=Math.max(...size.map((v,i)=>Math.abs(v/target[i]-1)))
     candidates.push({id:a.id,sha256:a.sha256,bytes:a.bytes,triangles:a.triangles,license:a.license,
-      style:a.style,sourceSize:a.size,scale,extent:Math.max(.01,Math.min(20,max*scale)),yaw,size,
+      style:a.style,partial,tags:a.tags,roles:a.roles,sourceSize:a.size,scale,extent:Math.max(.01,Math.min(20,max*scale)),yaw,size,
       occupied:rotated.map(v=>v*scale),error})
   }
-  candidates.sort((a,b)=>a.error-b.error||a.bytes-b.bytes||a.triangles-b.triangles)
+  candidates.sort((a,b)=>Number(a.partial)-Number(b.partial)||a.error-b.error||a.bytes-b.bytes||a.triangles-b.triangles)
   return {candidates,rejected,next:candidates.length?'单件预览后核对形状、碰撞和总预算':'换模型、重做部件或提交空间变更，不压缩单轴'}
 }

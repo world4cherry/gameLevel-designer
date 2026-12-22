@@ -352,3 +352,106 @@ it('G08 respects a declared foot tolerance only on its own support with a clear 
   const deep=railStudy([0,-.003,0],origin,false).run()
   expect(deep.issues.some(c=>c.rule==='G08'&&c.status==='fail')).toBe(true)
 })
+
+it('fit separates partial matches, prioritizes the exact tag and minimizes the largest relative error',()=>{
+  const asset={id:'mug',size:[2,1,1],tags:['cup'],roles:[],style:'cozy',license:'CC0-1.0',
+    sha256:'a'.repeat(64),bytes:20,triangles:2}
+  const rows=[{...asset,id:'cupcake',tags:[],size:[2,1.5,1]},asset]
+  const query={category:' CUP ',size:[2,1.5,1],space:[4,4,4],tolerance:.4,maxBytes:50}
+  const {candidates}=fitMaterials(rows,query)
+  expect(candidates.map(c=>[c.id,c.partial])).toEqual([['mug',false],['cupcake',true]])
+  expect(candidates[0].scale).toBeCloseTo(1.2)
+  expect(candidates[0].error).toBeCloseTo(.2)
+  expect(fitMaterials(rows,{...query,exact:true}).rejected).toEqual([{id:'cupcake',reasons:['类别']}])
+  expect(fitMaterials(rows,{...query,space:[2.2,4,4]}).candidates[0].scale).toBeCloseTo(1.1)
+})
+
+it('G04 checks the signed world direction through both rotations, independent of measurement basis',()=>{
+  const {i,run}=fixture([part(unit,origin,'box',[0,90,0])],body('sign',unit,origin,[0,90,0]))
+  i.basisRotation=[90,0,0]
+  i.facing={local:[0,0,1],world:[0,0,-1],angle:1,part:0}
+  const check=()=>run().checks.find(c=>c.rule==='G04')
+  expect(check()?.status).toBe('measured')
+  i.facing.world=[0,0,1]
+  expect(check()).toMatchObject({status:'fail',evidence:{actual:180}})
+  i.facing.part=1
+  expect(check()?.status).toBe('review')
+  i.facing.world=origin
+  expect(run).toThrow('E_VISUAL facing')
+})
+
+it('G07 does not credit a matching support beneath a second raised proxy',()=>{
+  const ledge=body('ledge',[4,.2,4])
+  ledge.physics.parts=[{shape:'box',size:ledge.size!,offset:origin},{shape:'box',size:[2,.1,2],offset:[0,.15,0]}]
+  const {i,run}=fixture([part()],body('piece',unit,[0,.6,0]),[ledge])
+  i.contacts=[{part:0,support:'ledge',surface:0,gap:0,tolerance:.001}]
+  const check=()=>run().checks.find(c=>c.code==='support-proxy')
+  expect(check()).toMatchObject({status:'review',evidence:{first:{path:'/physics/1'}}})
+  ledge.physics.parts.pop()
+  expect(check()?.status).toBe('measured')
+})
+
+it('G07 finds protrusions despite identical envelopes, and measures distance to the closest compound part',()=>{
+  const o=body('block')
+  const {run}=fixture([part()],o)
+  for(const shape of ['ball','cylinder'] as const){
+    o.physics.collider={shape,size:unit}
+    const r=run()
+    expect(r.issues.some(c=>c.code==='proxy')).toBe(false)
+    const c=r.issues.find(c=>c.code==='vertex-distance')!
+    expect(c.status).toBe('review')
+    expect((c.evidence as {worst:number}).worst).toBeCloseTo((Math.sqrt(shape==='ball'?3:2)-1)/2)
+  }
+  delete o.physics.collider
+  o.physics.parts=[{shape:'box',size:[.5,1,1],offset:[-.25,0,0]},{shape:'box',size:[.5,1,1],offset:[.25,0,0]}]
+  expect(run().checks.find(c=>c.code==='vertex-distance')).toMatchObject({status:'measured',evidence:{worst:0}})
+})
+
+function insertion(){
+  const peg=body('peg',[.2,.8,.2],[-2,.4,0])
+  peg.physics.type='dynamic'
+  const drag={type:'drag',plane:'XZ',gesture:'pushLift',canPush:true,liftMode:'vertical',carryHeight:2} as const
+  const snap={type:'snap',position:[2,.5,0] as XYZ,radius:.5,heightTolerance:1.6,aimHeight:1,viaTop:true} as const
+  peg.behaviors=[{...drag},snap]
+  const slot=body('slot',[1,1,1],[2,.5,0])
+  slot.physics.parts=[
+    {shape:'box',size:[1,.1,1],offset:[0,-.45,0]},
+    {shape:'box',size:[.1,1,1],offset:[-.45,0,0]},
+    {shape:'box',size:[.1,1,1],offset:[.45,0,0]}
+  ]
+  const other=body('other',[.2,.8,.2],[0,.4,3])
+  other.physics.type='dynamic'
+  const target:XYZ=[0,.5,0]
+  other.behaviors=[{type:'drag',plane:'XZ'},{type:'snap',position:target,radius:.5}]
+  const study=fixture([part(peg.size)],peg,[slot,other])
+  const art=JSON.parse(study.doc.data.get('art.json')!.toString())
+  art.models[1].parts=slot.physics.parts.map(p=>part(p.size,p.offset))
+  study.doc.data=new Map([['art.json',Buffer.from(JSON.stringify(art))]])
+  const risks=()=>study.run().issues.filter(c=>c.id==='peg'&&c.rule==='G08')
+  return {...study,slot,peg,risks,target}
+}
+
+it('G08 checks the real opening independently of the aggregate envelope and preserves required paths',()=>{
+  const {risks,slot,i}=insertion()
+  expect(risks().map(c=>c.code)).toEqual(['missing-path'])
+  delete slot.physics.parts
+  expect(risks()).toContainEqual(expect.objectContaining({status:'review',
+    evidence:expect.objectContaining({mode:'proxies',source:'carry-snap',id:'slot',exact:true})}))
+  i.path=[{position:[-2,2,0]},{position:[2,2,0]},{position:[2,.5,0]}]
+  expect(risks()).toContainEqual(expect.objectContaining({status:'fail',
+    evidence:expect.objectContaining({mode:'proxies',source:'path',id:'slot'})}))
+})
+
+it('G08 G09 tests the previously seated neighbor, lift adjustment and invalidation',()=>{
+  const {risks,peg,target,doc,plan,run}=insertion()
+  const drag=peg.behaviors!.find(b=>b.type==='drag')!
+  const {fingerprints:previous}=run()
+  target[1]=1.3
+  expect(visualQuality(doc,plan,{previous}).issues.some(c=>c.id==='peg'&&c.code==='changed')).toBe(true)
+  expect(risks()).toContainEqual(expect.objectContaining({status:'review',
+    evidence:expect.objectContaining({source:'carry-snap',id:'other',snapped:true,segment:1})}))
+  drag.carryHeight=2.3
+  expect(risks().map(c=>c.code)).toEqual(['missing-path','snap-height'])
+  drag.carryHeight=.5
+  expect(risks().find(c=>c.code==='snap-height')?.status).toBe('review')
+})

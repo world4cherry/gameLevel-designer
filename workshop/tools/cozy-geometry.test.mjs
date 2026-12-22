@@ -4,10 +4,29 @@ import {globSync,readFileSync} from 'node:fs'
 import {it,expect} from 'vitest'
 import {Box3,Matrix4,Vector3} from 'three'
 import {bodyGeometry,visuals} from './layout-geometry.ts'
+import {visualQuality} from './visual-quality.ts'
 
 const read=file=>JSON.parse(readFileSync(file))
 const layouts=globSync('../production/levels/*/*/layout.json').sort()
 const zero=[0,0,0]
+
+it('Cozy carry poses screen both orders of insertion at current and previously obstructed heights',()=>{
+  const dir='../production/levels/L01/6/'
+  const level=read(dir+'level.json'),{assets}=read(dir+'art.json')
+  const data=new Map([['art.json',readFileSync(dir+'art.json')]])
+  const models=new Map(assets.map(({sha256})=>[sha256+'.glb',readFileSync('../production/models/'+sha256+'.glb')]))
+  const horizontal=()=>visualQuality({level,data,models}).issues.filter(c=>
+    c.code==='sweep'&&c.evidence.source==='carry-snap'&&c.evidence.segment===1&&c.evidence.snapped)
+  expect(horizontal()).toEqual([])
+  // Simulate the previous height in memory only. The actual gestures still
+  // need replay because this straight line is one possible approach.
+  for(const o of level.objects)if(o.behaviors?.some(b=>b.type==='snap'&&b.viaTop))
+    o.behaviors.find(b=>b.type==='drag').carryHeight=2.22
+  const risks=horizontal()
+  for(const [id,other] of [['pen-gold','pen-plum'],['pen-plum','pen-gold']])
+    for(const mode of ['parts','proxies'])
+      expect(risks).toContainEqual(expect.objectContaining({id,status:'review',evidence:expect.objectContaining({id:other,mode})}))
+})
 
 it.each(layouts)('Cozy mesh and physical envelope of %s',file=>{
   const dir=file.slice(0,-'layout.json'.length)

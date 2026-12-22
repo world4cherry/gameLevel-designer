@@ -4,7 +4,7 @@ import type {Model} from '../player/miniatures'
 import type {Axis,Level,XYZ} from '../engine/types'
 import {orientation,zero,type LayoutSource} from './layout-geometry'
 import {observation,stability} from './layout-inspect'
-import {contact,dimensions,directions,envelope,geometry,magnitudes,pose,supportedAlong,sweep,unit,vec,
+import {contact,dimensions,directions,envelope,geometry,magnitudes,pose,proxyCoverage,supportedAlong,sweep,unit,vec,
   type Item,type Pose} from './visual-quality-geometry'
 import {visualPlan,type Instance,type Sample,type Waypoint} from './visual-quality-plan'
 export {fitMaterials,type VisualPlan} from './visual-quality-plan'
@@ -70,6 +70,22 @@ function structure(item:Item,s:Sample|undefined,i:Instance|undefined,emit:Emit){
       toBody:p.matrix.toArray(),worldAxes:directions(body.clone().multiply(p.matrix)).map(v=>v.toArray())}
   })
   const info={size,natural,basisRotation,world,parts:metadata,placement}
+  // Opposite directions are equivalent for an axle, not for a handle, tip
+  // or exit sign. Use the authored transform even with a custom measure basis.
+  if(i?.facing){
+    const {local,world,part,angle}=i.facing
+    const source=part===undefined?undefined:parts[part]
+    if(part!==undefined&&!source)emit('G04','facing-missing','review',i.facing,'核对指向部件序号')
+    else{
+      const model=source?.matrix??(placement?new Matrix4().fromArray((item.details as {toLocal:number[]}).toLocal):pose())
+      const direction=vec(local).normalize().transformDirection(body.clone().multiply(model))
+      const target=vec(world).normalize()
+      const check=compare(direction.angleTo(target)*180/Math.PI,0,angle)
+      emit('G04','facing',result(check.bad,nominal||!!source?.animated||!s),
+        {local,direction:direction.toArray(),target:target.toArray(),...check},
+        '复核初态的正反方向、导入轴、摆放旋转及刚体朝向',source?.path)
+    }
+  }
   if(nominal)emit('G01','nominal','review',size,'预制体只有名义边界，对照实际外轮廓')
   if(placement){
     const spread=Math.max(...placement.scale)/Math.min(...placement.scale)-1
@@ -188,33 +204,44 @@ function collision(item:Item,s:Sample|undefined,emit:Emit){
   emit('G07','proxy',result(exceeded,nominal||tolerance===undefined||!!simplified),
     {visible,physical,delta,tolerance,simplified,pick:spec?.behaviors?.length?'mesh':'occluder'},
     '核对隔空阻挡或穿插，简化代理仍需注明容差并实测')
+  if(!nominal){
+    const coverage=proxyCoverage(item)
+    const risk=tolerance===undefined||coverage.worst>tolerance+epsilon
+    emit('G07','vertex-distance',risk?'review':'measured',{...coverage,tolerance,simplified},
+      '核对最突出顶点与最近的碰撞分件，用叠图和实际碰撞判断局部穿插',coverage.example?.part)
+  }
 }
 
-// Compare a visible point on the support to the closest physical surface
+// Compare a visible point on the support to the first physical surface
 // along its normal. A broad-phase box for a curved collider is insufficient.
 function contactProxy(support:Item,world:Matrix4,point:XYZ,normal:XYZ,tolerance:number|undefined,emit:Emit,part:string){
   if(!support.proxies.length)return
   const inverse=world.clone().invert()
   const target=vec(point).applyMatrix4(inverse),direction=vec(normal).transformDirection(inverse)
-  let closest:{path:string,gap:number}|undefined
+  let first:{path:string,gap:number,solid:boolean}|undefined
   for(const proxy of support.proxies){
-    if(!proxy.solid)continue
     const reach=proxy.source.distanceToPoint(target)+vec(dimensions(proxy.source)).length()+1
     const ray=new Ray(target.clone().addScaledVector(direction,reach),direction.clone().negate())
     const hit=ray.intersectBox(proxy.source,vec(zero))
     if(hit){
       const gap=hit.sub(target).dot(direction)
-      if(!closest||Math.abs(gap)<Math.abs(closest.gap))closest={path:proxy.path,gap}
+      if(!first||gap>first.gap)first={path:proxy.path,gap,solid:proxy.solid}
     }
   }
-  const check=closest&&tolerance!==undefined?compare(closest.gap,0,tolerance):null
-  const evidence={support:support.id,point,normal,closest,check}
+  const check=first?.solid&&tolerance!==undefined?compare(first.gap,0,tolerance):null
+  const evidence={support:support.id,point,normal,first,check}
   emit('G07','support-proxy',check&&!check.bad?'measured':'review',evidence,
     '对照支承面与脚下实际碰撞面，检查孔洞、台阶或简化理由',part)
 }
 
-function paths(level:Level,item:Item,i?:Instance){
-  const paths:{source:string,points:Waypoint[],required:boolean}[]=[]
+const snapOf=(item:Item)=>item.spec?.behaviors?.find(b=>b.type==='snap')
+function snapPose(item:Item):Pose{
+  const snap=snapOf(item)!
+  return {position:snap.position,q:orientation(snap.rotation??item.spec?.rotation)}
+}
+type Route={source:string,points:Waypoint[],required:boolean,estimate?:boolean,start?:Pose}
+function paths(level:Level,item:Item,i?:Instance):Route[]{
+  const paths:Route[]=[]
   if(i?.path)paths.push({source:'path',points:i.path,required:true})
   const drag=item.spec?.behaviors?.find(b=>b.type==='drag')
   if(drag?.rail){
@@ -229,19 +256,46 @@ function paths(level:Level,item:Item,i?:Instance){
   for(const {motion} of level.onWin)if(motion?.target===item.id){
     paths.push({source:'exit',points:[{position:motion.to}],required:false})
   }
+  // Only vertical carry has a camera-independent lift ray. Probe a centred
+  // release as one possible gesture, never as the user's required path.
+  const snap=snapOf(item)
+  if(drag?.liftMode==='vertical'){
+    const [x,y,z]=item.spec!.position
+    const h=item.spec!.physics.translations?.[1]===false?y:Math.max(y,drag.carryHeight??y)
+    const points:Waypoint[]=[{position:[x,h,z]}]
+    if(snap){
+      const above:XYZ=[snap.position[0],h,snap.position[2]]
+      points.push({position:above})
+      if(snap.rotation)points.push({position:above,rotation:snap.rotation})
+      points.push({position:snap.position})
+    }
+    paths.push({source:snap?'carry-snap':'lift',points,required:false,estimate:true})
+  }else if(snap){
+    paths.push({source:'snap-end',start:snapPose(item),points:[{position:snap.position}],required:false,estimate:true})
+  }
   return paths
 }
 
 type ContactSegments=Map<string,{minGap:number,tolerance:number}>
 const segmentKey=(part:string,surface:string,segment:number)=>JSON.stringify([part,surface,segment])
 function clearance(item:Item,items:Map<string,Item>,routes:ReturnType<typeof paths>,obstacles:string[],
-  contacts:ContactSegments,emit:Emit){
+  neighbors:string[],contacts:ContactSegments,emit:Emit){
   const moving=item.spec?.behaviors?.some(b=>b.type==='drag'||b.type==='wander')
-  if(moving&&!routes.some(route=>route.source!=='exit'))
+  if(moving&&!routes.some(route=>route.source==='path'||route.source==='rail'))
     emit('G08','missing-path','review',null,'标注必要运动路径和转角')
   let budget=150000
-  for(const {source,points,required} of routes){
-    let from=localPose(item)
+  for(const {source,points,required,estimate,start} of routes){
+    let from=start??localPose(item)
+    if(source==='carry-snap'){
+      const snap=snapOf(item)!,height=points[0].position[1]
+      const rise=height-snap.position[1],limit=snap.heightTolerance??snap.radius
+      const bad=Math.abs(rise)>limit+epsilon||snap.viaTop&&rise<=0
+      emit('G08','snap-height',bad?'review':'measured',
+        {height,target:snap.position[1],rise,limit,viaTop:!!snap.viaTop,aimHeight:snap.aimHeight},
+        '核对默认提起高度、吸附高度范围和入口，实测调高或降低后的松手点')
+    }
+    const poses=obstacles.map(id=>({id,snapped:false}))
+    if(estimate)poses.push(...neighbors.map(id=>({id,snapped:true})))
     if(source==='exit'){
       // The player starts the animation at settlement, not at spawn.
       // A declared endpoint is only a hypothesis until checked in a real run.
@@ -256,10 +310,11 @@ function clearance(item:Item,items:Map<string,Item>,routes:ReturnType<typeof pat
       const evidence={source,segment,from:from.position,to:to.position,rotation:[from.q.toArray(),to.q.toArray()]}
       const cost=1+Math.ceil(from.q.angleTo(to.q)*90/Math.PI)
       let hits=0
-      for(const id of obstacles){
+      for(const {id,snapped} of poses){
         const other=items.get(id)
         if(!other||id===item.id){hits++;emit('G08','obstacle-missing','review',id,'核对障碍物 ID');continue}
-        const fixed=at(localPose(other))
+        const obstaclePose=snapped?snapPose(other):localPose(other)
+        const fixed=at(obstaclePose)
         const allowed=[]
         let clear=!!item.proxies.length&&!!other.proxies.length
         for(const mode of ['parts','proxies'] as const){
@@ -283,8 +338,10 @@ function clearance(item:Item,items:Map<string,Item>,routes:ReturnType<typeof pat
           if(mode==='proxies')clear=false
           hits++
           const decisive=first.exact&&required&&other.spec?.physics.type==='fixed'&&other[mode].length>0
-          emit('G08','sweep',decisive?'fail':'review',{...evidence,id,mode,...first},
-            '核对扫掠区间和实跑帧，检查梁底或转角，必要时请求空间变更',first.part)
+          emit('G08','sweep',decisive?'fail':'review',{...evidence,id,mode,...first,
+            ...(estimate?{snapped,obstaclePosition:obstaclePose.position,obstacleRotation:obstaclePose.q.toArray()}:{})},
+            estimate?'检查提起、横移、转正和落位净空，交换摆放顺序实跑，核对容器内底和开口':
+              '核对扫掠区间和实跑帧，检查梁底或转角，必要时请求空间变更',first.part)
         }
         for(const overlap of allowed){
           hits++
@@ -292,7 +349,8 @@ function clearance(item:Item,items:Map<string,Item>,routes:ReturnType<typeof pat
             '仅声明支承面内的微小视觉交叠可按接地偏差核对，另查碰撞净空',overlap.part)
         }
       }
-      if(!hits)emit('G08','sweep',source==='exit'?'review':'measured',{...evidence,obstacles},'复核真实运动和动态遮挡')
+      if(!hits)emit('G08','sweep',source==='exit'?'review':'measured',
+        {...evidence,obstacles,...(estimate?{neighbors}:{})},'复核真实运动和动态遮挡')
       from=to
     }
   }
@@ -338,7 +396,8 @@ export function visualQuality(doc:LayoutSource,input?:unknown,options:Options={}
       ...[...items.values()].filter(o=>o.id!==id&&o.spec?.physics.type==='fixed').map(o=>o.id),
       ...i?.obstacles??[]
     ])]:[]
-    const dependencies=[...new Set([...i?.contacts?.map(c=>c.support)??[],...obstacles])].sort()
+    const neighbors=routes.some(r=>r.estimate)?[...items.values()].filter(o=>o.id!==id&&snapOf(o)).map(o=>o.id):[]
+    const dependencies=[...new Set([...i?.contacts?.map(c=>c.support)??[],...obstacles,...neighbors])].sort()
     const fingerprint=hash([level.id,level.scene,palette,level.seed,options.player,geometryHashes.get(id),sampleHash,i,routes,
       dependencies.map(k=>[k,geometryHashes.get(k)])])
     const previous=options.previous&&Object.hasOwn(options.previous,id)?options.previous[id]:undefined
@@ -404,7 +463,7 @@ export function visualQuality(doc:LayoutSource,input?:unknown,options:Options={}
       emit('G07','center-hidden','review',{tick:obs.tick},'中心不可拾取，检查前景与可操作区域')
     for(const hit of options.hits??[])if(hit.id===id)
       emit('G07','pick',result(hit.actual!==id),hit,'核对预期对象和实际首个拾取面')
-    clearance(item,items,routes,obstacles,contacts,emit)
+    clearance(item,items,routes,obstacles,neighbors,contacts,emit)
     objects.push({id,path,sample:s?.id??null,sampleHash,approved,fingerprint,specimenHash:specimenHash(item),geometryHash:geometryHashes.get(id)!,
       dependencies,physics:spec?.physics.type??null,...info})
   }

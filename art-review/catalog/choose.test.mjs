@@ -17,3 +17,16 @@ test('reject placements that cannot be used by the layout contract',()=>{
   assert.throws(()=>choose({...plan,slots:[{...plan.slots[0],...bad}]},assets),/E_POSITION/)
  }
 })
+test('a tight budget must not silently substitute a substring for an exact tag',()=>{
+ const slot={...plan.slots[0],keywords:[' CUP ']}
+ const kitchen={...plan,pack:'cozy-kitchen-food',slots:[slot]}
+ const run=(exact,maxBytes)=>choose({...kitchen,slots:[{...slot,exact}],maxBytes},assets)
+ const cake=assets.find(a=>a.id==='cozy-kitchen-food/cupcake@1')
+ assert.equal(run(true,plan.maxBytes).placements[0].asset,'cozy-kitchen-food/tea-cup@1')
+ assert.throws(()=>run(true,cake.bytes),/E_BUDGET/)
+ assert.throws(()=>run('true',cake.bytes),/E_QUERY/)
+ const loose=run(false,cake.bytes)
+ assert.equal(loose.matches[0].asset,cake.id)
+ assert.deepEqual(loose.matches[0].partial,['cup'])
+ assert.equal('exact' in loose.placements[0],false)
+})

@@ -77,6 +77,37 @@ export function envelope(parts:Piece[],transform=pose()){
   }
   return box
 }
+
+// Physical primitives are axis-aligned in body space. Compare vertices
+// against their union, not against the empty corners of its bounding box.
+export function proxyCoverage({parts,proxies}:Item){
+  const shapes=proxies.map(({source,shape,path})=>({
+    source,shape,path,center:source.getCenter(new Vector3()),half:source.getSize(new Vector3()).multiplyScalar(.5)
+  }))
+  const p=new Vector3()
+  let total=0,worst=0,example
+  for(const part of parts){
+    for(let j=0;j<part.points.length;j+=3){
+      p.fromArray(part.points,j).applyMatrix4(part.matrix)
+      let nearest=Infinity,path=''
+      for(const shape of shapes){
+        const {center,half}=shape
+        const d=shape.shape==='box'?shape.source.distanceToPoint(p):
+          shape.shape==='ball'?Math.max(0,p.distanceTo(center)-half.x):
+          Math.hypot(Math.max(0,Math.hypot(p.x-center.x,p.z-center.z)-half.x),
+            Math.max(0,Math.abs(p.y-center.y)-half.y))
+        if(d<nearest){nearest=d;path=shape.path}
+        if(!nearest)break
+      }
+      total++
+      if(nearest>worst){
+        worst=nearest
+        example={point:p.toArray(),part:part.path,index:j/3,proxy:path}
+      }
+    }
+  }
+  return {total,worst,example}
+}
 export function directions(m:Matrix4){
   return unit.map(v=>v.clone().transformDirection(m))
 }
