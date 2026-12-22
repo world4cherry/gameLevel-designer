@@ -1,5 +1,6 @@
 import {existsSync,readdirSync,readFileSync} from 'node:fs'
 import {resolve} from 'node:path'
+import {diagnoseInput} from './input-diagnosis'
 const authorRoutes={
   budget:'核对运行资源体积和预算，精简模型',environment:'检查 Node、浏览器、字体、目录和剩余空间',
   replay:'检查输入步骤、实际事件与绘制时序',engine:'记录缺失能力和最小复现，反馈维护者',
@@ -15,6 +16,7 @@ export function classify(message:string,trial?:string):keyof typeof authorRoutes
   if(/E_(OFFSET|TRACE|SCREENSHOT)|\/offset\b/.test(message))return 'replay'
   if(/E_(ENGINE|RUNTIME|CAPABILITY)/.test(message))return 'engine'
   if(/E_(HIT|INTERACTION|PHYSICS)/.test(message))return 'physics'
+  if(/E_INTENT/.test(message)&&trial)return trial==='author'?'gameplay':'solution'
   if(/E_ASSERT/.test(message)&&trial==='author')return 'gameplay'
   if(/E_(INPUT|TIMEOUT|SOLUTION)|Solution\b/.test(message)||trial==='solution'&&/E_ASSERT/.test(message))return 'solution'
   return 'config'
@@ -35,6 +37,21 @@ export function alignPresses(trace:any){
     return {sample:timing?.sample??null,sent,received:received??null,physicsTick:physics?.tick??null,
       drawSeq:draw?.seq??null,drawTick:draw?.tick??null,offset}
   })
+}
+
+// A historical run has no embedded diagnosis. Use its own immutable input
+// copies, never the current draft, a new sidecar or a path named by a report.
+function archivedDiagnosis(key:string|undefined,run:string,row:any,trace:any,report:any,read:(file:string)=>any){
+  const ref=key?.match(/^([a-zA-Z0-9][a-zA-Z0-9_.-]{0,95})@([1-9]\d{0,9})$/)
+  const device=report?.device?.match(/ (\d+)x(\d+) (mouse|touch)$/)
+  if(!ref||!device||!trace||device[3]!==row.mode||row.id!==ref[1]||row.revision!==Number(ref[2]))return null
+  const solution=row.kind==='solution'
+  const doc=read(run+'/levels/'+ref[1]+'/'+ref[2]+'/'+(solution?'solution':'acceptance')+'.json')
+  if(!doc||doc.levelId!==row.id||doc.revision!==row.revision||doc.seed!==row.seed)return null
+  const test=solution?{...doc,id:'solve',kind:'solution',observeMs:0}:
+    {...doc.cases?.find((c:any)=>c.id===row.caseId),kind:'author'}
+  if(test.id!==row.caseId||!Array.isArray(test.steps))return null
+  return diagnoseInput(trace,test,{width:Number(device[1]),height:Number(device[2])},row.firstFailure)
 }
 
 export function collectFailures(work:string,current:string,
@@ -66,7 +83,8 @@ export function collectFailures(work:string,current:string,
       cases.push({case:row.mode+'/'+row.kind+'/'+row.caseId,seed:row.seed,kind,route:routes[kind],
         reproduction,source:['level.json',source],confidence:'按首个错误码初判，须核对原始轨迹及解法',
         symptom:row.firstFailure,code:row.code,evidence:stem+'.json',expected:report?.expected??null,
-        actual:report?.actual??null,presses:trace?alignPresses(trace):[]})
+        actual:report?.actual??null,presses:trace?alignPresses(trace):[],
+        inputDiagnosis:trace?.diagnosis??archivedDiagnosis(key,run,row,trace,report,optional)})
     }
     failures.push({attempt:id,op:command.op,args:command.args,evidence:prefix+'result.json',
       symptom,kind:cases.length?null:kind,route:cases.length?null:routes[kind],cases})

@@ -1,6 +1,7 @@
 declare const __AUTHOR_KIT__: boolean
 import {execFileSync} from 'node:child_process'
-import {copyFileSync,mkdirSync,mkdtempSync,readFileSync,realpathSync,writeFileSync} from 'node:fs'
+import {copyFileSync,existsSync,lstatSync,mkdirSync,mkdtempSync,readFileSync,realpathSync,writeFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
 import type {Server} from 'node:http'
 import {resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -11,6 +12,7 @@ import {assess,options,plan,requireInteraction,type Options,type Selection,type 
 import {drive,recorder} from './replay-browser'
 import {checkInput} from './input-proof'
 import {captureFailure} from './replay-failure'
+import {diagnoseInput,readIntents,type Intent} from './input-diagnosis'
 
 const parse=(bytes:Buffer)=>JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/,''))
 // The read-only operator package is mounted separately from the run directory.
@@ -31,6 +33,7 @@ mkdirSync('evidence',{recursive:true})
 const run=mkdtempSync('evidence/replay-'+Date.now()+'-')
 console.log(run)
 const summary={
+  inputHash:null as string|null,
   job:process.env.WORKSHOP_JOB,
   scope:'开发自检',command:process.argv.slice(2),runtimeVersion:parse(readFileSync(resolve(kitRoot,'package.json'))).version,
   commit:'',dirty:false,buildHash:'',levels:'',cases:[] as object[],errors:[] as string[]
@@ -80,7 +83,19 @@ function prepare(sel:Selection,opts:Options,index:number){
     }
   }
   const list=run+'/content-'+index+'.tsv'
-  return {...suite,list,contentHash:manifest(run,list,...paths)}
+  let intents:Intent[]=[]
+  if(typeof __AUTHOR_KIT__!=='undefined'&&__AUTHOR_KIT__){
+    const file=resolve('selfcheck',sel.id+'@'+sel.revision+'.input.json')
+    if(existsSync(file)){
+      const stat=lstatSync(sourceFile(file))
+      if(!stat.isFile()||stat.nlink!==1)throw Error('E_PATH /selfcheck/input')
+      const bytes=readFileSync(file)
+      writeFileSync(run+'/input.json',bytes,{flag:'wx'})
+      summary.inputHash=createHash('sha256').update(bytes).digest('hex')
+      intents=readIntents(suite.level,suite.trials,parse(bytes))
+    }
+  }
+  return {...suite,list,intents,contentHash:manifest(run,list,...paths)}
 }
 
 async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepare>,test:Trial,mode:string,opts:Options){
@@ -138,7 +153,20 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
   }
   const evidence=[prefix+'.frames.json',suite.list,run+'/build.tsv']
   const execution=summary.job?summary.job+'/'+summary.cases.length:undefined
-  const trace=()=>({...log.state,requests,errors,dispatch:log.input,timing:log.timing,timeline:log.timeline,execution})
+  let diagnosis:ReturnType<typeof diagnoseInput>|undefined
+  const trace=()=>({...log.state,requests,errors,dispatch:log.input,timing:log.timing,timeline:log.timeline,execution,diagnosis})
+  try{
+    diagnosis=diagnoseInput(trace(),test,viewport,failures[0],suite.intents)
+    if(!code&&diagnosis.firstError){
+      const {reason,step}=diagnosis.firstError
+      code=['incomplete-window','inconsistent-ray','viewport-changed','dispatch-missing','receipt-missing',
+        'receipt-unmatched','cancelled'].includes(reason)?'E_TRACE':'E_INTENT'
+      failures.push(code+' '+(step===null?'/observeMs':'/steps/'+step)+' '+reason)
+    }
+  }catch(e){
+    code??='E_TRACE'
+    failures.push('E_TRACE /diagnosis '+String(e))
+  }
   let failureCapture:Awaited<ReturnType<typeof captureFailure>>|undefined
   async function checkpoint(errorCode:string){
     const path=prefix+'.first-error.json'
@@ -169,6 +197,12 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
     failures.push(...errors)
   }
   if(code&&!failureCapture)failureCapture=await checkpoint(code)
+  if(dispatchClock?.bounds&&diagnosis){
+    // Calibrate after the trial. Never use a later covering draw to replace
+    // the verdict or its original observation window.
+    const {events,risks}=diagnoseInput({...trace(),dispatchClock},test,viewport,failures[0],suite.intents)
+    diagnosis={...diagnosis,events,risks}
+  }
   writeFileSync(evidence[0],JSON.stringify({...trace(),failureCapture,dispatchClock}))
   const report={
     schemaVersion:1,levelId:level.id,revision:level.revision,seed:level.seed,
@@ -176,14 +210,15 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
     device:(process.env.WORKSHOP_BROWSER_PATH?'Chromium ':'Edge ')+browser.version()+' '+viewport.width+'x'+viewport.height+' '+mode,
     caseId:test.id,input:log.input,expected:{...test.expected,timeoutMs:test.timeoutMs,observeMs:test.observeMs},
     actual:{...measured,kind:test.kind,contentHash:suite.contentHash,actionMs,samples:log.state?.input,
-      observedSeed:log.state?.seed},
+      observedSeed:log.state?.seed,firstInputError:diagnosis?.firstError},
     result:code?'失败':'通过',errorCode:code,evidence,elapsedMs,manual:[],failures
   }
   const path=prefix+'.json'
   save(path,report)
   const expectedTimeout=test.kind==='probe'&&code==='E_TIMEOUT'&&failures.length===1
   summary.cases.push({execution,path,id:level.id,revision:level.revision,seed:level.seed,mode,kind:test.kind,
-    caseId:test.id,result:report.result,code,expectedTimeout,firstFailure:failures[0]})
+    caseId:test.id,result:report.result,code,expectedTimeout,firstFailure:failures[0],
+    inputReason:diagnosis?.firstError?.reason,inputStep:diagnosis?.firstError?.step})
   if(test.kind==='author') validateCaseReport(report,level,suite.documents.acceptance)
   else validate('Report',report,level)
   console.log(level.id,level.revision,level.seed,mode,test.kind,test.id,report.result,failures[0]??'',path)

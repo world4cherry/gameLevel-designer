@@ -2,7 +2,7 @@ import {MathUtils,Plane,Vector3,type Ray} from 'three'
 import {orbitInput} from './orbit'
 import './lift.css'
 import type {Sim} from '../engine/world'
-import type {bindView} from './stage'
+import type {bindView,PickEvidence} from './stage'
 import type {buildEffects} from './effects'
 
 type Item=Sim['items'][number]
@@ -74,11 +74,12 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
   const samples:{type:string,tick:number,time:number,x:number,y:number,hitId:string|null,capturedId:string|null,
     seq:number,receivedAt:number,captured:ReturnType<NonNullable<typeof ui.center>>|null,
     gesture:'camera'|'drag'|'click'|Action['mode']|null,orbit:{yaw:number,pitch:number,zoom:number}|null,
-    pointerId:number,pointerType:string}[]=[]
-  function record(e:PointerEvent,item?:Item){
+    pointerId:number,pointerType:string,ray?:PickEvidence,actionIndex?:number}[]=[]
+  function record(e:PointerEvent,item?:Item,ray?:PickEvidence,actionIndex?:number){
     if(import.meta.env.MODE==='observe'){
-      const hit=e.type==='pointerdown'?item:ui.pick(e)
-      samples.push({seq:++received,type:e.type,tick:sim.tick,time:e.timeStamp,receivedAt:performance.now(),x:e.clientX,y:e.clientY,
+      const hit=e.type==='pointerdown'?item:ui.pick(e,undefined,value=>{ray=value})
+      samples.push({seq:++received,type:e.type,tick:sim.tick,time:e.timeStamp,receivedAt:performance.now(),x:e.clientX,y:e.clientY,ray,
+        ...(actionIndex!==undefined?{actionIndex}:{}),
         captured:item&&e.type!=='pointerdown'&&ui.center?ui.center(item):null,
         gesture:camera?.owns(e.pointerId)?'camera':item?.locked?null:press?.action?.mode??(item?.drag?'drag':item?.click?'click':null),
         orbit:ui.orbit?.read()??null,
@@ -172,10 +173,14 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     if(!e.isPrimary&&!camera?.active) return
     missUntil=0
     const point=new Vector3()
-    const item=ui.pick(e,point)
+    // Count accepted actions before grab() can append one. Two presses
+    // can belong to the same next simulation step.
+    const actionIndex=import.meta.env.MODE==='observe'?sim.pendingActionCount?.():undefined
+    let ray:PickEvidence|undefined
+    const item=ui.pick(e,point,import.meta.env.MODE==='observe'?value=>{ray=value}:undefined)
     if(camera?.active || !item || item.locked || !(item.drag||item.click)){
       camera?.start(e)
-      record(e,item)
+      record(e,item,ray,actionIndex)
       return
     }
     const next:Press={item,id:e.pointerId,x:e.clientX,y:e.clientY}
@@ -195,7 +200,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
       effects.play('grab')
     }
     press=next
-    record(e,item)
+    record(e,item,ray,actionIndex)
     try{ canvas.setPointerCapture(e.pointerId) }catch{ cancel() }
   }
   function dragTo(e:PointerEvent,item:Item,drag:Drag,height?:number){

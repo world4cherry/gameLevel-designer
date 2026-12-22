@@ -1,9 +1,22 @@
 import type {Page} from 'playwright'
 import {afterEach,expect,it,vi} from 'vitest'
-import {clockBounds,drive,recorder,sampleTarget} from './replay-browser'
+import {clockBounds,drive,observedThrough,recorder,sampleTarget} from './replay-browser'
 import type {Trial} from './replay-core'
 
 afterEach(()=>vi.unstubAllGlobals())
+
+it('observes a full window from the last browser receipt even when dispatch was acknowledged earlier',()=>{
+  const state={input:[{tick:178,receivedAt:3335.1}],frames:[{tick:238,events:0}]}
+  const request={tick:178,start:3320.2,ms:1000}
+  let now=4333.7
+  vi.stubGlobal('window',{observe:()=>state})
+  vi.stubGlobal('performance',{now:()=>now})
+  expect(observedThrough(request)).toBeNull()
+  now=4335.1
+  expect(observedThrough(request)).toBe(now)
+  state.input[0].receivedAt=3000
+  expect(observedThrough({...request,start:3350})).toBeNull()
+})
 
 function render(points:number[],hiddenAt=-1,doubleAt=-1,repeat=false,lateUntil=0){
   let tick=1

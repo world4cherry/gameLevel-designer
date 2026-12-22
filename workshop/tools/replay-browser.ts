@@ -4,9 +4,10 @@ import type {Trial} from './replay-core'
 import type {Level} from '../engine/types'
 import {verifyObservation} from './observe-r10'
 import {inViewport,project,motionSample,type Interval} from './input-proof'
+import {attemptedPoint} from './input-diagnosis'
 export {motionSample} from './input-proof'
 
-type Dispatch={step:number,type:string,x:number,y:number,ms:number,target?:string,visible?:boolean}
+type Dispatch={step:number,type:string,x:number,y:number,ms:number,ackMs?:number,target?:string,visible?:boolean}
 
 type Probe={before:number,page:number,after:number}
 // Map driver action time to page time using round-trip bounds, without
@@ -44,7 +45,7 @@ export function recorder(page:Page,level?:Level){
   const timing:Record<string,unknown>[]=[]
   const timeline:Interval[]=[]
   async function calibrate(){
-    if(startedAt===undefined||!timing.some(t=>t.dispatchProbe))return
+    if(startedAt===undefined||!input.length&&!timing.some(t=>t.dispatchProbe))return
     const probes:Probe[]=[]
     try{
       for(let i=0;i<5;i++){
@@ -290,6 +291,16 @@ async function sampleTouch(cdp:import('playwright').CDPSession,args:Parameters<t
   return point as Awaited<ReturnType<typeof sampleTarget>>
 }
 
+// A browser may acknowledge a touch before the last pointer sample is
+// delivered. Count the entire observation from the later page timestamp.
+export function observedThrough({tick,start,ms}:{tick:number,start:number,ms:number}){
+  const state=(window as any).observe(-1,-1)
+  const last=state.input.at(-1),frame=state.frames.at(-1)
+  const now=performance.now()
+  if(now-Math.max(start,last?.receivedAt??start)<ms)return null
+  return frame.events>0||frame.tick>Math.max(tick,last?.tick??0)?now:null
+}
+
 export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log:ReturnType<typeof recorder>){
   const cdp=touch?await page.context().newCDPSession(page):null
   const viewport=page.viewportSize?.()??(touch?{width:390,height:844}:{width:1280,height:720})
@@ -335,9 +346,23 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
       return {projection:draw?.projection,seq:draw?.seq,selectedMs:performance.now()}
     }):undefined
     if(view)Object.assign(span,{draw:view.seq,selectedMs:view.selectedMs})
+    function worldPoint(){
+      try{return project(s.world!,view?.projection)}
+      catch{
+        const rejected={viewport,world:s.world,...attemptedPoint(s.world!,view?.projection)}
+        Object.assign(span,{rejected})
+        throw Error('E_INPUT '+path+'/world invalid projection or outside viewport '+JSON.stringify(rejected))
+      }
+    }
+    function checkPoint(x:number,y:number){
+      if(inViewport(x,y,viewport)&&inViewport(Math.fround(x),Math.fround(y),viewport))return
+      const rejected={viewport,x,y}
+      Object.assign(span,{rejected})
+      throw Error('E_INPUT '+path+' outside viewport '+JSON.stringify(rejected))
+    }
     const tap=s.type==='click'&&s.durationMs===0
     const args={id:target!,shift:offset,touch,tap,budget:end-performance.now()}
-    const point=target===undefined ? {xy:s.repeat?lastPress:s.world?project(s.world,view?.projection):[s.x!,s.y!],visible:undefined,lastDown:undefined,moving:false} :
+    const point=target===undefined ? {xy:s.repeat?lastPress:s.world?worldPoint():[s.x!,s.y!],visible:undefined,lastDown:undefined,moving:false} :
       cdp&&offset&&tap?await sampleTouch(cdp,args):await page.evaluate(sampleTarget,args)
     const driverGotMs=performance.now()-start
     if(!point.xy?.every(Number.isFinite)||point.xy.length!==2) throw Error('E_INPUT '+path+'/target '+target)
@@ -352,11 +377,13 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
       a+=offset
       offset=0
     }
-    if(!inViewport(a,b,viewport))throw Error('E_INPUT '+path+' outside viewport')
+    checkPoint(a,b)
     async function send(type:'down'|'move'|'up',u:number,v:number){
       check()
+      checkPoint(u,v)
       if(type==='down')timing.dispatchActionMs=performance.now()-start
-      log.input.push({step,type,x:u,y:v,ms:performance.now()-start,target,visible:point.visible})
+      const sent:Dispatch={step,type,x:u,y:v,ms:performance.now()-start,target,visible:point.visible}
+      log.input.push(sent)
       if(cdp){
         const invokeMs=performance.now()-start
         const receipt=cdp.send('Input.dispatchTouchEvent',{
@@ -371,6 +398,7 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
         if(type==='down'&&timing.dispatchProbe)Object.assign(timing.dispatchProbe,{ackMs:performance.now()-start})
       }else if(type==='move') await page.mouse.move(u,v)
       else await page.mouse[type]()
+      sent.ackMs=performance.now()-start
       x=u;y=v
       check()
     }
@@ -430,20 +458,28 @@ export async function drive(page:Page,touch:boolean,test:Trial,offset:number,log
   }
   end=deadline
   path='/observeMs'
-  const observation:Interval={start:performance.now()-start}
+  const observation:Interval&{pageStart?:number,pageEnd?:number}={start:performance.now()-start}
   log.timeline.push(observation)
-  const afterDispatch=test.kind==='author'?
-    await page.evaluate(()=>(window as any).observe(-1,-1).tick):undefined
-  if(afterDispatch!==undefined)observation.tick=afterDispatch
+  if(test.kind==='author'){
+    const initial=await page.evaluate(()=>{
+      const tick=(window as any).observe(-1,-1).tick
+      return {tick,pageStart:performance.now()}
+    })
+    Object.assign(observation,initial)
+  }
   if(test.observeMs) await wait(test.observeMs)
-  if(afterDispatch!==undefined){
+  if(test.kind==='author'){
     // Pointer samples carry the last completed tick. The transition caused by
     // that input first appears in the next frame, even for a 1 ms observation.
-    while(!await page.evaluate(tick=>{
-      const state=(window as any).observe(-1,-1)
-      const last=state.input.at(-1),frame=state.frames.at(-1)
-      return frame.events>0||frame.tick>Math.max(tick,last?.tick??0)
-    },afterDispatch)) await wait(4)
+    for(;;){
+      const end=await page.evaluate(observedThrough,
+        {tick:observation.tick!,start:observation.pageStart!,ms:test.observeMs})
+      if(end!==null){
+        observation.pageEnd=end
+        break
+      }
+      await wait(4)
+    }
     check()
   }
   if(test.kind!=='author'){

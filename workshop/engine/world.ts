@@ -784,6 +784,7 @@ function session(world:R.World,level:Level) {
     world.free()
   }
   return {world,items,frames,step,grab,move,beginPush,push,release,canPlace,carryBlocked,click,hold,targets,contacts,snapshot,dispose,
+    ...(observe?{pendingActionCount:()=>inputs.length}:{}),
     get impacts(){return interaction.impacts},get pushes(){return interaction.pushes},
     undoRail,readFeedback,get moves(){return railMoves.length},
     get count(){return inZone},get tick(){return tick}}
