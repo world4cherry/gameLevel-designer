@@ -82,9 +82,25 @@ export function evidenceRun(){
 }
 
 type Group=Omit<Job,'args'>&{path:string,exit:number,count:number,failed:string[][],errors:string[],digest:string,tree?:string}
+// Last resort for an unresponsive Node worker. The in-page step and trial
+// deadlines remain the first line of defence and never borrow this allowance.
+export function processBudget(args:string[]){
+  const opt=options(args)
+  const sel=opt.selections[0]
+  const base=resolve(opt.levels,sel.id,String(sel.revision))
+  let budget=60000
+  try{
+    const get=(name:string)=>read(resolve(base,name+'.json'))
+    const suite=replayPlan(sel,opt,get('level'),opt.kind==='author'?undefined:get('solution'),
+      opt.kind==='solution'?undefined:get('acceptance'))
+    for(const trial of suite.trials)budget+=opt.modes.length*(trial.timeoutMs+240000)
+  }catch{return 1800000} // Preserve the child diagnostic for invalid inputs.
+  return Math.min(2147483647,budget)
+}
 function runOne(job:Job,dir:string,index:number,approval?:Approval,nav?:string):Group{
   const runner=import.meta.url.endsWith('.mjs')?['tools/replay.mjs']:['--import','tsx','tools/replay.ts']
-  const proc=spawnSync(process.execPath,[...runner,...job.args],{encoding:'utf8',env:{...process.env,SHOWCASE:'0',WORKSHOP_JOB:approval?jobStamp(basename(dir),index,job):undefined,WORKSHOP_APPROVED_ORIGIN:approval?JSON.stringify(approval.source):undefined,WORKSHOP_APPROVED_NAV:nav}})
+  const proc=spawnSync(process.execPath,[...runner,...job.args],{encoding:'utf8',timeout:processBudget(job.args),killSignal:'SIGKILL',
+    env:{...process.env,SHOWCASE:'0',WORKSHOP_JOB:approval?jobStamp(basename(dir),index,job):undefined,WORKSHOP_APPROVED_ORIGIN:approval?JSON.stringify(approval.source):undefined,WORKSHOP_APPROVED_NAV:nav}})
   const output=proc.stdout??'',path=output.trim().split(/\r?\n/)[0]
   writeFileSync(dir+'/'+index+'.log',output+'\n'+(proc.stderr??'')+(proc.error??''))
   const {id,rev,group}=job
@@ -99,6 +115,7 @@ function runOne(job:Job,dir:string,index:number,approval?:Approval,nav?:string):
     row.errors=summary.errors
     if(!row.count&&!row.errors.length)row.errors.push('E_EMPTY /cases')
   }catch(e){row.errors.push(String(e))}
+  if(proc.error)row.errors.push('E_WORKER '+String(proc.error))
   if(row.errors.length||row.failed.length)row.exit=1
   return row
 }

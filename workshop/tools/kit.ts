@@ -3,6 +3,7 @@ import {isDeepStrictEqual as same} from 'node:util'
 import {assistLayout} from './layout-assist'
 import {sizes,auditInspection} from './kit-inspection'
 import {execFileSync,spawnSync} from 'node:child_process'
+import {workerBudget} from './replay-deadline'
 import {createServer} from 'node:http'
 import {copyFileSync,constants,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {basename,join,resolve} from 'node:path'
@@ -96,9 +97,11 @@ function selfcheck(s:Choice,doc:Doc,task:string){
   const child=spawnSync(process.execPath,[join(kit,'tools/replay.mjs'),'--id',s.id,'--revision',s.v,
     '--levels',issued?'data/levels':resolve('data/levels'),'--mode',local?.mode??'both','--case',local?.kind??'all',
     ...(issued?[]:['--viewport','390x844'])],{
-    encoding:'utf8',env:{...process.env,OPERATOR_TRIAL:'1'}})
+    encoding:'utf8',env:{...process.env,OPERATOR_TRIAL:'1'},killSignal:'SIGKILL',
+    timeout:workerBudget(read(join(s.dir,'solution.json')),read(join(s.dir,'acceptance.json')))})
+  save(join(attempt,'replay.json'),{stdout:child.stdout,stderr:child.stderr,exitCode:child.status,
+    error:child.error&&String(child.error)})
   if(child.error)throw child.error
-  save(join(attempt,'replay.json'),{stdout:child.stdout,stderr:child.stderr,exitCode:child.status})
   const run=child.stdout.split(/\r?\n/)[0]
   if(child.status!==0||!/^evidence[\\/]replay-[\w-]+$/.test(run))
     throw Error('E_REPLAY '+run+' '+child.stderr+' inspect selfcheck replay.json')

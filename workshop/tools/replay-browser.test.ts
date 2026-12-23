@@ -1,6 +1,7 @@
 import type {Page} from 'playwright'
 import {afterEach,expect,it,vi} from 'vitest'
 import {clockBounds,drive,observedThrough,recorder,sampleTarget} from './replay-browser'
+import {sampleOrdinary} from './replay-ordinary'
 import type {Trial} from './replay-core'
 
 afterEach(()=>vi.unstubAllGlobals())
@@ -152,7 +153,7 @@ it('does not wait through occlusion or lead a stationary target',async()=>{
 
 it('bounds ordinary taps even when the target moves far in one tick',async()=>{
   render([20,40,60])
-  expect((await sampleTarget({...request,shift:0})).xy).toEqual([64,200])
+  expect((await sampleOrdinary({...request,shift:0})).xy).toEqual([64,200])
 })
 
 const trial:Trial={
@@ -163,10 +164,12 @@ const trial:Trial={
 function browser({error=false,x=104,moving=true,noWindow=false,target='target'}={},reply?:()=>unknown){
   const events:string[]=[]
   const evaluations:{expression:string,awaitPromise:boolean,returnByValue:boolean}[]=[]
-  const point={xy:[100,200],visible:true,moving,sample:noWindow?{reason:'no-window'}:undefined}
+  const point={xy:[100,200],visible:true,moving,startedMs:performance.now(),expiresMs:performance.now()+1000,
+    sample:noWindow?{reason:'no-window'}:{tick:2,lead:2,drawMs:performance.now(),selectedMs:performance.now()}}
   let downPending=false,queued=false
   const cdp={async send(method:string,e:any){
     if(method==='Runtime.evaluate'){
+      if(e.expression==='performance.now()')return {result:{type:'number',value:performance.now()}}
       evaluations.push(e)
       return reply?reply():{result:{type:'object',value:{...point,returnedMs:7}}}
     }
@@ -181,7 +184,7 @@ function browser({error=false,x=104,moving=true,noWindow=false,target='target'}=
     }else queued=downPending
   }}
   const results=[{time:10,receivedAt:30,hitId:target,center:[100,200],x,y:200,visible:true},true]
-  const evaluate=vi.fn(async(fn:unknown)=>fn===sampleTarget?point:results.shift())
+  const evaluate=vi.fn(async(fn:unknown)=>fn===sampleOrdinary||fn===sampleTarget?point:results.shift())
   const page={context:()=>({newCDPSession:async()=>cdp}),evaluate} as unknown as Page
   const log=recorder(page)
   return {log,events,evaluations,evaluate,queued:()=>queued,run:(test=trial,offset=4)=>drive(page,true,test,offset,log)}
@@ -216,7 +219,7 @@ it('leaves unshifted taps on the ordinary reader',async()=>{
   const b=browser({x:100})
   await b.run(trial,0)
   expect(b.evaluations).toHaveLength(0)
-  expect(b.evaluate.mock.calls[0][0]).toBe(sampleTarget)
+  expect(b.evaluate.mock.calls[0][0]).toBe(sampleOrdinary)
   expect(b.events).toEqual(['touchStart','touchEnd'])
   expect(b.log.timing[0]).not.toHaveProperty('dispatchProbe')
 })
@@ -236,7 +239,7 @@ it('passes quoted target text only as JSON data to the sampling function',async(
   expect(args.budget).toBeLessThanOrEqual(trial.steps[0].timeoutMs)
 })
 
-const value={xy:[100,200],visible:true,moving:true,returnedMs:7}
+const value={xy:[100,200],visible:true,moving:true,returnedMs:7,expiresMs:Number.MAX_SAFE_INTEGER,sample:{tick:2,lead:2}}
 it.each([
   {name:'no reply',reply:undefined},
   {name:'no result',reply:{}},
@@ -244,6 +247,7 @@ it.each([
   {name:'wrong protocol type',reply:{result:{type:'string',value}}},
   {name:'exception with value',reply:{exceptionDetails:{text:'failed'},result:{type:'object',value}}},
   {name:'missing motion',reply:{result:{type:'object',value:{...value,moving:undefined}}}},
+  {name:'missing cutoff',reply:{result:{type:'object',value:{...value,expiresMs:undefined}}}},
   {name:'invalid visibility',reply:{result:{type:'object',value:{...value,visible:1}}}},
   {name:'invalid coordinates',reply:{result:{type:'object',value:{...value,xy:[NaN,200]}}}}
 ])('rejects a malformed CDP sample without dispatch or a second reader: $name',async({reply})=>{
@@ -290,4 +294,70 @@ it('does not dispatch a stale center when a moving offset has no eligible interv
   expect(b.events).toEqual([])
   expect(b.log.input).toEqual([])
   expect(b.log.timing[0]).toMatchObject({sample:{reason:'no-window'}})
+})
+
+it('resamples only before down when transport outlives the measured drawing window',async()=>{
+  let n=0
+  const b=browser({},()=>({result:{type:'object',value:{
+    ...value,expiresMs:performance.now()+(n++===0?-7:100)
+  }}}))
+  await b.run()
+  expect(b.evaluations).toHaveLength(2)
+  const budgets=b.evaluations.map(e=>JSON.parse(e.expression.slice(sampleTarget.toString().length+3,-1)).budget)
+  expect(budgets[1]).toBeLessThan(budgets[0])
+  expect(b.log.timing[0]).toMatchObject({transport:{skipped:[{tick:2}]}})
+  expect(b.events).toEqual(['touchStart','touchEnd'])
+})
+
+it.each([true,false])('keeps the original budget if the response is late (moving=%s)',async moving=>{
+  let elapsed=0
+  vi.stubGlobal('performance',{now:()=>elapsed})
+  const b=browser({},()=>{
+    elapsed+=1201
+    return {result:{type:'object',value:{...value,moving,expiresMs:1210}}}
+  })
+  await expect(b.run({...trial,steps:[{...trial.steps[0],timeoutMs:1800}]})).rejects.toThrow('E_OFFSET')
+  expect(b.evaluations).toHaveLength(1)
+  expect(b.events).toEqual([])
+  expect(b.log.input).toEqual([])
+})
+
+it('keeps the original step timeout distinct from projection expiry',async()=>{
+  let elapsed=0
+  vi.stubGlobal('performance',{now:()=>elapsed})
+  const b=browser({},()=>{
+    elapsed=1001
+    return {result:{type:'object',value}}
+  })
+  await expect(b.run()).rejects.toThrow('E_TIMEOUT /steps/0')
+  expect(b.log.timing[0]).toMatchObject({transport:{driverGotMs:1001,limitMs:1000}})
+  expect(b.events).toEqual([])
+})
+
+it('attributes expiry to the last sample even when transport exhausts the budget',async()=>{
+  let elapsed=0
+  vi.stubGlobal('performance',{now:()=>elapsed})
+  const b=browser({},()=>{
+    elapsed+=610
+    return {result:{type:'object',value:{...value,returnedMs:elapsed-20,expiresMs:elapsed-15,
+      sample:{tick:elapsed/610,lead:2}}}}
+  })
+  await expect(b.run({...trial,steps:[{...trial.steps[0],timeoutMs:1800}]})).rejects.toThrow('E_OFFSET')
+  expect(b.log.timing[0]).toMatchObject({sample:{tick:2},transport:{
+    expiresMs:1205,driverGotMs:1220,sendBefore:1200,skipped:[{tick:1,expiresMs:595}]}})
+  expect(b.events).toEqual([])
+})
+
+it('checks expiry after preparing the down, without sending an orphan up',async()=>{
+  let reads=0,ready=false
+  // Point received, step checked, dispatch action and log time read, then
+  // the driver stalls at the last clock read before the protocol call.
+  vi.stubGlobal('performance',{now:()=>ready&&++reads>=5?16:0})
+  const b=browser({},()=>{
+    ready=true
+    return {result:{type:'object',value:{...value,expiresMs:12}}}
+  })
+  await expect(b.run()).rejects.toThrow('projection expired before dispatch')
+  expect(b.events).toEqual([])
+  expect(b.log.input).toEqual([])
 })

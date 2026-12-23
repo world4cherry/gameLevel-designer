@@ -10,6 +10,7 @@ import {validate,validateCaseReport} from '../contracts/validate'
 import {validateArt} from '../contracts/art'
 import {assess,options,plan,requireInteraction,type Options,type Selection,type Trial} from './replay-core'
 import {drive,recorder} from './replay-browser'
+import {bounded,cleanupMs,diagnosticsMs} from './replay-deadline'
 import {checkInput} from './input-proof'
 import {captureFailure} from './replay-failure'
 import {diagnoseInput,readIntents,type Intent} from './input-diagnosis'
@@ -100,7 +101,8 @@ function prepare(sel:Selection,opts:Options,index:number){
 
 async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepare>,test:Trial,mode:string,opts:Options){
   const touch=mode==='touch',viewport=touch||opts.viewport==='390x844'?{width:390,height:844}:{width:1280,height:720}
-  const page=await browser.newPage({viewport,hasTouch:touch,isMobile:touch,serviceWorkers:'block'})
+  const page=await bounded(browser.newPage({viewport,hasTouch:touch,isMobile:touch,serviceWorkers:'block'}),
+    performance.now()+30000,'E_LOAD /page timeout',()=>{void browser.close().catch(()=>{})})
   page.setDefaultTimeout(12000)
   const {level}=suite
   const prefix=run+'/case-'+(summary.cases.length+1)
@@ -115,10 +117,11 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
     if(!r.ok()) errors.push(r.status()+' '+path)
   })
   try{
-    await page.goto(base+'?id='+level.id+'&v='+level.revision+(kitTrial?'&nav=1':''))
-    await page.waitForSelector('canvas[data-ready],dialog[open]')
-    if(!await page.locator('canvas[data-ready]').count())
-      throw Error('E_LOAD '+await page.locator('dialog').innerText())
+    const loading=<T>(op:Promise<T>)=>bounded(op,performance.now()+30000,'E_LOAD /ready timeout',log.quarantine)
+    await loading(page.goto(base+'?id='+level.id+'&v='+level.revision+(kitTrial?'&nav=1':'')))
+    await loading(page.waitForSelector('canvas[data-ready],dialog[open]'))
+    if(!await loading(page.locator('canvas[data-ready]').count()))
+      throw Error('E_LOAD '+await loading(page.locator('dialog').innerText()))
     ready=true
     const offset=test.kind==='solution'?opts.offset:0
     await drive(page,touch,test,offset,log)
@@ -172,8 +175,8 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
     const path=prefix+'.first-error.json'
     const capture=await captureFailure(path,trace(),{errorCode,firstFailure:failures[0],elapsedMs,observationError},
       async(received,timeout)=>{
-        await page.waitForFunction(seq=>(window as any).observe(-1,-1).draws.at(-1)?.received>=seq,
-          received,{timeout,polling:'raf'})
+        await bounded(page.waitForFunction(seq=>(window as any).observe(-1,-1).draws.at(-1)?.received>=seq,
+          received,{timeout,polling:'raf'}),performance.now()+timeout,'E_TRACE /checkpoint timeout',log.quarantine)
         // The recorder appends actual samples and reruns full validation.
         return log.capture()
       })
@@ -183,7 +186,10 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
   }
   if(code)failureCapture=await checkpoint(code)
   try{
-    await page.screenshot({path:prefix+'.png'})
+    if(log.abandoned)throw Error('E_SCREENSHOT /page quarantined')
+    const png=await bounded(page.screenshot({timeout:diagnosticsMs}),performance.now()+diagnosticsMs,
+      'E_SCREENSHOT /page timeout',log.quarantine)
+    writeFileSync(prefix+'.png',png,{flag:'wx'})
     evidence.push(prefix+'.png')
   }catch(e){
     code??='E_SCREENSHOT'
@@ -191,7 +197,11 @@ async function replay(browser:Browser,base:string,suite:ReturnType<typeof prepar
   }
   // Keep clock probes outside the verdict, observation and screenshot.
   const dispatchClock=await log.calibrate()
-  await page.close()
+  try{await bounded(page.close(),performance.now()+cleanupMs,'E_BROWSER /page close timeout')}
+  catch(e){
+    code??='E_BROWSER'
+    failures.push(String(e))
+  }
   if(errors.length){
     code??='E_BROWSER'
     failures.push(...errors)
@@ -271,7 +281,10 @@ async function main(){
     }
   }finally{
     server.close()
-    await browser?.close()
+    if(browser)await bounded(browser.close(),performance.now()+cleanupMs,'E_BROWSER /browser close timeout')
   }
 }
 await main().catch(failure).finally(flush)
+// The worker has already flushed the original failure. A broken Playwright
+// transport must not hold this dedicated CLI process open indefinitely.
+if(process.exitCode)setTimeout(()=>process.exit(1),cleanupMs).unref()

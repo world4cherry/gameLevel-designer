@@ -218,17 +218,49 @@ try {
       assert.equal(after.input[0].hitId,'front')
       assert(!item(after,'target').on && !after.presentation.active)
     })
-    await check('moving-click',touch,async p=>{
+    await check('moving-click',touch,async (p,record)=>{
       const target=obj('moving',0,[{type:'wander',min:[-1,.5,0],max:[1,.5,0],speed:.6},{type:'click',action:'eliminate'}])
       target.tags=['moving']
       await load(p,fixture([target],{type:'eliminated',tag:'moving',op:'==',value:1}))
       const io=await pointer(p,touch)
       await p.waitForTimeout(300)
+      // Compare within one browser task, before dispatch and after removal.
+      // Mutating a returned clone must not change either the next read or
+      // the renderer-owned full evidence.
+      async function checkWindow(visible){
+        const {short,expected,again,delta,after}=await p.evaluate(()=>{
+          if(window.observe.drawWindow!==true)throw Error('draw window unavailable')
+          const full=window.observe(-1,-24)
+          const frame=full.frames.at(-1),down=full.input.findLast(e=>e.type==='pointerdown')
+          const expected={tick:full.tick,rendered:full.rendered,screen:full.screen,visible:full.visible,
+            frames:[{tick:frame.tick,time:frame.time}],input:down?[{type:down.type,time:down.time}]:[],
+            draws:full.draws.map(({seq,tick,time,startedAt,screen,visible})=>({seq,tick,time,startedAt,screen,visible}))}
+          const short=window.observe(-3,-24)
+          const copy=window.observe(-3,-24)
+          copy.draws.at(-1).screen.moving[0]=-100
+          copy.draws.at(-1).visible.moving=!copy.visible.moving
+          copy.draws[0].tick=-1
+          copy.frames[0].time=-1
+          if(copy.input.length)copy.input[0].time=-1
+          return {short,expected,again:window.observe(-3,-24),
+            delta:window.observe(-3,full.rendered-1),after:window.observe(-1,-24).draws.at(-1).screen.moving}
+        })
+        assert.deepEqual(short,expected)
+        assert(short.draws.every(d=>Number.isFinite(d.startedAt)&&d.startedAt<=d.time))
+        assert.deepEqual(again,expected)
+        assert.deepEqual(delta,{...expected,draws:expected.draws.slice(-1)})
+        assert.deepEqual(after,expected.screen.moving)
+        assert.equal(short.visible.moving,visible)
+        assert.equal(short.input.length,visible?0:1)
+        return {tick:short.tick,seq:short.rendered,rows:short.draws.length,visible}
+      }
+      record.drawWindows=[await checkWindow(true)]
       const start=await read(p)
       assert.notEqual(item(start,'moving').position[0],0)
       await io.tap(start.screen.moving)
       await io.tap(start.screen.moving)
       await success(p)
+      record.drawWindows.push(await checkWindow(false))
       const state=await read(p)
       assert(!state.visible.moving)
       assert.equal(state.frames.flatMap(f=>f.inputs).filter(i=>i.type==='eliminate').length,1)
