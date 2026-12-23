@@ -3,6 +3,7 @@ import {resolve} from 'node:path'
 import {execFileSync} from 'node:child_process'
 import {existsSync} from 'node:fs'
 import {createCatalog} from './catalog'
+import {trackDisplay} from './catalog/ct-display'
 import {file,tree,json,sha,manifest} from './catalog/manifest'
 import {createStore} from './records/store'
 import {listen,privateIP,send,shareHost,siteFile,legacyNavigation} from './share/host'
@@ -13,6 +14,7 @@ import type {Entry,Mode} from './shared/types'
 export type Settings=ApprovedOptions&{
   home:string;port:number;mode:Mode;runs:string[];qa:string[];drafts?:string[];gates?:string
   shareIP?:string;sharePort?:number;revision?:number
+  ctSummary?:string;ctSha256?:string
 }
 
 export function readGates(path?:string){
@@ -56,6 +58,7 @@ export async function startDesk(settings:Settings){
   for(const [name,bytes] of observe)if(name.startsWith('assets/')&&c.files.has(name)&&c.files.get(name)!==sha(bytes))
     throw Error('同名播放器资源冲突')
   const gates=readGates(settings.gates)
+  const display=trackDisplay(c.entries,settings.ctSummary,settings.ctSha256)
   const archive=archives(home)
   const db=createStore({root:home,mode,entries:c.entries,siteHash:c.siteHash,verify:c.verify,canShare:!!shareIP,
     gates,revision,gateHash:settings.gates?sha(file(settings.gates)):undefined})
@@ -72,9 +75,9 @@ export async function startDesk(settings:Settings){
       res.setHeader('Content-Security-Policy',"frame-ancestors 'self'; object-src 'none'; base-uri 'none'")
       if(req.method==='POST'&&path.startsWith('/api/')){
         const body=await readPost(req,origin)
-        if(path==='/api/decision')return reply(await db.checkedState(await db.decide(body)))
-        if(path==='/api/rehearse')return reply(await db.checkedState(db.select(body.revision)))
-        if(path==='/api/fresh')return reply(await db.checkedState(db.fresh()))
+        if(path==='/api/decision')return reply(display(await db.checkedState(await db.decide(body))))
+        if(path==='/api/rehearse')return reply(display(await db.checkedState(db.select(body.revision))))
+        if(path==='/api/fresh')return reply(display(await db.checkedState(db.fresh())))
         if(path==='/api/share'){
           if(!share)throw Error('未启用局域网试玩，请先按手册配置分享站点')
           const row=db.item(body.key)
@@ -87,7 +90,7 @@ export async function startDesk(settings:Settings){
       if(req.method!=='GET')return send(res,'','请求方式不支持',405)
       if(path==='/api/state'){
         if(q('verify'))await c.verify(q('verify'),true)
-        return reply(await db.checkedState())
+        return reply(display(await db.checkedState()))
       }
       if(path==='/api/diff')return reply(c.diff(q('from'),q('to')))
       if(path==='/api/archive'||path==='/api/compare'){

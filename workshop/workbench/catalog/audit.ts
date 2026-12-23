@@ -1,4 +1,5 @@
 import {checkObservation} from '../../tools/trace-audit'
+import {recordShortWindow} from './short-window'
 import {existsSync} from 'node:fs'
 import {basename,resolve} from 'node:path'
 import {isDeepStrictEqual} from 'node:util'
@@ -244,6 +245,8 @@ export async function readRun(path:string,entries:Entry[],items:Map<string,Revis
               (opt.offset?'，水平偏移 '+opt.offset+' px':'')+'，定位 '+prefix
             cases.push({name:job.group+' · '+trial.id,mode,seed,result:data.result,viewport,image:token,
               detail:'结算次数：预期 '+trial.expected.settlements+'，实测 '+(data.actual.settlements??'未知')+reason+'。'+repeat})
+            if(!passed&&raw.code==='E_TIMEOUT'&&trial.kind==='author')
+              recordShortWindow(cases.at(-1)!,trial,data,fields.get(prefix+'.frames.json')!)
             failed ||= !passed
           }catch(error){issues.push(location+' '+safe(error))}
         }

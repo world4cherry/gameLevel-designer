@@ -1,6 +1,6 @@
 import { useState, useEffect, type ReactNode } from 'react'
 import { ArrowRight, ArrowUpRight, FileDown, FileText, GitCompare, History, Play } from 'lucide-react'
-import type { Change,Item,Report,State,Submission } from '../shared/types'
+import type { Change,Item,Report,State,Submission,TrackCount } from '../shared/types'
 import { roleResults } from '../shared/reports'
 import { decisionLabel, sourceLabel, Notice, Status, result } from './common'
 import { api, explain, playerUrl, request } from './runtime'
@@ -70,8 +70,48 @@ function Runs({title,rows,empty,qaRun}:{title:string,rows:Report[],empty?:'未�
   </section>
 }
 
+function Track({label,count}:{label:string,count?:TrackCount}){
+  if(!count)return <Info label={label}>未提供</Info>
+  const {passed,failed,expected,blocked,proof,code,image}=count
+  const actual=passed+failed+blocked
+  return <Info label={label}>
+    已测 {actual} / 应测 {expected} · 通过 {passed}<br/>
+    失败 {failed} · 阻塞 {blocked} · 未测 {expected-actual}
+    {code&&<p>首个异常 · {code}</p>}
+    {image&&<a href={'/api/evidence?ref='+encodeURIComponent(image)} target="_blank" rel="noreferrer">查看首错截图</a>}
+    {proof&&<details><summary>证据摘要</summary>{proof}</details>}
+  </Info>
+}
+
+function Tracks({item}:{item:Item}){
+  const t=item.tracks
+  if(item.trackWarning)return <Notice>{item.trackWarning}</Notice>
+  if(!t)return null
+  return <section data-testid="test-tracks">
+    <h3>同候选分项 · 只读</h3>
+    <p className="hint">逻辑和环境按整批列出。受控复演与实时操作分别计数，签收仍按原验收流程办理。</p>
+    <Track label="受控逻辑" count={t.logic}/>
+    <Track label="受控拾取" count={t.browser}/>
+    <Track label="实时普通" count={t.ordinary}/>
+    <Track label="实时偏移" count={t.precise}/>
+    {t.issue&&<Notice>{t.issue}</Notice>}
+    <Track label="环境" count={t.environment}/>
+    <Info label="人工验收">{decisionLabel(item)}</Info>
+    <details><summary>核对版本与证据</summary>
+      <Info label="关卡内容">{item.contentHash}</Info>
+      <Info label="正式包">{item.playerHash}</Info>
+      <Info label="观测包">{item.observeHash}</Info>
+      <Info label="受控包">{t.buildHash}</Info>
+      <Info label="受控计划">{t.planHash}</Info>
+      <Info label="受控摘要">{t.digest}</Info>
+      <Info label="实时运行">{t.run}</Info>
+    </details>
+  </section>
+}
+
 export function Reports({item}:{item:Item}){
   return <>
+    <Tracks item={item}/>
     {item.submission&&<Runs title="作者自检" rows={item.selfchecks??[]} empty="未提供"/>}
     <Runs title={item.submission?'集成复测':'作者自检'} rows={item.author}/>
     <Runs title="独立复验" rows={item.independent} qaRun={item.qaRun}/>

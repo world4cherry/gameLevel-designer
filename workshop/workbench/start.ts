@@ -9,6 +9,7 @@ const text={type:'string'} as const
 const list={...text,multiple:true} as const
 const {values:v}=parseArgs({options:{
   'batch-config':text,'art-project':text,'art-key':text,'art-build':text,
+  'ct-summary':text,'ct-sha256':text,
   port:text,home:text,run:list,qa:list,draft:list,gates:text,'share-ip':text,'share-port':text,
   approved:text,seal:text,reissue:text,reason:text,author:text,compare:text,registry:text,
   formal:{type:'boolean'},open:{type:'boolean'},local:{type:'boolean'}
@@ -38,6 +39,7 @@ async function launch(){
   }
   const home=resolve(v.home??resolve(homedir(),v.approved!==undefined?'.gamelevel-review-r10':'.gamelevel-review-cozy'))
   if(v['art-project']!==undefined||v['art-key']!==undefined||v['art-build']!==undefined){
+    if(v['ct-summary']!==undefined||v['ct-sha256']!==undefined)throw Error('美术复核不支持受控摘要')
     if(!v['art-key']||!v['art-project']||!v['art-build']||v['share-ip']||v.local||v.approved)
       throw Error('请同时指定 --art-key、--art-project 和 --art-build，美术复核只在本机开放')
     const {startArtDesk}=await import('./art/server')
@@ -69,6 +71,7 @@ async function launch(){
   if(drafts.some(dir=>resolve(dir)===resolve('.cache/m1-yard/levels')))
     console.log('第 6 修订已移入正式候选，忽略旧版调车草稿目录。')
   const desk=await startDesk({home,mode:v.formal?'正式':'演练',runs,qa:v.qa??[],drafts,
+    ctSummary:v['ct-summary'],ctSha256:v['ct-sha256'],
     approved:v.approved,seal:v.seal,reissue:v.reissue,reason:v.reason,author:v.author,compare:v.compare,registry:v.registry,
     port:port(v.port,4192),shareIP:v['share-ip'],sharePort:port(v['share-port'],4191),gates:v.gates})
   const url=desk.origin+'/desk/'

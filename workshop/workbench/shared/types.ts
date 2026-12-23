@@ -90,6 +90,9 @@ export interface Review extends Decision,Identity {
   previous?:string
 }
 export interface Item extends Entry {
+  // Attached to the local API response only, never part of a decision or archive.
+  tracks?:TrackDisplay
+  trackWarning?:string
   proof:string
   readonly:boolean
   archived?:Review[]
@@ -97,6 +100,17 @@ export interface Item extends Entry {
   status:'已退回'|'待验收'|'已签收'|'不可核验'
   reviews:Review[]
   blockers:string[]
+}
+export interface TrackCount {
+  expected:number; passed:number; failed:number; blocked:number
+  proof?:string; code?:string; image?:string
+}
+export interface TrackDisplay {
+  digest:string; planHash:string; buildHash:string
+  browser:TrackCount
+  logic?:TrackCount; environment?:TrackCount
+  ordinary:TrackCount; precise:TrackCount
+  run?:string; issue?:string
 }
 export interface State {
   mode:Mode
