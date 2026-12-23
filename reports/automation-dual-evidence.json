@@ -1,0 +1,445 @@
+{
+  "schema": 1,
+  "status": "pending-real-time",
+  "generatedAt": "2026-12-23T08:17:05.072Z",
+  "base": "ed3aaba9b199a289120be27162e137cb1cd51f0e",
+  "dirty": true,
+  "headUncommitted": true,
+  "candidate": "5a8b7227899fd107d74d048fac078ee07e566cd01e02ae129de17d7d8633edba",
+  "plan": "a78726acf3645962aea78054f1cfeee0785b1cb4c1b69e1a4d83965bd3639ef3",
+  "edge": "159.0.4402.78",
+  "roots": {
+    "root": "F:/GameWorkshopQA/dual-1223/r5",
+    "logs": ".cache/dual-1223-e",
+    "priv": ".cache/dual-1223-qa/rt5-private"
+  },
+  "identities": {
+    "root": "8338f1b2a8df403439b0ddf5b21e4a832ee6354ff56ea365217ffe3bf4911de1",
+    "production": "25256918fa89c2d6b734ccb3d2ab059d9f10d0b002e1af39d419423d455d94e9",
+    "workshop/engine": "33ab623b261675070d5eb535be59cb7975a5459edce95fb03483cbbf0c97f493",
+    "workshop/contracts": "98066111daa31b97c9eeb7718c531fd2dce3c535320c104f08f8da291122b252",
+    "workshop/player": "f2a996e994994f0c48e3809c3943dc8fd58af3d8026978f62495b78532bf7052",
+    "workshop/capabilities": "d60b81b44795ada5ebf33325d149bc4eaefe64ae02e7bc0c21a40df3596b0c2d",
+    "workshop/workbench": "ae2f73447d7eca6d0b6b69beb911cfc4f0cc0362ab4809ce96a57c47a3975c58",
+    "workshop/tools": "402c93a365fafea444a2921fb9545b1619de506fff2e3cba7cfe4cfd69c994a8",
+    "workshop/experiments": "1538b286e3687d54c3ac23cc39cd5f25a63f87308087955b3256647bf4dc322b",
+    "workshop/qa": "35a81bda5aaec7f7d0b6356df59beea5ae7a4e0d86a4104447275cc5b54df0f1",
+    "dist": "c7c0ff2a9de933eb5333c703e928ea306b29b1876494059242f70e5eccc7eddd",
+    "dist-test": "7e520af17700dd265ae3d8f03c0ee7adb0018d6214f4a3a9241a74c7e5335939",
+    "dist-desk": "4d0b06c5bb0ad8338e525570dc97366ec68878840449797a0d4457ae0210d069"
+  },
+  "controlled": {
+    "plan": "d8344279bdfedc864d4841939e33845c307ec98657b851207aadf07590aca04e",
+    "folder": "evidence/ct-yzjOs3",
+    "extra": "evidence/ct-extra-Aqo3gS",
+    "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "verified": 123,
+    "unique": 123,
+    "negative": 60,
+    "solved": 63,
+    "exactOffset": 9,
+    "checks": [
+      [
+        "CT01",
+        "CT as RT",
+        true
+      ],
+      [
+        "CT02",
+        "RT as CT",
+        true
+      ],
+      [
+        "CT03",
+        "stale epoch",
+        true
+      ],
+      [
+        "CT04",
+        "order inversion",
+        true
+      ],
+      [
+        "CT05",
+        "advance through input",
+        true
+      ],
+      [
+        "CT06",
+        "changed tick",
+        true
+      ],
+      [
+        "CT07",
+        "missing receipt",
+        true
+      ],
+      [
+        "CT08",
+        "projection swap",
+        true
+      ],
+      [
+        "CT09",
+        "backwards time",
+        true
+      ],
+      [
+        "CT10",
+        "state field mutation",
+        true
+      ],
+      [
+        "CT11",
+        "rename recycled artifact",
+        true
+      ],
+      [
+        "CT12",
+        "short negative window",
+        true
+      ]
+    ],
+    "negativeControlOnly": "R3 original RT used only for RT-as-CT rejection, not scored in R5"
+  },
+  "realTime": {
+    "executed": 0,
+    "required": 336,
+    "delayedControlsRequired": 8,
+    "pressure": 18,
+    "current": 41,
+    "history": 104,
+    "lab": 18,
+    "gallery": 24,
+    "independent": 41,
+    "continuous": 90,
+    "reasons": [
+      "AC required",
+      "user deferred the independent window"
+    ]
+  },
+  "author": {
+    "zip": "ae3d059e02b0f223a5b8b9876970de7baa2a75614e5f9633f06bf5bf150b9239",
+    "zipName": "AI-Level-Authoring-v1.2.0-rc.20.zip",
+    "opened": [
+      "preview",
+      "detached",
+      "offline",
+      "author-observe",
+      "main-player",
+      "main-observe",
+      "workbench",
+      "play-only"
+    ],
+    "selfcheck": {
+      "lab@1": 8,
+      "L03@1": 8
+    },
+    "linked": false
+  },
+  "ledgerAtReview": [
+    [
+      "install",
+      0,
+      "2026-12-23T15:50:33.4247452+08:00",
+      "2026-12-23T15:50:40.3602226+08:00"
+    ],
+    [
+      "tscP",
+      0,
+      "2026-12-23T15:53:01.3250858+08:00",
+      "2026-12-23T15:53:07.5387604+08:00"
+    ],
+    [
+      "precheck",
+      0,
+      "2026-12-23T15:53:07.5586750+08:00",
+      "2026-12-23T15:53:15.9155079+08:00"
+    ],
+    [
+      "build",
+      0,
+      "2026-12-23T15:53:15.9172656+08:00",
+      "2026-12-23T15:53:22.2112001+08:00"
+    ],
+    [
+      "deskBuild",
+      0,
+      "2026-12-23T15:53:22.2127733+08:00",
+      "2026-12-23T15:53:25.4377964+08:00"
+    ],
+    [
+      "ctBuild",
+      0,
+      "2026-12-23T15:53:25.4559053+08:00",
+      "2026-12-23T15:53:28.8319653+08:00"
+    ],
+    [
+      "planCT",
+      0,
+      "2026-12-23T15:53:28.8764230+08:00",
+      "2026-12-23T15:53:41.7360925+08:00"
+    ],
+    [
+      "differential",
+      0,
+      "2026-12-23T15:53:42.5528858+08:00",
+      "2026-12-23T15:53:44.5980529+08:00"
+    ],
+    [
+      "motion",
+      0,
+      "2026-12-23T15:53:44.6128055+08:00",
+      "2026-12-23T15:53:45.9058141+08:00"
+    ],
+    [
+      "fault",
+      0,
+      "2026-12-23T15:53:45.9188037+08:00",
+      "2026-12-23T15:53:50.7480357+08:00"
+    ],
+    [
+      "viewGuard",
+      0,
+      "2026-12-23T15:54:13.2864759+08:00",
+      "2026-12-23T15:54:22.3162579+08:00"
+    ],
+    [
+      "unit",
+      0,
+      "2026-12-23T15:53:50.7608044+08:00",
+      "2026-12-23T15:54:53.8136649+08:00"
+    ],
+    [
+      "observe",
+      0,
+      "2026-12-23T15:54:53.8153906+08:00",
+      "2026-12-23T15:56:00.0244688+08:00"
+    ],
+    [
+      "deskTest",
+      0,
+      "2026-12-23T15:56:00.0261232+08:00",
+      "2026-12-23T15:56:23.0515285+08:00"
+    ],
+    [
+      "perf",
+      0,
+      "2026-12-23T15:56:23.0530275+08:00",
+      "2026-12-23T15:56:23.5783049+08:00"
+    ],
+    [
+      "art",
+      0,
+      "2026-12-23T15:56:23.5965564+08:00",
+      "2026-12-23T15:56:23.8241231+08:00"
+    ],
+    [
+      "logic1",
+      0,
+      "2026-12-23T15:56:23.8398738+08:00",
+      "2026-12-23T15:56:31.1731173+08:00"
+    ],
+    [
+      "logic2",
+      0,
+      "2026-12-23T15:56:31.1745761+08:00",
+      "2026-12-23T15:56:38.1780767+08:00"
+    ],
+    [
+      "logic3",
+      0,
+      "2026-12-23T15:56:38.1793648+08:00",
+      "2026-12-23T15:56:45.3082589+08:00"
+    ],
+    [
+      "zipA",
+      0,
+      "2026-12-23T15:56:46.8337119+08:00",
+      "2026-12-23T15:57:11.6385626+08:00"
+    ],
+    [
+      "zipB",
+      0,
+      "2026-12-23T15:57:11.6574964+08:00",
+      "2026-12-23T15:57:37.7786025+08:00"
+    ],
+    [
+      "unpack",
+      0,
+      "2026-12-23T15:57:37.7817590+08:00",
+      "2026-12-23T15:58:38.0028682+08:00"
+    ],
+    [
+      "operator",
+      0,
+      "2026-12-23T15:58:38.0049498+08:00",
+      "2026-12-23T15:58:39.8779609+08:00"
+    ],
+    [
+      "opSource",
+      0,
+      "2026-12-23T15:58:39.9097373+08:00",
+      "2026-12-23T15:58:40.0673568+08:00"
+    ],
+    [
+      "opInit",
+      0,
+      "2026-12-23T15:58:40.0850529+08:00",
+      "2026-12-23T15:58:40.4091368+08:00"
+    ],
+    [
+      "opValidate",
+      0,
+      "2026-12-23T15:58:40.4260739+08:00",
+      "2026-12-23T15:58:40.7548459+08:00"
+    ],
+    [
+      "runCT",
+      0,
+      "2026-12-23T15:54:22.3398731+08:00",
+      "2026-12-23T16:06:28.8437056+08:00"
+    ],
+    [
+      "reportCT",
+      0,
+      "2026-12-23T16:06:28.8490755+08:00",
+      "2026-12-23T16:07:21.4262842+08:00"
+    ],
+    [
+      "ctReviewCrossMode",
+      0,
+      "2026-12-23T16:07:22.0993847+08:00",
+      "2026-12-23T16:08:53.4536255+08:00"
+    ],
+    [
+      "extra",
+      0,
+      "2026-12-23T16:07:21.4300397+08:00",
+      "2026-12-23T16:09:32.3881712+08:00"
+    ],
+    [
+      "browser",
+      0,
+      "2026-12-23T16:09:32.4204839+08:00",
+      "2026-12-23T16:11:17.8828004+08:00"
+    ],
+    [
+      "artViewer",
+      0,
+      "2026-12-23T16:11:17.8872186+08:00",
+      "2026-12-23T16:13:20.9190075+08:00"
+    ],
+    [
+      "extraProof",
+      0,
+      "2026-12-23T16:13:22.3484241+08:00",
+      "2026-12-23T16:13:22.5190189+08:00"
+    ],
+    [
+      "at18Standalone",
+      0,
+      "2026-12-23T16:13:22.5330768+08:00",
+      "2026-12-23T16:16:58.0172479+08:00"
+    ]
+  ],
+  "sha256": {
+    ".cache/dual-1223-qa/rt5-private/seal.json": "859f29dc856f2473748262a368c099be44a5e3ef85a495abf4bf9aa0efe7f473",
+    ".cache/dual-1223-qa/rt5-private/fault-Bzzev3/pass.json": "39c0a940453b587b412d0ae63679d0caf951d4066e216fc388ecb07a4c2c6e1b",
+    "F:/GameWorkshopQA/dual-1223/r5/candidate.json": "5a8b7227899fd107d74d048fac078ee07e566cd01e02ae129de17d7d8633edba",
+    "F:/GameWorkshopQA/dual-1223/r5/at18/browser/summary.json": "48f9240d81388ac8ea113c90bd62ca7582154f2083eb488bdb5eb938e94ffe67",
+    "F:/GameWorkshopQA/dual-1223/r5/at18/unpack.json": "06f0fc01e53bd499d1707e3d7790c1b407095b2777457c07bf3b6b7b716fec2e",
+    "F:/GameWorkshopQA/dual-1223/r5/src/workshop/evidence/ct-yzjOs3/plan.json": "d8344279bdfedc864d4841939e33845c307ec98657b851207aadf07590aca04e",
+    "F:/GameWorkshopQA/dual-1223/r5/src/workshop/evidence/ct-yzjOs3/index.json": "2bae158ddf61459f424a4c6583aa75b5165064b511a2d4276e53e8db97e05472",
+    "F:/GameWorkshopQA/dual-1223/r5/src/workshop/evidence/ct-yzjOs3/summary.json": "82471cc1f6d91153bc6d0389a3d4de1d386cf8c4e0963aa607252cc1566b628f",
+    "F:/GameWorkshopQA/dual-1223/r5/src/workshop/evidence/ct-extra-Aqo3gS/plan.json": "d0d14c11bf9686f86f04e1ba23d428f684024402a65bee269c85332dc5721668",
+    "F:/GameWorkshopQA/dual-1223/r5/src/workshop/evidence/ct-extra-Aqo3gS/summary.json": "0560890a85340266374ebad482b8372929a07f815a7e5f7f69298f5e795ef19f",
+    ".cache/dual-1223-e/art.log": "ec8e903d5395652f659c0f3b919cf551efef4a2440d689133f81ac0e766e01ff",
+    ".cache/dual-1223-e/artViewer.log": "a825145da55ea8940da0a920ea5848f48615dc0f0e9f0024e01b69f7323bfae1",
+    ".cache/dual-1223-e/at18Standalone.log": "0b58c4c8dad8f7b359627a6896af4fb482c48e3462a86d243e506299194af37d",
+    ".cache/dual-1223-e/browser.log": "b14c11979e963691be1ad4b400992f7e8b832aa3f42983cf296ba63a67310465",
+    ".cache/dual-1223-e/build.log": "677ba34405b2f13846707c0c9e3576832a9c96f6fc387019cfe71063ce379350",
+    ".cache/dual-1223-e/clock-compare.json": "6cacdfc6e88a2e5d8e4579c2d6ace877a6cb575816ee13e8890befb0a36041c0",
+    ".cache/dual-1223-e/ct-preflight.json": "bf583c65f18601c3f5beb9dc501268fe1488ef80716ae8d0c79761c2446d39e1",
+    ".cache/dual-1223-e/ctBuild.log": "a7462801dc2a1b6398b3cf8e629c0b4898ebf99dcdab14d2d870bd08a24ef628",
+    ".cache/dual-1223-e/ctReviewCrossMode.log": "f20291ff461589cbf6b03a863ed66713e9b5d7abf0597541ec18274da3568985",
+    ".cache/dual-1223-e/deskBuild.log": "0c72cef6af3a6ccce9f98823f43cfbffb3c82b0680a33efe299e916a2133ed33",
+    ".cache/dual-1223-e/deskTest.log": "2b898c7c1cd9cb3ee0ff9e3edea8a19bdbe4424d9ae8104c9ca660e3afd22135",
+    ".cache/dual-1223-e/differential.log": "421185cc9a771c83011f2dfa9b2bb1bbcfcf48654f2b39687d50ddfa69fac919",
+    ".cache/dual-1223-e/extra.log": "16359ffee180215e0746f44578b84b287b86e1c868a796e589b8b9e2c759f32e",
+    ".cache/dual-1223-e/extraProof.log": "3357b8d58af5dd64a2e022f1939d27922e2f01dbbcca28fa60022d0dda15076f",
+    ".cache/dual-1223-e/extraProofR3.log": "40e00a1a9aba286fd07ec3bd35dc80f2a0ba3b761fb437bfea53ac00234a4917",
+    ".cache/dual-1223-e/fault.log": "1614f93051d4af2153c267c50b8bc357e4f9eac4866523be24f13ce51afa239e",
+    ".cache/dual-1223-e/install.log": "d85005257d34c457e5518914ec49cd65c568444053605798b2d8e3d36665652f",
+    ".cache/dual-1223-e/logic1.json": "fb44cf19cab779c73890a0591179faa39c84360f66854435a367e576f88acbad",
+    ".cache/dual-1223-e/logic1.log": "770336bd585d81687e7374a97c547b218dd06ab80d11ca10a9d5d2b5bdc696ec",
+    ".cache/dual-1223-e/logic2.json": "36ef1e8665cc47f133fb413533d3ed713b9054e4baa3224f5b9e7475954d76ed",
+    ".cache/dual-1223-e/logic2.log": "de624a37ab7b8c52efcb879e4dc2abed8e5d6ed52e43b941c274badc9d3acd98",
+    ".cache/dual-1223-e/logic3.json": "620590d8f9c9c20db6edba58a6933a900205a7e673bf2f0d015de5ede271e9d8",
+    ".cache/dual-1223-e/logic3.log": "3350e2f4271bcdc947d823c32cbcb3a582eeb01161d9e7133d5c25a03a663bf2",
+    ".cache/dual-1223-e/mock.log": "c8080e799e404da908bab1766950da6e9dc498016a33e470d69c53cc1b2ec093",
+    ".cache/dual-1223-e/motion-matrix.json": "54236b509f0b530d279277b0ffd70ed9f1a057818d422222796a8eaa059becc9",
+    ".cache/dual-1223-e/motion.log": "c007c5363534cd86a9444c12b70433e1c08b224b8e899c83243fb2e292609e8e",
+    ".cache/dual-1223-e/observe.log": "11358c6fe7aeb761146838dcfcac85edad07afaff68e9b4a29c9167f7761aeaf",
+    ".cache/dual-1223-e/offline-guard.jsonl": "9451475c925c3ccba01a38d368060cb882626f958fd27fd536059b03a5e1c194",
+    ".cache/dual-1223-e/old-traces.json": "6a9d0cb15bc499cb174690ab9736629699a699bdf832cd69a1e34ecf7578a583",
+    ".cache/dual-1223-e/operator.log": "f384d7bd8b9188c65e0deacbfcb1019f2d3d715cbecb83c7eaa3cb12ceca0149",
+    ".cache/dual-1223-e/opInit.log": "43b2e1a9cda423372f68427dda27e70b83daffc46b6a930b220124bb9fa0bf8a",
+    ".cache/dual-1223-e/opSource.log": "fb42c74f55fe676cf92133bde2caca1aea8b4a7563c3caae80f02702d36dc55b",
+    ".cache/dual-1223-e/opValidate.log": "0544724daf86902bfa0077502f4dbc241e783f52b84285977054cf69cd498e4e",
+    ".cache/dual-1223-e/perf.log": "e93674a74c9ded407aad5502b2a0a7bf0d027245bcbbae3e55de6fea240f8d13",
+    ".cache/dual-1223-e/pin.json": "a1e30273ee7cf97e9758d99949667b6baea62da209bea5074b3a04d1babf7605",
+    ".cache/dual-1223-e/planCT.log": "c271e91600e8647c7ee0fb72e41f4a57eb02c10ef9b613afddc0ede10206cafc",
+    ".cache/dual-1223-e/precheck.log": "fcc369ce68daf5f5d1c7f229ae4eddd8c86f480175afe1df16676770e65c528b",
+    ".cache/dual-1223-e/qaChecks.log": "5347ade25c19142b1b3d1267be3ce64e494fee84f12e90c86fbb174768d9cfca",
+    ".cache/dual-1223-e/qaChecks2.log": "77a712a6a65d5f7f0e2114c2c980c6cd89a607224b44764f7516299ec276df37",
+    ".cache/dual-1223-e/reportCT.log": "ea265e909010f8560e28988ea9cc3b6ee42ea6645b5fd91047114d1a94d18c14",
+    ".cache/dual-1223-e/runCT.log": "0f4b668dc74ec2fb22ed54be46bf2542318ca7e40fcb9801c3b085e261d6dd06",
+    ".cache/dual-1223-e/tscP.log": "9863df359032236c131a294cce8099dd606934bcc5961e72bcefe3abf7d8f2d7",
+    ".cache/dual-1223-e/unit.log": "6bcd8d0a3f5e8b81bbf8d1851cca6b2474827d32a9919ad28ae893b4a7ee0722",
+    ".cache/dual-1223-e/unpack.log": "d1c7c168328f2a6fc4ffb5ac07ee78a468beca38bec32589c1e5bc746bfa67c4",
+    ".cache/dual-1223-e/viewGuard.log": "b6f52efb296b730e38e33e3592df1c9e7f41d6dee1d5d3d99e950ec34f9155ec",
+    ".cache/dual-1223-e/zipA.log": "91fdcb127476133d9005a7f94be20f73ed1c0fbaea9b66067a218e5f1cc082ab",
+    ".cache/dual-1223-e/zipB.log": "6a2997e5b360bb93b57acf711708bdd01a0592bb6fcff65338551592185b60e3",
+    "reports/dual-qa/attach.mjs": "731646bec5a02801671bc48b3101abe7a0f3869a197da3c58d848ba7822c7722",
+    "reports/dual-qa/clock-compare.mjs": "81ec5ed2e6ec7f71778020099bcb7981b83cfe1137da2a9374fcd730bc740bff",
+    "reports/dual-qa/ct-review.mjs": "4775064f0f47557110383cb28b503d5d8f39e5492630f3a6aca7141306d77258",
+    "reports/dual-qa/dispatch-timer.test.ps1": "af11eae117bbbba1c9705be4b28c543f9e902c6466a846ad69c14fa5ed547184",
+    "reports/dual-qa/extra-proof.mjs": "55d77c6e11811ca61249a7abb3a199d89e6493cd7e27df896ba7de066a616cc5",
+    "reports/dual-qa/history.mjs": "537e3b3c3e792d0e2562428ccc3a8612ea74320ee369c10558976a43d4591681",
+    "reports/dual-qa/motion-matrix.mjs": "ff26222ab6bd9608936038a783eaadbd4f1b5cf432aa2c4fb06de09d36cf1a8d",
+    "reports/dual-qa/power-proof.mjs": "1bec0fa771170f2e98f880d02573f431071ac8f3be7c356d1fcd950b93033e8a",
+    "reports/dual-qa/rt-base.mjs": "9b62c324e249bed16f576af89a0a74d58de86b56992fc36b5c6beb61ccd64464",
+    "reports/dual-qa/rt-challenge.mjs": "77e61122f70fb34485b7ae13b432adc14786360c74dce900fb073d4b25c20e04",
+    "reports/dual-qa/rt-controls.mjs": "55abb70e9dc734ef14617c6f2731e1f09a49ab9f41bbaf76398b01ecba118672",
+    "reports/dual-qa/rt-fault.mjs": "52f6a45587447f51e0ec48e8a1356683cd1d1a5bb77030860ba5573ca1c3abd1",
+    "reports/dual-qa/rt-observe.mjs": "72fc9eca2a6011f9f2b479fdcd17e4b94b7059ce9d54c216c4407dfd3eb246dd",
+    "reports/dual-qa/rt-oracle.mjs": "db32debbe5a7e20b6be007e31abed313d26eb357b678bb1b16bf1ddad3f65dd4",
+    "reports/dual-qa/rt-power-events.ps1": "0b5e0d5c29e9214b8e720cf3821517ab92d962dcaba45cfbcfb914bbf972a46f",
+    "reports/dual-qa/rt-power.mjs": "c71fe3a5f3ed7a3a0802422087f5b3e049619f4572797c30afc74a1278c43847",
+    "reports/dual-qa/rt-power.test.mjs": "11a236c93473eb6811f580c47d31891f67cc72d73f98009f823e4a2fd892c5f2",
+    "reports/dual-qa/rt-registration.mjs": "4578699a21e22dce8076567879d4ecbf155204bdcaf7deb5fb0420ead72d58d2",
+    "reports/dual-qa/rt-registration.test.mjs": "83ca77afc42fca1652576f9ea3b73885de8ba83109496b3f265b001a0e58c4f0",
+    "reports/dual-qa/rt-review.mjs": "b6e5950b39a93f32d127d298666d10027976bdb07438b58b3883d41741cbddd7",
+    "reports/dual-qa/rt-seal.mjs": "a23ad4e48d059b5b3e75100428408659baca88939a7a9e649e4d11e7322bd4a5",
+    "reports/dual-qa/view-guard.mjs": "48fe835bc566d1549457b82223ffe437b776664c8cd0797a2cb2dcbbc7d975f3",
+    "reports/dual-qa/rt-data/plan.json": "f38759f386555c29d712a12007971aacd71ffb226ff10ab2f645b6e80b914d12",
+    "reports/dual-qa/rt-data/rt.json": "871eaf89c94186c9a28e9f54e7603aa54c58c6095b54493444be1ef7b6470f76",
+    "reports/dual-qa/rt-data-v2/plan.json": "a78726acf3645962aea78054f1cfeee0785b1cb4c1b69e1a4d83965bd3639ef3",
+    ".cache/dual-1223/base.txt": "aaf92bfb126785eb7e779717e4445d4c397c6a65fad042e636faa07ebd161be9",
+    ".cache/dual-1223/runCT.log": "5a839e2d035dd64e8dcc3616c3e7ca8f3d9a99e36f1ab09d0b36744fa6f3e5cf",
+    ".cache/dual-1223/unit.log": "cee6f433b413519b82785f77a81fcca1bf286daa804bf612e04ba4bc3a50f39e",
+    ".cache/dual-1223/extraTry.log": "cc41302794a6049dd4de28cd7c47ad43662c6ed6833020662669987d927232d9",
+    ".cache/dual-1223/test12.log": "b37904d6a8d21f1b7e2b5cb09acd25798534a698daf8ca04ad0e2c9155cb57be",
+    ".cache/dual-1223/probe2Run.log": "2d3a9d3b46f146f4a5ebfc50ce63f27bba3779c05bc11969df81c51d72fab2d7",
+    ".cache/dual-1223/probe3Run.log": "bc7364899b45c37f5cf4b13856b1e2811f53ed24e3cdab428fa021e65c72e633",
+    ".cache/dual-1223-b/browser.log": "e7a7992d5139008a8da2cc160f76cb9414c19eb547bffd9b079b3c2e7da55954",
+    ".cache/dual-1223-b/revertTest.log": "8b3bd4a6e1dd27755b907157e3c4e5cfb73dbae1923731321723c493288bdbc0",
+    ".cache/dual-1223-b/revertDiff.log": "0012e24d57512cd59437d02d9cd1b93d45bb60e6e78f1054f7ed148ddeead7ad",
+    ".cache/dual-1223-c/rtReview.log": "1e6f747a386a2e441c6ee61a1ca4e33f6693c46ee0003586e206e593a2fda34e",
+    ".cache/dual-1223-qa/rt3-private/review.json": "8ae2c76848029f9302cacf8baf6bac3358bf46cb97d5508b7fce11e31c674102",
+    ".cache/dual-1223-d/controls.log": "e2b4a827459a41476ad7d128d7813f665d486897afb8e2a561aa626d0629b0f9",
+    ".cache/dual-1223-d/delay-timer.log": "6d3527e595ca1bbd49dc869232c5107de90cc6780d6f4aed5b8c5f6e230e022f",
+    ".cache/dual-1223-d/extra-check-drift.log": "f3d0c3492ff9c85900bf70065249b84f0a53431f9ff3de1dddacc4df1708f17f"
+  }
+}
