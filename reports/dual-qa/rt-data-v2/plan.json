@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 2,
+  "registeredAt": "2026-12-23T07:48:11.9377666Z",
+  "parent": "f38759f386555c29d712a12007971aacd71ffb226ff10ab2f645b6e80b914d12",
+  "RT": "871eaf89c94186c9a28e9f54e7603aa54c58c6095b54493444be1ef7b6470f76",
+  "configuration": "4cc9dc4a8d0fcf26edb558bf93d9839e5aff1ca7255ddfd493a72c90cc8cc4cd",
+  "environment": {
+    "schemaVersion": 1,
+    "engineering": "159.0.4402.78",
+    "approved": "159.0.4402.55"
+  },
+  "scope": "New engineering candidates only. Inherit all controls, thresholds, keys and their order from the pinned parent. No carryover or approval."
+}
