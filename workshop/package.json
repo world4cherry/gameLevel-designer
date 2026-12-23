@@ -4,6 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "ct:build": "node qa/build.mjs",
+    "ct": "node --import tsx qa/ct.mjs",
     "release:author": "node tools/release-author.mjs",
     "workshop": "tsx tools/workshop.ts",
     "operator-kit": "node tools/operator-kit.mjs",
