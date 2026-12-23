@@ -106,4 +106,36 @@ node node_modules/vitest/vitest.mjs run tools/replay.test.ts
 
 完成判定、首错记录和截图后进行 5 次时钟探测。dispatchClock.probes 的每组 before 和 after 是驱动的相对时刻，page 是浏览器读数。页面时间减驱动时间的区间为 [page − after, page − before]。交集两端各留 0.1 毫秒，校准失败则不推算跨时钟耗时。该估计假定局内时钟偏差稳定，无法测出单向管道或系统排队的精确耗时。
 
-在已构建的隔离 workshop 下执行 `node --import tsx experiments/dispatch-delay.mjs` 可复核三对真实触摸。每对分别无等待、在取样已返回但驱动尚未处理时等待 20 毫秒。后者须跨步且报 E_OFFSET，前者须通过。输出仅作时延机制对照，不纳入连续 90 局或批准矩阵。
+普通目标点击由 `replay-ordinary.ts` 单独取点，最多提前一物理步且不超过四个 CSS 像素。初次按下按当前点取样。动态点以驱动发起读取的时刻加页面内部的绘制相对起点计算保守期限，触摸一帧、鼠标两帧（含悬停），另扣 0.2 ms 时钟精度。鼠标移动后重验期限。只在按下前重取过期样本，见 `transport.skipped`。原始坐标、重复点击和按下后的拖动不追踪。绘制段按同一序号的 `time - startedAt` 统计，缺时标记为缺测，物理快照年龄单列。两者均不能推断 GPU 呈现速度。
+
+精确触摸使用 `replay-precision.ts`，派发前 3 次探测时钟并按交集上界检查有效期，保留绘制后不足 6 ms 和页面半帧限制。总采样预算 1,200 ms，步骤和整局时限优先。失联时看门狗拒绝迟到结果并关闭专用页面。单次加载等待上限 30 秒，诊断采集和截图各 12 秒，事后校准、页面与浏览器清理各 2 秒。外层专属进程另设退出上限，保留首错，禁止在失败会话中追加输入。
+
+在已构建的隔离 workshop 下执行 `node --import tsx experiments/dispatch-delay.mjs`，顺序为三对正常与持续延迟、仅首份延迟、临发检查后延迟，共八组。正常须通过，持续延迟 20 ms 须在派发前拒绝且实收为零。仅首份延迟 20 ms 须丢弃该样本并用新样本完成一次按下和松开。临发检查后两命令共延迟 20 ms 须跨步，实收偏移不符并失败，禁止补点。输出仅作时延机制对照，不纳入连续 90 局或批准矩阵。
+
+### 隔离窗口与封存
+
+Windows x64、PowerShell 7，在独立的 `src/workshop` 内构建后执行。工程预期取自 [touch-environment.json](../experiments/touch-environment.json) 的 `engineering`，使用 Edge 默认渠道和默认参数。先由独立 QA 登记精确版本和该文件的 SHA-256，再封存候选并把摘要交复核方。候选同时锁定配置原始字节和解析出的版本。旧工单的 `approved` 版本另有独立指纹，调整工程配置不更新审批。
+
+时延实验、四套回归、并发对照及独立窗口均需全程接电。每次启动或从中断恢复时，先在本机做以下检查。它只读供电和浏览器版本，不发游戏输入，不改配置。工单模式下将第一行改为 `$mode = 'approved'`。
+
+```powershell
+$mode = 'engineering'
+Add-Type -AssemblyName System.Windows.Forms
+if ([Windows.Forms.SystemInformation]::PowerStatus.PowerLineStatus -ne 'Online') { throw 'Requires AC' }
+node --input-type=module -e "import {profiles} from './experiments/touch-policy.mjs'; import {chromium} from 'playwright'; const p=profiles[process.argv[1]],b=await chromium.launch({channel:p.channel}); try {console.log({expected:p.version,actual:b.version()}); if(b.version()!==p.version)process.exitCode=1} finally {await b.close()}" $mode
+if ($LASTEXITCODE) { throw 'Check Edge registration' }
+```
+
+一旦浏览器升级或供电中断，原批次原样留存。版本变更必须先单独审定新的工程预期、重建、另封存并全量复测。禁止从实测值自动回填预期、改写旧计划或跨窗口拼接。启动检查不能代替三次空载探测、计时日志和逐局原件核验。
+
+```powershell
+$pin = node experiments/touch-policy.mjs seal ../../candidate.json
+if ($LASTEXITCODE) { throw 'Seal failed' }
+./experiments/dispatch-timer.ps1 -LogPath ../../probe-timer.jsonl -Action {
+  ./experiments/touch-window.ps1 -Run touch-probe -Candidate ../../candidate.json -Pin $pin -ProbeOnly
+}
+```
+
+工程模式在入口、空载检查后及系列结束后核对摘要、源提交、工作区状态、脚本和观测构建。正式工单模式省略 `-Candidate` 和 `-Pin`，必须有 `../../approval.log`，运行 `checkLive` 并核对 HEAD 和工作区，沿用旧工单预期，环境不符即暂停。两种模式互不授权。外层计时请求只执行一次，记录 before、requested、released，检查接电、1 ms 请求效果、掩码 4095 及恢复。空闲 30 秒后三次新开浏览器，须同一非空渲染器、版本一致、可见、零输入、绘制间隔中位数严格在 14–19 ms 之间且快照延迟低于间隔的三分之一。
+
+`-ProbeOnly` 仅预检。独立 41 局与复算完成后，换新日志、换新运行号并移除该开关，重新预检后连续跑五组，每组 18 局，间隔至少 15 秒。检查 `session.json`、`host.jsonl`、计时日志、`preflight.json`、`run-history.jsonl` 及每局原件。异常退出后须检查独立测试宿主已结束，计时已释放，掩码已恢复，保留中断窗口。
