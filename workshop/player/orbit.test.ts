@@ -4,6 +4,7 @@ import R from '@dimforge/rapier3d-compat'
 import {simulate,type Level} from '../engine/world'
 import {controls} from './input'
 import {PlayClock} from './clock'
+import {ControlledTime} from './controlled'
 import {orbitCamera} from './orbit'
 import {bindView,disposeTrees} from './stage'
 
@@ -17,7 +18,7 @@ afterEach(()=>{
 
 // Use actual Three picking/projection and Rapier motion. DOM dispatch here
 // verifies the state machine separately from native browser gesture tests.
-function sceneInput(perspective=false,extra:Level['objects']=[],zones:Level['zones']=[],yawLimit=110){
+function sceneInput(perspective=false,extra:Level['objects']=[],zones:Level['zones']=[],yawLimit=110,time?:ControlledTime){
   vi.stubGlobal('innerWidth',800)
   vi.stubGlobal('innerHeight',600)
   vi.stubGlobal('window',Object.assign(new EventTarget(),{performance}))
@@ -47,7 +48,7 @@ function sceneInput(perspective=false,extra:Level['objects']=[],zones:Level['zon
   const ui=bindView(stage,sim,bodies,bodies,shadows)
   const feedback={play:vi.fn(),burst:vi.fn()} as unknown as Parameters<typeof controls>[4]
   let paused=false
-  const input=controls(canvas,controller.signal,sim,ui,feedback,()=>paused)
+  const input=controls(canvas,controller.signal,sim,ui,feedback,()=>paused,time)
   cleanups.push(()=>{controller.abort();disposeTrees([scene]);sim.dispose()})
   const pointer=(type:string,x:number,y:number,id=1,pointerType='touch',timeStamp=performance.now())=>{
     const e=Object.defineProperty(new Event(type),'timeStamp',{value:timeStamp})
@@ -101,7 +102,7 @@ it('fixed-camera kinematic lift preserves original XZ waypoints through release'
   expect(o.body.translation().z).toBeCloseTo(-1,4)
 })
 
-function pushLift(perspective=false,rotate:[number,number]=[0,0],z=0,vertical=false){
+function pushLift(perspective=false,rotate:[number,number]=[0,0],z=0,vertical=false,time?:ControlledTime){
   vi.useFakeTimers({toFake:['setTimeout','clearTimeout','performance']})
   const view=sceneInput(perspective,[
     {id:'piece',prefab:'box@1',position:[2,.3,z],size:[.6,.6,.6],
@@ -109,7 +110,7 @@ function pushLift(perspective=false,rotate:[number,number]=[0,0],z=0,vertical=fa
       behaviors:[{type:'drag',plane:'XZ',gesture:'pushLift',canPush:true,maxPushForce:20,carryHeight:1.2,
         ...(vertical?{liftMode:'vertical',releaseSpeed:.35}:{})}]},
     {id:'floor',prefab:'box@1',position:[0,-.25,0],size:[8,.5,7],physics:{type:'fixed'}}
-  ],[],vertical?180:110)
+  ],[],vertical?180:110,time)
   view.orbit.rotate(...rotate)
   view.ui.render()
   const local=new T.Vector3(.08,.3,.03)
@@ -253,6 +254,64 @@ it.each([['mouse',4],['touch',8]] as const)('I21/I23 pushes only beyond %s toler
   pointer('pointerup',x+80,y,1,kind)
   expect(input.gesture).toBe('idle')
   expect(o.dragging).toBe(false)
+  expect(feedback.play).not.toHaveBeenCalled()
+})
+
+function controlledLift(){
+  const time=new ControlledTime(),clock=new PlayClock(0,1/60,.35)
+  const view=pushLift(false,[0,0],0,true,time)
+  const advance=(units:number)=>time.advance(units,clock,()=>{
+    view.sim.step()
+    view.input.sync()
+    return false
+  },()=>view.ui.render())
+  return {...view,time,advance}
+}
+
+it.each([499,500,501])('AT05 ignores real hold time and honors logical %d ms from a fractional start',ms=>{
+  const {advance,x,y,input,pointer,o,captured}=controlledLift()
+  advance(2)
+  pointer('pointerdown',x,y)
+  vi.advanceTimersByTime(2000)
+  expect(input.gesture).toBe('pending')
+  expect(input.liftProgress).toBe(0)
+  advance(2+ms*3)
+  expect(input.gesture).toBe(ms===499?'pending':'carry')
+  if(ms>=500){
+    advance(2+650*3)
+    // The final interpolated command lands between physics ticks.
+    expect(o.destination[1]).toBeCloseTo(1.2,6)
+    advance(2000)
+    expect(o.body.translation().y).toBeCloseTo(1.2)
+  }
+  pointer('pointerup',x,y)
+  expect(input.gesture).toBe('idle')
+  expect(captured.size).toBe(0)
+})
+
+it.each([['mouse',4],['touch',8]] as const)('AT05 %s beyond jitter threshold pushes even after a wall-clock stall',(kind,limit)=>{
+  const {x,y,pointer,advance,input}=controlledLift()
+  pointer('pointerdown',x,y,1,kind)
+  vi.advanceTimersByTime(700)
+  advance(1497)
+  pointer('pointermove',x+limit,y,1,kind)
+  expect(input.gesture).toBe('pending')
+  pointer('pointermove',x+limit+1,y,1,kind)
+  advance(3000)
+  expect(input.gesture).toBe('push')
+  pointer('pointercancel',x,y,1,kind)
+  expect(input.gesture).toBe('idle')
+})
+
+it.each(['blur','resize','abort'])('AT05 %s cancels logical alarms on a held pointer',kind=>{
+  const {x,y,pointer,advance,input,controller,feedback,captured}=controlledLift()
+  pointer('pointerdown',x,y)
+  advance(1497)
+  if(kind==='abort')controller.abort()
+  else window.dispatchEvent(new Event(kind))
+  advance(2500)
+  expect(captured.size).toBe(0)
+  expect(input.gesture).toBe('idle')
   expect(feedback.play).not.toHaveBeenCalled()
 })
 

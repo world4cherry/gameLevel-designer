@@ -4,6 +4,7 @@ import {simulate,dt,type Level,type Sim} from '../engine/world'
 import {validate} from '../contracts/validate'
 import {view} from './view'
 import {PlayClock} from './clock'
+import {ControlledTime,controlledSession} from './controlled'
 import {placementGoals} from './placement'
 import {playerFeedback} from './feedback'
 import {buildEffects} from './effects'
@@ -70,7 +71,8 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
   const win=level.onWin[0]
   // Always allow the success particles (340 ms) and chime to finish before opening the dialog.
   const clock=new PlayClock(performance.now(),dt,Math.max(.35,win.motion?.seconds??0))
-  const input=controls(canvas,signal,sim,ui,effects,()=>clock.paused||!!sim.hold.events)
+  const time=import.meta.env.MODE==='observe'&&import.meta.env.CT_INTERNAL===true?new ControlledTime():undefined
+  const input=controls(canvas,signal,sim,ui,effects,()=>clock.paused||!!sim.hold.events,time)
   const {clearance}=goals
   const collection=document.body.classList.contains('collection')
   const pushLift=sim.items.some(o=>o.drag?.gesture==='pushLift')
@@ -99,9 +101,9 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
   let rendered=0
   let ready=false
   let readyAt:number|undefined
-  const draws:{seq:number}[]=[]
+  const draws:(ReturnType<typeof drawSample>&{startedAt:number,units?:number})[]=[]
   const switches=import.meta.env.MODE==='observe'?sim.items.filter(o=>o.click?.action==='toggle'):[]
-  const history:{tick:number,time:number,elapsed:number,pageShown:boolean}[]=[]
+  const history:{tick:number,time:number,elapsed:number,pageShown:boolean,units?:number}[]=[]
   const pauses:{tick:number,time:number,paused:boolean}[]=[]
   const stepButton=import.meta.env.MODE==='observe'?document.createElement('button'):null
   const metrics=import.meta.env.MODE==='observe'?diagnostics(level,startedAt):undefined
@@ -129,10 +131,11 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
   }
   function render(){
     frameHeading(ui.orbit?.read())
+    const startedAt=import.meta.env.MODE==='observe'?performance.now():0
     const pose=ui.render(clock.presenting?win.motion:undefined,clock.elapsed,input.pressed,input.carryPointer)
     overlay?.()
     if(import.meta.env.MODE==='observe' && clock.presenting){
-      history.push({tick:sim.tick,time:performance.now(),elapsed:clock.elapsed,pageShown:false,...pose})
+      history.push({tick:sim.tick,time:performance.now(),elapsed:clock.elapsed,pageShown:false,...pose,...(time?{units:time.units}:{})})
     }
     rendered++
     if(undo)undo.disabled=!sim.moves||!!input.pressed||clock.presenting
@@ -143,11 +146,31 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
     if(import.meta.env.MODE==='observe'){
       const eliminated=sim.items.filter(o=>o.click?.action==='eliminate'&&!o.alive).length
       const draw={...drawSample(ui,switches,input.pressed,rendered,sim.tick,input.received),
+        startedAt,...(time?{units:time.units}:{}),
         eliminated,status:hint,
         particles:document.getElementById('particles')!.childElementCount}
       draws.push(draw)
       if(draws.length>4800) draws.splice(1,600)
     }
+  }
+  function showWin(){
+    pause.disabled=true
+    const summary=win.message??(clearance?'条纹区已清空':'已完成目标')
+    message('挑战成功！',rail?summary+'　共 '+sim.moves+' 步':summary,'再玩一次')
+    const following=nav.querySelector('a.active')?.nextElementSibling
+    const link=following??nav.querySelector('a:not(.active)')
+    if((collection||external)&&link instanceof HTMLAnchorElement){
+      next.textContent=following?'下一关　→':'回到首关'
+      next.hidden=false
+      next.onclick=()=>{dialog.close();link.click()}
+    }
+    if(import.meta.env.MODE==='observe') history.push({...history.at(-1)!,time:performance.now(),pageShown:true})
+  }
+  function markReady(){
+    ready=true
+    readyAt=performance.now()
+    canvas.dataset.ready='1'
+    performance.mark('interactive')
   }
   function draw(now:number){
     try{
@@ -156,27 +179,9 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
         const finished=clock.advance(now,simulateStep)
         render()
         if(metrics&&ready&&before!==undefined)metrics.frame(now,sim.tick-before)
-        if(finished && ready){
-          pause.disabled=true
-          const summary=win.message??(clearance?'条纹区已清空':'已完成目标')
-          message('挑战成功！',rail?summary+'　共 '+sim.moves+' 步':summary,'再玩一次')
-          const following=nav.querySelector('a.active')?.nextElementSibling
-          const link=following??nav.querySelector('a:not(.active)')
-          if((collection||external)&&link instanceof HTMLAnchorElement){
-            next.textContent=following?'下一关　→':'回到首关'
-            next.hidden=false
-            next.onclick=()=>{dialog.close();link.click()}
-          }
-          if(import.meta.env.MODE==='observe') history.push({...history.at(-1)!,time:performance.now(),pageShown:true})
-          return
-        }
+        if(finished&&ready)return showWin()
       }
-      if(!ready&&rendered>=3){
-        ready=true
-        readyAt=performance.now()
-        canvas.dataset.ready='1'
-        performance.mark('interactive')
-      }
+      if(!ready&&rendered>=3)markReady()
       raf=requestAnimationFrame(draw)
     }catch(error){fail(error)}
   }
@@ -189,7 +194,7 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
     metrics?.pause()
     if(import.meta.env.MODE==='observe') pauses.push({tick:sim.tick,time:performance.now(),paused:true})
     effects.pause()
-    if(stepButton) stepButton.hidden=clock.presenting
+    if(stepButton) stepButton.hidden=!!time||clock.presenting
     message('已暂停','场景和计时已冻结','继续',()=>{
       clock.resume(performance.now())
       if(import.meta.env.MODE==='observe') pauses.push({tick:sim.tick,time:performance.now(),paused:false})
@@ -211,7 +216,7 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
     stepButton.textContent='单步'
     stepButton.hidden=true
     stepButton.onclick=()=>{
-      if(clock.paused&&!clock.presenting){
+      if(!time&&clock.paused&&!clock.presenting){
         try{
           clock.single(simulateStep)
           render()
@@ -224,7 +229,21 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
     // No argument retains the full read-only export. -1 reads the last tick.
     // -2 is the live inspector. Avoid cloning thousands of input and render samples on every poll.
     const subjects=sim.items.map(({s})=>({id:s.id,tags:s.tags??[],prefab:s.prefab}))
-    Object.assign(window,{observe:(since=0,afterDraw=0,afterInput=0)=>structuredClone({...ui.observe!(),
+    // -3 returns only recorded draw coordinates for the offset tap sampler.
+    // No second projection, ray cast, material scan or diagnostics per poll.
+    // Clone even the nested coordinates. The recorder owns the originals.
+    const drawWindow=(after:number)=>{
+      const last=draws.at(-1)!,frame=sim.frames.at(-1)!
+      let i=input.samples.length-1
+      while(i>=0&&input.samples[i].type!=='pointerdown')i--
+      const down=input.samples[i]
+      const recent=draws.slice(-24)
+      const rows=after<0?recent.slice(after):recent.filter(d=>d.seq>after)
+      return structuredClone({tick:sim.tick,rendered,screen:last.screen,visible:last.visible,
+        frames:[{tick:frame.tick,time:frame.time}],input:down?[{type:down.type,time:down.time}]:[],
+        draws:rows.map(({seq,tick,time,startedAt,screen,visible})=>({seq,tick,time,startedAt,screen,visible}))})
+    }
+    const observe=(since=0,afterDraw=0,afterInput=0)=>since===-3?drawWindow(afterDraw):structuredClone({...ui.observe!(),
       raw:{schemaVersion:1,id:level.id,revision:level.revision,subjects,received:input.received},
       frames:since===-1||since===-2?sim.frames.slice(-1):since>0?sim.frames.filter(f=>f.tick>=since):sim.frames,
       input:since===-2?input.samples.slice(-1):afterInput?input.samples.filter(e=>e.seq>afterInput):input.samples,
@@ -234,9 +253,32 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
       gesture:input.gesture,liftProgress:input.liftProgress,carryHeight:input.carryHeight,
       seed:level.seed,dt,ready,readyAt,pauses:since===-2?[]:pauses,
       draws:since===-2?[]:afterDraw<0?draws.slice(afterDraw):afterDraw?draws.filter(d=>d.seq>afterDraw):draws,
-      presentation:{active:clock.presenting,started:history[0]?.time,history:since===-2?[]:history,elapsed:clock.elapsed},rendered})})
+      presentation:{active:clock.presenting,started:history[0]?.time,history:since===-2?[]:history,elapsed:clock.elapsed},rendered})
+    Object.assign(window,{observe:Object.assign(observe,{drawWindow:true})})
   }
   render()
+  if(import.meta.env.MODE==='observe'&&import.meta.env.CT_INTERNAL===true&&time){
+    // Never let a live rAF advance the world while the QA host is preparing.
+    void document.fonts.ready.then(()=>{
+      if(signal.aborted)return
+      render()
+      render()
+      const session=controlledSession(time,{
+        read:()=>({tick:sim.tick,received:input.received,draw:rendered}),
+        clock,simulate:simulateStep,
+        paint(done){render();if(done)showWin()},
+        cancel(){
+          input.cancel()
+          clock.pause()
+          Reflect.deleteProperty(window,'ct')
+        }
+      })
+      signal.addEventListener('abort',session.close,{once:true})
+      Object.assign(window,{ct:session.api})
+      markReady()
+    }).catch(fail)
+    return
+  }
   // A separate observation page stays on its first rendered pose. It never
   // advances the play clock or changes the camera used for gameplay.
   if(import.meta.env.MODE==='observe'&&views){

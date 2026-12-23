@@ -4,13 +4,14 @@ import './lift.css'
 import type {Sim} from '../engine/world'
 import type {bindView,PickEvidence} from './stage'
 import type {buildEffects} from './effects'
+import type {ControlledTime} from './controlled'
 
 type Item=Sim['items'][number]
 type Drag={offset:Vector3,plane:Plane,last:Vector3,lag:Vector3,moved:boolean}
 type Action=
-  | {mode:'pending',since:number,down:PointerEvent,at:PointerEvent,timer:ReturnType<typeof setTimeout>,ring:HTMLElement}
+  | {mode:'pending',since:number,down:PointerEvent,at:PointerEvent,stop:()=>void,ring:HTMLElement}
   | {mode:'push',plane:Plane}
-  | {mode:'carry',start:number,from:number,height:number,at:PointerEvent,raising:boolean,helper?:PointerEvent}
+  | {mode:'carry',start:number,from:number,height:number,at:PointerEvent,raising:boolean,helper?:PointerEvent,stop?:()=>void}
 type Press={item:Item,id:number,x:number,y:number,drag?:Drag,action?:Action}
 type Feedback=ReturnType<typeof buildEffects>
 const waitMs=500,riseMs=150
@@ -56,7 +57,14 @@ function showProgress(e:PointerEvent){
 }
 
 export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
-                         ui:ReturnType<typeof bindView>, effects:Feedback, blocked:()=>boolean){
+                         ui:ReturnType<typeof bindView>, effects:Feedback, blocked:()=>boolean,time?:ControlledTime){
+  const now=()=>time?time.now():performance.now()
+  const elapsedSince=(start:number,e?:PointerEvent)=>time?time.elapsed(start):(e?eventTime(e):now())-start
+  function defer(ms:number,run:()=>void){
+    if(time)return time.defer(ms,run)
+    const handle=setTimeout(run,ms)
+    return ()=>clearTimeout(handle)
+  }
   let press:Press|undefined
   const camera=ui.orbit&&orbitInput(canvas,signal,ui.orbit,()=>blocked()||!!press)
   const viewport=()=>canvas.getBoundingClientRect?.()??{
@@ -72,13 +80,14 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
   }
   let received=0,missUntil=0
   const samples:{type:string,tick:number,time:number,x:number,y:number,hitId:string|null,capturedId:string|null,
-    seq:number,receivedAt:number,captured:ReturnType<NonNullable<typeof ui.center>>|null,
+    seq:number,receivedAt:number,units?:number,captured:ReturnType<NonNullable<typeof ui.center>>|null,
     gesture:'camera'|'drag'|'click'|Action['mode']|null,orbit:{yaw:number,pitch:number,zoom:number}|null,
     pointerId:number,pointerType:string,ray?:PickEvidence,actionIndex?:number}[]=[]
   function record(e:PointerEvent,item?:Item,ray?:PickEvidence,actionIndex?:number){
     if(import.meta.env.MODE==='observe'){
       const hit=e.type==='pointerdown'?item:ui.pick(e,undefined,value=>{ray=value})
       samples.push({seq:++received,type:e.type,tick:sim.tick,time:e.timeStamp,receivedAt:performance.now(),x:e.clientX,y:e.clientY,ray,
+        ...(time?{units:time.units}:{}),
         ...(actionIndex!==undefined?{actionIndex}:{}),
         captured:item&&e.type!=='pointerdown'&&ui.center?ui.center(item):null,
         gesture:camera?.owns(e.pointerId)?'camera':item?.locked?null:press?.action?.mode??(item?.drag?'drag':item?.click?'click':null),
@@ -90,7 +99,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     }
   }
   function stopProgress(a:Extract<Action,{mode:'pending'}>){
-    clearTimeout(a.timer)
+    a.stop()
     a.ring.remove()
   }
   function disconnect(id:number){
@@ -102,6 +111,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     ui.setAnchor?.()
     const a=current?.action
     if(a?.mode==='pending') stopProgress(a)
+    if(a?.mode==='carry')a.stop?.()
     if(a?.mode==='carry'&&a.helper)disconnect(a.helper.pointerId)
     if(current)disconnect(current.id)
     return current
@@ -132,12 +142,12 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     if(blocked()||signal.aborted||stale()||!canvas.hasPointerCapture(p.id)){cancel();return}
     // A move or release queued during a slow frame still belongs to its
     // original time, even when dispatched after the long-press deadline.
-    const elapsed=(e?eventTime(e):performance.now())-a.since
+    const elapsed=elapsedSince(a.since,e)
     const carry=elapsed>=waitMs
     if(!carry&&(!e||Math.hypot(p.x-e.clientX,p.y-e.clientY)<=tolerance(a.down))){
       // A timer can wake a fraction of one millisecond early.
       if(e)a.at=e
-      else a.timer=setTimeout(()=>choose(p),Math.ceil(waitMs-elapsed))
+      else a.stop=defer(Math.ceil(waitMs-elapsed),()=>choose(p))
       return
     }
     const point=new Vector3()
@@ -147,8 +157,11 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
       const center=new Vector3().copy(p.item.body.translation())
       if(!sim.grab(p.item)){cancel();return}
       p.drag={plane:planeAt(point),offset:center.clone().sub(point),last:center,lag:new Vector3(),moved:false}
-      p.action={mode:'carry',start:performance.now(),from:center.y,
+      p.action={mode:'carry',start:now(),from:center.y,
         height:Math.max(center.y,p.item.drag?.carryHeight??center.y),at:a.at,raising:true}
+      if(time&&time.units%50!==0)p.action.stop=time.defer(riseMs,()=>{
+        if(press===p&&p.action?.mode==='carry'&&p.action.raising)sync()
+      })
       effects.play('grab')
     }else{
       if(!sim.beginPush(p.item,point)){cancel();return}
@@ -185,9 +198,9 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     }
     const next:Press={item,id:e.pointerId,x:e.clientX,y:e.clientY}
     if(item.drag?.gesture==='pushLift'){
-      const since=eventTime(e)
+      const since=time?time.now():eventTime(e)
       next.action={mode:'pending',since,down:e,at:e,
-        timer:setTimeout(()=>choose(next),Math.max(0,since+waitMs-performance.now())),ring:showProgress(e)}
+        stop:defer(time?waitMs:Math.max(0,since+waitMs-now()),()=>choose(next)),ring:showProgress(e)}
     }else if(item.drag){
       const p=new Vector3().copy(item.body.translation())
       // For perspective, the plane through the centre changes the apparent
@@ -243,7 +256,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     }else if(a?.mode==='carry'&&p.drag){
       a.at=e
       p.drag.moved ||= Math.hypot(p.x-e.clientX,p.y-e.clientY)>tolerance(e)
-      const t=Math.min(1,(performance.now()-a.start)/riseMs)
+      const t=Math.min(1,elapsedSince(a.start)/riseMs)
       a.raising=t<1
       dragTo(e,p.item,p.drag,a.from+(a.height-a.from)*t*t*(3-2*t))
     }
@@ -335,7 +348,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
       const rect=canvas.getBoundingClientRect?.()
       const outside=rect&&(e.clientX<rect.left||e.clientX>=rect.right||e.clientY<rect.top||e.clientY>=rect.bottom)
       if(outside||ui.pick(e)!==item){
-        if(item.alive&&item.wander&&item.click.action==='eliminate')missUntil=performance.now()+800
+        if(item.alive&&item.wander&&item.click.action==='eliminate')missUntil=now()+800
       }else if(sim.click(item)){
         effects.play('hit')
         effects.burst(e.clientX,e.clientY)
@@ -366,10 +379,10 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
   }
   function liftProgress(){
     const a=press?.action
-    return a?.mode==='pending'?Math.min(1,(performance.now()-a.since)/waitMs):0
+    return a?.mode==='pending'?Math.min(1,elapsedSince(a.since)/waitMs):0
   }
   return {cancel,sync,samples,get received(){return received},get pressed(){return press?.item},
-    get missed(){return missUntil>performance.now()},
+    get missed(){return missUntil>now()},
     get gesture(){return press?.action?.mode??'idle'},
     get carryPointer(){
       const a=press?.action

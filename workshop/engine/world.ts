@@ -734,6 +734,7 @@ function session(world:R.World,level:Level) {
           o.enabled&&collider.intersectsShape(c.shape,c.translation(),c.rotation())))}
     })
     return {tick,events,time:performance.now(),inZone:count(objects),elapsed:hold.elapsed,objects:measured,
+      ...(import.meta.env.MODE==='observe'&&import.meta.env.CT_INTERNAL===true?{randomState:seed,units:tick*50}:{}),
       contacts:pairs,contactCount:pairs.length,inputs:inputs.slice(),actionCount:inputs.length,
       impacts:interaction.impacts,pushes:interaction.pushes,
       sensors:sensors.map(({zone,collider})=>{
