@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>小小物境 · 视角对照</title>
+<!--styles-->
+</head>
+<body data-blind>
+<header>
+  <div class="identity">
+    <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#116958"/><path d="M18 5 29 11.5V24L18 31 7 24V11.5ZM7 11.5 18 18l11-6.5M18 18v13" stroke="white" stroke-width="2.1" stroke-linejoin="round" fill="none"/></svg>小小物境</div>
+    <span>视角对照</span>
+  </div>
+  <nav aria-label="切换关卡"></nav>
+  <div class="bar">
+    <button id="sound" aria-label="开启声音" aria-pressed="false" title="声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="muted" d="m16 10 5 5m0-5-5 5"/><path class="audible" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
+    <button id="pause" disabled aria-label="暂停" title="暂停"><svg viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3.2"/></svg></button>
+    <button id="reset" aria-label="重开关卡" title="重开关卡"><svg viewBox="0 0 24 24"><path d="M4.5 10A8 8 0 1 1 5 16M4 4v6h6"/></svg></button>
+  </div>
+</header>
+<div class="play">
+  <canvas aria-label="游戏场景"></canvas>
+  <main hidden><small></small><h1></h1><p></p></main>
+  <div id="particles" aria-hidden="true"></div>
+  <footer>
+    <div id="status" role="status">正在准备场景…</div><div id="track"><div></div></div>
+  </footer>
+  <div id="notice" hidden role="status"></div>
+</div>
+<aside id="lens-panel" aria-label="相机对照">
+  <section class="lenses">
+    <div class="section-heading"><h3>投影方式</h3><span class="switch-tip">按 A / B / C 切换</span></div>
+    <div class="choices" role="group" aria-label="选择镜头">
+      <button data-lens="A" aria-pressed="false"><span class="symbol"></span><span><b><em>A</em><span>正交</span></b><span class="desc">远近保持相同大小</span></span><i></i></button>
+      <button data-lens="B" aria-pressed="false"><span class="symbol"></span><span><b><em>B</em><span>弱透视</span></b><span class="desc">远处稍小，变化柔和</span></span><i></i></button>
+      <button data-lens="C" aria-pressed="true"><span class="symbol"></span><span><b><em>C</em><span>自然透视</span></b><span class="desc">近大远小，纵深更明显</span></span><i></i></button>
+    </div>
+    <div class="options">
+      <label class="equal" title="统一三种镜头在旋转中心的显示比例。关闭后各自按可用空间取景。"><input type="checkbox" id="uniform" checked><span>统一<span class="center-label">中心</span>倍率</span><span class="switch"></span></label>
+      <button id="closer" type="button" hidden>放大到 140%</button>
+      <button id="names" type="button">显示名称</button>
+    </div>
+  </section>
+  <section class="orbit">
+    <div class="section-heading"><h3>观察角度</h3><span id="yaw">0°</span></div>
+    <div class="angles" role="group" aria-label="水平方向">
+      <button data-yaw="0">正面</button><button data-yaw="-45">斜侧</button><button data-yaw="-90">侧面</button><button data-yaw="-180">背面</button>
+    </div>
+    <label class="slider"><span>俯角</span><input type="range" id="pitch" step="0.1"><output for="pitch"></output></label>
+    <label class="slider"><span>缩放</span><input type="range" id="zoom" step="1"><output for="zoom"></output></label>
+  </section>
+  <section id="fixed" hidden><h3>固定视角</h3><p>本关保持原来的飞行速度与视线。切换投影，比较远近两只蜜蜂的大小和移动轨迹。</p></section>
+  <section class="help"><svg viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M9 15c0-2-3-3-3-7a6 6 0 0 1 12 0c0 4-3 5-3 7Z"/></svg><p id="help">拖动空白处旋转，滚轮或双指缩放。切换镜头保留当前进度。</p></section>
+</aside>
+<dialog><div class="icon">✦</div><h2></h2><p></p><button id="action"></button></dialog>
+<!--scripts-->
+</body>
+</html>
