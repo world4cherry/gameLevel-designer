@@ -46,6 +46,68 @@
       "yaw": 0
     }
   ],
+  "matches": [
+    {
+      "asset": "cozy-parts/tabletop@1",
+      "partial": [],
+      "tags": [
+        "拆分部件",
+        "tabletop",
+        "桌面",
+        "桌子",
+        "家具"
+      ],
+      "roles": [
+        "prop",
+        "decoration",
+        "surface"
+      ]
+    },
+    {
+      "asset": "cozy-home/apple@1",
+      "partial": [],
+      "tags": [
+        "家居",
+        "apple",
+        "苹果",
+        "水果"
+      ],
+      "roles": [
+        "prop",
+        "decoration"
+      ]
+    },
+    {
+      "asset": "cozy-parts/mug@1",
+      "partial": [],
+      "tags": [
+        "拆分部件",
+        "mug",
+        "杯子",
+        "咖啡杯"
+      ],
+      "roles": [
+        "prop",
+        "decoration"
+      ]
+    },
+    {
+      "asset": "cozy-home/potted-cactus@1",
+      "partial": [],
+      "tags": [
+        "家居",
+        "potted-cactus",
+        "potted",
+        "cactus",
+        "盆栽",
+        "绿植"
+      ],
+      "roles": [
+        "prop",
+        "decoration"
+      ]
+    }
+  ],
   "items": [
     {
       "id": "cozy-parts/tabletop@1",

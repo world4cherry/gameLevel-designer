@@ -3,6 +3,10 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {choose} from './choose.mjs'
 const {assets}=JSON.parse(readFileSync('assets.json')),plan=JSON.parse(readFileSync('plan.json'))
+test('the checked-in selection exactly matches the deterministic catalogue build',()=>{
+ const expected=JSON.stringify(choose(plan,assets),null,2)+'\n'
+ assert.equal(readFileSync('selected.json','utf8'),expected)
+})
 test('Chinese taxonomy and style',()=>{const r=choose(plan,assets);assert.equal(r.items.length,4);assert(r.bytes<=plan.maxBytes);assert.equal(r.placements[1].asset,'cozy-home/apple@1');assert(r.items.every(x=>x.id.startsWith('cozy-')))})
 test('deduplicate bytes',()=>{const slot=plan.slots[2],r=choose({...plan,slots:[slot,slot]},assets);assert.equal(r.items.length,1);assert.equal(r.placements.length,2);assert.equal(r.bytes,r.items[0].bytes)})
 test('fail closed for insufficient budget',()=>assert.throws(()=>choose({...plan,maxBytes:1},assets),/E_BUDGET/))
