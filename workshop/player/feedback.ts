@@ -7,6 +7,7 @@ type Input={
   missed:boolean
   guide:Pick<CarryGuide,'state'|'unstable'>|null
   rail:boolean
+  railNotice?:'blocked'|'end'
   collection:boolean
 }
 const labels={place:'已归位',clear:'已移开',enter:'已入区',state:'已调好',eliminate:'已点中',mixed:'已就位',stage:''}
@@ -34,6 +35,10 @@ export function playerFeedback(goals:ReturnType<typeof placementGoals>,sim:Sim,i
 
   const action=instruction(input)
   const progress=total?count/total:null
+  if(rail&&input.railNotice&&!holding){
+    const message=input.railNotice==='end'?'已到轨道尽头':'前方受阻，试试其他滑块'
+    return {hint:total?count+' / '+total+'　'+message:message,progress}
+  }
   if(!total)return {hint:action||pending,progress}
   if(clearance&&!collection&&!rail){
     const hint=held?'松开手指':count<total?'区内剩余　'+(total-count)+' / '+total:

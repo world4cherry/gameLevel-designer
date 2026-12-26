@@ -79,6 +79,8 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     return r.left!==basis.left||r.top!==basis.top||r.width!==basis.width||r.height!==basis.height
   }
   let received=0,missUntil=0
+  let railNotice:'end'|'blocked'|undefined,railUntil=0
+  function clearRailNotice(){railNotice=undefined}
   const samples:{type:string,tick:number,time:number,x:number,y:number,hitId:string|null,capturedId:string|null,
     seq:number,receivedAt:number,units?:number,captured:ReturnType<NonNullable<typeof ui.center>>|null,
     gesture:'camera'|'drag'|'click'|Action['mode']|null,orbit:{yaw:number,pitch:number,zoom:number}|null,
@@ -125,6 +127,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     }
     if(e&&endHelper(e))return
     if(e && e.pointerId!==press?.id) return
+    clearRailNotice()
     const current=clear()
     if(current?.drag||current?.action?.mode==='push') sim.release(current.item,true)
     if(e) record(e,current?.item)
@@ -185,6 +188,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     }
     if(!e.isPrimary&&!camera?.active) return
     missUntil=0
+    clearRailNotice()
     const point=new Vector3()
     // Count accepted actions before grab() can append one. Two presses
     // can belong to the same next simulation step.
@@ -243,7 +247,20 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
       : sim.move(item,target)
     if(actual){
       drag.lag.subVectors(drag.last,actual)
-      if(item.drag?.rail)drag.lag.setComponent(item.s.physics.translations?.[0]?2:0,0)
+      if(item.drag?.rail){
+        const axis=item.s.physics.translations?.[0]?0:2
+        drag.lag.setComponent(axis===0?2:0,0)
+        // Compare only the legal axis. Orthogonal finger drift is not a collision.
+        // Pointerup at the last coordinate spends no travel and must not erase the cue.
+        if(correction>0){
+          const [lo,hi,pitch]=item.drag.rail
+          const requested=target[axis],bounded=MathUtils.clamp(requested,lo,hi)
+          const tolerance=pitch*.04
+          railNotice=Math.abs(bounded-actual.getComponent(axis))>tolerance?'blocked':
+            Math.abs(requested-bounded)>tolerance?'end':undefined
+          railUntil=now()+850
+        }
+      }
     }
   }
   function follow(p:Press,e:PointerEvent){
@@ -382,6 +399,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     return a?.mode==='pending'?Math.min(1,elapsedSince(a.since)/waitMs):0
   }
   return {cancel,sync,samples,get received(){return received},get pressed(){return press?.item},
+    clearRailNotice,get railNotice(){return railUntil>now()?railNotice:undefined},
     get missed(){return missUntil>now()},
     get gesture(){return press?.action?.mode??'idle'},
     get carryPointer(){

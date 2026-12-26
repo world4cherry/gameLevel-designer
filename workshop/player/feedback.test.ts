@@ -21,6 +21,16 @@ const on=(target:string):Condition=>({type:'compare',target,property:'on',op:'==
 const all=(...children:Condition[]):Condition=>({type:'all',children})
 const hold=(child:Condition):Condition=>({type:'hold',seconds:.05,child})
 const toggle=(id:string,z:number):Spec=>({...box(id,z),behaviors:[{type:'click',action:'toggle'}]})
+it('rail guidance keeps the same progress and cannot override a win',()=>{
+  const {read,sim,drag}=start([box('a',0)],hold(inside('a','z')),[zone('z',2)])
+  expect(read({rail:true,railNotice:'blocked'})).toEqual({hint:'0 / 1　前方受阻，试试其他滑块',progress:0})
+  expect(read({rail:true,railNotice:'end'}).hint).toContain('轨道尽头')
+  expect(read({rail:true}).hint).not.toContain('轨道尽头')
+  sim.release(drag(0,2))
+  for(let i=0;i<6;i++)sim.step()
+  expect(read({rail:true,railNotice:'end'})).toEqual({hint:'目标达成！',progress:1})
+})
+
 function start(objects:Spec[],winCondition:Condition,zones:Zone[]=[]){
   const level:Level={...sample as Level,scene:{template:'studio@1',gravity:[0,0,0],task:'测试'},objects,winCondition,zones}
   const goals=placementGoals(level)

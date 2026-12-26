@@ -64,6 +64,37 @@ function sceneInput(perspective=false,extra:Level['objects']=[],zones:Level['zon
   return {ui,sim,input,bodies,shadows,orbit,controller,captured,pointer,wheel,project,pause:()=>{paused=true},feedback,append,ring,canvas}
 }
 
+it.each([true,false])('rail cue distinguishes a stop from a blocker, x-axis=%s',alongX=>{
+  const at=(n:number):[number,number,number]=>alongX?[n,.2,2]:[2,.2,n]
+  const {input,project,pointer,sim}=sceneInput(false,[{
+    id:'car',prefab:'box@1',size:[.8,.35,.8],position:at(0),
+    physics:{type:'kinematic',translations:[alongX,false,!alongX]},
+    behaviors:[{type:'drag',plane:'XZ',rail:[-1,2,1]}]
+  },{
+    id:'barrier',prefab:'box@1',size:[.8,.35,.8],position:at(1),physics:{type:'fixed'}
+  }])
+  const [x,y]=project(new T.Vector3(...at(0)))
+  const go=(type:string,n:number)=>pointer(type,x+(alongX?n:0),y+(alongX?0:n))
+  go('pointerdown',0)
+  pointer('pointermove',x+(alongX?0:40),y+(alongX?40:0))
+  expect(input.railNotice).toBeUndefined()
+  go('pointermove',130)
+  expect(input.railNotice).toBe('blocked')
+  go('pointerup',130)
+  sim.step()
+  expect(sim.moves).toBe(0)
+  expect(input.railNotice).toBe('blocked')
+  const clock=vi.spyOn(performance,'now').mockReturnValue(performance.now()+900)
+  try{expect(input.railNotice).toBeUndefined()}finally{clock.mockRestore()}
+  go('pointerdown',0)
+  expect(input.railNotice).toBeUndefined()
+  go('pointermove',-150)
+  expect(input.railNotice).toBe('end')
+  go('pointercancel',-150)
+  expect(input.railNotice).toBeUndefined()
+  expect(sim.moves).toBe(0)
+})
+
 it('a second finger cancels a rail drag and restores the initial stop without charging a move',()=>{
   const {sim,input,project,pointer,captured}=sceneInput(false,[{
     id:'car',prefab:'box@1',size:[.8,.35,1],position:[2,.2,0],

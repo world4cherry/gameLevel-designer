@@ -9,6 +9,7 @@ import {placementGoals} from './placement'
 import {playerFeedback} from './feedback'
 import {buildEffects} from './effects'
 import {controls} from './input'
+import {bindRestart} from './restart'
 import {initial,resource} from './resources'
 import {selectLevel,showGroup} from './navigation'
 import {debugView} from './debug-view'
@@ -85,7 +86,10 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
     undo.id='undo-rail'
     undo.disabled=true
     undo.onclick=()=>{
-      if(!input.pressed&&!clock.paused&&!clock.presenting&&sim.undoRail())effects.play('drop')
+      if(!input.pressed&&!clock.paused&&!clock.presenting&&sim.undoRail()){
+        input.clearRailNotice()
+        effects.play('drop')
+      }
     }
     status.before(row)
     row.append(status,undo)
@@ -139,7 +143,8 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
     }
     rendered++
     if(undo)undo.disabled=!sim.moves||!!input.pressed||clock.presenting
-    const {hint,progress}=playerFeedback(goals,sim,{collection,rail,guide:ui.guide,gesture:input.gesture,missed:input.missed})
+    const {hint,progress}=playerFeedback(goals,sim,{collection,rail,railNotice:input.railNotice,
+      guide:ui.guide,gesture:input.gesture,missed:input.missed})
     if(status.textContent!==hint) status.textContent=hint
     track.parentElement!.style.visibility=progress===null?'hidden':''
     track.style.width=100*(progress??0)+'%'
@@ -356,7 +361,7 @@ async function restart(){
 }
 
 dialog.oncancel=e=>e.preventDefault()
-$('#reset').onclick=restart
+bindRestart(document.querySelector<HTMLButtonElement>('#reset')!,restart)
 nav.addEventListener('click',event=>{
   const link=event.target instanceof Element?event.target.closest('a'):null
   if(!link||event.button!==0||event.ctrlKey||event.shiftKey||event.altKey||event.metaKey) return
