@@ -92,12 +92,13 @@ export async function captureViews(s:Choice,doc:Doc,verify:(s:Choice,draft?:bool
           await document.fonts.ready
           const c=document.createElement('canvas').getContext('2d')!
           c.font='24px sans-serif'
-          function glyph(text:string){
+          // Keep the browser callback self-contained when this tool runs via tsx.
+          const [first,second]=['游','戏'].map(text=>{
             c.clearRect(0,0,60,60)
             c.fillText(text,4,32)
             return c.canvas.toDataURL()
-          }
-          if(glyph('游')===glyph('戏'))throw Error('E_FONT 中文字体缺失，请配置本地中文字体')
+          })
+          if(first===second)throw Error('E_FONT 中文字体缺失，请配置本地中文字体')
         })
         await page.waitForTimeout(1200)
         for(const path of expected.keys())if(!requests.includes(path))throw Error('E_REQUEST '+path+' not loaded by '+build)

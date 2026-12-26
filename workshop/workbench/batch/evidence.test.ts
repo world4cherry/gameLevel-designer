@@ -4,6 +4,9 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {crc32,deflateSync} from 'node:zlib'
 import {Matrix4} from 'three'
+import {viewCamera} from '../../player/camera-projection'
+import {paintedCamera} from '../../player/camera-frame'
+import {readAuthorCover} from '../../tools/kit-inspection'
 import {verifyDelivery} from '../../tools/production'
 import {assistLayout} from '../../tools/layout-assist'
 import {diagnoseInput} from '../../tools/input-diagnosis'
@@ -28,10 +31,16 @@ function png(width:number,height:number,color=96){
 
 // Synthetic operator attempt, built in isolation from the lab test data.
 // Exercise the actual delivery verifier and inspection recomputation.
-function fixture(dir:string,failed=false){
+function fixture(dir:string,failed=false,framed=false){
   const project=join(dir,'kit/projects/lab'),work=join(project,'selfcheck')
   const base='data/levels/lab/1/',levelDir=join(project,base)
   cpSync('../production/levels/lab/1',levelDir,{recursive:true})
+  if(framed){
+    const path=join(levelDir,'level.json'),level=load(path)
+    level.scene.camera='perspective'
+    level.scene.framing={profile:'mild@1',min:[-4,-.5,-3.5],max:[4,3.6,3.5]}
+    save(path,level)
+  }
   save(join(levelDir,'resources.json'),verifyDelivery(levelDir,{draft:true}).resources)
   const doc=verifyDelivery(levelDir),{id,revision,seed,hash}=doc.info
   const kit={version:'1.2.0-rc.5',digest:sha('kit'),players:{observe:sha('observe'),release:sha('release')}}
@@ -48,7 +57,6 @@ function fixture(dir:string,failed=false){
   const capture=join(work,cap.attempt)
   mkdirSync(capture,{recursive:true})
   save(join(work,'transfer.json'),packet)
-  save(join(work,'lab@1.capture.json'),cap)
   writeFileSync(join(capture,'release.webp'),doc.data.get('preview.webp')!)
   for(const size of ['1280x720','390x844','360x800','430x932']){
     const [width,height]=size.split('x').map(Number)
@@ -57,11 +65,26 @@ function fixture(dir:string,failed=false){
       frames:Array.from({length:32},(_,tick)=>({tick,objects})),
       projection:{width,height,left:0,top:0,matrix:new Matrix4().makeScale(.1,.1,.1).toArray()},
       ui:[{label:'test',control:true,width:36,height:36,left:5,top:5}]}
+    if(framed){
+      const rig=viewCamera(doc.level),frame=paintedCamera()
+      rig.fit(width,height,false)
+      frame.record(rig.camera,observation.projection,31,rig.framing!.read(),1)
+      const framing=frame.sample()!
+      observation.projection.matrix=framing.matrix
+      Object.assign(observation,{orbit:null,framing,viewReady:true})
+    }
     const report=assistLayout(doc,undefined,observation,'author')
     save(join(capture,'inspection-'+size+'.json'),{observation,report})
     writeFileSync(join(capture,'layout-'+size+'.png'),png(width,height))
     writeFileSync(join(capture,'overlay-'+size+'.png'),png(width,height,180))
+    if(framed&&size==='390x844'){
+      writeFileSync(join(capture,'colliders.png'),png(width,height,180))
+      save(join(capture,'colliders.json'),{initial:observation.frames[0],current:observation.frames.at(-1),projection:observation.projection})
+      save(join(capture,'requests.json'),['dist','dist-test'].map(build=>({build,errors:[],requests:['/levels/lab/1/level.json']})))
+    }
   }
+  if(framed)Object.assign(cap,{captures:readAuthorCover(doc,cap,n=>readFileSync(join(capture,n)),'author').captures})
+  save(join(work,'lab@1.capture.json'),cap)
   const prefix='evidence/replay-1234567890123-aBcDEF',run=join(project,prefix)
   mkdirSync(run,{recursive:true})
   const build={runtimeVersion:kit.version,commit:'kit-'+kit.digest,buildHash:kit.players.observe}
@@ -90,6 +113,28 @@ function fixture(dir:string,failed=false){
   save(join(dir,'check.json'),failed?{status:1,stderr:'Error: E_REPLAY private-answer'}:{status:0,stdout:JSON.stringify(proposal)})
   return {read:()=>readEvidence(dir,packet,status),packet,summary,capture,env,work,run}
 }
+
+it('only displays the exact four pairs sealed by cover for a framed level',()=>{
+  using tmp=temporary()
+  const {read,capture}=fixture(tmp.path,false,true)
+  expect(read().details.images).toHaveLength(4)
+  for(const name of ['colliders.png','colliders.json','requests.json']){
+    const path=join(capture,name),saved=readFileSync(path)
+    writeFileSync(path,name==='colliders.png'?png(390,844,222):Buffer.concat([saved,Buffer.from('\n')]))
+    const {files,details}=read()
+    expect(files.size,name).toBe(0)
+    expect(details.cases.every(c=>c.status==='pending')).toBe(true)
+    writeFileSync(path,saved)
+    expect(read().details.images).toHaveLength(4)
+  }
+  const path=join(capture,'overlay-360x800.png'),saved=readFileSync(path)
+  writeFileSync(path,png(360,800,192))
+  const {files,details}=read()
+  expect(files.size).toBe(0)
+  expect(details.cases.every(c=>c.status==='pending')).toBe(true)
+  writeFileSync(path,saved)
+  expect(read().details.images).toHaveLength(4)
+})
 
 it('projects the two-device task list, objects and only the four pairs of cover images',()=>{
   using tmp=temporary()

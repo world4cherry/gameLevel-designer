@@ -8,6 +8,7 @@ import {createCamera} from '../player/camera-projection'
 import {bindView,disposeTrees,type PickEvidence} from '../player/stage'
 import {diagnoseInput,inputPreflight,readIntents,type Intent} from './input-diagnosis'
 import {project} from './input-proof'
+import {referenceLens} from './framing-audit'
 import type {Step} from './replay-core'
 
 const viewport={width:390,height:844}
@@ -67,6 +68,30 @@ it.each(['orthographic','perspective'] as const)('reprojects %s world, zoom, tur
   expect(result.issues).toContainEqual(expect.objectContaining({mode:'touch',reason:'projection-depth'}))
   expect(result.checks).toContainEqual(expect.objectContaining({step:0,mode:'touch',point:project([0,0,0],start)}))
 })
+
+it.each(['parallel@1','mild@1','natural@1'] as const)(
+  'identifies %s preflight geometry and leaves unknown layout or changed orbit for a live sample',profile=>{
+    const framed:Level={...level,scene:{...level.scene,art:'art@1',orbit:{minPitch:31,maxPitch:80},
+      camera:profile==='parallel@1'?'orthographic':'perspective',framing:{profile,min:[-4,-.5,-3.5],max:[4,3.5,3.5]}}}
+    const path:Step[]=[{type:'down',world:[1,0,2],...duration},{type:'move',world:[1,0,-2],...duration},
+      {type:'up',world:[1,.1,0],...duration}]
+    for(const collection of [false,true]){
+      const report=inputPreflight(framed,{steps:path},{cases:[]},undefined,collection)
+      expect(report.issues).toEqual([])
+      expect(report.pending).toHaveLength(2)
+      expect(report).toMatchObject({framing:{collection,profile,initial:[{mode:'mouse'},{mode:'touch'}]}})
+      for(const c of report.checks as any[]){
+        const lens=referenceLens(framed.scene,c.viewport,collection)
+        const point=project(path[c.step].world!,{...c.viewport,matrix:lens.matrix})
+        expect(c.point[0]).toBeCloseTo(point[0],5)
+        expect(c.point[1]).toBeCloseTo(point[1],5)
+        expect(c.live).toBe(c.step===2)
+      }
+    }
+    const unknown=inputPreflight(framed,{steps:path},{cases:[]})
+    expect(unknown.checks.every((c:any)=>c.live&&c.point===null)).toBe(true)
+    expect(unknown.pending).toContainEqual(expect.objectContaining({reason:'unknown-layout'}))
+  })
 
 it.runIf(import.meta.env.MODE==='observe')('observes the same first hit and hidden decoration without a second ray',()=>{
   const {camera,fit}=createCamera(level)

@@ -2,6 +2,8 @@ import R from '@dimforge/rapier3d-compat'
 import {Matrix4} from 'three'
 import {expect,it} from 'vitest'
 import {simulate} from '../engine/world'
+import {viewCamera} from '../player/camera-projection'
+import {paintedCamera} from '../player/camera-frame'
 import {assistLayout} from './layout-assist'
 import {auditInspection} from './kit-inspection'
 import {verifyDelivery} from './production'
@@ -34,5 +36,43 @@ it('binds the paired inspection to the delivered scene, viewport and actual samp
       change(record)
       expect(()=>auditInspection(doc,'390x844',record)).toThrow(/E_LAYOUT/)
     }
+    level.scene.camera='perspective'
+    level.scene.framing={profile:'natural@1',min:[-4,-.5,-3],max:[4,3.6,3]}
+    level.scene.orbit={center:[0,.6,0],minPitch:55}
+    const rig=viewCamera(level),{camera,fit,orbit}=rig
+    fit(viewport.width,viewport.height,false)
+    const frame=paintedCamera()
+    frame.record(camera,{...viewport,left:0,top:0},observation.tick,rig.framing!.read(),1)
+    const sample={...observation,orbit:orbit!.read(),framing:frame.sample()!,viewReady:true}
+    sample.projection.matrix=camera.projectionMatrix.clone().multiply(camera.matrixWorldInverse).toArray()
+    const inspect=()=>auditInspection(doc,'390x844',JSON.parse(JSON.stringify(
+      {observation:sample,report:assistLayout(doc,undefined,sample)})))
+    inspect()
+    sample.viewReady=false
+    expect(inspect).toThrow(/E_LAYOUT/)
+    sample.viewReady=true
+    for(const key of ['top','bottom','left','right'] as const){
+      sample.framing.insets[key]++
+      expect.soft(inspect,key).toThrow(/E_LAYOUT.*projection/)
+      sample.framing=frame.sample()!
+    }
+    for(const key of ['halfHeight','halfWidth'] as const){
+      sample.framing.safe[key]++
+      expect.soft(inspect,key).toThrow(/E_LAYOUT.*projection/)
+      sample.framing=frame.sample()!
+    }
+    for(const key of ['tick','radius','zoom','scale','displayFactor'] as const){
+      sample.framing[key]++
+      expect(inspect).toThrow(/E_LAYOUT/)
+      sample.framing=frame.sample()!
+    }
+    sample.framing.inverse[0]++
+    expect(inspect).toThrow(/E_LAYOUT/)
+    sample.framing=frame.sample()!
+    sample.orbit.pitch++
+    expect(inspect).toThrow(/E_LAYOUT/)
+    sample.orbit=orbit!.read()
+    sample.projection.matrix[0]*=1.02
+    expect(inspect).toThrow(/E_LAYOUT/)
   }finally{sim.dispose()}
 })

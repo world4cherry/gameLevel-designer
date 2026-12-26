@@ -6,6 +6,7 @@ import {visualPlan,type VisualPlan} from './visual-quality-plan'
 import {visualQuality} from './visual-quality'
 import type {Pick} from './visual-picks'
 import {inputPreflight} from './input-diagnosis'
+import {collectionLayout} from './framing-audit'
 
 export function config(root:string,key:string,kind:'input'|'visual'|'fit'){
   const path=join(root,'selfcheck',key+'.'+kind+'.json')
@@ -21,8 +22,7 @@ export function settings(root:string,key:string,doc:Doc){
   const visual=config(root,key,'visual'),input=config(root,key,'input')
   const plan=visualPlan(doc.level,visual.value)
   const source=(name:string)=>JSON.parse(doc.data.get(name+'.json')!.toString('utf8').replace(/^\uFEFF/,''))
-  const inputs=inputPreflight(doc.level,source('solution'),source('acceptance'),input.value,
-    doc.data.has('art.json')&&!!source('art').models)
+  const inputs=inputPreflight(doc.level,source('solution'),source('acceptance'),input.value,collectionLayout(doc),doc)
   return {plan,inputs,binding:{visual:visual.hash,input:input.hash}}
 }
 

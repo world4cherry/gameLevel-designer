@@ -2,6 +2,7 @@ declare const __AUTHOR_KIT__:boolean
 import {solveLayout} from './layout-solver'
 import {inspect,observation,stability,thresholds,type Issue} from './layout-inspect'
 import type {LayoutSource} from './layout-geometry'
+import {captureLayout} from './framing-audit'
 
 /** Read a verified draft and return a separate Level proposal. No file or player writes. */
 export function assistLayout(doc:LayoutSource,plan:unknown={constraints:[]},sample?:unknown,audience:'internal'|'author'='internal'){
@@ -21,6 +22,7 @@ export function assistLayout(doc:LayoutSource,plan:unknown={constraints:[]},samp
   return {...solution,thresholds,initial,stable,issues,
     units:'XYZ +Y up, m, Euler XYZ degrees, column-major matrices, CSS px',
     camera:{kind:solution.level.scene.camera??'orthographic',orbit:obs?.orbit??null,
+      ...(solution.level.scene.framing?{framing:solution.level.scene.framing,...captureLayout(source)}:{}),
       projection:obs?.projection??null,viewport:obs?.viewport??null},
     ui:obs?.ui??null,materials:obs?.visuals??null,
     lighting:solution.level.scene.art?

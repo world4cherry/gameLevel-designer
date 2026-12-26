@@ -1,7 +1,7 @@
 import {existsSync,readdirSync,lstatSync,realpathSync,renameSync} from 'node:fs'
 import {isDeepStrictEqual as same} from 'node:util'
 import {assistLayout} from './layout-assist'
-import {auditInspection} from './kit-inspection'
+import {auditAuthorCover,readAuthorCover,authorPlan as plan,authorSizes as viewports} from './kit-inspection'
 import {execFileSync,spawnSync} from 'node:child_process'
 import {workerBudget} from './replay-deadline'
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
@@ -16,6 +16,7 @@ import {visualPicks} from './visual-picks'
 import {fitMaterials} from './visual-quality-plan'
 import {captureVisualViews} from './visual-views'
 import {auditVisualViews,visualBases} from './visual-views-audit'
+import {captureLayout} from './framing-audit'
 import {authorDiagnosis} from './author-diagnosis'
 
 const kit=fileURLToPath(new URL('../',import.meta.url))
@@ -23,8 +24,6 @@ const [op,...args]=process.argv.slice(2)
 const read=(file:string)=>JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''))
 const save=(file:string,value:unknown)=>writeFileSync(file,JSON.stringify(value,null,2)+'\n',{flag:'wx'})
 const meta=read(join(kit,'kit.json')),catalog=process.env.CATALOG||join(kit,'catalog')
-const plan={mouse:'1280x720',touch:'390x844',layouts:['360x800','430x932'],negative:[]} as const
-const viewports=[plan.touch,plan.mouse,...plan.layouts]
 const installationBytes=Number(process.env.KIT_BYTES),budget=process.env.LEVEL_BUDGET===undefined?meta.budget:JSON.parse(process.env.LEVEL_BUDGET)
 const attempt=process.env.ATTEMPT!
 function verify(s:Choice,draft=false){
@@ -32,9 +31,9 @@ function verify(s:Choice,draft=false){
 }
 async function capture(s:Choice,doc:Doc){
   const result=await captureViews(s,doc,verify,{touch:plan.touch,viewports})
-
-  save(resolve('selfcheck',s.key+'.capture.json'),{kitHash:process.env.KIT_HASH,hash:result.info.hash,
-    attempt:basename(attempt)})
+  const cover={kitHash:process.env.KIT_HASH!,hash:result.info.hash,attempt:basename(attempt)}
+  const captures=result.level.scene.framing?readAuthorCover(result,cover,coverFiles(attempt)).captures:undefined
+  save(resolve('selfcheck',s.key+'.capture.json'),{...cover,captures})
   return result.info
 }
 
@@ -43,6 +42,13 @@ function requirePath(file:string,folder=false){
   const stat=lstatSync(file)
   if(realpathSync(file)!==resolve(file)||!(folder?stat.isDirectory():stat.isFile()&&stat.nlink===1))
     throw Error('E_PATH '+file)
+}
+function coverFiles(dir:string){
+  return (name:string)=>{
+    const path=join(dir,name)
+    requirePath(path)
+    return readFileSync(path)
+  }
 }
 function playerHash(build:string,target:string){
   return execFileSync(process.execPath,[join(kit,'tools/hash.mjs'),build,join(attempt,target+'.tsv')],
@@ -102,14 +108,8 @@ function verifyCapture(s:Choice,doc:Doc){
     !attemptId.test(capture.attempt))throw Error('E_STALE /preview.webp rerun cover')
   const dir=resolve('selfcheck',capture.attempt)
   requirePath(dir,true)
-  if(logged(dir,'cover',s.key).hash!==doc.info.hash||
-    !readFileSync(join(dir,'release.webp')).equals(doc.data.get('preview.webp')!))
-    throw Error('E_STALE /capture')
-  for(const size of viewports){
-    for(const tag of ['layout','overlay'])requirePath(join(dir,tag+'-'+size+'.png'))
-    auditInspection(doc,size,read(join(dir,'inspection-'+size+'.json')))
-  }
-  return capture
+  if(logged(dir,'cover',s.key).hash!==doc.info.hash)throw Error('E_STALE /capture')
+  return {capture,observation:auditAuthorCover(doc,capture,coverFiles(dir))}
 }
 
 function checkResults(s:Choice,doc:Doc,run:string,capture:any){
@@ -140,10 +140,9 @@ function checkResults(s:Choice,doc:Doc,run:string,capture:any){
       runHash:playerHash(run,'run'),captureHash:playerHash(resolve('selfcheck',capture.attempt),'capture')}}
 }
 function selfcheck(s:Choice,doc:Doc){
-  const capture=verifyCapture(s,doc)
+  const {capture,observation}=verifyCapture(s,doc)
   const {binding,plan:visual}=settings('.',s.key,doc)
   if(visual.stage==='instance'){
-    const observation=read(resolve('selfcheck',capture.attempt,'inspection-390x844.json')).observation
     const quality=measure(doc,visual,meta.players,observation)
     if(quality.status==='fail')throw Error('E_VISUAL 正式实例存在明确违规，请先运行 visual 并修订')
   }
@@ -156,6 +155,7 @@ function selfcheck(s:Choice,doc:Doc){
   if(child.error)throw child.error
   const run=child.stdout.split(/\r?\n/)[0].replaceAll('\\','/')
   if(child.status!==0)throw Error('E_REPLAY '+run+' '+child.stderr+' inspect selfcheck replay.json')
+  if(doc.level.scene.framing&&!same(capture,verifyCapture(s,doc).capture))throw Error('E_CHANGED /capture')
   const proposal=checkResults(s,doc,run,capture)
   if(!same(proposal.binding,binding))throw Error('E_CHANGED /input or visual')
   save(join(attempt,'proposal.json'),proposal)
@@ -164,7 +164,7 @@ function selfcheck(s:Choice,doc:Doc){
 
 // A previous successful run cannot hide a later failed check of this key.
 function verified(s:Choice,doc:Doc){
-  const capture=verifyCapture(s,doc)
+  const {capture}=verifyCapture(s,doc)
   for(const name of readdirSync('selfcheck').filter(n=>attemptId.test(n)).sort().reverse()){
     const dir=resolve('selfcheck',name)
     requirePath(dir,true)
@@ -213,11 +213,8 @@ async function main(){
       save(join(attempt,'inputs.json'),inputs)
       return inputs
     }
-    let observation:unknown,capture
-    if(op==='review-art'||existsSync(resolve('selfcheck',s.key+'.capture.json'))){
-      capture=verifyCapture(s,doc)
-      observation=read(resolve('selfcheck',capture.attempt,'inspection-390x844.json')).observation
-    }
+    const {capture,observation}=op==='review-art'||existsSync(resolve('selfcheck',s.key+'.capture.json'))?
+      verifyCapture(s,doc):{capture:undefined,observation:undefined}
     const picks=op==='review-art'&&visual.stage==='instance'?
       visualPicks('.',doc,verified(s,doc),process.env.KIT_HASH!,meta.players,binding):undefined
     const quality=measure(doc,visual,meta.players,observation,picks?.hits)
@@ -230,10 +227,12 @@ async function main(){
     await captureVisualViews(s,doc,{attempt,players:meta.players,objectIds,bases})
     const bytes=readFileSync(join(attempt,'visual-views.json'))
     const manifest=auditVisualViews(attempt,JSON.parse(bytes.toString()),{key:s.key,hash:doc.info.hash,
-      seed:doc.info.seed,kitHash:process.env.KIT_HASH!,players:meta.players,objectIds,bases,scene:doc.level.scene})
+      seed:doc.info.seed,kitHash:process.env.KIT_HASH!,players:meta.players,objectIds,bases,scene:doc.level.scene,
+      ...captureLayout(doc)})
     const current=verify(s,op!=='review-art')
     if(current.info.hash!==doc.info.hash||!same(binding,settings('.',s.key,current).binding))
       throw Error('E_CHANGED /visual 请重新采集')
+    if(capture&&doc.level.scene.framing&&!same(capture,verifyCapture(s,current).capture))throw Error('E_CHANGED /capture')
     const result={schemaVersion:1,key:s.key,hash:doc.info.hash,stage:visual.stage,binding,
       kitHash:process.env.KIT_HASH,players:meta.players,capture,
       picks,views:manifest.views.length,viewHash:digest(bytes),qualityHash:digest(readFileSync(join(attempt,'visual.json'))),

@@ -2,6 +2,7 @@ import {Box3,Matrix4,Quaternion,Ray,Vector3,Vector4} from 'three'
 import type {Sim} from '../engine/world'
 import type {Level,Spec,XYZ} from '../engine/types'
 import {bodyGeometry,centered,orientation,visuals,worldVisuals,type Body,type Bounds,type LayoutSource} from './layout-geometry'
+import {framingCoverage} from './framing-coverage'
 
 type Frame=ReturnType<Sim['snapshot']>
 type Rect={left:number,top:number,width:number,height:number}
@@ -73,26 +74,45 @@ export function observation(data:unknown){
   return o
 }
 
-function project({min,max}:Bounds,{projection:p,viewport}:Camera){
+function project({min,max}:Bounds,{projection:p,viewport}:Camera,framed:boolean){
   const m=new Matrix4().fromArray(p.matrix)
-  const points:number[][]=[]
+  const corners:Vector4[]=[]
   for(const x of [min[0],max[0]])for(const y of [min[1],max[1]])for(const z of [min[2],max[2]]){
-    const v=new Vector4(x,y,z,1).applyMatrix4(m)
-    if(v.w<=0)return null
-    points.push([p.left+(1+v.x/v.w)*p.width/2,p.top+(1-v.y/v.w)*p.height/2,v.z/v.w])
+    corners.push(new Vector4(x,y,z,1).applyMatrix4(m))
   }
+  // A box can cross the eye while part of it is visible. Intersect its
+  // twelve edges with the depth slab before projecting its conservative
+  // bounds. Keep legacy inspection records reproducible as originally read.
+  const visible=framed?corners.filter(v=>v.w>0&&Math.abs(v.z)<=v.w):corners
+  const depthClipped=visible.length<corners.length
+  if(depthClipped){
+    for(const [i,a] of corners.entries())for(const bit of [1,2,4]){
+      if(i&bit)continue
+      const b=corners[i+bit]
+      for(const sign of [-1,1]){
+        const from=a.w+sign*a.z,to=b.w+sign*b.z
+        if(from*to>=0)continue
+        const v=a.clone().lerp(b,from/(from-to))
+        if(v.w>0)visible.push(v)
+      }
+    }
+    if(!visible.length)return {left:p.left,top:p.top,width:0,height:0,near:0,far:0,clipped:true,outside:true}
+  }
+  if(visible.some(v=>v.w<=0))return null
+  const points=visible.map(v=>[p.left+(1+v.x/v.w)*p.width/2,p.top+(1-v.y/v.w)*p.height/2,
+    framed?Math.max(-1,Math.min(1,v.z/v.w)):v.z/v.w])
   if(!points.flat().every(Number.isFinite))return null
   const lo=(i:number)=>Math.min(...points.map(v=>v[i])),hi=(i:number)=>Math.max(...points.map(v=>v[i]))
   const left=Math.max(0,p.left,lo(0)),top=Math.max(0,p.top,lo(1))
   const right=Math.min(viewport.width,p.left+p.width,hi(0)),bottom=Math.min(viewport.height,p.top+p.height,hi(1))
   const width=Math.max(0,right-left),height=Math.max(0,bottom-top)
   return {left,top,width,height,near:lo(2),far:hi(2),outside:!width||!height||lo(2)>1||hi(2)<-1,
-    clipped:lo(0)<left||lo(1)<top||hi(0)>right||hi(1)>bottom||lo(2)<-1||hi(2)>1}
+    clipped:depthClipped||lo(0)<left||lo(1)<top||hi(0)>right||hi(1)>bottom||lo(2)<-1||hi(2)>1}
 }
 const intersects=(a:Rect,b:Rect)=>a.left<b.left+b.width&&b.left<a.left+a.width&&a.top<b.top+b.height&&b.top<a.top+a.height
 // A floor can cover the screen yet remain behind the target along every ray.
 // Sample depth on the target, using the inverse of the measured view-projection.
-function foreground(camera:Camera,r:Rect,target:Bounds,other:Bounds,centerVisible:boolean){
+function foreground(camera:Camera,r:Rect,target:Bounds,other:Bounds,centerVisible:boolean,framed:boolean){
   const p=camera.projection,inverse=new Matrix4().fromArray(p.matrix).invert()
   const box=(b:Bounds)=>new Box3(new Vector3(...b.min),new Vector3(...b.max))
   const a=box(target),b=box(other)
@@ -101,11 +121,12 @@ function foreground(camera:Camera,r:Rect,target:Bounds,other:Bounds,centerVisibl
     const x=2*(r.left+r.width*(i+.5)/5-p.left)/p.width-1
     const y=1-2*(r.top+r.height*(j+.5)/5-p.top)/p.height
     const start=new Vector3(x,y,-1).applyMatrix4(inverse)
-    const ray=new Ray(start,new Vector3(x,y,1).applyMatrix4(inverse).sub(start).normalize())
-    const hit=ray.intersectBox(a,new Vector3())
-    if(!hit)continue
+    const end=new Vector3(x,y,1).applyMatrix4(inverse)
+    const ray=new Ray(start,end.clone().sub(start).normalize())
+    const hit=framed&&a.containsPoint(start)?start:ray.intersectBox(a,new Vector3())
+    if(!hit||framed&&start.distanceToSquared(hit)>start.distanceToSquared(end))continue
     samples++
-    const front=ray.intersectBox(b,new Vector3())
+    const front=framed&&b.containsPoint(start)?start:ray.intersectBox(b,new Vector3())
     if(front&&start.distanceTo(front)+1e-5<start.distanceTo(hit))blocked++
   }
   return blocked&&(!centerVisible||blocked>=samples/4)?{samples,blocked,centerVisible}:null
@@ -117,6 +138,7 @@ const pairKey=(a:string,b:string)=>[a,b].sort().join('/')
 
 export function inspect(doc:LayoutSource,contacts:string[][],issues:Issue[],obs?:Observation,frame?:Frame){
   const phase=frame?'stable':'initial'
+  const framed=!!doc.level.scene.framing
   const report=(code:string,id:string,evidence:unknown,severity:Issue['severity']='review')=>
     issues.push({phase,code,id,evidence,severity})
   const objects=specs(doc.level)
@@ -124,9 +146,14 @@ export function inspect(doc:LayoutSource,contacts:string[][],issues:Issue[],obs?
     const o=frame?.objects[i]
     const shape=o?bodyGeometry({...s,position:o.position,rotation:o.rotation},quat(o.orientation)):bodyGeometry(s)
     return {...shape,worldCom:o?.worldCom??null,locked:o?.locked??null,
-      colliders:shape.colliders.map(c=>({...c,screen:obs?project(c.world,obs):null}))}
+      colliders:shape.colliders.map(c=>({...c,screen:obs?project(c.world,obs,framed):null}))}
   })
-  const models=worldVisuals(visuals(doc,frame?.tick??0),bodies).map(m=>({...m,screen:obs?project(m.world,obs):null}))
+  const models=worldVisuals(visuals(doc,frame?.tick??0),bodies).map(m=>({...m,screen:obs?project(m.world,obs,framed):null}))
+  if(framed&&!frame){
+    const coverage=framingCoverage(doc.level,doc)
+    for(const item of coverage.outside)report('framing-outside',item.id,{...item,note:coverage.note})
+    for(const item of coverage.pending)report('framing-live-required',item.id,item.reason)
+  }
   const sensors=[],supports=[]
   const intentional=[],possibleContacts=[]
   const intended=new Set(contacts.map(([a,b])=>pairKey(a,b)))
@@ -145,7 +172,7 @@ export function inspect(doc:LayoutSource,contacts:string[][],issues:Issue[],obs?
         if(frame&&obs.visible?.[a.id]===false)report('center-not-pickable',a.id,r)
         for(const other of models){
           if(other===visual||!other.screen||other.screen.outside||other.screen.near>r.far||!intersects(r,other.screen))continue
-          const depth=foreground(obs,r,visual.world,other.world,!!frame&&obs.visible?.[a.id]===true)
+          const depth=foreground(obs,r,visual.world,other.world,!!frame&&obs.visible?.[a.id]===true,framed)
           if(depth)report('possible-occlusion',a.id,{by:other.bind??other.path,...depth})
         }
         for(const ui of obs.ui??[])if(intersects(r,ui))report('ui-overlap',a.id,ui)

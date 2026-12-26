@@ -7,6 +7,7 @@ import type {Server} from 'node:http'
 import {resolve,join} from 'node:path'
 import {chromium} from 'playwright'
 import {auditVisualViews,visualBases} from './visual-views-audit'
+import {captureLayout} from './framing-audit'
 import {selection} from './author-capture'
 import {measure,settings,subjects} from './author-quality'
 import {verifyDelivery} from './production'
@@ -40,7 +41,7 @@ const dir=join(work,added[0]),path=join(dir,'visual-views.json')
 assert.equal(digest(readFileSync(path)),result.viewHash)
 const manifest=auditVisualViews(dir,read(path),{key,hash:doc.info.hash,seed:doc.info.seed,
   kitHash:read(join(dir,'result.json')).kitHash,players,objectIds,scene:doc.level.scene,
-  bases:visualBases(quality.objects,doc.level)})
+  bases:visualBases(quality.objects,doc.level),...captureLayout(doc)})
 assert.equal(manifest.views.length,result.views)
 const modulePath='./serve.mjs'
 const {preview,browserReady}=await import(modulePath)

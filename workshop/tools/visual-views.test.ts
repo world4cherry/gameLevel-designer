@@ -127,6 +127,41 @@ function png(width:number,height:number,variant:number){
     chunk('IDAT',deflateSync(raw)),chunk('IEND',Buffer.alloc(0))])
 }
 
+it.each(['parallel@1','mild@1','natural@1'] as const)(
+  'binds %s views to the absolute lens and collection, including matching errors across the whole series',profile=>{
+    using scratch=mkdtempDisposableSync(join(tmpdir(),'workshop-lens-'))
+    const scene:Level['scene']={...expected.scene,art:'art@1',camera:profile==='parallel@1'?'orthographic':'perspective',
+      framing:{profile,min:[-4,-.5,-3],max:[4,2,3]},
+      orbit:profile==='mild@1'?undefined:{center:[1,.4,-.5],minPitch:35,maxPitch:82}}
+    const input:VisualExpected={...expected,scene,collection:true,bases:[],objectIds:[]}
+    const {groups,angles}=visualPlanForViews(input)
+    const m:VisualManifest={...input,schemaVersion:1,browser:'unit',status:'已采集',angles,views:[],states:[]}
+    for(const {viewport,shots} of groups){
+      m.states.push({viewport,before:expected.hash,after:expected.hash})
+      for(const shot of shots){
+        const n=m.views.length+1
+        function save(suffix:string){
+          const bytes=png(viewport.width,viewport.height,suffix?1:0)
+          const file='view-'+n+suffix+'.png'
+          writeFileSync(join(scratch.path,file),bytes,{flag:'wx'})
+          return {file,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')}
+        }
+        const {camera,fit,orbit}=createCamera({scene,objects:[]} as unknown as Level)
+        fit(viewport.width,viewport.height,true)
+        if(shot.angle)orbit!.pose(shot.angle)
+        camera.updateMatrixWorld()
+        m.views.push({...shot,tick:0,colliderCount:1,image:save(''),overlay:save('-overlay'),
+          camera:describe(camera,orbit?.read())})
+      }
+    }
+    expect(auditVisualViews(scratch.path,m,input).views).toHaveLength(scene.orbit?8:4)
+    const forged=structuredClone(m)
+    for(const {camera} of forged.views)camera.matrix=camera.matrix.map((x,i)=>i%4<2?x*1.08:x)
+    expect(()=>auditVisualViews(scratch.path,forged,input)).toThrow('E_VIEWS')
+    expect(()=>auditVisualViews(scratch.path,{...m,collection:false},input)).toThrow('E_VIEWS')
+    expect(()=>auditVisualViews(scratch.path,{...m,collection:false},{...input,collection:false})).toThrow('E_VIEWS')
+  })
+
 it.each([false,true])('checks actual rotations and projection even for symmetric images, perspective=%s',perspective=>{
   using scratch=mkdtempDisposableSync(join(tmpdir(),'workshop-views-'))
   const dir=scratch.path

@@ -3,6 +3,8 @@ import type {Level} from '../engine/types'
 import {createCamera} from '../player/camera-projection'
 import type {Step} from './replay-core'
 import {inViewport,motionSample,project} from './input-proof'
+import {framingCoverage} from './framing-coverage'
+import type {LayoutSource} from './layout-geometry'
 
 type Viewport={width:number,height:number}
 type Test={kind:string,id:string,steps:Step[],observeMs:number,expected?:{settlements:number}}
@@ -72,18 +74,23 @@ export function attemptedPoint(world:number[],view:any){
 }
 
 export function inputPreflight(level:Level,solution:{steps:Step[]},acceptance:{cases:Omit<Test,'kind'>[]},
-                               document?:unknown,collection=false){
+                               document?:unknown,collection?:boolean,source?:LayoutSource){
   const tests:Test[]=[...acceptance.cases.map(t=>({...t,kind:'author'})),
     {kind:'solution',id:'solve',steps:solution.steps,observeMs:0}]
   const intents=readIntents(level,tests,document)
   const issues:object[]=[],pending:object[]=[],checks:object[]=[]
   const ids=new Map(level.objects.map(o=>[o.id,o]))
+  const {framing,art}=level.scene
+  const unknown=!!framing&&!!art&&collection===undefined
+  const initial:object[]=[]
   for(const [mode,width,height] of [['mouse',1280,720],['touch',390,844]] as const){
-    const {fit,camera}=createCamera(level)
-    fit(width,height,collection)
+    const {fit,camera,orbit}=createCamera(level)
+    const scale=fit(width,height,collection??false)
     camera.updateMatrixWorld()
     const viewport={width,height}
     const projection={...viewport,matrix:camera.projectionMatrix.clone().multiply(camera.matrixWorldInverse).toArray()}
+    if(framing&&!unknown)initial.push({mode,viewport,projection,scale,orbit:orbit?.read()??null,
+      position:camera.position.toArray(),near:camera.near,far:camera.far})
     for(const test of tests){
       let prev:number[]|undefined,press:number[]|undefined
       let changed=false,priorPending=false,pressPending=false
@@ -92,10 +99,12 @@ export function inputPreflight(level:Level,solution:{steps:Step[]},acceptance:{c
         if(s.durationMs>=s.timeoutMs)issues.push({...info,reason:'step-timeout'})
         if(s.type==='wait')continue
         const world=s.world??(s.target?ids.get(s.target)?.position:undefined)
-        const dynamic:boolean=!!s.target||!!s.world&&changed||!!s.repeat&&pressPending
+        const uncertain=unknown&&!!world
+        const dynamic:boolean=uncertain||!!s.target||!!s.world&&changed||!!s.repeat&&pressPending
         const out=dynamic?pending:issues
         let point=s.repeat?press:[s.x!,s.y!]
-        if(world){
+        if(uncertain)point=undefined
+        else if(world){
           try{point=project(world,projection)}
           catch{
             const attempted=attemptedPoint(world,projection)
@@ -118,7 +127,8 @@ export function inputPreflight(level:Level,solution:{steps:Step[]},acceptance:{c
             intermediate++
           }
         }
-        if(dynamic||s.type==='move'&&priorPending)pending.push({...info,reason:'requires-live-sample',target:s.target})
+        if(dynamic||s.type==='move'&&priorPending)pending.push({...info,
+          reason:uncertain?'unknown-layout':'requires-live-sample',target:s.target})
         checks.push({...info,point:point??null,intermediate,live:dynamic||s.type==='move'&&priorPending})
         if(isPress(s)){press=point;pressPending=dynamic}
         if(level.scene.orbit&&(s.type==='move'||s.type==='up'))changed=true
@@ -127,7 +137,9 @@ export function inputPreflight(level:Level,solution:{steps:Step[]},acceptance:{c
       }
     }
   }
-  return {schemaVersion:1,intents:intents.length,issues,pending,checks}
+  return {schemaVersion:1,intents:intents.length,issues,pending,checks,
+    ...(framing?{framing:{...framing,collection:unknown?null:collection??false,initial,
+      coverage:framingCoverage(level,source)}}:{})}
 }
 
 type Finding={reason:string,step:number|null,tick?:number,receipt?:number,detail?:unknown}

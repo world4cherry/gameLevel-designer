@@ -5,7 +5,7 @@ import {crc32} from 'node:zlib'
 import {verifyDelivery} from '../../tools/production'
 import {checkCapture} from '../../tools/trace-audit'
 import {assess} from '../../tools/replay-core'
-import {auditInspection} from '../../tools/kit-inspection'
+import {auditAuthorCover,auditInspection} from '../../tools/kit-inspection'
 import {measure,settings} from '../../tools/author-quality'
 import type {Issue} from '../../tools/layout-inspect'
 import {file,json,sha} from '../catalog/manifest'
@@ -36,8 +36,7 @@ function bytes(path:string){
   return file(path)
 }
 const read=(path:string)=>json(bytes(path))
-function image(path:string,size:string){
-  const b=bytes(path)
+function image(path:string,size:string,b:Buffer=bytes(path)){
   expectValid(b.readUInt32BE(16)+'x'+b.readUInt32BE(20)===size&&b.subarray(-12).toString('hex')==='0000000049454e44ae426082')
   checkCapture(b)
   for(let pos=8;pos<b.length;){
@@ -172,7 +171,8 @@ const labels=new Map(Object.entries({
   'center-not-pickable':'中心无法拾取','possible-occlusion':'可能受遮挡','ui-overlap':'界面遮挡',
   overlap:'碰撞体重叠',floating:'支承待核对','weak-support':'支承偏弱'
 }))
-function inspect(dir:string,doc:Doc,packet:TransferInfo,visual:ReturnType<typeof settings>['plan'],out:Evidence){
+function inspect(dir:string,doc:Doc,packet:TransferInfo,visual:ReturnType<typeof settings>['plan'],out:Evidence,
+  sealed?:Map<string,Buffer>){
   const {details,files}=out
   const risks=new Map<string,Set<string>>(),errors=new Set<string>()
   function note(id:string,text:string,error:boolean){
@@ -183,10 +183,11 @@ function inspect(dir:string,doc:Doc,packet:TransferInfo,visual:ReturnType<typeof
   let observation,smallControls=false
   for(const size of sizes){
     try{
-      const record=read(join(dir,'inspection-'+size+'.json'))
-      auditInspection(doc,size,record,'author')
+      const name='inspection-'+size+'.json'
+      const record=sealed?json(sealed.get(name)!):read(join(dir,name))
+      if(!sealed)auditInspection(doc,size,record,'author')
       const src='layout-'+size+'.png',overlay='overlay-'+size+'.png'
-      const raw=image(join(dir,src),size),layer=image(join(dir,overlay),size)
+      const raw=image(join(dir,src),size,sealed?.get(src)),layer=image(join(dir,overlay),size,sealed?.get(overlay))
       if(raw.equals(layer)){
         details.issues.push(size+' 实图与叠图完全相同，请重新采集。')
         continue
@@ -271,10 +272,17 @@ export function readEvidence(dir:string,packet:TransferInfo,status:string):Evide
     const cap=read(join(work,key+'.capture.json'))
     expectValid(cap.hash===doc.info.hash&&cap.kitHash===kitHash&&attemptId.test(cap.attempt))
     const capture=folder(join(work,cap.attempt))
-    expectValid(bytes(join(capture,'release.webp')).equals(doc.data.get('preview.webp')!))
+    // Display the same bytes that passed the author's capture check.
+    const sealed=doc.level.scene.framing?new Map<string,Buffer>():undefined
+    if(sealed)auditAuthorCover(doc,cap,name=>{
+      const data=bytes(join(capture,name))
+      sealed.set(name,data)
+      return data
+    },'author')
+    else expectValid(bytes(join(capture,'release.webp')).equals(doc.data.get('preview.webp')!))
     const {plan,binding}=settings(project,key,doc)
     try{
-      inspect(capture,doc,packet,plan,out)
+      inspect(capture,doc,packet,plan,out,sealed)
     }catch{
       details.issues.push('物体布局或美术几何检查无法核对。')
     }

@@ -5,6 +5,8 @@ import {simulate,type Level,type XYZ} from '../engine/world'
 import {verifyDelivery} from './production'
 import {assistLayout} from './layout-assist'
 import {bodyGeometry,type LayoutSource} from './layout-geometry'
+import {settings} from './author-quality'
+import {framingCoverage} from './framing-coverage'
 
 beforeAll(async()=>{await R.init()})
 const delivery=(key:string)=>verifyDelivery('../production/levels/'+key,{draft:true})
@@ -192,6 +194,60 @@ it('does not report a background floor as a foreground blocker in oblique orthog
     expect(result.issues.map(i=>i.code)).not.toContain('possible-occlusion')
     expect(JSON.parse(JSON.stringify(result))).toEqual(JSON.parse(JSON.stringify(assistLayout(source,undefined,JSON.parse(JSON.stringify(obs))))))
   }
+})
+
+it('clips a framed box on the near plane before dividing by w and rejects a box behind the eye',()=>{
+  const d=fixture(),obs={...camera(),frames:[]}
+  d.level.scene.camera='perspective'
+  d.level.scene.framing={profile:'natural@1',min:[-4,-.5,-3],max:[4,3,3]}
+  const lens=new PerspectiveCamera(65,.5,.1,10)
+  lens.position.set(0,.5,.2)
+  lens.updateMatrixWorld()
+  obs.projection.matrix=lens.projectionMatrix.clone().multiply(lens.matrixWorldInverse).toArray()
+  const screen=()=>assistLayout(d,undefined,obs).initial.models[1].screen
+  expect(screen()).toMatchObject({left:10,top:20,width:300,height:600,clipped:true,outside:false})
+  d.level.objects[1].position[2]=1
+  expect(screen()).toMatchObject({outside:true})
+})
+
+it('warns about the L01 default carry and snapped geometry without changing author input verdicts',()=>{
+  const doc=delivery('L01/6')
+  const check=()=>settings('.','L01@6',doc).inputs
+  const legacy=check()
+  expect(legacy).not.toHaveProperty('framing')
+  expect(assistLayout(doc).issues.some(i=>i.code.startsWith('framing-'))).toBe(false)
+  doc.level.scene.camera='perspective'
+  doc.level.scene.framing={profile:'natural@1',min:[-4,-.5,-3.5],max:[4,1.5,3.5]}
+  const layout=assistLayout(doc),report=check()
+  for(const id of ['pen-gold','pen-plum']){
+    for(const stage of ['carry','snap']){
+      const match=expect.objectContaining({id,stage,axes:['y'],source:'colliders'})
+      expect(layout.issues).toContainEqual(expect.objectContaining({id,code:'framing-outside',severity:'review',evidence:match}))
+      expect(report.framing!.coverage.outside).toContainEqual(match)
+    }
+    expect(report.framing!.coverage.outside).toContainEqual(expect.objectContaining({id,stage:'carry',
+      source:expect.stringMatching(/^\/placements\//),position:expect.arrayContaining([2.3])}))
+    expect(report.framing!.coverage.pending).toContainEqual(expect.objectContaining({id}))
+  }
+  expect(report.checks.length).toBe(legacy.checks.length)
+  doc.level.scene.framing.max[1]=3.5
+  expect(check().framing!.coverage.outside.filter(i=>i.stage==='carry'||i.stage==='snap')).toEqual([])
+})
+
+it('reviews active bounds and trigger points without charging oversized scenery or the optional extra lift',()=>{
+  const {level}=fixture(),orb=level.objects[1]
+  level.scene.camera='orthographic'
+  level.scene.framing={profile:'parallel@1',min:[-2,-.2,-2],max:[2,1.5,2]}
+  orb.position=[1.8,.5,0]
+  orb.behaviors=[{type:'drag',plane:'XZ',gesture:'pushLift',carryHeight:1,liftMode:'vertical'},
+    {type:'snap',position:[0,.5,0],radius:1,aimHeight:1.6}]
+  level.winCondition={type:'at',target:orb.id,position:[0,.5,3],tolerance:.1}
+  const report=framingCoverage(level)
+  expect(report.outside.map(i=>[i.id,i.stage,i.axes])).toEqual([
+    ['orb','initial',['x']],['orb','carry',['x']],['orb','aim',['y']],['orb','at',['z']]])
+  orb.position=[0,.5,0]
+  orb.behaviors=[{type:'click',action:'eliminate'},{type:'wander',min:[-1,.5,0],max:[1,.5,1.9],speed:1}]
+  expect(framingCoverage(level).outside).toContainEqual(expect.objectContaining({stage:'wander',axes:['z']}))
 })
 
 it('separates actual box overlap, support risk, intentional contacts and possible visual occlusion',()=>{

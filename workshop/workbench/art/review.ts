@@ -4,8 +4,9 @@ import {isDeepStrictEqual as same} from 'node:util'
 import {verifyDelivery} from '../../tools/production'
 import {settings,measure,subjects} from '../../tools/author-quality'
 import {auditVisualViews,visualBases} from '../../tools/visual-views-audit'
+import {captureLayout} from '../../tools/framing-audit'
 import {visualPicks} from '../../tools/visual-picks'
-import {auditInspection} from '../../tools/kit-inspection'
+import {auditAuthorCover} from '../../tools/kit-inspection'
 import {sha,json,file,tree,manifest as fileManifest} from '../catalog/manifest'
 import type {Mode} from '../shared/types'
 
@@ -95,16 +96,7 @@ export function openArt(options:ArtOptions){
     // including that wording, using the same audience as the author build.
     const images=tree(capture)
     const coverHash=fileManifest(images).hash
-    assert(images.get('release.webp')?.equals(doc.data.get('preview.webp')!),'采集封面')
-    const inspections=['390x844','1280x720','360x800','430x932'].map(size=>{
-      for(const tag of ['layout','overlay'])
-        assert(images.get(tag+'-'+size+'.png')?.length,'采集图 '+tag+' '+size)
-      const bytes=images.get('inspection-'+size+'.json')!
-      const record=json(bytes)
-      auditInspection(doc,size,record,'author')
-      return record
-    })
-    const observation=inspections[0]
+    const observation=auditAuthorCover(doc,cap,name=>images.get(name),'author')
     let picks,runHash
     if(plan.stage==='instance'){
       const check=locate(work,key,'check')
@@ -116,7 +108,7 @@ export function openArt(options:ArtOptions){
       assert(proposal.selfcheck.runHash===runHash&&proposal.selfcheck.captureHash===coverHash,'完整回放和采集目录')
     }
     assert(same(picks,submission.picks),'实际拾取证据')
-    const quality=measure(doc,plan,release.players,observation.observation,picks?.hits)
+    const quality=measure(doc,plan,release.players,observation,picks?.hits)
     const result=regular(join(attempt,'visual.json'))
     assert(sha(result)===submission.qualityHash&&same(json(result),JSON.parse(JSON.stringify(quality))),'几何测量')
     const bytes=regular(join(attempt,'visual-views.json'))
@@ -125,7 +117,8 @@ export function openArt(options:ArtOptions){
       same(binding,submission.binding)&&submission.stage===plan.stage&&same(submission.objects,objectIds)&&
       submission.kitHash===kitHash&&same(submission.players,release.players)&&sha(bytes)===submission.viewHash,'送审清单')
     const manifest=auditVisualViews(attempt,json(bytes),{key,hash:doc.info.hash,seed:doc.info.seed,
-      kitHash,players:release.players,objectIds,bases:visualBases(quality.objects,doc.level),scene:doc.level.scene})
+      kitHash,players:release.players,objectIds,bases:visualBases(quality.objects,doc.level),scene:doc.level.scene,
+      ...captureLayout(doc)})
     const proof=hash([release.zip,submission,coverHash,runHash??null])
     return {submission,quality,manifest,proof,attempt,plan}
   }

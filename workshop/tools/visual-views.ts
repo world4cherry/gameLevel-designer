@@ -3,6 +3,7 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {chromium,type Browser,type Page} from 'playwright'
 import {serverFor,type Choice,type Doc} from './author-capture'
+import {captureLayout} from './framing-audit'
 import {auditVisualViews,visualPlanForViews,type VisualExpected,type VisualManifest,type VisualView} from './visual-views-audit'
 
 type Options=Pick<VisualExpected,'players'|'objectIds'|'angles'|'bases'> & {attempt:string}
@@ -12,11 +13,12 @@ const digest=(value:Buffer|string)=>createHash('sha256').update(value).digest('h
 
 async function pose(page:Page,doc:Doc){
   const result=await page.evaluate(()=>{
-    const {raw,seed,tick,frames,visuals,projection,orbit,detail,gesture,paused,presentation}=Reflect.get(window,'observe')(-2)
-    return {raw,seed,tick,frames,visuals,projection,orbit,detail,gesture,paused,presentation}
+    const {raw,seed,tick,frames,visuals,projection,orbit,detail,gesture,paused,presentation,framing,viewReady}=Reflect.get(window,'observe')(-2)
+    return {raw,seed,tick,frames,visuals,projection,orbit,detail,gesture,paused,presentation,framing,viewReady}
   })
   if(result.raw.id!==doc.info.id||result.raw.revision!==doc.info.revision||result.seed!==doc.info.seed||
-     result.tick!==0||result.frames.length!==1||result.frames[0].tick!==0||result.presentation.active)
+     result.tick!==0||result.frames.length!==1||result.frames[0].tick!==0||result.presentation.active||
+     doc.level.scene.framing&&(!result.viewReady||result.framing?.profile!==doc.level.scene.framing.profile))
     throw Error('E_VIEWS 观测身份或状态不符')
   return digest(JSON.stringify(result))
 }
@@ -88,7 +90,8 @@ async function captureGroup(browser:Browser,url:string,group:Group,doc:Doc,attem
 
 export async function captureVisualViews(s:Choice,doc:Doc,{attempt,players,objectIds,angles,bases}:Options){
   const path=join(attempt,'visual-views.json')
-  const identity={key:s.key,hash:doc.info.hash,seed:doc.info.seed,kitHash:process.env.KIT_HASH!,players,objectIds,bases}
+  const identity={key:s.key,hash:doc.info.hash,seed:doc.info.seed,kitHash:process.env.KIT_HASH!,players,objectIds,bases,
+    ...captureLayout(doc)}
   const expected={...identity,scene:doc.level.scene,angles}
   const manifest:VisualManifest={...identity,schemaVersion:1,browser:'',status:'已采集',angles:[],views:[],states:[]}
   let groups:Group[]=[]

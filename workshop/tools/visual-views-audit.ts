@@ -4,6 +4,7 @@ import {resolve} from 'node:path'
 import {isDeepStrictEqual as same} from 'node:util'
 import {crc32,inflateSync} from 'node:zlib'
 import type {Level,XYZ} from '../engine/types'
+import {matchesLens,referenceLens,samePose as close} from './framing-audit'
 
 export type Angle={yaw:number,pitch:number,zoom:number}
 type Size={width:number,height:number}
@@ -18,7 +19,7 @@ export function visualBases(objects:Pick<Basis,'id'|'basisRotation'>[],level:Lev
 
 export type VisualExpected={
   key:string,hash:string,seed:number,kitHash:string,players:Record<string,string>,
-  objectIds:string[],scene:Level['scene'],angles?:Angle[],bases:Basis[]
+  objectIds:string[],scene:Level['scene'],angles?:Angle[],bases:Basis[],collection?:boolean
 }
 type FileRecord={file:string,bytes:number,sha256:string}
 type Shot={objectId:string|null,view:string,viewport:Size}
@@ -33,9 +34,6 @@ export type VisualManifest=Omit<VisualExpected,'scene'|'angles'> & {
 }
 function invalid(at:string):never{
   throw Error('E_VIEWS 未验 '+at)
-}
-function close(a:Angle,b:Angle){
-  return Math.abs(a.yaw-b.yaw)<1e-7&&Math.abs(a.pitch-b.pitch)<1e-7&&Math.abs(a.zoom-b.zoom)<1e-7
 }
 
 export function visualPlanForViews({objectIds,scene,angles,bases}:VisualExpected){
@@ -106,7 +104,7 @@ function checkCamera(at:string,c:VisualView['camera'],viewport:Size,q:Q,scene?:L
   const right=[1-2*(y*y+z*z),2*(x*y+w*z),2*(x*z-w*y)]
   const up=[2*(x*y-w*z),1-2*(x*x+z*z),2*(y*z+w*x)]
   const back=[2*(x*z+w*y),2*(y*z-w*x),1-2*(x*x+y*y)]
-  if(scene){
+  if(scene&&!scene.framing){
     const center=scene.orbit?.center??[0,scene.art ? .4 : .6,0]
     const radius=Math.hypot(scene.art?12:13,10)
     if(position.some((v,i)=>Math.abs(v-center[i]-radius*back[i])>1e-5))invalid(at+'/position')
@@ -173,6 +171,7 @@ export function auditVisualViews(dir:string,manifest:unknown,expected:VisualExpe
   const {groups,angles,initial,basis}=visualPlanForViews(expected)
   if(m?.schemaVersion!==1||m.status!=='已采集'||typeof m.browser!=='string'||!m.browser||
     m.key!==expected.key||m.seed!==expected.seed||m.hash!==expected.hash||m.kitHash!==expected.kitHash||
+    expected.scene.framing&&(typeof expected.collection!=='boolean'||m.collection!==expected.collection)||
     !same(m.players,expected.players)||![m.hash,m.kitHash,m.players?.observe,m.players?.release].every(sha)||
     !same(m.objectIds,expected.objectIds)||!same(m.bases,expected.bases)||!same(m.angles,angles)||!Array.isArray(m.views)||
     !Array.isArray(m.states)||m.states.length!==groups.length)invalid('/visual-views.json')
@@ -194,6 +193,19 @@ export function auditVisualViews(dir:string,manifest:unknown,expected:VisualExpe
         (orbit?(!c.orbit||!close(c.orbit,orbit)||c.zoom!==c.orbit.zoom):c.orbit!==null||c.zoom!==1))invalid(at+'/camera')
       const rotation=cameraRotation(view,objectId===null?orbit:initial,expected.scene,objectId===null?undefined:basis.get(objectId))
       const scale=checkCamera(at+'/camera',c,viewport,rotation,objectId===null?expected.scene:undefined)
+      if(expected.scene.framing){
+        const reference=referenceLens(expected.scene,viewport,expected.collection!,orbit)
+        if(objectId===null){
+          if(!matchesLens(c.position,reference.position))invalid(at+'/camera/position')
+          if(c.near!==reference.near||c.far!==reference.far||!matchesLens(c.matrix,reference.matrix))
+            invalid(at+'/camera/framing')
+        }else if(c.type==='perspective'){
+          // A subject's pose and clipping planes are local, but its FOV is
+          // inherited from the original square player view.
+          const focal=2*reference.scale*reference.radius/viewport.height
+          if(Math.abs(scale-focal)>1e-6*focal)invalid(at+'/camera/fov')
+        }
+      }
       if(objectId===null){
         lens??=scale
         if(Math.abs(scale-lens)>1e-6*lens)invalid(at+'/camera/zoom')
