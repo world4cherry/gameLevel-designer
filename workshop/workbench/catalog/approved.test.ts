@@ -74,12 +74,13 @@ async function fixture(){
       const prefix=p+'/case-'+(j+1),evidence=[prefix+'.png',prefix+'.frames.json']
       const row={execution:stamp+'/'+j,id,revision,seed,caseId:t.caseId,kind:t.kind,mode:t.mode,path:prefix+'.json',result:'通过'}
       const device='Edge '+t.viewport+' '+t.mode,settlements=Number(t.kind==='solution')
+      const firstSettlementTick=settlements?1:null
       write(row.path,{...row,levelId:id,buildHash,commit,expected:{settlements},device,evidence,
-        actual:{contentHash:content.hash,kind:t.kind,observedSeed:seed,firstSettlementTick:null,settlements}})
+        actual:{contentHash:content.hash,kind:t.kind,observedSeed:seed,firstSettlementTick,settlements}})
       write(evidence[0],Buffer.from('89504e470d0a1a0a','hex'))
       write(evidence[1],{execution:row.execution})
       rows.push(row)
-      cases.push({...row,group,device,commit,dirty,build:buildHash,content:content.hash,tick:null,evidence,firstFailure:null})
+      cases.push({...row,group,device,commit,dirty,build:buildHash,content:content.hash,tick:firstSettlementTick,evidence,firstFailure:null})
     }
     write(p+'/summary.json',{job:stamp,command:job.args,errors:[],cases:rows,buildHash,commit,dirty})
     const files=manifest(tree(p))

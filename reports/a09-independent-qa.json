@@ -1,0 +1,35 @@
+[
+  {
+    "key": "L01@6",
+    "expected": 13,
+    "actual": 13,
+    "contentHash": "0c7dc6eef0780990368ef55568775d2a3c738a228c9b22e7c0a8fbfdb4c90806",
+    "playerHash": "e8de976f72f666fa5f038b0e79afd39699a4f457a78776971812d3d1948c3ddc",
+    "observeHash": "3604ed0b5aa8a154f0d3aa165390c13217be22a9ba39aa01f1f5a32f2e71f8bf",
+    "result": "通过",
+    "run": "qa-A09-20261223-L01-r6",
+    "summary": "独立核对原套件 suite-1797953280295-9vBPoB，正向 6、触摸偏移 1、反例 6。轨迹与报告、首次结算及反例一致。仅限 A09.4a 证据复核。"
+  },
+  {
+    "key": "L02@6",
+    "expected": 15,
+    "actual": 15,
+    "contentHash": "374ff582941874b97081ba5a35afb33af8e0a150b83aee5c8b84902edec7aecf",
+    "playerHash": "e8de976f72f666fa5f038b0e79afd39699a4f457a78776971812d3d1948c3ddc",
+    "observeHash": "3604ed0b5aa8a154f0d3aa165390c13217be22a9ba39aa01f1f5a32f2e71f8bf",
+    "result": "通过",
+    "run": "qa-A09-20261223-L02-r6",
+    "summary": "独立核对原套件 suite-1797953280295-9vBPoB，正向 6、触摸偏移 1、反例 8。轨迹与报告、首次结算及反例一致。仅限 A09.4a 证据复核。"
+  },
+  {
+    "key": "L03@6",
+    "expected": 13,
+    "actual": 13,
+    "contentHash": "16d71f0172d05300e96bdf0853ef3f3eae4cea554e72056d17c0b4f68ddde7b0",
+    "playerHash": "e8de976f72f666fa5f038b0e79afd39699a4f457a78776971812d3d1948c3ddc",
+    "observeHash": "3604ed0b5aa8a154f0d3aa165390c13217be22a9ba39aa01f1f5a32f2e71f8bf",
+    "result": "通过",
+    "run": "qa-A09-20261223-L03-r6",
+    "summary": "独立核对原套件 suite-1797953280295-9vBPoB，正向 6、触摸偏移 1、反例 6。轨迹与报告、首次结算及反例一致。仅限 A09.4a 证据复核。另列 L03@6 触摸专项，390×844 solve 首击目标中心预期 (+4, 0) CSS px，三窗 89/90、89/90、90/90。第1窗 第1组第16局 · 种子 43 · replay-1797954026968-DkoOQY 实收 (2.37632, -1.19833)，E_OFFSET，结算未测。第三窗同局 replay-1797955390649-OnO7mc 实收 (4.00000, -0.00001)，结算 1 次，通过。\n第2窗 第1组第12局 · 种子 44 · replay-1797954501323-RlgC6Q 实收 (1.71759, 0.16146)，E_OFFSET，结算 0 次。第三窗同局 replay-1797955374068-vlEeEi 实收 (4.00000, 0.00000)，结算 1 次，通过。"
+  }
+]

@@ -232,8 +232,25 @@ export async function readRun(path:string,entries:Entry[],items:Map<string,Revis
               fields.get(prefix+'.frames.json')?.length&&
               data.evidence.includes(raw.path.replace(/\.json$/,'.png'))&&data.evidence.includes(p+'/'+prefix+'.frames.json'),
             '核验失败，缺少截图或原始证据')
+            // R07 can stop at input failure before the first settlement observation.
+            // JSON omits that tick. Keep explicit null, measured ticks and passing cases strict.
+            const tick=data.actual.firstSettlementTick
+            assert(!Object.hasOwn(raw,'tick')&&(passed||raw.code&&raw.code===data.errorCode),
+              '核验失败，摘要步号或错误码不符')
+            const unmeasured=!passed&&tick===undefined&&
+              ['settlements','raw','tick'].every(field=>!Object.hasOwn(data.actual,field))
+            if(!unmeasured){
+              // A copied summary can agree with a contradictory measurement.
+              // assess() emits null iff no settlement was observed.
+              const {settlements,tick:last}=data.actual
+              assert(Number.isSafeInteger(settlements)&&settlements>=0&&
+                (last===undefined||Number.isSafeInteger(last)&&last>=0)&&
+                (settlements===0?tick===null:Number.isSafeInteger(tick)&&tick>=0&&(last===undefined||tick<=last)),
+              '核验失败，结算次数、首结算步与最后观测步不符')
+            }
+            const settlement=unmeasured?{}:{tick}
             checkEqual(row,{...raw,group:job.group,device:data.device,commit,dirty:summary.dirty,build:summary.buildHash,
-              content:content.hash,tick:data.actual.firstSettlementTick,evidence:data.evidence,firstFailure:raw.firstFailure??null},
+              content:content.hash,...settlement,evidence:data.evidence,firstFailure:raw.firstFailure??null},
             '核验失败，报告逐局结果不符')
             const token=sha(png)
             if(approved)actualKeys.push(digest({key,group:job.group,caseId:raw.caseId,kind:raw.kind,

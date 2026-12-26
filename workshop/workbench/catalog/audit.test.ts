@@ -74,6 +74,50 @@ it('reconstructs the plan, verifies evidence and keeps a single-input pass disti
   expect(initial.report.cases?.[0].detail).toContain('重跑 single')
   expect(initial.report.result).toBe('阻塞')
   expect(initial.report.summary).toContain('局部')
+  // Re-index each fixture exactly as a serialized R07 run, including an
+  // early input failure with no firstSettlementTick at all.
+  const failedCase={...raw,result:'失败',code:'E_OFFSET',firstFailure:'input'}
+  const original=new Map(inputs)
+  const {tick,...noTick}=report.cases[0]
+  const observed=async(rowTick?:number|null,measurements={},extraSummary={},errorCode='E_OFFSET')=>{
+    const row={...noTick,...failedCase,tick:rowTick}
+    const errorSummary=serialize({...summary,cases:[{...failedCase,...extraSummary}]})
+    const errorFiles=new Map(groupFiles)
+    const actual={kind:'solution',contentHash:content.hash,observedSeed:42,...measurements}
+    errorFiles.set('summary.json',errorSummary)
+    errorFiles.set('case-1.json',serialize({...measured,...failedCase,actual,errorCode}))
+    const errorDigest=manifest(errorFiles)
+    const failedGroups=[{...groups[0],tree:errorDigest.hash,digest:sha(errorSummary),exit:1,failed:[['solve','input']]}]
+    const errorGroups=serialize(failedGroups)
+    for(const [name,data] of errorFiles)inputs.set(replay+'/'+name,data)
+    inputs.set(run+'/1.tsv',Buffer.from(errorDigest.tsv))
+    inputs.set(run+'/index.json',errorGroups)
+    inputs.set(run+'/run.tsv',Buffer.from(sha(serialize(plan))+'\t'+sha(errorGroups)+'\n'))
+    inputs.set(run+'/report.json',serialize({...report,groups:failedGroups,result:'失败',cases:[row]}))
+    return (await audit()).report
+  }
+  const early=await observed()
+  expect(early).toMatchObject({actual:1,result:'失败',cases:[{detail:expect.stringContaining('E_OFFSET'),
+    image:expect.any(String)}]})
+  expect(early.proof).toBeDefined()
+  for(const extra of [null,0,24]){
+    expect(await observed(extra)).toMatchObject({actual:0,result:'阻塞'})
+  }
+  for(const partial of [{settlements:1},{raw:{}},{tick:1},{firstSettlementTick:null}]){
+    expect((await observed(undefined,partial)).actual).toBe(0)
+  }
+  expect((await observed(24,{},{tick:24})).actual).toBe(0)
+  expect((await observed(undefined,{},{},'E_HIT')).actual).toBe(0)
+  expect((await observed(null,{firstSettlementTick:null,settlements:0})).actual).toBe(1)
+  expect((await observed(24,{firstSettlementTick:24,settlements:1,tick:35})).actual).toBe(1)
+  for(const [firstSettlementTick,settlements] of [[null,1],[null,undefined],[0,0],[-1,1],[1.5,1],[36,1],[5,-1],[5,1.5]] as const){
+    expect(await observed(firstSettlementTick,{firstSettlementTick,settlements,tick:35}))
+      .toMatchObject({actual:0,result:'阻塞'})
+  }
+  for(const [name,data] of original)inputs.set(name,data)
+  inputs.set(run+'/report.json',serialize({...report,cases:[noTick]}))
+  expect((await audit()).report.actual).toBe(0)
+  inputs.set(run+'/report.json',serialize(report))
   entry.observeHash='different'
   expect((await audit()).report.summary).toContain('构建')
   entry.observeHash=buildHash

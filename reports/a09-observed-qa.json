@@ -1,0 +1,35 @@
+[
+  {
+    "key": "L01@6",
+    "run": "independent-r5-20261223-L01-r6",
+    "expected": 13,
+    "actual": 13,
+    "result": "通过",
+    "contentHash": "0c7dc6eef0780990368ef55568775d2a3c738a228c9b22e7c0a8fbfdb4c90806",
+    "playerHash": "e8de976f72f666fa5f038b0e79afd39699a4f457a78776971812d3d1948c3ddc",
+    "observeHash": "dd26975e14a4cc9fbbcf64cc763783e01344d9990d283879a8bebab283082f6a",
+    "summary": "两次 R07 当前套件均通过，按关卡单轮计数。首轮 suite-1797961088275-he2jV8，串行复核 suite-1797962032255-pN5FdS。本关正向6、偏移1、反例6。仅限本关证据，独立整轮未通过。"
+  },
+  {
+    "key": "L02@6",
+    "run": "independent-r5-20261223-L02-r6",
+    "expected": 15,
+    "actual": 15,
+    "result": "通过",
+    "contentHash": "374ff582941874b97081ba5a35afb33af8e0a150b83aee5c8b84902edec7aecf",
+    "playerHash": "e8de976f72f666fa5f038b0e79afd39699a4f457a78776971812d3d1948c3ddc",
+    "observeHash": "dd26975e14a4cc9fbbcf64cc763783e01344d9990d283879a8bebab283082f6a",
+    "summary": "两次 R07 当前套件均通过，按关卡单轮计数。首轮 suite-1797961088275-he2jV8，串行复核 suite-1797962032255-pN5FdS。本关正向6、偏移1、反例8。仅限本关证据，独立整轮未通过。"
+  },
+  {
+    "key": "L03@6",
+    "run": "independent-r5-20261223-L03-r6",
+    "expected": 13,
+    "actual": 13,
+    "result": "失败",
+    "contentHash": "16d71f0172d05300e96bdf0853ef3f3eae4cea554e72056d17c0b4f68ddde7b0",
+    "playerHash": "e8de976f72f666fa5f038b0e79afd39699a4f457a78776971812d3d1948c3ddc",
+    "observeHash": "dd26975e14a4cc9fbbcf64cc763783e01344d9990d283879a8bebab283082f6a",
+    "summary": "两次 R07 当前套件均通过，按关卡单轮计数。首轮 suite-1797961088275-he2jV8，串行复核 suite-1797962032255-pN5FdS。本关正向6、偏移1、反例6。 附加触摸专项未通过，整轮阻塞。L03@6 solve，390×844 首击预期 (+4, 0) CSS px。三次 E_OFFSET 各结算 0 次，同种子通过局均结算 1 次。发行窗 89/90 第5组第18局 种子44 replay-1797961074363-fHJu1p 实收(6.28241, -0.16145) 失败。并发对照 17/18 第1组第16局 种子43 replay-1797961179717-u6nz1B 实收(2.37632, -1.19833) 失败。独立窗 89/90 第1组第16局 种子43 replay-1797962602959-qsH8lQ 实收(4.00000, -0.00001) 通过。独立窗 第1组第18局 种子44 replay-1797962612490-MCV6cD 实收(6.28241, -0.16145) 失败。独立窗 第5组第18局 种子44 replay-1797963014713-GyY4Sf 实收(4.00000, -0.00001) 通过。独立窗第 1 组 44 再败，第 5 组同局次通过，原失败保留。"
+  }
+]
