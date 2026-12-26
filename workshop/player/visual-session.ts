@@ -3,12 +3,16 @@ import type {Sim,Level,XYZ} from '../engine/world'
 import type {bindView} from './stage'
 import {createCamera} from './camera-projection'
 import {collisionLines} from './debug-view'
+import {clipProjector} from './clip'
 
 type Source=ReturnType<NonNullable<ReturnType<typeof bindView>['visualSource']>>
 type Camera=Source['stage']['camera']
 type Angle=ReturnType<NonNullable<Source['stage']['orbit']>['read']>
 type Colliders=Parameters<typeof collisionLines>[0]
-type Shot={objectId:string|null,view:string,angle?:Angle,basisRotation?:XYZ}
+type Size={width:number,height:number}
+type Shot={objectId:string|null,view:string,angle?:Angle,basisRotation?:XYZ,viewport:Size,
+  /** Internal comparison only. Author evidence always uses each profile's own fit. */
+  matchCenter?:boolean}
 const {degToRad}=T.MathUtils
 
 // Canonical directions are local to the subject. Default keeps the player's
@@ -71,14 +75,13 @@ export function isolateSubject(source:T.Object3D,bound:boolean){
   return bound?copy:new T.Group().add(copy)
 }
 
-function interaction(level:Level,target:Angle){
+function interaction(level:Level,target:Angle|undefined,{width,height}:Size,uniform=false){
   const {camera,orbit,fit}=createCamera(level)
-  if(!orbit)throw Error('E_VIEWS 当前场景不能转镜')
-  fit(innerWidth,innerHeight,document.body.classList.contains('collection'))
-  const start=orbit.read()
-  orbit.rotate(-target.yaw/.32,(target.pitch-start.pitch)/.24)
-  orbit.scale(target.zoom/start.zoom)
-  return {camera,orbit:orbit.read()}
+  if(target&&!orbit)throw Error('E_VIEWS 当前场景不能转镜')
+  if(uniform&&!level.scene.framing)throw Error('E_VIEWS 未声明可对照的镜头')
+  const scale=fit(width,height,document.body.classList.contains('collection'),{uniform})
+  if(target)orbit!.pose(target)
+  return {camera,orbit:orbit?.read(),scale}
 }
 
 export function describe(camera:Camera,orbit?:Angle){
@@ -88,16 +91,26 @@ export function describe(camera:Camera,orbit?:Angle){
     matrix:new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).toArray()}
 }
 
-function drawLines(ctx:CanvasRenderingContext2D,camera:Camera,colliders:Colliders){
+function drawLines(ctx:CanvasRenderingContext2D,camera:Camera,colliders:Colliders,legacyScene=false){
   const {width,height}=ctx.canvas
-  const xy=(p:T.Vector3):[number,number]=>{
-    const q=p.clone().project(camera)
-    return [(1+q.x)*width/2,(1-q.y)*height/2]
-  }
+  const clip=clipProjector(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse),
+    {left:0,top:0,width,height})
   ctx.beginPath()
   collisionLines(colliders,(a,b)=>{
-    ctx.moveTo(...xy(a))
-    ctx.lineTo(...xy(b))
+    // Preserve Canvas stroke caps and rasterization across the viewport edge
+    // for historical orthographic captures. Never bypass depth clipping.
+    if(legacyScene&&camera instanceof T.OrthographicCamera){
+      const p=a.clone().project(camera),q=b.clone().project(camera)
+      if([p,q].every(v=>Math.abs(v.z)<=1&&Math.max(Math.abs(v.x),Math.abs(v.y))<=4)){
+        ctx.moveTo((1+p.x)*width/2,(1-p.y)*height/2)
+        ctx.lineTo((1+q.x)*width/2,(1-q.y)*height/2)
+        return
+      }
+    }
+    const segment=clip.line(a,b)
+    if(!segment)return
+    ctx.moveTo(...segment[0])
+    ctx.lineTo(...segment[1])
   },'')
   for(const [strokeStyle,lineWidth] of [['#ffffffbb',3],['#113a64e6',1.5]] as const){
     ctx.lineWidth=lineWidth
@@ -110,7 +123,7 @@ function drawLines(ctx:CanvasRenderingContext2D,camera:Camera,colliders:Collider
 // object, physics or camera references leave this closure.
 export function visualSession(level:Level,sim:Sim,{stage,bodies,visuals}:Source,signal:AbortSignal,
                               frameHeading:(angle?:Angle)=>void){
-  const {gl,scene,camera}=stage
+  const {gl,scene}=stage
   const frame=sim.frames[0]
   const board=document.createElement('canvas')
   board.width=gl.domElement.width
@@ -141,21 +154,32 @@ export function visualSession(level:Level,sim:Sim,{stage,bodies,visuals}:Source,
   const captureVisual=(shot:Shot|null)=>{
     signal.throwIfAborted()
     board.hidden=true
+    const {camera}=stage
     const start=stage.orbit?.read()
     frameHeading(start)
     if(!shot){
       gl.render(scene,camera)
       return
     }
-    const {objectId,view,angle}=shot
+    const {objectId,view,angle,viewport}=shot
+    const rect=gl.domElement.getBoundingClientRect()
+    // PNG evidence is recorded at DPR 1 and the same size as the CSS
+    // viewport. Never mix a resized stage with the initial overlay.
+    if(rect.left||rect.top||rect.width!==viewport.width||rect.height!==viewport.height||
+      board.width!==rect.width||board.height!==rect.height||
+      gl.domElement.width!==board.width||gl.domElement.height!==board.height)
+      throw Error('E_VIEWS 画布与采集尺寸不匹配，请重开采集页')
     if(objectId===null){
-      const selected=angle?interaction(level,angle):{camera:camera.clone(),orbit:start}
+      const selected=angle||shot.matchCenter
+        ?interaction(level,angle,rect,shot.matchCenter)
+        :{camera:camera.clone(),orbit:start}
       frameHeading(selected.orbit)
       render(scene,selected.camera)
       ctx.clearRect(0,0,board.width,board.height)
       const colliders=active.flatMap(o=>o.colliders.filter(c=>c.enabled&&c.present))
-      drawLines(ctx,selected.camera,colliders)
-      return {tick:frame.tick,camera:describe(selected.camera,selected.orbit),colliderCount:colliders.length}
+      drawLines(ctx,selected.camera,colliders,!level.scene.framing)
+      return {tick:frame.tick,camera:describe(selected.camera,selected.orbit),colliderCount:colliders.length,
+        ...(shot.matchCenter&&'scale' in selected?{centerScale:selected.scale}:{})}
     }
     const index=sim.items.findIndex(item=>item.s.id===objectId)
     const source=index<0?visuals.find(item=>item.userData.visualId===objectId):bodies[index]

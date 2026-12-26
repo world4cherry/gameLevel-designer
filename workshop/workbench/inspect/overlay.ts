@@ -1,15 +1,12 @@
 import { Matrix4, Quaternion, Vector3 } from 'three'
+import { clipProjector } from '../../player/clip'
 import type { XYZ } from '../../engine/types'
 import type { Snapshot } from './monitor'
 
 // Matrix and viewport are taken from the same read. CSS transform on the
 // parent iframe will scale both the game and this pointer-transparent layer.
-export function projector({matrix,left,top,width,height}:Snapshot['projection']) {
-  const view=new Matrix4().fromArray(matrix)
-  return (p:Vector3):[number,number]=>{
-    const clip=p.clone().applyMatrix4(view)
-    return [left+(1+clip.x)*width/2,top+(1-clip.y)*height/2]
-  }
+export function projector(projection:Snapshot['projection']) {
+  return clipProjector(new Matrix4().fromArray(projection.matrix),projection)
 }
 
 type Segment=(a:Vector3,b:Vector3)=>void
@@ -44,7 +41,10 @@ export function draw(canvas:HTMLCanvasElement, data:Snapshot, zones:boolean, fal
   const ctx=canvas.getContext('2d')!
   ctx.clearRect(0,0,canvas.width,canvas.height)
   const project=projector(data.projection)
-  const line:Segment=(a,b)=>{ctx.moveTo(...project(a));ctx.lineTo(...project(b))}
+  const line:Segment=(a,b)=>{
+    const p=project.line(a,b)
+    if(p){ctx.moveTo(...p[0]);ctx.lineTo(...p[1])}
+  }
   const frame=data.frames.at(-1)!
   // Orbit scenes use the native R08 collision layer. Older fixed views
   // expose exactly the same physical shapes, but have no native toggle.

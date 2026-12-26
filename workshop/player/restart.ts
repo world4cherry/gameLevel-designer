@@ -1,7 +1,7 @@
 // A browser may omit the compatibility click after a pinch and a viewport
 // change. Only take over an unambiguous single-finger tap on this control.
 // Native clicks remain the activation path for mouse, keyboard and AT.
-export function bindRestart(button:HTMLButtonElement,restart:()=>void){
+export function bindSingleTap(button:HTMLElement & {disabled?:boolean}){
   let tap:{id:number,x:number,y:number,time:number}|undefined
   const cancel=()=>{tap=undefined}
   const inside=(t:Touch)=>{
@@ -33,5 +33,9 @@ export function bindRestart(button:HTMLButtonElement,restart:()=>void){
     e.preventDefault()
     button.click()
   },{passive:false})
+}
+
+export function bindRestart(button:HTMLButtonElement,restart:()=>void){
+  bindSingleTap(button)
   button.addEventListener('click',restart)
 }

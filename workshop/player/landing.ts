@@ -1,6 +1,7 @@
 import {QueryFilterFlags,ShapeType} from '@dimforge/rapier3d-compat'
 import {Vector3} from 'three'
 import type {Sim,XYZ} from '../engine/world'
+import type {ClipProjector} from './clip'
 
 type Item=Sim['items'][number]
 type Pixel=[number,number]
@@ -8,7 +9,7 @@ export type Landing={
   id:string,part:number,gap:number,y:number,contact:XYZ,footprints:XYZ[][],unstable:boolean
 }
 export type CarryGuide={
-  id:string,state:'clear'|'blocked'|'snap',pointer:Pixel,grip:Pixel,landing:Landing|null,unstable:boolean
+  id:string,state:'clear'|'blocked'|'snap'|'suspended',pointer:Pixel,grip:Pixel,landing:Landing|null,unstable:boolean
 }
 
 // Project each convex part independently. A single combined hull would fill in
@@ -98,19 +99,25 @@ export function landingOverlay(canvas:HTMLCanvasElement,signal:AbortSignal){
   canvas.after(svg)
   signal.addEventListener('abort',()=>svg.remove(),{once:true})
   const [halo,patch,line,link,point,outer,inner]=Array.from(svg.children)
-  return (guide:CarryGuide|null,rect:DOMRect,project:(v:Vector3)=>Pixel)=>{
+  return (guide:CarryGuide|null,rect:DOMRect,project:ClipProjector,gripVisible:boolean)=>{
     svg.style.display=guide?'block':'none'
     if(!guide)return
     const {left,top,width,height}=rect
     Object.assign(svg.style,{left:left+'px',top:top+'px',width:width+'px',height:height+'px',
-      color:{blocked:'#bf441e',clear:guide.unstable?'#c86508':'#235071',snap:'#08744c'}[guide.state]})
+      color:{blocked:'#bf441e',suspended:'#c86508',clear:guide.unstable?'#c86508':'#235071',snap:'#08744c'}[guide.state]})
     const relative=([x,y]:Pixel):Pixel=>[x-left,y-top]
     const grip=relative(guide.grip),pointer=relative(guide.pointer)
-    const path=guide.landing?.footprints.map(poly=>
-      'M'+poly.map(p=>relative(project(new Vector3(...p))).join(',')).join('L')+'Z').join('')??''
+    const path=guide.landing?.footprints.map(poly=>{
+      const clipped=project.polygon(poly.map(p=>new Vector3(...p)))
+      return clipped.length?'M'+clipped.map(p=>relative(p).join(',')).join('L')+'Z':''
+    }).join('')??''
     for(const el of [halo,patch])el.setAttribute('d',path)
-    for(const el of [line,link])el.setAttribute('d','M'+grip.join(',')+'L'+pointer.join(','))
+    // A grip behind the camera has no screen location. Keep the pointer
+    // and any visible contact patch without connecting to a phantom point.
+    for(const el of [line,link])el.setAttribute('d',gripVisible?'M'+grip.join(',')+'L'+pointer.join(','):'')
+    point.setAttribute('visibility',gripVisible?'visible':'hidden')
     for(const el of [point,outer,inner]){
+      if(el===point&&!gripVisible)continue
       const [x,y]=el===point?grip:pointer
       el.setAttribute('cx',String(x))
       el.setAttribute('cy',String(y))

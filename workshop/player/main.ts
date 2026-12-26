@@ -113,6 +113,7 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
   const metrics=import.meta.env.MODE==='observe'?diagnostics(level,startedAt):undefined
 
   function simulateStep(){
+    input.cancelStale()
     sim.step()
     input.sync()
     for(const {from,to,speed} of sim.impacts){
@@ -134,9 +135,12 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
     }
   }
   function render(){
+    // A controlled barrier or a high-refresh frame can paint without a step.
+    input.cancelStale()
     frameHeading(ui.orbit?.read())
     const startedAt=import.meta.env.MODE==='observe'?performance.now():0
     const pose=ui.render(clock.presenting?win.motion:undefined,clock.elapsed,input.pressed,input.carryPointer)
+    if(ui.framing&&!ui.viewReady())return false
     overlay?.()
     if(import.meta.env.MODE==='observe' && clock.presenting){
       history.push({tick:sim.tick,time:performance.now(),elapsed:clock.elapsed,pageShown:false,...pose,...(time?{units:time.units}:{})})
@@ -157,6 +161,7 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
       draws.push(draw)
       if(draws.length>4800) draws.splice(1,600)
     }
+    return true
   }
   function showWin(){
     pause.disabled=true
@@ -180,11 +185,23 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
   function draw(now:number){
     try{
       if(!clock.paused){
+        // A hidden iframe can keep receiving rAFs. Do not advance physics
+        // or consume the victory animation until its first usable frame.
+        if(ui.framing){
+          const drawable=ui.drawable()
+          if(!ui.hasFrame()){
+            input.cancel()
+            metrics?.pause()
+            if(!drawable){raf=requestAnimationFrame(draw);return}
+            clock.resume(now)
+          }
+        }
         const before=metrics&&sim.tick
         const finished=clock.advance(now,simulateStep)
-        render()
-        if(metrics&&ready&&before!==undefined)metrics.frame(now,sim.tick-before)
-        if(finished&&ready)return showWin()
+        if(render()){
+          if(metrics&&ready&&before!==undefined)metrics.frame(now,sim.tick-before)
+          if(finished&&ready)return showWin()
+        }
       }
       if(!ready&&rendered>=3)markReady()
       raf=requestAnimationFrame(draw)
@@ -221,7 +238,7 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
     stepButton.textContent='单步'
     stepButton.hidden=true
     stepButton.onclick=()=>{
-      if(!time&&clock.paused&&!clock.presenting){
+      if(!time&&clock.paused&&!clock.presenting&&ui.drawable()){
         try{
           clock.single(simulateStep)
           render()
@@ -238,13 +255,15 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
     // No second projection, ray cast, material scan or diagnostics per poll.
     // Clone even the nested coordinates. The recorder owns the originals.
     const drawWindow=(after:number)=>{
-      const last=draws.at(-1)!,frame=sim.frames.at(-1)!
+      // Preserve the raw history, but do not offer hidden/stale points to
+      // a live reader before the replacement frame has been drawn.
+      const last=ui.framing&&!ui.viewReady()?undefined:draws.at(-1),frame=sim.frames.at(-1)!
       let i=input.samples.length-1
       while(i>=0&&input.samples[i].type!=='pointerdown')i--
       const down=input.samples[i]
-      const recent=draws.slice(-24)
+      const recent=last?draws.slice(-24):[]
       const rows=after<0?recent.slice(after):recent.filter(d=>d.seq>after)
-      return structuredClone({tick:sim.tick,rendered,screen:last.screen,visible:last.visible,
+      return structuredClone({tick:sim.tick,rendered,screen:last?.screen??{},visible:last?.visible??{},
         frames:[{tick:frame.tick,time:frame.time}],input:down?[{type:down.type,time:down.time}]:[],
         draws:rows.map(({seq,tick,time,startedAt,screen,visible})=>({seq,tick,time,startedAt,screen,visible}))})
     }
@@ -266,12 +285,14 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
     // Never let a live rAF advance the world while the QA host is preparing.
     void document.fonts.ready.then(()=>{
       if(signal.aborted)return
-      render()
-      render()
+      if(!render()||!render()||rendered<3)throw Error('E_FRAMING 受控采样需要有效画布')
       const session=controlledSession(time,{
         read:()=>({tick:sim.tick,received:input.received,draw:rendered}),
         clock,simulate:simulateStep,
-        paint(done){render();if(done)showWin()},
+        paint(done){
+          if(!render())throw Error('E_FRAMING 受控采样缺少绘制')
+          if(done)showWin()
+        },
         cancel(){
           input.cancel()
           clock.pause()
@@ -287,6 +308,7 @@ function run(level:Level,goals:ReturnType<typeof placementGoals>,sim:Sim,ui:Retu
   // A separate observation page stays on its first rendered pose. It never
   // advances the play clock or changes the camera used for gameplay.
   if(import.meta.env.MODE==='observe'&&views){
+    if(!ui.hasFrame())throw Error('E_FRAMING 视图采集需要有效画布')
     visualSession(level,sim,ui.visualSource!(),signal,frameHeading)
     return
   }

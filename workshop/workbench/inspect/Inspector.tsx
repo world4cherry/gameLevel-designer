@@ -2,82 +2,108 @@ import { useEffect, useRef, useState, type RefObject } from 'react'
 import { Box, Scan, Pause, Play, StepForward, Activity, AlertTriangle } from 'lucide-react'
 import type { Level } from '../../engine/types'
 import type { Detail } from '../../capabilities/rules'
-import { command, connect, freshness, matches, nativeCollision, type Snapshot } from './monitor'
+import { command, connect, freshness, matches, nativeCollision, sameFrame, type Snapshot } from './monitor'
 import { draw } from './overlay'
 import './inspect.css'
 
 type Props={frame:RefObject<HTMLIFrameElement|null>;levelKey:string}
 type Controls='pause'|'resume'|'step'|'bodies'|'zones'
 
+type Reading={value:Snapshot;bodies:boolean;zones:boolean}|{waiting:true;paused:boolean;showing:boolean}
+
+export function watchFrame({frame,levelKey}:Props,update:(data?:Reading)=>void){
+  let alive=true, bodies=false, zones=false
+  let source:ReturnType<typeof connect>, layer:HTMLCanvasElement|undefined
+  let fresh=freshness()
+  let invalidDraw:number|undefined
+  const resize=()=>sample()
+  function removeLayer(){
+    layer?.remove()
+    layer=undefined
+  }
+  function clear(){
+    removeLayer()
+    source?.doc.defaultView?.removeEventListener('resize',resize)
+    source=undefined
+    invalidDraw=undefined
+    update(undefined)
+  }
+  function sample(action?:Controls){
+    if(!alive) return
+    try{
+      const current=connect(frame.current,levelKey)
+      if(!current || document.hidden) return clear()
+      if(source?.observe!==current.observe){
+        clear()
+        fresh=freshness()
+        source=current
+        source.doc.defaultView?.addEventListener('resize',resize)
+        // Ignore any delayed interaction meant for the previous observer.
+        action=undefined
+        bodies=zones=false
+      }
+      const {doc,observe}=current
+      const native=nativeCollision(doc)
+      if(action==='zones') zones=!zones
+      else if(action==='bodies'){
+        if(native) native.button.click()
+        else bodies=!bodies
+      }else if(action) command(doc,action)
+      if(native) bodies=!native.layer.hidden
+      const value=observe(-2)
+      if(!matches(value,levelKey)){
+        if(!sameFrame(value,levelKey))return clear()
+        invalidDraw=value.rendered
+      }
+      // Returning to the previous size cannot resurrect an invalidated draw.
+      // Keep the observer and overlay choices so step/resume can repaint.
+      if(invalidDraw===value.rendered){
+        removeLayer()
+        update({waiting:true,paused:value.paused,showing:value.presentation.active})
+        return
+      }
+      invalidDraw=undefined
+      if(!fresh(value,performance.now())){
+        removeLayer()
+        update(undefined)
+        return
+      }
+      if(zones || (bodies && !native)){
+        if(!layer){
+          layer=doc.createElement('canvas')
+          layer.id='inspection-overlay'
+          layer.style.cssText='position:fixed;inset:0;pointer-events:none;filter:none'
+          layer.setAttribute('aria-hidden','true')
+          doc.body.append(layer)
+        }
+        draw(layer,value,zones,bodies && !native)
+      }else removeLayer()
+      update({value,bodies,zones})
+    }catch{ clear() }
+  }
+  function dispose(){
+    alive=false
+    removeLayer()
+    source?.doc.defaultView?.removeEventListener('resize',resize)
+    if(source?.doc===frame.current?.contentDocument && source){
+      const native=nativeCollision(source.doc)
+      if(native && !native.layer.hidden) native.button.click()
+    }
+  }
+  return {sample,dispose}
+}
+
 function useStream({frame,levelKey}:Props){
-  const [data,update]=useState<{value:Snapshot;bodies:boolean;zones:boolean}>()
+  const [data,update]=useState<Reading>()
   const act=useRef<(id:Controls)=>void>(()=>{})
   useEffect(()=>{
-    let alive=true, bodies=false, zones=false
-    let source:ReturnType<typeof connect>, layer:HTMLCanvasElement|undefined
-    let fresh=freshness()
-    function clear(){
-      layer?.remove()
-      layer=undefined
-      source=undefined
-      update(undefined)
-    }
-    function sample(action?:Controls){
-      if(!alive) return
-      try{
-        const current=connect(frame.current,levelKey)
-        if(!current || document.hidden) return clear()
-        if(source?.observe!==current.observe){
-          clear()
-          fresh=freshness()
-          source=current
-          // Ignore any delayed interaction meant for the previous observer.
-          action=undefined
-          bodies=zones=false
-        }
-        const {doc,observe}=current
-        const native=nativeCollision(doc)
-        if(action==='zones') zones=!zones
-        else if(action==='bodies'){
-          if(native) native.button.click()
-          else bodies=!bodies
-        }else if(action) command(doc,action)
-        if(native) bodies=!native.layer.hidden
-        const value=observe(-2)
-        if(!matches(value,levelKey)) return clear()
-        if(!fresh(value,performance.now())){
-          layer?.remove()
-          layer=undefined
-          update(undefined)
-          return
-        }
-        if(zones || (bodies && !native)){
-          if(!layer){
-            layer=doc.createElement('canvas')
-            layer.id='inspection-overlay'
-            layer.style.cssText='position:fixed;inset:0;pointer-events:none;filter:none'
-            layer.setAttribute('aria-hidden','true')
-            doc.body.append(layer)
-          }
-          draw(layer,value,zones,bodies && !native)
-        }else {
-          layer?.remove()
-          layer=undefined
-        }
-        update({value,bodies,zones})
-      }catch{ clear() }
-    }
+    const {sample,dispose}=watchFrame({frame,levelKey},update)
     act.current=sample
     sample()
     const timer=window.setInterval(sample,100)
     return ()=>{
-      alive=false
       window.clearInterval(timer)
-      layer?.remove()
-      if(source?.doc===frame.current?.contentDocument && source){
-        const native=nativeCollision(source.doc)
-        if(native && !native.layer.hidden) native.button.click()
-      }
+      dispose()
     }
   },[frame,levelKey])
   return {data,run:(id:Controls)=>act.current(id)}
@@ -179,6 +205,17 @@ export function Inspector(props:Props){
     return ()=>controller.abort()
   },[levelKey])
   if(!data) return <div className="ri" role="status">诊断不可用或数据已过期。等待当前测试构建就绪…</div>
+  const paused='waiting' in data?data.paused:data.value.paused
+  const showing='waiting' in data?data.showing:data.value.presentation.active
+  const playback=<>
+    <button disabled={showing&&!paused} onClick={()=>run(paused?'resume':'pause')}>
+      {paused?<Play/>:<Pause/>}{paused?'继续':'暂停'}</button>
+    <button disabled={!paused||showing} onClick={()=>run('step')}><StepForward/>单步</button>
+  </>
+  if('waiting' in data)return <section className="ri" aria-label="实时检查">
+    <p role="status">当前投影已过期，等待画面重绘。{paused&&'暂停中，可继续播放。'}</p>
+    <div className="ri-controls">{playback}</div>
+  </section>
   const {value,bodies,zones}=data
   const current=value.frames.at(-1)!
   const blocker=value.diagnostics.blockers[0]
@@ -188,7 +225,6 @@ export function Inspector(props:Props){
     select(id)
     setPage('物体属性')
   }
-  const showing=value.presentation.active
   return <section className="ri" aria-label="实时检查" data-tick={value.tick}>
     <div className="ri-clock">
       <div className="ri-top"><Activity size={15}/>测试构建 · {value.paused?'暂停':showing?'结算':'实时'}
@@ -197,9 +233,7 @@ export function Inspector(props:Props){
     </div>
     <small>渲染 {value.rendered} 帧　帧间隔 P95 {stats.p95Ms==null?'采样中':fixed(stats.p95Ms)+' ms'}</small>
     <div className="ri-controls">
-      <button disabled={showing&&!value.paused} onClick={()=>run(value.paused?'resume':'pause')}>
-        {value.paused?<Play/>:<Pause/>}{value.paused?'继续':'暂停'}</button>
-      <button disabled={!value.paused||showing} onClick={()=>run('step')}><StepForward/>单步</button>
+      {playback}
       <button aria-pressed={bodies} onClick={()=>run('bodies')}><Box/>碰撞体</button>
       <button aria-pressed={zones} disabled={!current.sensors.length} onClick={()=>run('zones')}><Scan/>检测区</button>
     </div>

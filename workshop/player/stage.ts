@@ -1,6 +1,10 @@
 import * as T from 'three'
 import {QueryFilterFlags,Ray} from '@dimforge/rapier3d-compat'
-import {createCamera} from './camera-projection'
+import {viewCamera} from './camera-projection'
+import {eyeClearance} from './camera-clearance'
+import {presentationLens} from './camera-presentation'
+import {paintedCamera} from './camera-frame'
+import {clipProjector} from './clip'
 import {landingOverlay,predictLanding,type CarryGuide} from './landing'
 import type {Level, Sim} from '../engine/world'
 import type {Motion} from '../engine/types'
@@ -41,16 +45,25 @@ export function setup(canvas:HTMLCanvasElement,level:Level,signal:AbortSignal,re
     gl.clear()
     gl.dispose()
   },{once:true})
-  const {camera,orbit,fit}=createCamera(level)
-  let width=0,lastWidth=0,lastHeight=0
+  const rig=viewCamera(level)
+  const painted=rig.framing?paintedCamera():undefined
+  let lastWidth=0,lastHeight=0,lastRatio=0,usable=false
+  let lastRevision:number|undefined
   function resize(){
     const {width:vw,height:vh}=canvas.getBoundingClientRect()
-    if(!vw||!vh)return
-    lastWidth=vw;lastHeight=vh
-    width=fit(vw,vh,document.body.classList.contains('collection'))
-    gl.setPixelRatio(Math.min(devicePixelRatio,2))
-    // A stale inline pixel width can keep the mobile layout wider than a newly narrowed viewport.
-    gl.setSize(vw,vh,false)
+    const positive=vw>0&&vh>0
+    const fitted=positive&&rig.fit(vw,vh,document.body.classList.contains('collection'))
+    if(!fitted)painted?.invalidate()
+    if(positive){
+      gl.setPixelRatio(Math.min(devicePixelRatio,2))
+      // Match even a tiny canvas to clear the old stretched picture.
+      // An inline pixel width would prevent the mobile layout from shrinking.
+      gl.setSize(vw,vh,false)
+    }
+    // Commit the result only after fit and buffer allocation both succeed.
+    lastWidth=vw;lastHeight=vh;lastRatio=devicePixelRatio
+    lastRevision=rig.framing?.revision
+    usable=fitted
   }
   resize()
   window.addEventListener('resize',resize,{signal})
@@ -64,7 +77,13 @@ export function setup(canvas:HTMLCanvasElement,level:Level,signal:AbortSignal,re
   }
   const overlay=level.objects.some(o=>o.behaviors?.some(b=>b.type==='drag'&&b.liftMode==='vertical'))
     ?landingOverlay(canvas,signal):undefined
-  return {gl,scene,camera,orbit,scale:()=>width*camera.zoom,overlay}
+  function refresh(){
+    const r=canvas.getBoundingClientRect()
+    if(r.width!==lastWidth||r.height!==lastHeight||lastRatio!==devicePixelRatio||
+       (!usable&&lastRevision!==rig.framing?.revision))resize()
+    return usable
+  }
+  return {gl,scene,get camera(){return rig.camera},orbit:rig.orbit,framing:rig.framing,scale:rig.scale,overlay,refresh,painted}
 }
 
 type Stage=ReturnType<typeof setup>
@@ -142,7 +161,7 @@ function frameMotion(camera:Stage['camera'],body:T.Object3D,motion:Motion,elapse
 
 export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Object3D[],
                          shadows:T.Object3D[]=[]) {
-  const {gl,camera,scene}=stage
+  const {gl,scene}=stage
   const ray=new T.Raycaster()
   const viewPoint=new T.Vector3()
   const moving:T.Object3D[]=[]
@@ -158,12 +177,41 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
     return {lamps,toggle}
   })
   const viewport=()=>gl?.domElement?.getBoundingClientRect()??{left:0,top:0,width:innerWidth,height:innerHeight}
+  const painted=stage.framing?(stage.painted??paintedCamera()):undefined
+  function drawable(){
+    if(!painted||stage.refresh?.()!==false)return true
+    painted.invalidate()
+    return false
+  }
+  const checkEye=stage.framing?eyeClearance(sim,stage.framing.sweep,visuals.filter(root=>{
+    for(let node:T.Object3D|null=root;node;node=node.parent){
+      const owner=roots.get(node)
+      if(owner)return owner.s.physics?.type==='fixed'
+    }
+    return true
+  })):undefined
+  const viewReady=()=>painted?.ready(stage.camera,viewport(),stage.framing?.revision)??true
+  const hasFrame=()=>painted?.hasFrame()??true
+  const projector=()=>clipProjector(new T.Matrix4().multiplyMatrices(
+    stage.camera.projectionMatrix,stage.camera.matrixWorldInverse),viewport())
   function aim(point:{clientX:number,clientY:number}){
     const {left,top,width,height}=viewport()
-    ray.setFromCamera(new T.Vector2((point.clientX-left)*2/(width||1)-1,1-(point.clientY-top)*2/(height||1)),camera)
+    ray.setFromCamera(new T.Vector2((point.clientX-left)*2/(width||1)-1,1-(point.clientY-top)*2/(height||1)),stage.camera)
     return ray.ray
   }
+  // Use the visible line through the actual contact, not the object's centre.
+  // In perspective, parallel rails need not share a screen direction.
+  function railDirection(contact:T.Vector3,axis:0|2){
+    const step=new T.Vector3().setComponent(axis,1)
+    const line=projector().line(contact.clone().sub(step),contact.clone().add(step))
+    if(!line)return
+    const [[x0,y0],[x1,y1]]=line
+    const direction=new T.Vector2(x1-x0,y1-y0)
+    if(direction.lengthSq()>1e-12)return direction.normalize()
+  }
   function pick(point:{clientX:number,clientY:number},out?:T.Vector3,record?:(ray:PickEvidence)=>void){
+    const {camera}=stage
+    if(stage.framing&&(!viewReady()||!inView(point.clientX,point.clientY)))return
     aim(point)
     // Observe the very same sorted intersections used by the player. Keep
     // the first visible surface per owner, including unbound scenery (null).
@@ -210,6 +258,7 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
   // Measure all mesh vertices once, including offsets and local scales in the GLB.
   let offsets:T.Box3|undefined
   let framing:{width:number,height:number,apply:(time:number)=>void}|undefined
+  let presentation:{camera:Stage['camera'],revision:number,motion:Motion,plan:ReturnType<typeof presentationLens>}|undefined
   let guide:CarryGuide|null=null
   let anchor:{item:Item,local:T.Vector3}|undefined
   function setAnchor(item?:Item,point?:T.Vector3){
@@ -217,7 +266,7 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
     // A pause can cancel the gesture and suspend all future render calls.
     if(!anchor&&guide){
       guide=null
-      stage.overlay?.(null,gl.domElement.getBoundingClientRect(),toScreen)
+      stage.overlay?.(null,gl.domElement.getBoundingClientRect(),projector(),false)
     }
   }
   const supports:Record<string,NonNullable<ReturnType<typeof below>>>=Object.create(null)
@@ -231,7 +280,10 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
   marker.rotation.x=-Math.PI/2
   marker.visible=false
   scene.add(marker)
-  function render(motion?:Motion,elapsed=0,pressed?:Item,carryPointer?:{clientX:number,clientY:number}){
+  function render(motion?:Motion,elapsed=0,pressed?:Item,carryPointer?:{clientX:number,clientY:number,suspended?:boolean}){
+    if(!drawable())return
+    const {camera}=stage
+    let gripVisible=false
     const previousGuide=guide
     guide=null
     marker.visible=false
@@ -248,9 +300,11 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
       const carrying=body.visible&&o.dragging&&o.drag?.liftMode==='vertical'&&carryPointer
       const landing=carrying?predictLanding(sim,o,owners):null
       if(carrying&&anchor?.item===o){
+        const world=body.localToWorld(anchor.local.clone())
+        gripVisible=!!projector().point(world)
         guide={id:o.s.id,pointer:[carrying.clientX,carrying.clientY],unstable:landing?.unstable??false,
-          grip:toScreen(body.localToWorld(anchor.local.clone())),landing,
-          state:sim.canPlace(o)?'snap':sim.carryBlocked(o)||!landing?'blocked':'clear'}
+          grip:toScreen(world),landing,
+          state:carrying.suspended?'suspended':sim.canPlace(o)?'snap':sim.carryBlocked(o)||!landing?'blocked':'clear'}
       }
       const support=carrying?landing:body.visible&&(o.dragging||shadow&&o.s.physics.type!=='fixed')?below(sim,o,owners):null
       if(support) supports[o.s.id]=support
@@ -276,7 +330,24 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
         if(o.dragging||pressed===o) material.emissive.addScalar(.16)
       }
     })
-    if(motion&&stage.orbit){
+    const lens=stage.framing?.read()
+    if(lens){
+      let previous=0
+      if(presentation&&(presentation.revision!==lens.revision||presentation.motion!==motion)){
+        if(presentation.motion===motion&&presentation.camera===camera)previous=presentation.plan.extra
+        presentation.plan.restore(presentation.revision!==lens.revision)
+        presentation=undefined
+      }
+      if(motion){
+        if(!presentation){
+          const body=bodies[sim.items.findIndex(o=>o.s.id===motion.target)]
+          const plan=presentationLens(camera,lens,body,motion,elapsed,previous)
+          checkEye!(camera,lens.radius,plan.retreat)
+          presentation={camera,revision:lens.revision,motion,plan}
+        }
+        presentation.plan.apply(elapsed)
+      }else checkEye!(camera,lens.radius)
+    }else if(motion&&stage.orbit){
       const {width,height}=viewport()
       if(!framing||width!==framing.width||height!==framing.height){
         const body=bodies[sim.items.findIndex(o=>o.s.id===motion.target)]
@@ -285,7 +356,8 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
       framing.apply(elapsed)
     }
     gl.render(scene,camera)
-    if(stage.overlay&&(guide||previousGuide))stage.overlay(guide,gl.domElement.getBoundingClientRect(),toScreen)
+    if(lens)painted!.record(camera,viewport(),sim.tick,lens,presentation?.plan.factor??1)
+    if(stage.overlay&&(guide||previousGuide))stage.overlay(guide,gl.domElement.getBoundingClientRect(),projector(),gripVisible)
     if(motion && (motion.finish || import.meta.env.MODE==='observe')){
       const body=bodies[sim.items.findIndex(o=>o.s.id===motion.target)]
       if(!body.visible && motion.finish) throw Error('/onWin/0/motion/target 演出对象不可见')
@@ -297,8 +369,12 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
     }
   }
   function toScreen(position:T.Vector3):[number,number]{
-    const p=position.clone().project(camera)
+    const p=position.clone().project(stage.camera)
     const {left,top,width,height}=viewport()
+    // Keep the historical tuple shape while preventing a point outside the
+    // depth interval from being mistaken for a visible centre.
+    if(stage.framing&&(!(p.z>=-1&&p.z<=1)||!Number.isFinite(p.x)||!Number.isFinite(p.y)))
+      return [left-1,top-1]
     return [left+(p.x+1)*width/2,top+(1-p.y)*height/2]
   }
   function inView(x:number,y:number){
@@ -307,6 +383,7 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
   }
   const project=(body:T.Object3D)=>toScreen(body.position)
   function observe(){
+    const {camera}=stage
     const screen:Record<string,number[]>=Object.create(null)
     const visible:Record<string,boolean>=Object.create(null)
     const rendered:Record<string,{position:number[],emissive:number[],colors:number[],intensity:number[],scale:number[]}>=Object.create(null)
@@ -323,7 +400,8 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
     const world=anchor&&bodies[sim.items.indexOf(anchor.item)].localToWorld(anchor.local.clone())
     const grab=anchor&&world?{id:anchor.item.s.id,local:anchor.local.toArray(),world:world.toArray(),screen:toScreen(world)}:null
     const {left,top,width,height}=viewport()
-    return {frames:sim.frames,width:stage.scale(),screen,visible,visuals:rendered,guide,
+    return {frames:sim.frames,width:stage.scale()*(presentation?.plan.factor??1),screen,visible,visuals:rendered,guide,
+      ...(painted?{framing:painted.sample(),viewReady:viewReady()}:{}),
       orbit:stage.orbit?.read()??null,grab,supports,
       projection:{matrix,left,top,width,height},
       resources:{...gl.info.memory,bodies:sim.world.bodies.len(),colliders:sim.world.colliders.len()}}
@@ -332,6 +410,6 @@ export function bindView(stage:Stage,sim:Sim,bodies:T.Object3D[],visuals:T.Objec
     const [x,y]=project(bodies[sim.items.indexOf(item)])
     return {center:[x,y],visible:inView(x,y)&&pick({clientX:x,clientY:y})===item}
   }
-  return {aim,pick,render,orbit:stage.orbit,setAnchor,get guide(){return guide},
+  return {aim,railDirection,pick,render,orbit:stage.orbit,framing:stage.framing,viewReady,drawable,hasFrame,setAnchor,get guide(){return guide},
     ...(import.meta.env.MODE==='observe'?{observe,center,visualSource:()=>({stage,bodies,visuals})}:{})}
 }

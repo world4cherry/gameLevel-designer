@@ -7,7 +7,8 @@ import type {buildEffects} from './effects'
 import type {ControlledTime} from './controlled'
 
 type Item=Sim['items'][number]
-type Drag={offset:Vector3,plane:Plane,last:Vector3,lag:Vector3,moved:boolean}
+type RailGrip={x:number,y:number,dx:number,dy:number,along:number}
+type Drag={offset:Vector3,plane:Plane,last:Vector3,lag:Vector3,moved:boolean,suspended?:boolean,rebased?:boolean,rail?:RailGrip}
 type Action=
   | {mode:'pending',since:number,down:PointerEvent,at:PointerEvent,stop:()=>void,ring:HTMLElement}
   | {mode:'push',plane:Plane}
@@ -71,10 +72,20 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     left:0,top:0,width:globalThis.innerWidth,height:globalThis.innerHeight
   }
   let basis:ReturnType<typeof viewport>
+  let pose:ReturnType<NonNullable<typeof ui.orbit>['read']>|undefined
+  let layout:number|undefined,ratio:number
   // Native input can precede the next resize callback. Also handle a canvas
   // translated inside a page, which does not trigger a ResizeObserver at all.
   function stale(){
     if(!press&&!camera?.active)return false
+    // An orbit can legitimately receive many deltas before its next draw.
+    // A held object must continue to use the view where it was acquired.
+    if(press&&ui.viewReady?.()===false)return true
+    if(press&&pose&&ui.orbit){
+      const current=ui.orbit.read()
+      if(pose.yaw!==current.yaw||pose.pitch!==current.pitch||pose.zoom!==current.zoom)return true
+    }
+    if(ui.framing&&(layout!==ui.framing.read().revision||ratio!==(globalThis.devicePixelRatio??1)))return true
     const r=viewport()
     return r.left!==basis.left||r.top!==basis.top||r.width!==basis.width||r.height!==basis.height
   }
@@ -176,7 +187,13 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
   function start(e:PointerEvent){
     if(blocked() || e.button!==0) return
     if(stale())return cancel()
-    if(!press&&!camera?.active)basis=viewport()
+    if(!press&&!camera?.active){
+      if(ui.viewReady?.()===false)return
+      basis=viewport()
+      pose=ui.framing?ui.orbit?.read():undefined
+      layout=ui.framing?.read().revision
+      ratio=globalThis.devicePixelRatio??1
+    }
     if(press){
       const a=press.action
       if(touch(e)&&!e.isPrimary){
@@ -201,6 +218,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
       return
     }
     const next:Press={item,id:e.pointerId,x:e.clientX,y:e.clientY}
+    if(ui.framing&&item.drag&&!stableRay(ui.aim(e).direction.y))return
     if(item.drag?.gesture==='pushLift'){
       const since=time?time.now():eventTime(e)
       next.action={mode:'pending',since,down:e,at:e,
@@ -210,9 +228,16 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
       // For perspective, the plane through the centre changes the apparent
       // distance of an off-centre surface point as it moves across the screen.
       const plane=planeAt(point)
-      if(!ui.aim(e).intersectPlane(plane,point) || !sim.grab(item)) return
+      if(!ui.aim(e).intersectPlane(plane,point))return
+      let rail:RailGrip|undefined
+      if(ui.framing&&item.drag.rail){
+        const dir=ui.railDirection(point,item.s.physics.translations?.[0]?0:2)
+        if(!dir)return
+        rail={x:e.clientX,y:e.clientY,dx:dir.x,dy:dir.y,along:0}
+      }
+      if(!sim.grab(item))return
       ui.setAnchor?.(item,point)
-      next.drag={plane,offset:p.clone().sub(point),last:p,lag:new Vector3(),moved:false}
+      next.drag={plane,offset:p.clone().sub(point),last:p,lag:new Vector3(),moved:false,rail}
       if(item.drag.lift||item.drag.liftMode==='adaptive') dragTo(e,item,next.drag)
       effects.play('grab')
     }
@@ -223,23 +248,62 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
   function dragTo(e:PointerEvent,item:Item,drag:Drag,height?:number){
     const ray=ui.aim(e)
     const vertical=item.drag?.liftMode==='vertical'
+    // Fixed-camera kinematic drags predate ray-compensated carrying. Their
+    // waypoints refer to the original XZ plane, even for tall lifts.
+    const planar=!ui.orbit&&item.s.physics.type==='kinematic'&&item.drag?.liftMode!=='adaptive'
     // A vertical carry uses the original surface plane for XZ and the world
     // up axis for height. Neither the lift animation nor the helper finger
     // should turn sub-threshold jitter into horizontal travel.
-    const hit=vertical&&(!drag.moved||!stableRay(ray.direction.y)) ? null
-      : ray.intersectPlane(drag.plane,new Vector3())
+    let hit=(vertical||ui.framing)&&!stableRay(ray.direction.y)?null:ray.intersectPlane(drag.plane,new Vector3())
+    if(hit&&drag.rail){
+      // Keep the raw horizon check. Then remove perpendicular screen drift
+      // BEFORE unprojecting: a vertical swipe can change world X in perspective.
+      const r=drag.rail
+      const along=(e.clientX-r.x)*r.dx+(e.clientY-r.y)*r.dy
+      // A roundoff-only delta must not spend blocked travel or clear its cue.
+      if(Math.abs(along-r.along)>1e-7)r.along=along
+      const axisRay=ui.aim({clientX:r.x+r.dx*r.along,clientY:r.y+r.dy*r.along})
+      hit=stableRay(axisRay.direction.y)?axisRay.intersectPlane(drag.plane,hit):null
+    }
+    if(ui.framing){
+      if(!hit){drag.suspended=true;return}
+      if(drag.suspended){
+        // The 150 ms lift can finish while the original ray is unavailable.
+        // Apply only its elapsed height through the normal collision sweep,
+        // then rebase on the reachable pose (also for ray-aligned lifts).
+        if(height!==undefined&&height!==item.destination[1]){
+          const [x,,z]=item.destination
+          sim.move(item,[x,item.start[1],z],up,height)
+        }
+        // Rebase the original contact plane at the last reachable pose.
+        // Never charge travel through the horizon to the first valid ray.
+        const axis=vertical||planar?up:ray.direction.clone().divideScalar(ray.direction.y)
+        drag.last.fromArray(item.destination).addScaledVector(axis,item.start[1]-item.destination[1])
+        drag.offset.subVectors(drag.last,hit)
+        drag.lag.set(0,0,0)
+        drag.suspended=false
+        // The pointer may now be metres away from the held object. Until a
+        // fresh pickup, keep motion relative and let only the physical pose
+        // decide whether a release is close enough to snap.
+        drag.rebased=true
+        return
+      }
+    }
     if(!vertical&&(!hit||Math.abs(ray.direction.y)<1e-6)) return
-    const pos=hit ? hit.add(drag.offset) : drag.last.clone()
-    if(vertical&&hit)aimAtOpening(item,ray,pos)
+    const travel=vertical&&!drag.moved?null:hit
+    const pos=travel ? travel.add(drag.offset) : drag.last.clone()
+    if(vertical&&travel&&!drag.rebased)aimAtOpening(item,ray,pos)
+    if(ui.framing&&item.drag?.rail){
+      // Sideways motion must not consume any blocked travel on the rail.
+      const cross=item.s.physics.translations?.[0]?2:0
+      pos.setComponent(cross,drag.last.getComponent(cross))
+    }
     // Discard blocked travel, then close the gap gradually as the pointer moves.
     // A stationary pointer (including pointerup) cannot spend old motion in one jump.
     const correction=.45*pos.distanceTo(drag.last)
     drag.last.copy(pos)
     drag.lag.setLength(Math.max(0,drag.lag.length()-correction))
     const target=pos.sub(drag.lag).toArray()
-    // Fixed-camera kinematic drags predate ray-compensated carrying. Their
-    // waypoints refer to the original XZ plane, even for tall lifts.
-    const planar=!ui.orbit&&item.s.physics.type==='kinematic'&&item.drag?.liftMode!=='adaptive'
     const actual=height!==undefined
       ? sim.move(item,target,vertical?up:ray.direction.clone().divideScalar(ray.direction.y),height)
       : item.drag?.lift||item.drag?.liftMode==='adaptive'
@@ -267,8 +331,10 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     const a=p.action
     if(a?.mode==='push'){
       const ray=ui.aim(e)
-      if(p.item.drag?.liftMode==='vertical'&&!stableRay(ray.direction.y))return
-      const pos=ray.intersectPlane(a.plane,new Vector3())
+      const pos=(ui.framing||p.item.drag?.liftMode==='vertical')&&!stableRay(ray.direction.y)
+        ?null:ray.intersectPlane(a.plane,new Vector3())
+      // Keeping the previous constraint alive would keep applying force.
+      if(!pos&&ui.framing)return cancel()
       if(pos)sim.push(p.item,pos)
     }else if(a?.mode==='carry'&&p.drag){
       a.at=e
@@ -280,7 +346,9 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
   }
   function adjust(p:Press,dy:number){
     const a=p.action
-    if(a?.mode!=='carry')return
+    // A suspended ray has no usable contact plane. Never queue changes
+    // for re-entry. The original timed lift continues on its own clock.
+    if(a?.mode!=='carry'||p.drag?.suspended)return
     a.height=Math.min(Math.max(6,a.from),Math.max(0,a.height+dy))
     follow(p,a.at)
   }
@@ -306,6 +374,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     const a=press.action
     if(a?.mode==='carry'&&a.helper?.pointerId===e.pointerId){
       adjust(press,(a.helper.clientY-e.clientY)*.01)
+      // Advance the baseline even if this sample was discarded.
       a.helper=e
       return
     }
@@ -340,6 +409,8 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     record(e,item)
     if(action?.mode==='push'||action?.mode==='carry'){
       follow(press,e)
+      if(!press)return
+      if(drag?.suspended)return cancel()
       clear()
       sim.release(item)
       if(action.mode==='carry')effects.play('drop')
@@ -356,6 +427,7 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
         return
       }
       dragTo(e,item,drag)
+      if(drag.suspended){sim.release(item,true);return}
       sim.release(item)
       effects.play('drop')
       if(item.locked) effects.burst(e.clientX,e.clientY)
@@ -386,6 +458,11 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
   window.screen?.orientation?.addEventListener('change',resized,{signal})
   window.visualViewport?.addEventListener('resize',resized,{signal})
   signal.addEventListener('abort',()=>cancel(),{once:true})
+  // Reject a stale driver before the solver uses it, even when a CSS
+  // translation produces neither a resize nor a new pointer event.
+  function cancelStale(){
+    if(ui.framing&&stale())cancel()
+  }
   function sync(){
     if(blocked()||sim.hold.events||stale() || (press && (press.drag||press.action?.mode==='push')&&!press.item.dragging))return cancel()
     if(!press)return
@@ -398,13 +475,14 @@ export function controls(canvas:HTMLCanvasElement, signal:AbortSignal, sim:Sim,
     const a=press?.action
     return a?.mode==='pending'?Math.min(1,elapsedSince(a.since)/waitMs):0
   }
-  return {cancel,sync,samples,get received(){return received},get pressed(){return press?.item},
+  return {cancel,cancelStale,sync,samples,get received(){return received},get pressed(){return press?.item},
     clearRailNotice,get railNotice(){return railUntil>now()?railNotice:undefined},
     get missed(){return missUntil>now()},
     get gesture(){return press?.action?.mode??'idle'},
     get carryPointer(){
       const a=press?.action
-      if(a?.mode==='carry')return {clientX:a.at.clientX,clientY:a.at.clientY}
+      if(a?.mode==='carry')return {clientX:a.at.clientX,clientY:a.at.clientY,
+        ...(press?.drag?.suspended?{suspended:true}:{})}
     },
     get liftProgress(){return liftProgress()},
     get carryHeight(){return press?.action?.mode==='carry'?press.action.height:null}}

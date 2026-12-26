@@ -15,6 +15,7 @@ const labels={place:'已归位',clear:'已移开',enter:'已入区',state:'已�
 function instruction({guide,gesture}:Input){
   if(gesture==='pending')return '继续按住拿起'
   if(gesture==='push')return '推动中　·　松手停止施力'
+  if(guide?.state==='suspended')return '请移回操作区再松手'
   if(guide?.state==='snap')return '已对准　·　松手归位'
   if(guide?.state==='blocked')return '移动受阻　·　请绕开或调高'
   if(guide?.unstable)return '重心偏离支撑　·　可能倾倒'
