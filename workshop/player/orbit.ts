@@ -4,10 +4,15 @@ import type {Level} from '../engine/types'
 type Point={clientX:number,clientY:number}
 const distance=(a:Point,b:Point)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)
 const {clamp,degToRad,radToDeg}=MathUtils
+type OrbitOptions=NonNullable<Level['scene']['orbit']>
+
+export function orbitLimits({minPitch=25,maxPitch=85,minZoom=.75,maxZoom=1.8,yawLimit=180}:OrbitOptions){
+  return {minPitch,maxPitch,minZoom,maxZoom,yawLimit}
+}
 
 export function orbitCamera(camera:OrthographicCamera|PerspectiveCamera,center:Vector3,
-                            options:NonNullable<Level['scene']['orbit']>){
-  const {minPitch=25,maxPitch=85,minZoom=.75,maxZoom=1.8,yawLimit=180}=options
+                            options:OrbitOptions){
+  const {minPitch,maxPitch,minZoom,maxZoom,yawLimit}=orbitLimits(options)
   const initial=camera.position.clone().sub(center)
   const radius=initial.length()
   const defaultPitch=clamp(radToDeg(Math.asin(initial.y/radius)),minPitch,maxPitch)
@@ -29,9 +34,18 @@ export function orbitCamera(camera:OrthographicCamera|PerspectiveCamera,center:V
     camera.zoom=clamp(camera.zoom*factor,minZoom,maxZoom)
     update()
   }
+  // A saved pose is geometry, not a replay of a pointer gesture.
+  function pose(value:{yaw:number,pitch:number,zoom:number}){
+    if(![value.yaw,value.pitch,value.zoom].every(Number.isFinite))
+      throw Error('E_FRAMING /scene/orbit 无效镜头姿态')
+    yaw=yawLimit<180?clamp(value.yaw,-yawLimit,yawLimit):MathUtils.euclideanModulo(value.yaw+180,360)-180
+    pitch=clamp(value.pitch,minPitch,maxPitch)
+    camera.zoom=clamp(value.zoom,minZoom,maxZoom)
+    update()
+  }
   camera.zoom=clamp(1,minZoom,maxZoom)
   update()
-  return {rotate,scale,read:()=>({yaw,pitch,zoom:camera.zoom})}
+  return {rotate,scale,pose,read:()=>({yaw,pitch,zoom:camera.zoom})}
 }
 
 // Only a gesture that began on the background may rotate or pinch. A second
