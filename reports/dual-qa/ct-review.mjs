@@ -30,7 +30,7 @@ function preflight(w,d,pin,reg){
   const p=read(join(d,'plan.json'))
   const s=p.source
   eq([s.schema,s.commit,s.dirty,s.platform,s.arch,s.node,p.browser,p.scope],
-    ['ct-browser/1','ed3aaba9b199a289120be27162e137cb1cd51f0e',true,'win32','x64','v24.16.0',reg.protocol.environment.version,'current'])
+    ['ct-browser/1',reg.commit,true,'win32','x64','v24.16.0',reg.protocol.environment.version,'current'])
   assert.match(s.build,/^evidence\/controlled-[\w-]+$/)
   eq(sha(readFileSync(join(w,'package-lock.json'))),s.lock)
   const tools=['contracts','capabilities','engine','player','tools','workbench'].flatMap(

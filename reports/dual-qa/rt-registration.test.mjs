@@ -17,6 +17,26 @@ const config='experiments/touch-environment.json'
 const hash=b=>createHash('sha256').update(b).digest('hex')
 const eq=assert.deepStrictEqual
 
+test('integration binds both tracks to the pending snapshot without changing RT cases or gates',t=>{
+  const reg=registration(join(root,'rt-data-v3'))
+  eq(reg.protocol,now.protocol)
+  eq(reg.expected,now.expected)
+  eq(reg.commit,'06b631fce836bc85cade11778ab958fecb2e28fb')
+  const {work,seal}=fixture(t)
+  const good={...seal,at:reg.overlay.registeredAt,planHash:reg.planHash,commit:reg.commit,dirty:true}
+  verifySeal(reg,good.candidate,good)
+  for(const source of [{commit:now.commit,dirty:true},{commit:reg.commit,dirty:false},{commit:reg.commit,dirty:true}]){
+    const bytes=JSON.stringify({browser:edge,source})
+    writeFileSync(join(work,'evidence/ct-mock/plan.json'),bytes)
+    const verify=()=>bindCT(reg,work,'evidence/ct-mock '+hash(bytes))
+    if(source.commit===reg.commit&&source.dirty)eq(verify(),hash(bytes))
+    else{
+      assert.throws(verify,/CT baseline/)
+      assert.throws(()=>verifySeal(reg,good.candidate,{...good,...source}),/sealed baseline/)
+    }
+  }
+})
+
 test('the independently pinned amendment changes only the engineering browser',()=>{
   const expected=structuredClone(old.protocol)
   assert.notEqual(previous,edge)

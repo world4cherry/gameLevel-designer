@@ -2,7 +2,8 @@ import {execFileSync} from 'node:child_process'
 import {dir,o,hash,assert,eq,protocol,planHash,fs,save,identity,root,repo,json,overlay,candidate,ctPlan} from './rt-base.mjs'
 const git=(...args)=>execFileSync('git',args,{cwd:o.src}).toString().trim()
 const at=new Date().toISOString(),commit=git('rev-parse','HEAD'),dirty=!!git('status','--porcelain')
-eq(commit,'ed3aaba9b199a289120be27162e137cb1cd51f0e')
+import {expectedCommit} from './rt-base.mjs'
+eq(commit,expectedCommit)
 eq(git('branch','--show-current'),'main')
 assert(dirty)
 const identities=identity(o),preexisting=fs.readdirSync(o.work+'/evidence')

@@ -9,6 +9,7 @@ import {fileURLToPath} from 'node:url'
 export const original=fileURLToPath(new URL('./rt-data/',import.meta.url))
 const initial='f38759f386555c29d712a12007971aacd71ffb226ff10ab2f645b6e80b914d12'
 const revision='a78726acf3645962aea78054f1cfeee0785b1cb4c1b69e1a4d83965bd3639ef3'
+const integration='68f774b6a8f61e83ab3c9fa64e66921ab18207f6d8d77c20f9d39acf8911e959'
 const digest=b=>createHash('sha256').update(b).digest('hex')
 const eq=assert.deepStrictEqual
 const config='experiments/touch-environment.json'
@@ -17,7 +18,7 @@ export function registration(directory=original){
   const raw=readFileSync(join(directory,'plan.json'))
   const planHash=digest(raw)
   const legacy=planHash===initial
-  if(!legacy)eq(planHash,revision,'untrusted QA registration')
+  if(!legacy&&planHash!==integration)eq(planHash,revision,'untrusted QA registration')
   const baseline=legacy?raw:readFileSync(join(original,'plan.json'))
   eq(digest(baseline),initial,'parent registration')
   const protocol=JSON.parse(baseline)
@@ -26,10 +27,19 @@ export function registration(directory=original){
   let overlay
   if(!legacy){
     overlay=JSON.parse(raw)
-    eq([overlay.schemaVersion,overlay.parent,overlay.RT],[2,initial,protocol.RT])
+    eq([overlay.schemaVersion,overlay.parent,overlay.RT],[planHash===integration?3:2,initial,protocol.RT])
+    if(planHash===integration){
+      const parent=readFileSync(join(original,'../rt-data-v2/plan.json'))
+      eq(digest(parent),revision,'previous registration')
+      eq(overlay.predecessor,revision)
+      eq(overlay.environment,JSON.parse(parent).environment)
+      eq(overlay.configuration,JSON.parse(parent).configuration)
+      assert.match(overlay.commit,/^[a-f0-9]{40}$/)
+    }
     protocol.environment.version=overlay.environment.engineering
   }
-  return {planHash,protocol,expected:JSON.parse(matrix),overlay}
+  const commit=overlay?.commit??'ed3aaba9b199a289120be27162e137cb1cd51f0e'
+  return {planHash,protocol,expected:JSON.parse(matrix),overlay,commit}
 }
 
 export function bindCandidate(reg,work){
@@ -60,6 +70,7 @@ export function bindCT(reg,work,record){
   const data=readFileSync(join(work,path,'plan.json'))
   eq(digest(data),pin,'CT plan digest')
   eq(JSON.parse(data).browser,reg.protocol.environment.version,'CT browser')
+  if(reg.overlay?.commit)eq([JSON.parse(data).source?.commit,JSON.parse(data).source?.dirty],[reg.commit,true],'CT baseline')
   return pin
 }
 
@@ -67,5 +78,6 @@ export function verifySeal(reg,candidate,seal){
   eq(seal.planHash,reg.planHash,'seal registration')
   eq(seal.candidate,candidate,'sealed candidate')
   eq(seal.edge,reg.protocol.environment.version,'sealed browser')
+  if(reg.overlay?.commit)eq([seal.commit,seal.dirty],[reg.commit,true],'sealed baseline')
   if(reg.overlay)assert(Date.parse(seal.at)>=Date.parse(reg.overlay.registeredAt),'late registration')
 }
