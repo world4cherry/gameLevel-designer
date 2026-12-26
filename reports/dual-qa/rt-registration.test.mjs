@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
 import {createHash} from 'node:crypto'
 import {spawnSync} from 'node:child_process'
-import {registration,bindCandidate,bindCT,verifySeal} from './rt-registration.mjs'
+import {registration,bindCandidate,bindCT,verifySeal,verifyOverlay} from './rt-registration.mjs'
 
 const root=fileURLToPath(new URL('.',import.meta.url))
 const revised=join(root,'rt-data-v2')
@@ -16,6 +16,87 @@ const edge=now.protocol.environment.version,previous=old.protocol.environment.ve
 const config='experiments/touch-environment.json'
 const hash=b=>createHash('sha256').update(b).digest('hex')
 const eq=assert.deepStrictEqual
+
+test('clean rebuild and camera overlay inherit all controls; only the pinned source state can score',t=>{
+  const clean=registration(join(root,'rt-data-v4')),camera=registration(join(root,'rt-data-v5'))
+  eq(clean.overlay.predecessor,registration(join(root,'rt-data-v3')).planHash)
+  eq(camera.overlay.predecessor,clean.planHash)
+  eq(clean.dirty,false)
+  eq(camera.dirty,true)
+  const {work,dir,receipt,seal}=fixture(t)
+  const path='evidence/ct-mock'
+  for(const [reg,other] of [[clean,camera],[camera,clean]]){
+    eq(reg.protocol,now.protocol)
+    eq(reg.expected,now.expected)
+    eq(reg.commit,'bad2695358d081040821f8733a38bf33e9c67dcb')
+    const source={commit:reg.commit,dirty:reg.dirty}
+    const put=(metadata)=>{
+      const bytes=JSON.stringify({browser:edge,source:metadata})
+      writeFileSync(join(work,path,'plan.json'),bytes)
+      return path+' '+hash(bytes)
+    }
+    const good=put(source)
+    const candidate=metadata=>{
+      const bytes=JSON.stringify({...receipt,...metadata})
+      writeFileSync(join(dir,'candidate.json'),bytes)
+      return hash(bytes)
+    }
+    const pin=candidate(source)
+    const bound={...seal,at:reg.overlay.registeredAt,planHash:reg.planHash,...source,candidate:pin}
+    eq(bindCT(reg,work,good),good.split(' ')[1])
+    eq(bindCandidate(reg,work),pin)
+    verifySeal(reg,pin,bound)
+    assert.throws(()=>verifySeal(other,pin,bound),/seal registration/)
+    assert.throws(()=>bindCandidate(other,work),/candidate baseline/)
+    assert.throws(()=>bindCT(other,work,good),/CT baseline/)
+    for(const edited of [{commit:now.commit},{dirty:!reg.dirty},{dirty:undefined}]){
+      const wrong={...source,...edited}
+      candidate(wrong)
+      assert.throws(()=>bindCandidate(reg,work),/candidate baseline/)
+      assert.throws(()=>bindCT(reg,work,put(wrong)),/CT baseline/)
+      assert.throws(()=>verifySeal(reg,pin,{...bound,...edited}),/sealed baseline/)
+    }
+  }
+})
+
+const cameraFiles=[
+  'workshop/contracts/Level.schema.json','workshop/player/camera-projection.ts',
+  'workshop/player/camera-framing.ts','workshop/player/camera-frame.ts',
+  'workshop/player/stage.ts','workshop/player/input.ts','workshop/tools/framing-audit.ts',
+  'workshop/experiments/lens-comparison/build.mjs'
+]
+
+test('the registered overlay covers every modified and new path exactly once',()=>{
+  const clean=registration(join(root,'rt-data-v4')),camera=registration(join(root,'rt-data-v5'))
+  const paths=[...cameraFiles,'workshop/tools/kit-inspection.ts','25-三维相机专项评审与需求规格.md',
+    'reports/camera-qa/plan.json','reports/dual-qa/rt-data-v5/plan.json','reports/dual-qa/rt-seal.mjs']
+  const rows=paths.map(name=>({name})).reverse()
+  verifyOverlay(clean,[],[])
+  verifyOverlay(camera,rows,paths,[...paths,'.cache/lens-1226/attempt.json','reports/camera-qa/runs/trace.json',
+    'workshop/.cache/private.json','reports/dual-qa/review.json','reports/camera-qa/shot.png'])
+  assert.throws(()=>verifyOverlay(camera,[],[]))
+  assert.throws(()=>verifyOverlay(clean,rows,paths))
+  assert.throws(()=>verifyOverlay(camera,rows,[...paths,'unexpected'],paths))
+  assert.throws(()=>verifyOverlay(camera,[...rows,...rows],paths,paths))
+})
+
+test('v5 rejects a partial copy even when its pin and candidate have exactly the same paths',()=>{
+  const camera=registration(join(root,'rt-data-v5'))
+  const verify=(paths,source)=>verifyOverlay(camera,paths.map(name=>({name})),paths,source)
+  for(const file of ['workshop/tools/kit-inspection.ts','workshop/player/clip.ts','reports/camera-qa/check.mjs',
+    'reports/dual-qa/rt-registration.test.mjs','reports/camera-qa/stress-plan.json','26-三维相机专项验收标准.md']){
+    assert.throws(()=>verify(cameraFiles,[...cameraFiles,file]),/main overlay/)
+    assert.throws(()=>verify([...cameraFiles,file],cameraFiles),/main overlay/)
+  }
+  assert.throws(()=>verify(cameraFiles),/independent main/)
+  const doc=['workshop/contracts/README.md']
+  assert.throws(()=>verify(doc,doc),/camera implementation/)
+  for(const missing of cameraFiles){
+    const partial=cameraFiles.filter(name=>name!==missing)
+    assert.throws(()=>verify(partial,partial),/camera implementation/,missing)
+    verify(cameraFiles,cameraFiles)
+  }
+})
 
 test('integration binds both tracks to the pending snapshot without changing RT cases or gates',t=>{
   const reg=registration(join(root,'rt-data-v3'))

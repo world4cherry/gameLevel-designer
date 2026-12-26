@@ -6,10 +6,11 @@
 
 在全新隔离父目录下准备 src 工作副本，保留提交号、完整修改及新增文件、package-lock.json、构建清单与预登记矩阵。不得把含历史证据的主工作区直接用作计分根。先在 src/workshop 执行 npm ci、npm run check、npm run build、npm run desk:build，随后构建专用包。用独立 QA 认可的环境版本。下面给出本轮 Windows / PowerShell 工程复现命令，正式批准工单另遵循 [REPLAY](../../workshop/tools/REPLAY.md)。
 
-先按[独立预登记](rt-README.md)核验配置与登记摘要。将 `$qa` 设为独立审查根的 `reports/dual-qa` 绝对路径。新批次使用 `rt-data-v2`，先生成工程候选和 CT 计划，独立封存通过后才能采集。
+先按[独立预登记](rt-README.md)核验配置与登记摘要。将 `$qa` 设为独立审查根的 `reports/dual-qa` 绝对路径。主线 `bad2695` 干净副本使用 v4，同提交的三维相机工程快照另用 v5。每份先生成工程候选和 CT 计划，独立封存通过后才能采集。
 
 ```powershell
-$registration = Join-Path $qa 'rt-data-v2'
+# 干净重建选 v4，相机集成改用 rt-data-v5，登记不能跨批次混用。
+$registration = Join-Path $qa 'rt-data-v4'
 $expected = (Get-Content "$registration/plan.json" -Raw | ConvertFrom-Json).environment.engineering
 npm run ct:build
 # 抄录最后一行 evidence/controlled-…，保持相对路径和正斜线

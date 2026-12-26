@@ -18,7 +18,7 @@ export const filed=(p,k)=>{assert(/^[\w.-]+$/.test(k)&&k!=='.'&&k!=='..');return
 const [platform,logs,registration,output]=process.argv.slice(2)
 assert(platform&&logs&&registration&&output,'Pass candidate parent, log root, QA plan directory and new review directory')
 export const dir=resolve(output),o={platformRoot:resolve(platform),src:resolve(platform,'src'),work:resolve(platform,'src/workshop'),log:resolve(logs),win:resolve(platform,'touch-independent'),probe:resolve(platform,'touch-check-env')}
-const reg=loadRegistration(resolve(registration))
+export const reg=loadRegistration(resolve(registration))
 export const {planHash,protocol,expected,overlay,commit:expectedCommit}=reg
 export const candidate=bindCandidate(reg,o.work)
 export const ctPlan=overlay?bindCT(reg,o.work,lines(o.log+'/planCT.log').at(-1)):undefined

@@ -4,14 +4,26 @@
 
 ## 版本登记与交接
 
-2026-12-26 的 [第三份登记](rt-data-v3/plan.json) 绑定主线 `06b631f` 和未提交的集成快照。保留第二份登记的完整环境、336 条矩阵与准入条件。以下所有 QA 命令的登记目录统一使用 `reports/dual-qa/rt-data-v3`，CT 复算与实时封存必须一致。此登记只适用于本轮工程候选，提交后另立基线。旧登记保留历史用途。
+2026-12-26 的两份新登记绑定主线 `bad2695358d081040821f8733a38bf33e9c67dcb`。执行前明确选择受测版本。两者都保留工程 Edge 159.0.4402.78、336 条矩阵、顺序、原时限、输入偏移和接电核验。正式批准环境仍为另一版本。使用相同的独立 QA 脚本核验两份候选，不能向干净受测副本写入新登记或其他补丁。
+
+| 登记 | 提交状态与文件 | 登记文件 SHA-256 |
+|---|---|---|
+| [v4 主线重建](rt-data-v4/plan.json) | main，dirty=false。日志目录的 pin.json 为 UTF-8 空数组 `[]` | `f7735c782a7b391e3a4ba2880d70b01136d40d95429707c63c3be82a66cb5e1e` |
+| [v5 三维相机工程候选](rt-data-v5/plan.json) | 同一提交，dirty=true。pin.json 逐一列出隔离副本 Git 工作区的所有变更路径与文件摘要，包括新增文件。每项使用 name、sha 字段 | `3d2d78c047502e056f27f2d1d60e5110e3091b871d78e10ca17c3a69208e4ecd` |
+
+每个候选单独准备副本、日志、工程收据与审核目录。先生成 planCT.log、候选收据和 pin.json。封存时计划目录必须仅有 plan.json。封存后再开始三轮逻辑验证、CT、附加组和实时计分。CT 的 --registration 和实时脚本的登记目录必须相同。收据、工作树、计划与封存均校验对应的提交和 dirty，工程候选的变更目录应按 `git -c core.quotepath=false status --porcelain -uall` 展开到文件。主线和相机不得共享成绩，任何失败保留首轮并用新目录重做。v5 的三关正式回归仍用原第 6 修订，新增相机对照测试单独登记。
+
+v5 新封存时，在保留完整改动的源主线运行 `rt-seal.mjs`。源主线与受测副本须是两个独立的 main 工作树，提交均为 `bad2695`。检查器从源主线另读 Git 变更，逐项比对副本、pin.json 与两边文件摘要，并核对镜头协议、投影、绘制、交互、审计和对照入口是否齐全。输入包括工程改动、01／02／05／21／25–27 号文、两个专项的脚本及登记。缓存、采集图、运行记录和后补验收报告留在证据目录，不复制进候选。v4 的干净副本仍用空清单。复算已封存轮次时，按该轮 seal.json 的 checks 使用当时冻结的脚本。
+
+[第三份登记](rt-data-v3/plan.json) 仅绑定主线 `06b631f` 和当时未提交的快照。复核旧轮次时沿用当时登记和冻结脚本。
 
 2026-12-23 的 [第二份预登记](rt-data-v2/plan.json) 仅将工程 Edge 预期改为 159.0.4402.78，正式工单沿用原版本和独立批准流程。登记 SHA-256 为 `a78726acf3645962aea78054f1cfeee0785b1cb4c1b69e1a4d83965bd3639ef3`。登记引用原计划和原 336 条矩阵，原先所有设备、接电、计时、分组与偏移门槛继续生效。工程源配置、候选收据、CT 计划和 QA 封存须对应同一登记。实际设备与任一条不符就停止，不以运行结果反填预期。浏览器再次升级时须预先评审，另建登记、锁定摘要、隔离重建，旧运行不可续拼。
 
 在主线根目录运行 `node --test reports/dual-qa/rt-registration.test.mjs` 检查防漂移措施。先核对登记和源配置，按 [CT 操作手册](README.md) 准备计划。以下各命令最后四个参数顺序相同。第一次使用的候选父目录下应已有 src/workshop 与 candidate.json，日志目录已有 pin.json 和 planCT.log，独立输出目录必须尚未存在。输出目录的上级须可写。
 
 ```powershell
-$qaArgs = @($candidateParent, $logs, "reports/dual-qa/rt-data-v2", $independentOutput)
+# $registration 由 CT 操作手册选定，与该批次预检使用同一目录。
+$qaArgs = @($candidateParent, $logs, $registration, $independentOutput)
 node reports/dual-qa/rt-seal.mjs @qaArgs
 node reports/dual-qa/rt-fault.mjs @qaArgs
 node reports/dual-qa/rt-controls.mjs @qaArgs
