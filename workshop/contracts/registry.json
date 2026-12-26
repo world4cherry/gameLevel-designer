@@ -32,6 +32,12 @@
         "default": "orthographic",
         "range": "orthographic|perspective"
       },
+      "framing": {
+        "type": "framing",
+        "unit": "",
+        "default": null,
+        "range": "可选，须显式指定 camera。profile 选正交 parallel@1（orthographic）、弱透视 mild@1 或自然透视 natural@1（perspective）。min、max 为包含镜头中心的世界范围，XYZ 米制三元组，逐轴递增。缩放范围须包含 1"
+      },
       "art": {
         "type": "string",
         "unit": "",
@@ -86,6 +92,12 @@
         "unit": "",
         "default": "orthographic",
         "range": "orthographic|perspective"
+      },
+      "framing": {
+        "type": "framing",
+        "unit": "",
+        "default": null,
+        "range": "可选，须显式指定 camera。profile 选正交 parallel@1（orthographic）、弱透视 mild@1 或自然透视 natural@1（perspective）。min、max 为包含镜头中心的世界范围，XYZ 米制三元组，逐轴递增。缩放范围须包含 1"
       },
       "art": {
         "type": "string",
@@ -1375,7 +1387,7 @@
     "id": "orbit",
     "version": 1,
     "category": "interaction",
-    "description": "空白拖动环绕与俯仰，滚轮或双指缩放，独立复位",
+    "description": "空白拖动环绕与俯仰，滚轮或双指缩放，重开关卡恢复初始视角",
     "requires": [
       "pointer@1"
     ],

@@ -46,9 +46,14 @@ export type Motion = {
   target:string, to:XYZ, seconds:number,
   finish?:{axis:'x'|'y'|'z',direction:1|-1,line:number}
 }
+export type Framing = {
+  profile:'parallel@1'|'mild@1'|'natural@1'
+  min:XYZ
+  max:XYZ
+}
 export type Level = {
   schemaVersion:number, id:string, revision:number, seed:number,
-  scene:{template:string, gravity:XYZ, art?:string, title?:string, task?:string, camera?:'perspective'|'orthographic',
+  scene:{template:string, gravity:XYZ, art?:string, title?:string, task?:string, camera?:'perspective'|'orthographic',framing?:Framing,
     orbit?:{center?:XYZ,minPitch?:number,maxPitch?:number,minZoom?:number,maxZoom?:number,yawLimit?:number}},
   objects:Spec[], zones:Zone[], winCondition:Condition,
   onWin:(Versioned & {type:'showSuccess', message?:string, motion?:Motion})[]

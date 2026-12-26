@@ -21,7 +21,10 @@ explain('allReleased@1','释放 放手 松开','只检查标签成员是否已�
 explain('targetsValid@1','有效目标 越界检测','核实同一组初始目标持续有效。')
 explain('still@1','静止 稳定','检查线速度与角速度。持续性需另用 hold@1。')
 explain('hold@1','保持 持续 计时','核对中断清零及实际连续时间。')
-explain('orbit@1','旋转视角 旋转场景 缩放','检查空白处起手、环绕后点选和复位。')
+for(const ref of ['studio@1','railway@1']){
+  explain(ref,'取景 相机 镜头','framing 需显式选择匹配的 camera。min 和 max 要包含镜头中心与正常操作范围。未设 orbit 时保持固定视角。实测远端目标和界面遮挡。')
+}
+explain('orbit@1','旋转视角 旋转场景 缩放','检查空白处起手、环绕后点选和重开关卡时的视角。')
 explain('impact@1','音效 撞击 碰撞声','按材质和法向速度验证，另查持续接触去重。')
 explain('snap@1','吸附 归位','需要同对象的 drag@1。核对半径、垂直容差和碰撞。')
 

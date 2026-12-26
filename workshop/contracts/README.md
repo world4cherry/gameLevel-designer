@@ -91,6 +91,8 @@ node --import tsx contracts/cli.ts Level $third
 
 ### R04/R05 三维交互
 
+- `scene.framing` 是 `studio@1` 和 `railway@1` 的可选取景参数。省略时沿用原镜头，默认正交，原有透视也不变。填写时须显式指定 `scene.camera`。正交 `orthographic` 对应 `profile: "parallel@1"`，透视 `perspective` 可选 `"mild@1"` 或 `"natural@1"`。预设名属于参数值，查询能力时用 `author search scene 取景`。
+- `framing.min` 和 `framing.max` 为世界坐标三元组（米，每轴 ±10000 以内）。下界逐轴严格小于上界，闭区间须包含 `orbit.center` 或默认中心（美术场景 `[0,0.4,0]`，其余 `[0,0.6,0]`）。使用取景参数时缩放范围须包含 1。校验通过后还须在实际视口验证近远裁剪、初始物体、抬升路径与遮挡。
 - `scene.orbit` 是可选对象，省略时固定镜头，空对象启用默认环绕。`center` 可指定世界内三维坐标。`yawLimit` 为单侧水平角上限，0–180°，默认 180° 连续转动。仰角 `minPitch/maxPitch` 各 5–89°，默认 25–85°。缩放 `minZoom/maxZoom` 各 0.1–5，默认 0.75–1.8。下限不能高于上限。
 - `physics.material` 可选 wood、paper、ceramic、metal、plastic、stone 或 rubber。`physics.pushable` 默认 false，仅动态刚体可开启。主动推动由拖拽物的 `drag.canPush` 控制，默认 false。开启后可指定 `maxPushForce`，大于 0 且不超过 500 N，默认 15 N。锁定和固定优先于推动。
 - `physics.stackSurface` 默认 false，供自适应提升寻找可放置面。`drag.liftMode` 默认 fixed，指定 adaptive 时要求允许竖向平移。两者仅影响移动辅助，实际落地由刚体与支撑面决定。

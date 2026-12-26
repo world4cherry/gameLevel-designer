@@ -4,6 +4,7 @@
 
 ```sh
 node tools/level.mjs capabilities rule
+node tools/level.mjs author search scene 取景
 node tools/level.mjs author search "*" 开关
 node tools/level.mjs author list behavior drag@1
 node tools/level.mjs author inspect drag@1 snap@1
@@ -16,7 +17,7 @@ node tools/level.mjs assets 厨房
 
 | 类别 | ID | 用途 |
 |---|---|---|
-| scene | studio、railway | 场景、重力、镜头及可选美术 |
+| scene | studio、railway | 场景、重力、镜头、[取景预设](LEVEL-FORMAT.md#取景预设)及可选美术 |
 | object | ball、box、rock、book | 预制体及默认碰撞几何 |
 | material | solid | 基础着色 |
 | interaction | pointer、orbit | 鼠标、单指及视角控制 |

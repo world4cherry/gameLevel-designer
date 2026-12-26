@@ -122,6 +122,27 @@ function acceptsEmpty(rule:Extract<Condition,{type:'countInZone'}>) {
 }
 
 type Reference = {ref:string,category:string,paths:string[]}
+function checkFraming({framing,camera,orbit,art}: LevelData['scene']) {
+  if(!framing)return
+  const {profile,min,max}=framing
+  const projection=profile==='parallel@1'?'orthographic':'perspective'
+  if(camera!==projection)
+    fail('Level','/scene/camera','E_CONFLICT',profile+' requires '+projection)
+  const center=orbit?.center??[0,art ? .4 : .6,0]
+  for(let i=0;i<3;i++){
+    if(max[i]<=min[i])
+      fail('Level','/scene/framing/max/'+i,'E_RANGE','max must be greater than min on each axis')
+    if(min[i]>center[i]||max[i]<center[i]){
+      const bound=min[i]>center[i]?'min':'max'
+      fail('Level','/scene/framing/'+bound+'/'+i,'E_RANGE','bounds must include camera centre ['+center.join(',')+']')
+    }
+  }
+  if((orbit?.minZoom??.75)>1)
+    fail('Level','/scene/orbit/minZoom','E_RANGE','framing requires minZoom <= 1')
+  if((orbit?.maxZoom??1.8)<1)
+    fail('Level','/scene/orbit/maxZoom','E_RANGE','framing requires maxZoom >= 1')
+}
+
 export function capabilityReferences(data:LevelData) {
   checkTreeSize(data?.winCondition)
   shape('Level',data)
@@ -161,6 +182,7 @@ function levelRefs(data: LevelData,references?:Map<string,Reference>) {
     if ((orbit.minZoom??.75)>(orbit.maxZoom??1.8))
       fail('Level','/scene/orbit/minZoom','E_RANGE','minZoom must not exceed maxZoom')
   }
+  checkFraming(data.scene)
   const ids = new Set<string>()
   const toggleIds = new Set<string>()
   const eliminableTags = new Set<string>()

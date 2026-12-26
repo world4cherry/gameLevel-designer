@@ -24,6 +24,20 @@
 - **碰撞体** 可沿用预制体，或二选一填写 `physics.collider` 与 `physics.parts`。单体含 `shape`（`box`、`ball`、`cylinder`）和 `size`。复合体填 1–16 个分件，每件另加相对刚体的 `offset`。碰撞体尺寸、质心和可抓取位置需在实际运行中核对。
 - **zones** 为 0–256 个区域，无区域也要写 `[]`。每项填 `id`、`shape: "box"`、`center` 和 `size`，用于判定范围。
 
+## 取景预设
+
+省略 `scene.framing` 时沿用原有取景，`camera` 缺省为正交，已指定的透视仍有效。需要按游戏活动范围取景时，显式填写 `scene.camera` 和 `scene.framing`。预设名写在 `framing.profile`，取景和能否转镜可分别选择。
+
+| 目标 | `camera` | `framing.profile` |
+|---|---|---|
+| 精确对齐或沿轨道操作，保持平行边 | `orthographic` | `parallel@1` |
+| 密集物件需要适度的远近差 | `perspective` | `mild@1` |
+| 观察空间层次、摆放或收纳物件 | `perspective` | `natural@1` |
+
+`framing` 只含 `profile`、`min` 和 `max` 三个必填字段。后两个字段是活动范围的世界坐标下界与上界，XYZ 三个有限数，单位米，各轴在 ±10000 内且下界严格小于上界。范围须包含 `orbit.center`。未指定中心时，美术场景取 `[0,0.4,0]`，其余取 `[0,0.6,0]`。同时设置 `orbit` 时，缩放区间须包含 1。
+
+按实际可操作几何和正常移动路径定范围。提起物件时要算入物件顶端，不能只取中心高度。范围过紧可能漏掉目标，过宽会使远端物件变小。重新预览各尺寸，检查近远裁剪、边缘拾取、前景遮挡和界面留白，再采集并验证双端操作。改变取景后重新检查解法、反例和封面。
+
 ## 行为组合
 
 每个对象的 `behaviors` 最多 4 项，每种 `type` 只能出现一次。同一对象的 drag 与 click、wander 均冲突，click 和 wander 可以搭配。行为、规则和反馈的 `version` 默认为 1。用[能力清单](../runtime/contracts/registry.json)核对类别、依赖、冲突和参数单位。以下片段只展示一项行为的字段组合。
