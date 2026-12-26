@@ -1,0 +1,27 @@
+{
+  "schema":"camera-geometry-stress/1",
+  "parent":"457582aff05d8f4b249ba057b3721d1908bcef07b1ebce6c06bc5068184c2237",
+  "scope":"Headless camera factory, view switching and victory framing geometry. No pixel rendering or product release.",
+  "trial":{
+    "motion":"L02@6/train",
+    "glb":"da499d067077930984f14d23fe1cb1a2f1b8671cb9fcef6779de14097bfd38fa",
+    "vertexCount":3496,
+    "layouts":[[[1280,720]],[[390,844]],[[360,800],[844,390],[360,800]]],
+    "orientations":[[0,68,1],[-45,68,1.8],[90,85,1.8],[-180,76.5,0.75],"fixed"],
+    "frames":217,
+    "layoutSwitches":[72,144],
+    "profiles":["parallel@1","mild@1","natural@1"],
+    "cases":45,
+    "angleDeg":0.001,
+    "cropPx":0.00001,
+    "restored":true
+  },
+  "extra":{
+    "offsetCenter":[0.4,0.8,-0.7],
+    "limitedYaw":67,
+    "poses":[[0,28,1],[179,40,1.2],[183,45,1.7],[-198,49,1],[360,-10,0.1],[405,95,6]],
+    "layout":[1000,720],
+    "invalid":["zero-safe-area","negative-inset","no-depth","far-clip","nan-pose","unknown-profile"],
+    "faults":"Run original plan's 14 geometry evidence perturbations, one isolated copy followed by a pristine control each. They only test independent checks, not interactive UI or workbench rejection."
+  }
+}

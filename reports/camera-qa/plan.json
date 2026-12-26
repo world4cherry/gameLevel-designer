@@ -1,0 +1,30 @@
+{
+  "schema": "camera-geometry-plan/1",
+  "base": "bad2695358d081040821f8733a38bf33e9c67dcb",
+  "levelTree": "77618e6f9332f9640989529b9d78a3d76d7989d8",
+  "oldFactoryBlob": "4c800eebedf2f8c00c532b87714e8863172e571b",
+  "oldOrbitBlob": "57de6f52e0729ee797dfac0af10846415aa70f97",
+  "oldStageBlob": "5711f9967dc331f96dde371ca5d7fc2c8e5edf11",
+  "lockBlob": "3da3fa973b8157e747acc575a7c3df0cdc650ac4",
+  "role": "independent-inputs-before-execution",
+  "levels": [
+    {"id":"L01","revision":6,"min":[-4,-0.5,-3.5],"max":[4,3.5,3.5],"pitch":[28,"initial",85],"zoom":[0.75,1,1.8],"countPerMode":864},
+    {"id":"L02","revision":6,"min":[-4.6,-0.42,-3.5],"max":[4.6,1.5,3.5],"pitch":[68,76.5,85],"zoom":[0.75,1,1.8],"countPerMode":864},
+    {"id":"L03","revision":6,"min":[-4,-0.5,-3.5],"max":[4,2.5,3.5],"fixed":true,"countPerMode":12}
+  ],
+  "profiles": [
+    {"key":"A","profile":"parallel@1","type":"orthographic","radius":"legacy"},
+    {"key":"B","profile":"mild@1","type":"perspective","radius":3.25},
+    {"key":"C","profile":"natural@1","type":"perspective","radius":1.4375}
+  ],
+  "yaw":[-180,-135,-90,-45,0,45,90,135],
+  "viewports":[[1280,720],[390,844],[360,800],[430,932]],
+  "primary":{"collection":true,"uniform":[false,true],"cases":3480},
+  "legacy":{"revisions":26,"oldPerspective":["L01","L03"],"viewportsPerLayout":4,"layouts":[false,true]},
+  "extra":{"layouts":[false,true],"viewports":[[844,390],[1000,720],[860,541],[861,541],[1280,540],[1280,720],[390,844]],"insets":{"top":51,"right":42,"bottom":89,"left":70},"offset":[23.375,12.125]},
+  "projection":{"near":0.1,"far":100,"margin":0.01,"bufferPx":8,"anchor":[0,0.4,0],"yawGain":-0.32,"pitchGain":0.24},
+  "thresholds":{"eyeM":0.00001,"matrixRelative":0.000001,"angleDeg":0.000001,"scaleRelative":0.000001,"endpointPx":0.5,"worldM":0.001,"squareRelative":0.005,"straightPx":1,"ratioRelative":0.01},
+  "faults":["lens-type","compensated-distance","all-fov","wrong-aspect","mirrored-yaw","wrong-principal","double-zoom","non-rigid-corner","stale-viewport","stale-inverse","behind-camera","stale-sample","reset-on-victory","old-cover-view"],
+  "hud":"h<=540: min(92,.30h) top and bottom. Else w<=860: min(.30h,max(75,.105h)+140), min(178,.28h). Else top collection=min(.26h,max(16,.04h)+125) or min(.29h,.13h+118), bottom=min(158,.25h). Left/right 0. User insets override. Subtract max opposite margins plus buffer on both sides.",
+  "oracle":"Independent geometric audit. No implementation calls during prediction. Fixed camera uses 8 box corners. Orbit uses closed-form extrema of projected cylinder including endpoint and stationary pitches. Store both uniform minimum and independent scales. Reject missing or duplicate rows; separately label analytical, non-WebGL and display evidence."
+}
