@@ -4,16 +4,35 @@
 
 ## 1. 分辨能做的工作
 
+无图形的发端只做静态检查，核对固定依赖和清单。图形项保持待验。
+
 ```sh
 node tools/level.mjs environment --static
-node tools/level.mjs environment
+node tools/level.mjs doctor --static
 ```
 
-前者检查固定依赖和清单，图形待验。后者增加浏览器、中文字体、WebGL 2、实际绘制读回、最小场景和截图。查看 stages 各项、firstFailure 和提示，日志放在 .author-check 下的独立目录。静态可用时可按[快速开始](QUICKSTART.md)制作数据、选材和执行 draft。无法实绘时注明未采图、未通关、未验设备。软件渲染结果只代表该主机。常规 doctor 与作品自检仍须完成。
+有图形的收端执行完整检查，验证浏览器、中文字体、WebGL 2、实际绘制读回、最小场景和截图。
+
+```sh
+node tools/level.mjs environment
+node tools/level.mjs doctor
+```
+
+查看 environment 的 stages 各项、firstFailure 和提示，日志放在 .author-check 下的独立目录。静态可用时可按[快速开始](QUICKSTART.md)制作数据、选材和执行 draft。无法实绘时注明未采图、未通关、未验设备。软件渲染结果只代表该主机。收端完成图形检查后仍须进行作品自检。
 
 ## 2. 作者移交，验收方复建
 
-先在包外创建 inbox 目录，指定已存在的项目和明确修订。单 JSON 限 64 MiB，保留源数据、适用的布局、预算、选型与自检配置，含解法及测试输入，须按内部资料保管。导出时先在本地复建并做静态检查。用独立可信渠道传递返回的 sha256 和预期作品清单，不能仅凭来件附带的摘要信任来源。
+先在包外创建 inbox 目录，指定已存在的项目和明确修订。单 JSON 限 64 MiB，只保留下表中的文件，含解法及测试输入，须按内部资料保管。导出时先在本地复建并做静态检查。用独立可信渠道传递返回的 sha256 和预期作品清单，不能仅凭来件附带的摘要信任来源。
+
+| 来源 | 单件会带走的内容 |
+|---|---|
+| `data/levels/<id>/<revision>/` | `level.json`、`solution.json`、`acceptance.json` 必有。仅当 `scene.art` 启用时必须同时有 `layout.json` |
+| 项目根与自检目录 | 存在时带 `budget.json` 和 `selfcheck/layout-plan.json`，这两项在项目内共享 |
+| 当前修订的可选配置 | `selfcheck/<id>@<revision>.fit.json`、同键的 `.visual.json` 和 `.input.json` |
+
+`choose.json`、设计单与说明、其他修订、模型二进制、生成清单、截图、审批、测试结果和脚本均不随件。新增设计说明后移交摘要可以不变。如需保留选材和修改过程，另作[完整可信备份](EXPORT.md)，不能往来件手工追加字段。接收方使用同版工具自带的模型目录。
+
+先用 `doctor --static`、`list` 核对来源和目标键。有模型先 `compose`。运行 `draft / layout / inputs` 和 `diagnose GAME@1 --review`。把图形、真实命中、反例、终局、设备与审批等未验项列入交接单。前三条移交命令中只有第一条在发端执行，其余两条在收端执行。
 
 ```sh
 node tools/level.mjs transfer create GAME@1 ../inbox/a.json
@@ -23,9 +42,11 @@ node tools/level.mjs transfer receive ../inbox/a.json HASH
 
 verify 比对协议、源文件、任务、双播放器和包身份，不创建项目。receive 再次核验，用本机工具复建并写入 projects 下的新项目。已有同名项目时换一个空白解压目录。失败现场保留在 .author-check。检查返回的 key、seed、files、tasks 和 pending。按[测试说明](TESTING.md)重新完成采图、自检、复核和导出。批验无需先 receive。
 
+若 `E_VERSION`，核对两端发行版本、全量清单、播放器和可信 ZIP 摘要。若 `E_HASH` 或 `E_MANIFEST`，保留原来件，向发端索取同一任务的原件与独立摘要。`E_EXISTS` 时不要覆盖同名项目。受信收端用 `environment` 和 `doctor` 复核本机，再用实际修订键按[快速开始](QUICKSTART.md)逐项重验。
+
 ## 3. 批验与续跑
 
-在 inbox 下新建 UTF-8 的 plan.json，每个文件与计划同目录，仅用简单英文文件名。替换 HASH 为 64 位小写十六进制，逐项核对发行摘要、身份和任务。最多 256 个不同修订。示例以字节为单位，每卷估算上限 4 GiB，预留 1 GiB。
+在 inbox 下新建 UTF-8 的 plan.json，每个文件与计划同目录，仅用简单英文文件名。替换 HASH 为 64 位小写十六进制，逐项核对发行摘要、身份和任务。计划文件不超过 1 MiB，包含 1–256 个不同修订。每个修订仍独立验收，批验不会生成合集。示例以字节为单位，每卷估算上限 4 GiB，预留 1 GiB。
 
 ```json
 {"schemaVersion":1,"items":[{"file":"a.json","sha256":"HASH"}],"volumeBytes":4294967296,"reserveBytes":1073741824}
