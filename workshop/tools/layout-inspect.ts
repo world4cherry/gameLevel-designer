@@ -109,6 +109,9 @@ function project({min,max}:Bounds,{projection:p,viewport}:Camera,framed:boolean)
   return {left,top,width,height,near:lo(2),far:hi(2),outside:!width||!height||lo(2)>1||hi(2)<-1,
     clipped:depthClipped||lo(0)<left||lo(1)<top||hi(0)>right||hi(1)>bottom||lo(2)<-1||hi(2)>1}
 }
+// Each span subtracts two nonnegative screen coordinates. Bound their combined
+// roundoff by the larger endpoint's precision, keeping the measured span intact.
+const belowTouchSize=(start:number,span:number)=>thresholds.touchCSS-span>Number.EPSILON*(start+span)
 const intersects=(a:Rect,b:Rect)=>a.left<b.left+b.width&&b.left<a.left+a.width&&a.top<b.top+b.height&&b.top<a.top+a.height
 // A floor can cover the screen yet remain behind the target along every ray.
 // Sample depth on the target, using the inverse of the measured view-projection.
@@ -168,7 +171,7 @@ export function inspect(doc:LayoutSource,contacts:string[][],issues:Issue[],obs?
       if(!r||r.outside)report('out-of-view',a.id,r,r?'error':'review')
       else{
         if(r.clipped)report('clipped',a.id,r)
-        if(r.width<thresholds.touchCSS||r.height<thresholds.touchCSS)report('small-target',a.id,r)
+        if(belowTouchSize(r.left,r.width)||belowTouchSize(r.top,r.height))report('small-target',a.id,r)
         if(frame&&obs.visible?.[a.id]===false)report('center-not-pickable',a.id,r)
         for(const other of models){
           if(other===visual||!other.screen||other.screen.outside||other.screen.near>r.far||!intersects(r,other.screen))continue
