@@ -67,7 +67,10 @@ if (/\/author\.(ts|mjs|js)$/.test(import.meta.url) && process.argv[1] && pathToF
     const [op, a, b, out] = process.argv.slice(2)
     const json = (file:string) => JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''))
     if (op === 'list') console.log(JSON.stringify(findCapabilities(a,b),null,2))
-    else if (op==='search'&&!out)console.log(JSON.stringify(searchCapabilities(a,b),null,2))
+    else if (op==='search'){
+      if(out)error('/','author search <类别或 "*"> <关键词>。含空格的关键词请加引号，例如 author search scene "自然 透视"')
+      console.log(JSON.stringify(searchCapabilities(a,b),null,2))
+    }
     else if (op==='inspect'){
       // A separate public registry can describe a component but cannot load it.
       // Legacy bundles may be deployed without an adjacent registry.
@@ -92,7 +95,7 @@ if (/\/author\.(ts|mjs|js)$/.test(import.meta.url) && process.argv[1] && pathToF
       const result = editObjects(json(a), json(b))
       writeFileSync(out, JSON.stringify(result,null,2)+'\n', {flag:'wx'})
       console.log(JSON.stringify({id:result.id, revision:result.revision, out}))
-    } else error('/', 'author list|search [category] [term] | inspect ID@major ... | assets keyword | assess design.json | refs level.json | edit level.json edits.json new-level.json')
+    } else error('/', 'author list [category] | search <category or "*"> <term> | inspect ID@major ... | assets keyword | assess design.json | refs level.json')
   } catch (e) {
     console.error(e instanceof Error ? e.message : e)
     process.exitCode = 1
