@@ -2,6 +2,34 @@
 
 适用于 [专项需求](../../22-自动化测试体系评审与需求规格.md) 和 [验收合同](../../23-自动化测试体系验收标准.md)。仅供工坊开发、独立 QA 与工程候选复查使用。关卡作者继续使用原工具包的 check、diagnose 和 export。
 
+## 作者交付专项 v6 受控工程复演
+
+本轮先核对 [v6 登记与检查记录](rt-README.md#作者交付专项-v6)。下方旧轮次的 v4、v5 不适用于本候选。以下命令在 PowerShell 中执行。`$qa` 指向保留全部变更的源主线 `reports/dual-qa`。`$candidateParent` 为隔离父目录，副本在其 `src` 下。日志目录 `$logs` 和尚未创建的审核目录 `$independentOutput` 均在两个工作树之外。各变量都用绝对路径。
+
+1. 按下文完成依赖和构建。在副本 `src/workshop` 运行 `npm run ct:build`，将输出的 `evidence/controlled-…` 相对路径记为 `$build`。用下列命令生成完整计划和工程收据。每条命令退出码必须为 0，否则保留原件并停止本轮。
+
+```powershell
+$registration = Join-Path $qa 'rt-data-v6'
+$work = Join-Path $candidateParent 'src/workshop'
+Set-Location -LiteralPath $work
+$expected = (Get-Content -LiteralPath "$registration/plan.json" -Raw | ConvertFrom-Json).environment.engineering
+node --import tsx qa/ct.mjs plan $build $expected | Tee-Object -FilePath "$logs/planCT.log"
+node experiments/touch-policy.mjs seal ../../candidate.json
+```
+
+2. 按登记要求准备全量 `$logs/pin.json`。此时 CT 目录应只有 `plan.json`。调用源主线脚本完成身份封存，再按日志最后一行的计划路径和摘要做独立预检。
+
+```powershell
+node "$qa/rt-seal.mjs" $candidateParent $logs $registration $independentOutput
+if ($LASTEXITCODE -ne 0) { throw '身份封存失败' }
+$dir, $pin = (Get-Content -LiteralPath "$logs/planCT.log" -Tail 1).Trim().Split(' ')
+node "$qa/ct-review.mjs" --registration $registration $work $dir $pin | Tee-Object -FilePath "$logs/preflight.log"
+if ($LASTEXITCODE -ne 0) { throw 'CT 预检失败' }
+```
+
+3. 确认预检输出为 `stage=preflight`、`scope=current`、`expected=123`，且 `registration`、`candidate`、`pin` 分别等于独立 `seal.json` 的 `planHash`、`candidate`、`ctPlan`。在副本 `src/workshop` 执行下方原命令中的 `qa/ct.mjs run` 和 `report`，计划参数继续使用同一 `$dir $pin`。保存原始轨迹、截图、索引和首败。禁止重用历史成绩。
+4. 本轮接电窗口暂缓。没有同一候选的真实 RT 原件时，完整独立复算、跨模式反证和双轨关联均记受阻。预检与 CT 自带报告分列。以后另获授权且具备同一封存身份的合规原件后，完整复算命令为 `node "$qa/ct-review.mjs" --registration $registration $work $dir $pin $realtimeTrace`，输出应为 `stage=review`。不得用旧轨迹或模拟数据填充最后一个参数。
+
 ## 路径和身份
 
 在全新隔离父目录下准备 src 工作副本，保留提交号、完整修改及新增文件、package-lock.json、构建清单与预登记矩阵。不得把含历史证据的主工作区直接用作计分根。先在 src/workshop 执行 npm ci、npm run check、npm run build、npm run desk:build，随后构建专用包。用独立 QA 认可的环境版本。下面给出本轮 Windows / PowerShell 工程复现命令，正式批准工单另遵循 [REPLAY](../../workshop/tools/REPLAY.md)。

@@ -12,7 +12,8 @@ const revision='a78726acf3645962aea78054f1cfeee0785b1cb4c1b69e1a4d83965bd3639ef3
 const integration='68f774b6a8f61e83ab3c9fa64e66921ab18207f6d8d77c20f9d39acf8911e959'
 const clean='f7735c782a7b391e3a4ba2880d70b01136d40d95429707c63c3be82a66cb5e1e'
 const camera='3d2d78c047502e056f27f2d1d60e5110e3091b871d78e10ca17c3a69208e4ecd'
-const registrations=[initial,revision,integration,clean,camera]
+const author='49e3e3e15a8c28727b0bb9fca6bb14ee336e1e124337ca66e6a9dfe413f81965'
+const registrations=[initial,revision,integration,clean,camera,author]
 const digest=b=>createHash('sha256').update(b).digest('hex')
 const eq=assert.deepStrictEqual
 const config='experiments/touch-environment.json'
@@ -46,7 +47,7 @@ export function registration(directory=original){
       assert.match(child.commit,/^[a-f0-9]{40}$/)
       child=parent
     }
-    if(version>=4)eq(overlay.dirty,version===5,'registered baseline')
+    if(version>=4)eq(overlay.dirty,version===5||version===6,'registered baseline')
     protocol.environment.version=overlay.environment.engineering
   }
   const commit=overlay?.commit??'ed3aaba9b199a289120be27162e137cb1cd51f0e'
@@ -78,6 +79,23 @@ export function verifyOverlay(reg,pin,paths,mainPaths){
     const expected=mainPaths.filter(cameraInput)
     eq([...paths].sort(),expected.sort(),'main overlay')
     for(const name of lensInputs)assert(expected.includes(name),'missing camera implementation '+name)
+  }
+  if(reg.overlay?.schemaVersion===6){
+    // v6 has no output or directory exclusions. All reports added before
+    // sealing are source inputs, including files outside the camera scope.
+    assert(Array.isArray(mainPaths),'independent main working tree required')
+    eq([...paths].sort(),[...mainPaths].sort(),'main overlay')
+    const names=new Set(mainPaths)
+    eq(names.size,mainPaths.length,'duplicate pending path')
+    for(const name of reg.overlay.requiredChanges)assert(names.has(name),'missing author change '+name)
+    for(const {sha} of pin)assert.match(sha,/^[a-f0-9]{64}$/i,'invalid change digest')
+  }
+}
+
+export function verifyPinnedFiles(files,main,copy){
+  for(const {name,sha} of files){
+    eq(digest(readFileSync(join(copy,name))),sha.toLowerCase(),'candidate file '+name)
+    eq(digest(readFileSync(join(main,name))),sha.toLowerCase(),'main file '+name)
   }
 }
 

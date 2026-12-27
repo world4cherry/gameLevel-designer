@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
 import {createHash} from 'node:crypto'
 import {spawnSync} from 'node:child_process'
-import {registration,bindCandidate,bindCT,verifySeal,verifyOverlay} from './rt-registration.mjs'
+import {registration,bindCandidate,bindCT,verifySeal,verifyOverlay,verifyPinnedFiles} from './rt-registration.mjs'
 
 const root=fileURLToPath(new URL('.',import.meta.url))
 const revised=join(root,'rt-data-v2')
@@ -207,4 +207,107 @@ test('RT entry rechecks the independent registration and CT on every invocation'
   writeFileSync(join(dir,'seal.json'),JSON.stringify(seal))
   put(previous)
   assert.match(run().stderr,/CT browser/)
+})
+
+const v6=join(root,'rt-data-v6'),author=registration(v6)
+const required=author.overlay.requiredChanges
+const pins=paths=>paths.map(name=>({name,sha:hash(name)}))
+
+test('v6 pins the author baseline and inherits the complete engineering protocol',()=>{
+  const camera=registration(join(root,'rt-data-v5'))
+  eq(author.overlay.predecessor,camera.planHash)
+  eq(author.overlay.parent,old.planHash)
+  eq(author.protocol,camera.protocol)
+  eq(author.expected,old.expected)
+  eq(author.expected.length,336)
+  eq(author.overlay.environment,{schemaVersion:1,engineering:'159.0.4402.78',approved:'159.0.4402.55'})
+  eq([author.overlay.schemaVersion,author.commit,author.dirty],[6,'c667e3bb3f9c3ff2236c03a53f73e61a9647cb7b',true])
+})
+
+test('v6 rejects a rewritten plan, including byte-only changes',t=>{
+  const {dir}=fixture(t)
+  const bytes=readFileSync(join(v6,'plan.json'),'utf8')
+  for(const rewrite of [bytes+' ',bytes.replace(author.commit,now.commit),bytes.replace(edge,previous),
+    JSON.stringify({...author.overlay,requiredChanges:[]})]){
+    writeFileSync(join(dir,'plan.json'),rewrite)
+    assert.throws(()=>registration(dir),/untrusted QA registration/)
+  }
+})
+
+test('v6 requires matching main, candidate and pin paths with no camera or report exclusions',()=>{
+  verifyOverlay(author,pins(required).reverse(),required,[...required].reverse())
+  assert.throws(()=>verifyOverlay(author,pins(required),required),/independent main/)
+  assert.throws(()=>verifyOverlay(author,[],[],[]),/working tree state/)
+  for(const other of ['reports/author-trial-preparation.md','reports/dual-qa/extra.json',
+    'workshop/experiments/author-admission/new.py','06-全新文档.md','other/path with spaces.txt']){
+    const full=[...required,other]
+    verifyOverlay(author,pins(full),full,full)
+    assert.throws(()=>verifyOverlay(author,pins(required),required,full),/main overlay/)
+    assert.throws(()=>verifyOverlay(author,pins(full),full,required),/main overlay/)
+    assert.throws(()=>verifyOverlay(author,pins(required),full,full),/pending paths/)
+    assert.throws(()=>verifyOverlay(author,pins(full),required,required),/pending paths/)
+  }
+})
+
+test('v6 rejects jointly omitted author changes, repeated paths and malformed pins',()=>{
+  for(const omitted of required){
+    const partial=required.filter(p=>p!==omitted)
+    assert.throws(()=>verifyOverlay(author,pins(partial),partial,partial),/missing author change/,omitted)
+  }
+  const duplicate=[...required,required[0]]
+  assert.throws(()=>verifyOverlay(author,pins(duplicate),duplicate,duplicate),/duplicate pending path/)
+  const bad=pins(required)
+  bad[0]=bad[1]
+  assert.throws(()=>verifyOverlay(author,bad,required,required),/pending paths/)
+  for(const sha of ['0'.repeat(63),'x'.repeat(64),'',undefined]){
+    bad[0]={name:required[0],sha}
+    assert.throws(()=>verifyOverlay(author,bad,required,required),/invalid change digest/)
+  }
+})
+
+test('pin binds the bytes of both copies even when names or both sets of bytes agree',t=>{
+  const {dir,work}=fixture(t)
+  const name='工程 change.txt',pin=[{name,sha:hash('sealed').toUpperCase()}]
+  const verify=()=>verifyPinnedFiles(pin,dir,work)
+  for(const tree of [dir,work])writeFileSync(join(tree,name),'sealed')
+  verify()
+  writeFileSync(join(dir,name),'drift')
+  assert.throws(verify,/main file/)
+  writeFileSync(join(work,name),'drift')
+  assert.throws(verify,/candidate file/)
+  writeFileSync(join(dir,name),'sealed')
+  assert.throws(verify,/candidate file/)
+  writeFileSync(join(work,name),'sealed')
+  verify()
+})
+
+test('v6 candidate, CT and seal cannot substitute camera, clean or approved identities',t=>{
+  const {dir,work,receipt,seal}=fixture(t)
+  const source={commit:author.commit,dirty:true},path='evidence/ct-mock'
+  const bind=(claims,kind='engineering',version=edge)=>{
+    writeFileSync(join(dir,'candidate.json'),JSON.stringify({...receipt,...claims,kind,
+      environment:{...receipt.environment,version}}))
+    return bindCandidate(author,work)
+  }
+  const ct=(claims,browser=edge)=>{
+    const bytes=JSON.stringify({source:claims,browser})
+    writeFileSync(join(work,path,'plan.json'),bytes)
+    return bindCT(author,work,path+' '+hash(bytes))
+  }
+  const candidate=bind(source)
+  const valid={...seal,...source,candidate,at:author.overlay.registeredAt,planHash:author.planHash,ctPlan:ct(source)}
+  verifySeal(author,candidate,valid)
+  const camera=registration(join(root,'rt-data-v5'))
+  for(const drift of [{commit:camera.commit},{dirty:false},{dirty:undefined}]){
+    const claims={...source,...drift}
+    assert.throws(()=>bind(claims),/candidate baseline/)
+    assert.throws(()=>ct(claims),/CT baseline/)
+    assert.throws(()=>verifySeal(author,candidate,{...valid,...drift}),/sealed baseline/)
+  }
+  const approved=author.overlay.environment.approved
+  assert.throws(()=>bind(source,'approved',approved),/engineering only/)
+  assert.throws(()=>bind(source,'engineering',approved),/candidate profile/)
+  assert.throws(()=>ct(source,approved),/CT browser/)
+  for(const drift of [{planHash:camera.planHash},{edge:approved},{candidate:'bad'},{at:camera.overlay.registeredAt}])
+    assert.throws(()=>verifySeal(author,candidate,{...valid,...drift}),/sealed|registration/)
 })
