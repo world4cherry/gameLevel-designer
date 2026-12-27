@@ -58,7 +58,7 @@ export function framingCoverage(level:Level,source?:LayoutSource){
     }
     function trigger(rule:Condition){
       if(rule.type==='all'||rule.type==='any')rule.children.forEach(trigger)
-      if(rule.type==='hold')trigger(rule.child)
+      if('child' in rule)trigger(rule.child)
       if(rule.type==='at'&&rule.target===id)point(id,'at',rule.position)
       if(rule.type==='countInZone'&&spec.tags?.includes(rule.tag)){
         const zone=level.zones.find(z=>z.id===rule.zone)

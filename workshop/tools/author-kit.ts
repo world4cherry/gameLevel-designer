@@ -18,13 +18,15 @@ import {captureVisualViews} from './visual-views'
 import {auditVisualViews,visualBases} from './visual-views-audit'
 import {captureLayout} from './framing-audit'
 import {authorDiagnosis} from './author-diagnosis'
+import {authorReview} from './author-review'
 
 const kit=fileURLToPath(new URL('../',import.meta.url))
 const [op,...args]=process.argv.slice(2)
 const read=(file:string)=>JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''))
 const save=(file:string,value:unknown)=>writeFileSync(file,JSON.stringify(value,null,2)+'\n',{flag:'wx'})
 const meta=read(join(kit,'kit.json')),catalog=process.env.CATALOG||join(kit,'catalog')
-const installationBytes=Number(process.env.KIT_BYTES),budget=process.env.LEVEL_BUDGET===undefined?meta.budget:JSON.parse(process.env.LEVEL_BUDGET)
+const installationBytes=Number(process.env.KIT_BYTES)
+let budget=process.env.LEVEL_BUDGET===undefined?meta.budget:JSON.parse(process.env.LEVEL_BUDGET)
 const attempt=process.env.ATTEMPT!
 function verify(s:Choice,draft=false){
   return verifyDelivery(s.dir,{draft,catalog,budget,installationBytes})
@@ -188,6 +190,18 @@ async function main(){
   requirePath(attempt,true)
   if(op==='preflight'&&(!args.length||args.length===1&&args[0]==='--static')){
     return preflight(!!args.length,catalog,installationBytes,budget,meta.players)
+  }
+  if(op==='diagnose'&&args.length===2&&args[1]==='--review'){
+    const result=authorReview(selection(args[0]),basename(attempt),{
+      version:read(join(kit,'package.json')).version,toolHash:process.env.KIT_HASH,
+      defaultBudget:meta.budget,installationBytes,catalog,players:meta.players,
+      // Only this short-lived reader defers the normal budget binding until
+      // history has been recovered. Reuse the same capture and check guards.
+      activate(hash,limits){process.env.KIT_HASH=hash;budget=limits},
+      verify,verifyCapture,verified
+    })
+    save(join(attempt,'review.json'),result)
+    return result
   }
   if(args.length!==1)throw Error('E_ARGS /'+op+' expected one level key')
   const s=selection(args[0])

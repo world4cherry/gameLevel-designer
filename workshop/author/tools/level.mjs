@@ -14,8 +14,11 @@ const help=[
   'environment [--static] | transfer create <id>@<revision> <out.json> | transfer verify|receive <file.json> <sha256>',
   'batch plan <plan.json> | batch run|resume|status|feedback <plan.json> <sha256> <out> [limit]  见 docs/TRANSFER.md',
   'capabilities [category] | assets <keyword> | choose <file.json>',
-  'author list|search|inspect|assets|refs|assess ... | validate <protocol> <file> [level.json]',
+  'author list [category] [term] | author search <category|*> <term> （跨类别请写 author search "*" <term>）',
+  'author inspect ID@major ... | author assets <keyword> | author refs <level.json> | author assess <design.json>',
+  'validate <protocol> <file> [level.json]',
   commands.join(' | ')+'  <id>[@<revision>]  (preview 可另加端口)',
+  'diagnose <id>@<revision> --review  查看历史失败、当前风险和缺测项，必须指定修订号',
   '三维选材与样板见 docs/VISUAL-QUALITY.md。输入意图及诊断见 docs/INTERACTION.md。',
   '省略修订时使用该项目最新版本。操作步骤见 docs/QUICKSTART.md。'
 ]
@@ -87,9 +90,30 @@ function execute(file,params,work,env){
   })
   return {exitCode:result.status??1,stdout:result.stdout??'',stderr:result.error?.message||result.stderr||''}
 }
+function hint(action,key,report){
+  const notes=[]
+  if(action==='layout'){
+    const outside=report.issues.filter(i=>i.code==='framing-outside').length
+    if(outside)notes.push('活动区外 '+outside+' 条几何记录')
+    if(report.issues.length)notes.push('布局问题 '+report.issues.length+' 条')
+    if(report.steps.length)notes.push('建议位姿尚需对照源文件')
+    if(report.stable.status==='unknown')notes.push('稳定态待采集')
+  }else if(action==='draft'||action==='inputs'){
+    const input=action==='draft'?report.inputs:report
+    const coverage=input.framing?.coverage
+    if(coverage?.outside.length)notes.push('活动区外 '+coverage.outside.length+' 条几何记录')
+    if(coverage?.pending.length)notes.push('取景待实测 '+coverage.pending.length+' 条')
+    if(input.issues.length)notes.push('输入问题 '+input.issues.length+' 条')
+    if(input.pending.length)notes.push('输入待实测 '+input.pending.length+' 条')
+    if(report.visual&&report.visual.status!=='measured')notes.push('三维质量 '+report.visual.status)
+  }
+  if(notes.length)console.error('待复核 '+notes.join('，')+'。运行 node tools/level.mjs diagnose '+key+' --review')
+}
 function core(action,params,work,kit){
+  const review=action==='diagnose'&&params[1]==='--review'
   const config=join(work,'budget.json')
-  const budget=existsSync(config)?JSON.stringify(json(normal(config))):undefined
+  // The review reader first recovers attributable history, even if this budget is damaged.
+  const budget=!review&&existsSync(config)?JSON.stringify(json(normal(config))):undefined
   const kitHash=budget?hash(kit.digest+budget):kit.digest
   const attempt=mkdtempSync(join(folder(work,'selfcheck'),Date.now()+'-'))
   store(join(attempt,'command.json'),{op:action,args:params,started:new Date().toISOString()})
@@ -97,10 +121,13 @@ function core(action,params,work,kit){
   delete env.LEVEL_BUDGET
   if(budget!==undefined)env.LEVEL_BUDGET=budget
   const result=execute('tools/kit.mjs',[action,...params],work,env)
-  store(join(attempt,'result.json'),{...result,kitHash})
+  const reviewed=review&&result.exitCode===0?JSON.parse(result.stdout):undefined
+  store(join(attempt,'result.json'),{...result,kitHash:reviewed?reviewed.review.identity.kitHash:kitHash})
   console.error('记录 '+relative(root,attempt))
   if(result.exitCode!==0)throw Error(result.stderr.trim()||'E_TOOL '+action)
-  return JSON.parse(result.stdout)
+  const report=reviewed??JSON.parse(result.stdout)
+  hint(action,params[0],report)
+  return report
 }
 async function main(){
   if(!op||op==='help'||op==='--help')return console.log(help.join('\n'))
@@ -142,7 +169,10 @@ async function main(){
     process.exitCode=result.exitCode
     return
   }
-  const parent=folder(root,'projects')
+  const review=op==='diagnose'&&args.includes('--review')
+  if(review)expect(args.length===2&&args[1]==='--review'&&identity(args[0]).revision,
+    'diagnose <id>@<revision> --review 需要显式修订号')
+  const parent=review?normal(join(root,'projects'),true):folder(root,'projects')
   if(op==='list'){
     expect(!args.length)
     return say(readdirSync(parent).map(id=>{
@@ -157,10 +187,14 @@ async function main(){
     expect(!requested&&args.length<=2&&(!args[1]||/^\d+$/.test(args[1])))
     return say(create(parent,id,Number(args[1]??42)))
   }
-  expect(args.length===1||op==='preview'&&args.length===2)
+  expect(args.length===1||op==='preview'&&args.length===2||review)
   expect(readdirSync(parent).includes(id),'未找到项目 '+id+'，请先 create 或 list')
   const work=normal(join(parent,id),true)
   walk(work,()=>{})
+  if(review){
+    normal(join(work,'selfcheck'),true)
+    return say(core(op,args,work,kit))
+  }
   const all=revisions(work,id)
   const revision=requested||all.at(-1)
   expect(all.includes(revision)&&revision<=2147483647,'未找到修订，请使用 list')
